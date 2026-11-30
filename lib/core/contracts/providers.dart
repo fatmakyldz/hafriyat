@@ -12,6 +12,7 @@ import 'economy.dart';
 import 'feedback.dart';
 import 'game_actions.dart';
 import 'game_clock.dart';
+import 'notification_service.dart';
 import 'purchase_service.dart';
 import 'save_repository.dart';
 
@@ -56,4 +57,8 @@ final purchaseServiceProvider = Provider<PurchaseService>(
 
 final feedbackProvider = Provider<GameFeedback>(
   (ref) => const SilentFeedback(),
+);
+
+final notificationServiceProvider = Provider<NotificationService>(
+  (ref) => const NoopNotificationService(),
 );

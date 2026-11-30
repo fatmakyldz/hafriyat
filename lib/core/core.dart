@@ -6,6 +6,7 @@ export 'contracts/economy.dart';
 export 'contracts/feedback.dart';
 export 'contracts/game_actions.dart';
 export 'contracts/game_clock.dart';
+export 'contracts/notification_service.dart';
 export 'contracts/providers.dart';
 export 'contracts/purchase_service.dart';
 export 'contracts/save_repository.dart';

@@ -1,5 +1,7 @@
 // Ajan 0 — dondurulmuş sözleşme.
 import 'company.dart';
+import 'construction.dart';
+import 'daily.dart';
 import 'enums.dart';
 import 'job.dart';
 import 'manager_card.dart';
@@ -62,6 +64,15 @@ class GameState {
     this.lastActiveAtMs = 0,
     this.nextId = 1,
     this.jobsSinceInterstitial = 0,
+    this.candidates = const [],
+    this.candidatesDay = -1,
+    this.dumpSiteOwned = false,
+    this.quarryLevel = 0,
+    this.autoBidEnabled = false,
+    this.autoBidMinMargin = 0,
+    this.daily = const DailyState(),
+    this.pendingOffline,
+    this.constructions = const [],
   });
 
   static const currentSchemaVersion = 1;
@@ -96,6 +107,37 @@ class GameState {
   /// Geçiş reklamı sayacı (Ajan 6).
   final int jobsSinceInterstitial;
 
+  // ── Aşama 2 eki ──────────────────────────────────────────────────
+
+  /// İş Gücü ekranındaki günün adayları (Ajan 4 üretir, setCandidates ile yazar).
+  final List<Staff> candidates;
+
+  /// Adayların üretildiği gün (DailyState.dayIndex ile aynı ölçek).
+  final int candidatesDay;
+
+  /// Döküm sahası: döküm gideri sıfır + pasif gelir.
+  final bool dumpSiteOwned;
+
+  /// Taş ocağı seviyesi, 0 = yok.
+  final int quarryLevel;
+
+  /// İhale Uzmanı otomatik teklifi (Ajan 2, Aşama 3).
+  final bool autoBidEnabled;
+
+  /// Otomatik teklifte inilecek asgari kâr marjı (0..1).
+  final double autoBidMinMargin;
+
+  // ── Aşama 3 eki ──────────────────────────────────────────────────
+
+  final DailyState daily;
+
+  /// Gösterilmeyi bekleyen "Sen yokken" özeti.
+  final OfflineReport? pendingOffline;
+
+  // ── Aşama 4 eki (kesilebilir) ────────────────────────────────────
+
+  final List<ConstructionProject> constructions;
+
   List<Job> get activeJobs =>
       jobs.where((j) => j.status == JobStatus.active).toList();
   List<Job> get finishedJobs =>
@@ -124,6 +166,15 @@ class GameState {
     int? lastActiveAtMs,
     int? nextId,
     int? jobsSinceInterstitial,
+    List<Staff>? candidates,
+    int? candidatesDay,
+    bool? dumpSiteOwned,
+    int? quarryLevel,
+    bool? autoBidEnabled,
+    double? autoBidMinMargin,
+    DailyState? daily,
+    OfflineReport? Function()? pendingOffline,
+    List<ConstructionProject>? constructions,
   }) => GameState(
     schemaVersion: schemaVersion,
     company: company ?? this.company,
@@ -140,6 +191,17 @@ class GameState {
     lastActiveAtMs: lastActiveAtMs ?? this.lastActiveAtMs,
     nextId: nextId ?? this.nextId,
     jobsSinceInterstitial: jobsSinceInterstitial ?? this.jobsSinceInterstitial,
+    candidates: candidates ?? this.candidates,
+    candidatesDay: candidatesDay ?? this.candidatesDay,
+    dumpSiteOwned: dumpSiteOwned ?? this.dumpSiteOwned,
+    quarryLevel: quarryLevel ?? this.quarryLevel,
+    autoBidEnabled: autoBidEnabled ?? this.autoBidEnabled,
+    autoBidMinMargin: autoBidMinMargin ?? this.autoBidMinMargin,
+    daily: daily ?? this.daily,
+    pendingOffline: pendingOffline != null
+        ? pendingOffline()
+        : this.pendingOffline,
+    constructions: constructions ?? this.constructions,
   );
 
   Map<String, dynamic> toJson() => {
@@ -158,12 +220,25 @@ class GameState {
     'lastActiveAtMs': lastActiveAtMs,
     'nextId': nextId,
     'jobsSinceInterstitial': jobsSinceInterstitial,
+    'candidates': [for (final c in candidates) c.toJson()],
+    'candidatesDay': candidatesDay,
+    'dumpSiteOwned': dumpSiteOwned,
+    'quarryLevel': quarryLevel,
+    'autoBidEnabled': autoBidEnabled,
+    'autoBidMinMargin': autoBidMinMargin,
+    'daily': daily.toJson(),
+    'pendingOffline': pendingOffline?.toJson(),
+    'constructions': [for (final c in constructions) c.toJson()],
   };
 
   factory GameState.fromJson(Map<String, dynamic> j) {
+    // Sonradan eklenen alanlar eksikse varsayılan değer alır (eski kayıt uyumu).
     List<Map<String, dynamic>> list(String k) => [
-      for (final e in j[k] as List) (e as Map).cast<String, dynamic>(),
+      for (final e in (j[k] as List?) ?? const [])
+        (e as Map).cast<String, dynamic>(),
     ];
+    Map<String, dynamic>? map(String k) =>
+        (j[k] as Map?)?.cast<String, dynamic>();
     return GameState(
       schemaVersion: j['schemaVersion'] as int,
       company: Company.fromJson((j['company'] as Map).cast<String, dynamic>()),
@@ -182,6 +257,21 @@ class GameState {
       lastActiveAtMs: j['lastActiveAtMs'] as int,
       nextId: j['nextId'] as int,
       jobsSinceInterstitial: j['jobsSinceInterstitial'] as int,
+      candidates: list('candidates').map(Staff.fromJson).toList(),
+      candidatesDay: (j['candidatesDay'] as int?) ?? -1,
+      dumpSiteOwned: (j['dumpSiteOwned'] as bool?) ?? false,
+      quarryLevel: (j['quarryLevel'] as int?) ?? 0,
+      autoBidEnabled: (j['autoBidEnabled'] as bool?) ?? false,
+      autoBidMinMargin: (j['autoBidMinMargin'] as num?)?.toDouble() ?? 0,
+      daily: map('daily') == null
+          ? const DailyState()
+          : DailyState.fromJson(map('daily')!),
+      pendingOffline: map('pendingOffline') == null
+          ? null
+          : OfflineReport.fromJson(map('pendingOffline')!),
+      constructions: list('constructions')
+          .map(ConstructionProject.fromJson)
+          .toList(),
     );
   }
 }

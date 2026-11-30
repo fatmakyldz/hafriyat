@@ -194,3 +194,62 @@ başka modüllerin yarım kalmış hataları seni ilgilendirmez. `flutter pub ge
 
 Sözleşme değişikliği isteği: `docs/requests/ajan<N>.md` içine madde olarak yaz
 (ne, neden, önerilen imza). Ajan 0 bir sonraki aşama başında karar verir.
+
+---
+
+## 11. Aşama 2–4 eki (Ajan 0, Aşama 1 sonrası)
+
+Kullanıcı kararıyla Aşama 2, 3 ve 4 arka arkaya yapılır (aralarda telefon denemesi yok,
+derleme en sonda Mac'te). Aşama 3'te motor ajanı (Ajan 1) olmadığı için Aşama 3–4'ün
+ihtiyaç duyduğu TÜM durum eylemleri şimdiden sözleşmeye eklendi ve Aşama 2'de Ajan 1 yazar.
+
+### 11.1 Yeni model alanları
+- `GameState`: `candidates`, `candidatesDay`, `dumpSiteOwned`, `quarryLevel`,
+  `autoBidEnabled`, `autoBidMinMargin`, `daily` (`DailyState`), `pendingOffline`
+  (`OfflineReport?`), `constructions` (`List<ConstructionProject>`). Eski kayıtta yoksa varsayılan.
+- `Job.constructionId` (müteahhitlik temel kazısı).
+- Yeni dosyalar: `core/models/daily.dart` (`MissionType`, `Mission`, `DailyState`, `OfflineReport`),
+  `core/models/construction.dart` (`ConstructionPhase`, `ConstructionProject`).
+
+### 11.2 Yeni eylemler (`GameActions`) — çağıran
+| Metot | Çağıran |
+|---|---|
+| `addJobBonusCash(jobId, n, goldenBucket:)` | Ajan 3 (imza genişledi) |
+| `finishJobInstantly(jobId)` | Ajan 3 (ödüllü reklam) |
+| `buyVehicle(type, lease:)`, `upgradeVehicle`, `buyOutRental`, `setCandidates`, `hireStaff`, `upgradeManager`, `buyDumpSite`, `upgradeQuarry` | Ajan 4 |
+| `setAutoBid(enabled:, minMargin:)` | Ajan 2 (Aşama 3) |
+| `setDaily`, `recordSpin`, `claimMission`, `takeOfflineReport`, `recordNotification` | Ajan 6 (Aşama 3) |
+| `buyPlot`, `sellConstruction` | Ajan 4 (Aşama 4) |
+
+Motorun kendiliğinden yaptıkları (game_actions.dart başındaki liste): pasif gelir, günlük en iyi
+kombo, Şantiye Şefi varsa çevrimdışı ilerleme + `pendingOffline`, Muhasebeci varsa otomatik
+tahsil, inşaat sayacı.
+
+### 11.3 Yeni `Economy` metotları
+`vehiclePrice`, `leaseDownPayment`, `upgradeCost`, `hireCost`, `managerUpgradeCost`,
+`dumpSitePrice`, `quarryUpgradeCost`, `passiveIncomePerSec`, `contractorLicensed`.
+
+### 11.4 Yeni sağlayıcılar ve yuvalar
+| Sağlayıcı | Kim doldurur | Kim çizer |
+|---|---|---|
+| `notificationServiceProvider` (`NotificationService`) | Ajan 6 | — |
+| `shellTopActionsProvider` (`List<WidgetBuilder>`) | Ajan 6 (`meta/meta_entry.dart` → `metaTopActions`) | Ajan 5, üst şerit |
+| `shellOverlaysProvider` | Ajan 6 (`metaOverlays`) | Ajan 5, kabuğun üstünde Stack |
+| `companySectionsProvider` | Ajan 4 (`fleet/company_sections.dart` → `fleetCompanySections`) | Ajan 5, Şirket sekmesi |
+
+### 11.5 Yeni giriş noktaları
+`FleetTabPage()` → `lib/fleet/fleet_tab.dart`, `WorkforceTabPage()` → `lib/fleet/workforce_tab.dart`
+(Ajan 4). `ComingSoonTabPage` artık bağlı değil.
+
+### 11.6 Yeni `balance.json` bölümleri
+| Bölüm | Düzenleyen |
+|---|---|
+| `sideBusinesses`, `offline` | Ajan 1 |
+| `construction` | Ajan 4 |
+| `wheel`, `missions`, `notifications` | Ajan 6 |
+Tipli erişim: `balance.sideBusinesses`, `.construction`, `.wheel`, `.missions`, `.notifications`, `.offline`.
+
+### 11.7 Sahiplik eki
+`lib/fleet/**`, `test/fleet/**`, `assets/l10n/src/fleet_*.arb` → Ajan 4.
+`lib/meta/**` (mock dahil), `test/meta/**`, `assets/l10n/src/meta_*.arb`, `ios/Runner/Info.plist`
+içinde yalnızca reklam/izin anahtarları → Ajan 6 (Aşama 3).

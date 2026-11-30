@@ -21,6 +21,7 @@ class Job {
     this.slowMult = 1,
     this.chanceCardShown = false,
     this.bonusCash = 0,
+    this.constructionId,
   });
 
   final String id;
@@ -56,6 +57,10 @@ class Job {
   /// İş sırasında toplanan ek nakit (altın kova, hurda, dolgu satışı…).
   /// Kasaya anında girer; burada yalnızca hakediş ekranında göstermek için tutulur.
   final int bonusCash;
+
+  /// Müteahhitlik temel kazısı ise projenin kimliği (Aşama 4). Böyle bir iş
+  /// hakediş ödemez: bitince motor giderini düşer ve projeyi building'e geçirir.
+  final String? constructionId;
 
   double get progress => volumeM3 <= 0 ? 1 : (dugM3 / volumeM3).clamp(0, 1);
   bool get isDone => dugM3 >= volumeM3;
@@ -94,6 +99,7 @@ class Job {
     slowMult: slowMult ?? this.slowMult,
     chanceCardShown: chanceCardShown ?? this.chanceCardShown,
     bonusCash: bonusCash ?? this.bonusCash,
+    constructionId: constructionId,
   );
 
   Map<String, dynamic> toJson() => {
@@ -114,6 +120,7 @@ class Job {
     'slowMult': slowMult,
     'chanceCardShown': chanceCardShown,
     'bonusCash': bonusCash,
+    'constructionId': constructionId,
   };
 
   factory Job.fromJson(Map<String, dynamic> j) => Job(
@@ -134,5 +141,6 @@ class Job {
     slowMult: (j['slowMult'] as num).toDouble(),
     chanceCardShown: j['chanceCardShown'] as bool,
     bonusCash: j['bonusCash'] as int,
+    constructionId: j['constructionId'] as String?,
   );
 }

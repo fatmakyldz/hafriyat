@@ -10,6 +10,11 @@ import '../models/models.dart';
 /// - dugM3 >= volumeM3 olunca işi [JobStatus.finished] yapar
 /// - bot firmaları büyütür, şirket seviyesini ve açılan bölgeleri günceller
 /// - playTimeSec'i artırır, periyodik kaydeder
+/// - pasif geliri (döküm sahası, taş ocağı) kasaya ekler
+/// - recordCombo'da daily.bestComboToday'i de günceller
+/// - Şantiye Şefi varsa çevrimdışı süreyi işler ve pendingOffline yazar (açılış ve öne gelişte)
+/// - Muhasebeci varsa biten işin hakedişini kendisi tahsil eder (collectPayment)
+/// - inşaat projelerinin kaba inşaat sayacını ilerletir
 abstract interface class GameActions {
   // ── İhale (Ajan 2) ──────────────────────────────────────────────
 
@@ -34,8 +39,12 @@ abstract interface class GameActions {
   double tapDig(String jobId, int combo);
 
   /// Altın kova / hurda / dolgu satışı gibi anlık nakit: kasaya ekler,
-  /// job.bonusCash'e yazar.
-  void addJobBonusCash(String jobId, int amount);
+  /// job.bonusCash'e yazar. [goldenBucket] true ise stats.goldenBuckets++.
+  void addJobBonusCash(String jobId, int amount, {bool goldenBucket = false});
+
+  /// Ödüllü reklam "işi anında bitir": kalan hacmi kazılmış sayar, iş finished olur.
+  /// Geçen süre değişmez (erken prim buna göre hesaplanır).
+  void finishJobInstantly(String jobId);
 
   /// En iyi komboyu kaydeder (stats.bestCombo = max).
   void recordCombo(int combo);
@@ -50,6 +59,38 @@ abstract interface class GameActions {
   /// yalnızca pozitif net'e uygulanır. Dönüş: uygulanan döküm.
   PaymentBreakdown collectPayment(String jobId, {int multiplier = 1});
 
+  // ── Filo ve iş gücü (Ajan 4, Aşama 2) ───────────────────────────
+  // Hepsi kasa yetmezse ya da şart sağlanmazsa false döner ve durumu değiştirmez.
+  // Başarılı her alım stats.purchases++.
+
+  /// Araç satın alır. [lease] true ise yalnızca peşinat (lease.downPaymentFraction)
+  /// ödenir, kalanı leaseRemaining olur (faiz yok). Boştaki uygun eleman varsa otomatik atanır.
+  bool buyVehicle(VehicleType type, {bool lease = false});
+
+  /// Aracın seviyesini bir artırır (upgrades.maxLevel'e kadar).
+  bool upgradeVehicle(String vehicleId);
+
+  /// Kiralık aracı satın alıp sahiplenir (kira gideri biter, fiyat tam ödenir).
+  bool buyOutRental(String vehicleId);
+
+  /// Günün adaylarını yazar.
+  void setCandidates(List<Staff> candidates, int dayIndex);
+
+  /// Adayı işe alır (hireCost), adaylardan çıkarır, boştaki uygun araca otomatik atar.
+  bool hireStaff(String candidateId);
+
+  /// Yönetici kartını alır ya da bir seviye yükseltir (managers.maxLevel'e kadar).
+  bool upgradeManager(ManagerType type);
+
+  /// Döküm sahasını satın alır.
+  bool buyDumpSite();
+
+  /// Taş ocağını alır (0→1) ya da yükseltir.
+  bool upgradeQuarry();
+
+  /// İhale Uzmanı otomatik teklif ayarı.
+  void setAutoBid({required bool enabled, required double minMargin});
+
   // ── Arayüz (Ajan 5) ─────────────────────────────────────────────
 
   void setTutorialStep(int step, {bool done = false});
@@ -60,6 +101,30 @@ abstract interface class GameActions {
   void addCash(int amount);
   void setRemoveAds(bool value);
   void resetInterstitialCounter();
+
+  /// Gün değişince yeni günlük durum (çark hakları, görevler) yazar.
+  void setDaily(DailyState daily);
+
+  /// Çark çevrildi: [ad] false ise freeSpinsUsed++, true ise adSpinsUsed++.
+  /// Ödül ayrıca addCash ile verilir.
+  void recordSpin({required bool ad});
+
+  /// Tamamlanmış görevin ödülünü kasaya ekler, claimed yapar. Tamamlanmamışsa false.
+  bool claimMission(String missionId);
+
+  /// Bekleyen çevrimdışı özeti kasaya geçirir ([multiplier] ödüllü reklam 2 katı) ve siler.
+  OfflineReport? takeOfflineReport({int multiplier = 1});
+
+  void recordNotification();
+
+  // ── Müteahhitlik (Ajan 4, Aşama 4, kesilebilir) ─────────────────
+
+  /// Arsayı satın alır ve temel kazısı işini açar (filo şartı: canTake gibi).
+  /// Dönüş: proje kimliği ya da null.
+  String? buyPlot(int plotIndex);
+
+  /// ready durumundaki projeyi satar, kasaya ekler.
+  bool sellConstruction(String projectId);
 
   // ── Yaşam döngüsü ───────────────────────────────────────────────
 

@@ -301,4 +301,34 @@ class DefaultEconomy implements Economy {
     final mine = state.company.totalDugM3;
     return 1 + state.rivals.where((r) => r.totalDugM3 > mine).length;
   }
+
+  // ── Aşama 2 eki — TODO(Ajan1) ───────────────────────────────────
+
+  @override
+  int vehiclePrice(VehicleType type) => throw UnimplementedError();
+
+  @override
+  int leaseDownPayment(VehicleType type) => throw UnimplementedError();
+
+  @override
+  int? upgradeCost(Vehicle vehicle) => throw UnimplementedError();
+
+  @override
+  int hireCost(int stars) => throw UnimplementedError();
+
+  @override
+  int? managerUpgradeCost(ManagerType type, GameState state) =>
+      throw UnimplementedError();
+
+  @override
+  int dumpSitePrice() => throw UnimplementedError();
+
+  @override
+  int? quarryUpgradeCost(int currentLevel) => throw UnimplementedError();
+
+  @override
+  double passiveIncomePerSec(GameState state) => throw UnimplementedError();
+
+  @override
+  bool contractorLicensed(GameState state) => throw UnimplementedError();
 }

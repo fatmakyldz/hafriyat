@@ -10,6 +10,27 @@ BalanceConfig loadBalance() => BalanceConfig.fromJsonString(
 /// profitMargin / profitLevel sözleşmedeki tanımla (economy.dart) aynı;
 /// eşikler balance.tender.profitGreenMinMargin / profitYellowMinMargin.
 class FakeEconomy implements Economy {
+  // Aşama 2 eki: ihale testlerinde kullanılmaz.
+  @override
+  int vehiclePrice(VehicleType type) => throw UnimplementedError();
+  @override
+  int leaseDownPayment(VehicleType type) => throw UnimplementedError();
+  @override
+  int? upgradeCost(Vehicle vehicle) => throw UnimplementedError();
+  @override
+  int hireCost(int stars) => throw UnimplementedError();
+  @override
+  int? managerUpgradeCost(ManagerType type, GameState state) =>
+      throw UnimplementedError();
+  @override
+  int dumpSitePrice() => throw UnimplementedError();
+  @override
+  int? quarryUpgradeCost(int currentLevel) => throw UnimplementedError();
+  @override
+  double passiveIncomePerSec(GameState state) => throw UnimplementedError();
+  @override
+  bool contractorLicensed(GameState state) => throw UnimplementedError();
+
   FakeEconomy(this.balance, {this.cost = 0});
 
   final BalanceConfig balance;

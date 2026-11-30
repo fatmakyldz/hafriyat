@@ -135,6 +135,16 @@ class BalanceConfig {
   BalanceSection get company => root.sub('company');
   BalanceSection get rivals => root.sub('rivals');
 
+  /// Aşama 2 eki: yan işler (Ajan 1), müteahhitlik (Ajan 4).
+  BalanceSection get sideBusinesses => root.sub('sideBusinesses');
+  BalanceSection get construction => root.sub('construction');
+
+  /// Aşama 3 eki: Ajan 6'nın bölümleri ve çevrimdışı (Ajan 1).
+  BalanceSection get wheel => root.sub('wheel');
+  BalanceSection get missions => root.sub('missions');
+  BalanceSection get notifications => root.sub('notifications');
+  BalanceSection get offline => root.sub('offline');
+
   /// Ajan 2'nin bölümü.
   BalanceSection get tender => root.sub('tender');
 

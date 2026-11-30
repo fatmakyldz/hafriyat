@@ -44,4 +44,30 @@ abstract interface class Economy {
 
   /// Oyuncunun sıralamadaki yeri, 1 = birinci.
   int playerRank(GameState state);
+
+  // ── Aşama 2 eki ──────────────────────────────────────────────────
+
+  int vehiclePrice(VehicleType type);
+
+  /// Leasing peşinatı.
+  int leaseDownPayment(VehicleType type);
+
+  /// Bir sonraki seviyenin bedeli; azami seviyede null.
+  int? upgradeCost(Vehicle vehicle);
+
+  int hireCost(int stars);
+
+  /// Kartın bir sonraki seviyesinin bedeli; azami seviyede null.
+  int? managerUpgradeCost(ManagerType type, GameState state);
+
+  int dumpSitePrice();
+
+  /// Taş ocağı için bir sonraki seviye bedeli; azami seviyede null.
+  int? quarryUpgradeCost(int currentLevel);
+
+  /// Döküm sahası + taş ocağı pasif geliri, ₺/sn.
+  double passiveIncomePerSec(GameState state);
+
+  /// Müteahhitlik Belgesi açık mı (sıralamada construction.licenseRank ve üstü).
+  bool contractorLicensed(GameState state);
 }

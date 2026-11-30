@@ -95,6 +95,48 @@
     "growthPerSec": [6.0,     4.5,     3.4,    2.6,    2.0,    1.5,    1.1,    0.8,   0.6,   0.45,  0.32,  0.22,  0.15, 0.10, 0.07, 0.05, 0.035, 0.02, 0.01]
   },
 
+  "sideBusinesses": {
+    "dumpSite": { "price": 6000000, "passiveIncomePerSec": 120 },
+    "quarry": { "costByLevel": [4000000, 8000000, 16000000, 32000000, 64000000], "incomePerSecByLevel": [80, 180, 400, 850, 1800] }
+  },
+
+  "wheel": {
+    "freeSpinsPerDay": 1,
+    "adSpinsPerDay": 2,
+    "spinDurationMs": 3000,
+    "rewardsAsJobsWorth": [0.25, 0.5, 0.5, 1.0, 1.0, 2.0, 3.0, 5.0],
+    "weights": [30, 22, 22, 10, 10, 4, 1.5, 0.5]
+  },
+
+  "missions": {
+    "perDay": 3,
+    "rewardAsJobsWorth": 1.5,
+    "pool": {
+      "winTenders":    { "targetMin": 2,    "targetMax": 4 },
+      "digM3":         { "targetMin": 3000, "targetMax": 8000 },
+      "reachCombo":    { "targetMin": 3,    "targetMax": 5 },
+      "completeJobs":  { "targetMin": 2,    "targetMax": 5 },
+      "goldenBuckets": { "targetMin": 2,    "targetMax": 4 }
+    }
+  },
+
+  "notifications": {
+    "maxPerDay": 2
+  },
+
+  "offline": {
+    "minSecForReport": 60
+  },
+
+  "construction": {
+    "licenseRank": 5,
+    "plots": [
+      { "price": 12000000, "volumeM3": 3000,  "durationSec": 300, "buildSec": 600,  "salePrice": 30000000 },
+      { "price": 40000000, "volumeM3": 15000, "durationSec": 900, "buildSec": 1500, "salePrice": 100000000 },
+      { "price": 150000000, "volumeM3": 60000, "durationSec": 1800, "buildSec": 3600, "salePrice": 380000000 }
+    ]
+  },
+
   "tender": {
     "boardSize": 3,
     "invitedCount": 1,

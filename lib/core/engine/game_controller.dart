@@ -311,7 +311,7 @@ class GameController extends Notifier<GameState> implements GameActions {
   }
 
   @override
-  void addJobBonusCash(String jobId, int amount) {
+  void addJobBonusCash(String jobId, int amount, {bool goldenBucket = false}) {
     final s = state;
     final i = _jobIndex(jobId);
     var next = s.copyWith(
@@ -478,4 +478,61 @@ class GameController extends Notifier<GameState> implements GameActions {
     state = newGameState(_balance, _economy, _clock.nowMs());
     await _persist(state);
   }
+
+  // ── Aşama 2-4 eki — TODO(Ajan1) ─────────────────────────────────
+
+  @override
+  void finishJobInstantly(String jobId) => throw UnimplementedError();
+
+  @override
+  bool buyVehicle(VehicleType type, {bool lease = false}) =>
+      throw UnimplementedError();
+
+  @override
+  bool upgradeVehicle(String vehicleId) => throw UnimplementedError();
+
+  @override
+  bool buyOutRental(String vehicleId) => throw UnimplementedError();
+
+  @override
+  void setCandidates(List<Staff> candidates, int dayIndex) =>
+      throw UnimplementedError();
+
+  @override
+  bool hireStaff(String candidateId) => throw UnimplementedError();
+
+  @override
+  bool upgradeManager(ManagerType type) => throw UnimplementedError();
+
+  @override
+  bool buyDumpSite() => throw UnimplementedError();
+
+  @override
+  bool upgradeQuarry() => throw UnimplementedError();
+
+  @override
+  void setAutoBid({required bool enabled, required double minMargin}) =>
+      throw UnimplementedError();
+
+  @override
+  void setDaily(DailyState daily) => throw UnimplementedError();
+
+  @override
+  void recordSpin({required bool ad}) => throw UnimplementedError();
+
+  @override
+  bool claimMission(String missionId) => throw UnimplementedError();
+
+  @override
+  OfflineReport? takeOfflineReport({int multiplier = 1}) =>
+      throw UnimplementedError();
+
+  @override
+  void recordNotification() => throw UnimplementedError();
+
+  @override
+  String? buyPlot(int plotIndex) => throw UnimplementedError();
+
+  @override
+  bool sellConstruction(String projectId) => throw UnimplementedError();
 }

@@ -1,5 +1,7 @@
 // Ajan 0 — model barrel.
 export 'company.dart';
+export 'construction.dart';
+export 'daily.dart';
 export 'enums.dart';
 export 'game_state.dart';
 export 'job.dart';
