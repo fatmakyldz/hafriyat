@@ -7,6 +7,25 @@ abstract final class TenderTokens {
   /// Kazandın / kaybettin bildiriminin ekranda kalma süresi.
   static const resultBanner = Duration(milliseconds: 1400);
 
+  /// Eksiltme sayfası kapanırken alttaki sekmeye düşen dokunuşların yutulduğu süre
+  /// (kapanış animasyonundan biraz uzun).
+  static const closeTapSwallow = Duration(milliseconds: 700);
+
+  /// Kazanma kutlamasının giriş animasyonu.
+  static const celebrationIn = Duration(milliseconds: 700);
+  static const celebrationStartScale = 0.4;
+  static const celebrationIcon = 64.0;
+  static const celebrationTitleText = 44.0;
+
+  /// Son saniyelerde sayaç nabzının en büyük ek ölçeği.
+  static const pulseScale = 0.25;
+
+  /// Mega ihale kartının çerçevesi.
+  static const megaBorderWidth = 2.0;
+
+  /// Otomatik teklif şeridi.
+  static const autoBidIcon = 20.0;
+
   static const titleText = 22.0;
   static const cardTitleText = 18.0;
   static const smallText = 13.0;

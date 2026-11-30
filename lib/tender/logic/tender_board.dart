@@ -5,11 +5,14 @@ import '../../core/core.dart';
 
 /// Panoyu balance.tender.boardSize normal ihale + invitedCount davetli işle tamamlar.
 class TenderBoardGenerator {
-  TenderBoardGenerator(this.balance, {Random? random})
+  TenderBoardGenerator(this.balance, {Random? random, this.rankOf})
     : random = random ?? Random();
 
   final BalanceConfig balance;
   final Random random;
+
+  /// Oyuncunun sıralamadaki yeri (economy.playerRank). Verilmezse mega ihale kapalıdır.
+  final int Function(GameState state)? rankOf;
 
   BalanceSection get _t => balance.tender;
   int get boardSize => _t.i('boardSize');
@@ -66,12 +69,32 @@ class TenderBoardGenerator {
   bool fleetCanMeet(GameState state, Tender t) =>
       _crewed(state, 'haul') >= t.minHaul && _crewed(state, 'dig') >= t.minDig;
 
-  /// Açılmış kademeler içinde elemanlı filonun karşılayabildiği en yüksek kademe
-  /// (hiçbiri yoksa ilk kademe).
+  /// Mega kademe mi (balance.tender.megaTier ve üstü).
+  bool isMega(int tier) => tier >= _t.i('megaTier');
+
+  /// Mega ihale yalnızca sıralamada ilk megaUnlockRank içindeyken açılır (Bölüm 4.4, 4.5).
+  bool megaUnlocked(GameState state) {
+    final rank = rankOf;
+    return rank != null && rank(state) <= _t.i('megaUnlockRank');
+  }
+
+  /// Panoya gelebilecek kademeler: açılmış kademeler, mega kilidi uygulanmış.
+  List<TierSpec> availableTiers(GameState state) {
+    final open = unlockedTiers(state.company);
+    if (megaUnlocked(state)) return open;
+    final normal = [
+      for (final t in open)
+        if (!isMega(t.tier)) t,
+    ];
+    return normal.isEmpty ? [balance.tiers.first] : normal;
+  }
+
+  /// Panoya gelebilecek kademeler içinde elemanlı filonun karşılayabildiği en yüksek
+  /// kademe (hiçbiri yoksa ilk kademe).
   TierSpec feasibleTier(GameState state) {
     final haul = _crewed(state, 'haul'), dig = _crewed(state, 'dig');
     final ok = [
-      for (final t in unlockedTiers(state.company))
+      for (final t in availableTiers(state))
         if (t.minHaul <= haul && t.minDig <= dig) t,
     ];
     return ok.isEmpty ? balance.tiers.first : ok.last;
@@ -101,7 +124,7 @@ class TenderBoardGenerator {
     bool invited = false,
     TierSpec? tier,
   }) {
-    final tiers = unlockedTiers(state.company);
+    final tiers = availableTiers(state);
     final regions = unlockedRegions(state.company);
     tier ??= tiers[random.nextInt(tiers.length)];
     final region = regions[random.nextInt(regions.length)];

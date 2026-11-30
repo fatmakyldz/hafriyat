@@ -86,5 +86,44 @@
     }
   },
   "tenderWon": "You won the tender!",
-  "tenderLost": "You lost. A new tender is on the board."
+  "tenderLost": "You lost. A new tender is on the board.",
+  "tenderWonTitle": "YOU WON!",
+  "tenderWonContract": "Contract price",
+  "tenderMegaBadge": "MEGA TENDER",
+  "tenderMegaHint": "Giant job: open only to firms at the top of the ranking.",
+  "tenderAutoBidTitle": "Auto bid · Tender Expert level {level}",
+  "@tenderAutoBidTitle": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderAutoBidMinMargin": "Min. margin {percent}%",
+  "@tenderAutoBidMinMargin": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderAutoBidWon": "Expert won: {tender} · {amount}",
+  "@tenderAutoBidWon": {
+    "placeholders": {
+      "tender": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderAutoBidLost": "Expert lost: {tender}",
+  "@tenderAutoBidLost": {
+    "placeholders": {
+      "tender": {
+        "type": "String"
+      }
+    }
+  }
 }

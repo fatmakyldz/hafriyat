@@ -86,5 +86,44 @@
     }
   },
   "tenderWon": "İhaleyi kazandın!",
-  "tenderLost": "Kaybettin. Panoya yeni ihale geldi."
+  "tenderLost": "Kaybettin. Panoya yeni ihale geldi.",
+  "tenderWonTitle": "KAZANDIN!",
+  "tenderWonContract": "Sözleşme bedeli",
+  "tenderMegaBadge": "MEGA İHALE",
+  "tenderMegaHint": "Dev iş: yalnızca sıralamanın üst sıralarındaki firmalara açılır.",
+  "tenderAutoBidTitle": "Otomatik teklif · İhale Uzmanı {level}. seviye",
+  "@tenderAutoBidTitle": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderAutoBidMinMargin": "Asgari marj %{percent}",
+  "@tenderAutoBidMinMargin": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderAutoBidWon": "Uzman kazandı: {tender} · {amount}",
+  "@tenderAutoBidWon": {
+    "placeholders": {
+      "tender": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderAutoBidLost": "Uzman kaybetti: {tender}",
+  "@tenderAutoBidLost": {
+    "placeholders": {
+      "tender": {
+        "type": "String"
+      }
+    }
+  }
 }

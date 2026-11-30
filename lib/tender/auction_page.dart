@@ -10,6 +10,7 @@ import '../l10n/app_localizations.dart';
 import '../ui/kit/kit.dart';
 import 'logic/auction.dart';
 import 'logic/profit_gauge.dart';
+import 'tender_runtime.dart';
 import 'tender_tokens.dart';
 import 'widgets/tender_format.dart';
 
@@ -28,7 +29,14 @@ class _TenderAuctionPageState extends ConsumerState<TenderAuctionPage> {
   late final Auction _auction;
   late final ProfitGauge _gauge;
   late final double _warnSec;
-  final _clock = Stopwatch();
+  late final GameClock _clock;
+  late final TenderRuntime _runtime;
+  late final AppLifecycleListener _lifecycle;
+
+  /// Eksiltme süresi duvar saatinden (clockProvider) ölçülür; uygulama arka plandayken
+  /// sayaç durur, dönüşte kaldığı yerden devam eder.
+  int _pausedElapsedMs = 0;
+  int? _runningSinceMs;
   Timer? _timer;
   int _lastTickSec = -1;
   _Result? _result;
@@ -50,21 +58,43 @@ class _TenderAuctionPageState extends ConsumerState<TenderAuctionPage> {
       firstTender: stats.tendersWon == 0 && stats.tendersLost == 0,
       rivalNameIndexes: [for (final r in state.rivals) r.nameIndex],
     );
-    _clock.start();
+    _clock = ref.read(clockProvider);
+    _runtime = ref.read(tenderRuntimeProvider)
+      ..auctionOpenId = widget.tender.id;
+    _lifecycle = AppLifecycleListener(onHide: _pause, onShow: _resume);
+    _resume();
     _timer = Timer.periodic(TenderTokens.auctionTick, (_) => _tick());
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _lifecycle.dispose();
+    if (_runtime.auctionOpenId == widget.tender.id) {
+      _runtime.auctionOpenId = null;
+    }
     super.dispose();
   }
 
-  double get _elapsed =>
-      _clock.elapsedMicroseconds / Duration.microsecondsPerSecond;
+  void _pause() {
+    final since = _runningSinceMs;
+    if (since == null) return;
+    _pausedElapsedMs += _clock.nowMs() - since;
+    _runningSinceMs = null;
+  }
+
+  void _resume() {
+    _runningSinceMs ??= _clock.nowMs();
+  }
+
+  double get _elapsed {
+    final since = _runningSinceMs;
+    final ms = _pausedElapsedMs + (since == null ? 0 : _clock.nowMs() - since);
+    return ms / Duration.millisecondsPerSecond;
+  }
 
   void _tick() {
-    if (!mounted || _result != null) return;
+    if (!mounted || _result != null || _runningSinceMs == null) return;
     _auction.advanceTo(_elapsed);
     final left = _auction.remainingSec.ceil();
     if (left != _lastTickSec) {
@@ -81,7 +111,7 @@ class _TenderAuctionPageState extends ConsumerState<TenderAuctionPage> {
   }
 
   void _cut() {
-    if (_result != null) return;
+    if (_result != null || _runningSinceMs == null) return;
     _auction.advanceTo(_elapsed);
     if (_auction.finished) {
       _finish();
@@ -111,9 +141,27 @@ class _TenderAuctionPageState extends ConsumerState<TenderAuctionPage> {
     final tabs = ref.read(currentTabProvider.notifier);
     Future<void>.delayed(TenderTokens.resultBanner, () {
       if (!mounted) return;
-      Navigator.of(context).pop();
+      _popSwallowingTaps();
       if (result == _Result.won) tabs.go(ShellTab.sites);
     });
+  }
+
+  /// Sayfa kapanırken seri "%2 KIR" dokunuşları alttaki sekmeye düşmesin: kapanış
+  /// animasyonu boyunca ve biraz sonrasına kadar tüm ekranı kaplayan görünmez bir
+  /// engel dokunuşları yutar.
+  void _popSwallowingTaps() {
+    final navigator = Navigator.of(context);
+    final overlay = navigator.overlay;
+    final barrier = OverlayEntry(
+      builder: (_) => const AbsorbPointer(child: SizedBox.expand()),
+    );
+    overlay?.insert(barrier);
+    navigator.pop();
+    if (overlay != null) {
+      Future<void>.delayed(TenderTokens.closeTapSwallow, () {
+        if (barrier.mounted) barrier.remove();
+      });
+    }
   }
 
   /// Vazgeç / geri: kayıp sayılır.
@@ -133,15 +181,24 @@ class _TenderAuctionPageState extends ConsumerState<TenderAuctionPage> {
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _withdraw();
       },
-      child: FullScreenLayout(
-        main: Stack(
-          children: [
-            Positioned.fill(child: _buildMain(context, l)),
-            if (_result != null)
-              Positioned.fill(child: _ResultBanner(result: _result!)),
-          ],
+      // Sonuç geldikten sonra hiçbir dokunuş işlenmez (düğme kilitli, sayfa kapanıyor).
+      child: AbsorbPointer(
+        absorbing: _result != null,
+        child: FullScreenLayout(
+          main: Stack(
+            children: [
+              Positioned.fill(child: _buildMain(context, l)),
+              if (_result != null)
+                Positioned.fill(
+                  child: _ResultBanner(
+                    result: _result!,
+                    price: _auction.playerBid,
+                  ),
+                ),
+            ],
+          ),
+          panel: _buildPanel(context, l),
         ),
-        panel: _buildPanel(context, l),
       ),
     );
   }
@@ -198,11 +255,14 @@ class _TenderAuctionPageState extends ConsumerState<TenderAuctionPage> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     FittedBox(
-                      child: Text(
-                        '${remaining.ceil()}',
-                        style: displayStyle(
-                          TenderTokens.countdownText,
-                          color: counterColor,
+                      child: Transform.scale(
+                        scale: warn ? _pulseScale(remaining) : 1,
+                        child: Text(
+                          '${remaining.ceil()}',
+                          style: displayStyle(
+                            TenderTokens.countdownText,
+                            color: counterColor,
+                          ),
                         ),
                       ),
                     ),
@@ -225,6 +285,12 @@ class _TenderAuctionPageState extends ConsumerState<TenderAuctionPage> {
         ),
       ],
     );
+  }
+
+  /// Son saniyelerde sayaç nabzı: her saniyenin başında büyür, saniye içinde söner.
+  static double _pulseScale(double remaining) {
+    final phase = remaining - remaining.floorToDouble();
+    return 1 + TenderTokens.pulseScale * phase;
   }
 
   Widget _buildFeed(BuildContext context, AppLocalizations l) {
@@ -497,9 +563,10 @@ class _NextGauge extends StatelessWidget {
 }
 
 class _ResultBanner extends StatelessWidget {
-  const _ResultBanner({required this.result});
+  const _ResultBanner({required this.result, required this.price});
 
   final _Result result;
+  final int? price;
 
   @override
   Widget build(BuildContext context) {
@@ -509,17 +576,75 @@ class _ResultBanner extends StatelessWidget {
       _Result.lost => (l.tenderLost, AppColors.loss),
       _Result.noVehicles => (l.tenderNoVehicles, AppColors.warning),
     };
+    final won = result == _Result.won;
+    final message = Text(
+      text,
+      textAlign: TextAlign.center,
+      style: displayStyle(TenderTokens.resultText, color: color),
+    );
     return ColoredBox(
       color: AppColors.asphalt.withValues(alpha: TenderTokens.overlayAlpha),
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(AppSizes.gapLarge),
-          child: Text(
-            text,
-            textAlign: TextAlign.center,
-            style: displayStyle(TenderTokens.resultText, color: color),
-          ),
+          child: won ? _Celebration(message: message, price: price) : message,
         ),
+      ),
+    );
+  }
+}
+
+/// Kazanma anında kısa kutlama: kupa, büyüyerek gelen yazı ve sözleşme bedeli.
+class _Celebration extends StatelessWidget {
+  const _Celebration({required this.message, required this.price});
+
+  final Widget message;
+  final int? price;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: TenderTokens.celebrationIn,
+      curve: Curves.elasticOut,
+      builder: (context, t, child) => Transform.scale(
+        scale:
+            TenderTokens.celebrationStartScale +
+            (1 - TenderTokens.celebrationStartScale) * t,
+        child: child,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(
+            Icons.emoji_events,
+            color: AppColors.yellow,
+            size: TenderTokens.celebrationIcon,
+          ),
+          const SizedBox(height: AppSizes.gap),
+          Text(
+            l.tenderWonTitle,
+            textAlign: TextAlign.center,
+            style: displayStyle(
+              TenderTokens.celebrationTitleText,
+              color: AppColors.yellow,
+            ),
+          ),
+          message,
+          if (price != null) ...[
+            const SizedBox(height: AppSizes.gap),
+            Text(
+              l.tenderWonContract,
+              style: const TextStyle(color: AppColors.steel),
+            ),
+            MoneyText(
+              price!,
+              size: TenderTokens.gaugeBidText,
+              color: AppColors.profit,
+            ),
+          ],
+        ],
       ),
     );
   }

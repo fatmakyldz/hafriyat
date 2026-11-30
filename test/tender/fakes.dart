@@ -31,10 +31,16 @@ class FakeEconomy implements Economy {
   @override
   bool contractorLicensed(GameState state) => throw UnimplementedError();
 
-  FakeEconomy(this.balance, {this.cost = 0});
+  FakeEconomy(this.balance, {this.cost = 0, this.takeable = true});
 
   final BalanceConfig balance;
   int cost;
+
+  /// canTake sonucu (otomatik teklif testleri).
+  bool takeable;
+
+  @override
+  bool canTake(Tender tender, GameState state) => takeable;
 
   @override
   int estimateCost(Tender tender, GameState state) => cost;
