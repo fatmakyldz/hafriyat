@@ -21,7 +21,12 @@ class HafriyatApp extends ConsumerWidget {
       theme: buildAppTheme(),
       locale: localeCode == null ? null : Locale(localeCode),
       supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      // AppLocalizations'ın ürettiği liste eski flutter_localizations delegelerini verir;
+      // material_ui bileşenleri (diyalog, tooltip…) kendi MaterialLocalizations tipini arar.
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
       home: const AppEntry(),
     );
   }

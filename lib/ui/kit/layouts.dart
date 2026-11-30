@@ -212,7 +212,12 @@ class StatTile extends StatelessWidget {
       ),
       DefaultTextStyle.merge(
         style: displayStyle(AppSizes.statValue),
-        child: value,
+        maxLines: 1,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: value,
+        ),
       ),
     ],
   );

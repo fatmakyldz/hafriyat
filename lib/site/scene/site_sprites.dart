@@ -5,6 +5,8 @@ import 'dart:ui';
 
 import 'package:flame/cache.dart';
 import 'package:flame/components.dart';
+import 'package:flame/flame.dart';
+import 'package:flutter/services.dart' show AssetManifest;
 
 import '../../core/core.dart';
 
@@ -44,13 +46,21 @@ abstract final class SiteSprites {
 }
 
 /// Sprite dosyası varsa onu, yoksa null döndürür (yer tutucu çizilir).
+/// Dosya önce AssetManifest'te aranır: olmayan dosyayı yüklemeye çalışmak Flame
+/// önbelleğinde yakalanamayan bir hata raporu üretir (Ajan 0 düzeltmesi, NOTLAR.md).
 Future<Sprite?> tryLoadSprite(Images images, String file) async {
   try {
+    final manifest = await (_manifest ??= AssetManifest.loadFromAssetBundle(
+      Flame.bundle,
+    ));
+    if (!manifest.listAssets().contains('${images.prefix}$file')) return null;
     return Sprite(await images.load(file));
   } on Object {
     return null;
   }
 }
+
+Future<AssetManifest>? _manifest;
 
 /// Bir dikdörtgene sprite ya da (yoksa) düz renk çizer.
 class PlaceholderSprite {

@@ -51,17 +51,31 @@ void main() {
       final s = withVehicles(
         freshState(b),
         [
-          const Vehicle(id: 'a', type: VehicleType.truck, staffId: 'd', level: 3),
+          const Vehicle(
+            id: 'a',
+            type: VehicleType.truck,
+            staffId: 'd',
+            level: 3,
+          ),
           const Vehicle(id: 'b', type: VehicleType.excavator50, staffId: 'o'),
         ],
         [
-          const Staff(id: 'd', role: StaffRole.driver, stars: 2, vehicleId: 'a'),
-          const Staff(id: 'o', role: StaffRole.operator, stars: 3, vehicleId: 'b'),
+          const Staff(
+            id: 'd',
+            role: StaffRole.driver,
+            stars: 2,
+            vehicleId: 'a',
+          ),
+          const Staff(
+            id: 'o',
+            role: StaffRole.operator,
+            stars: 3,
+            vehicleId: 'b',
+          ),
         ],
       );
       final haul = truck.haulM3PerSec * speeds[1] * (1 + bonus * 2);
-      final dig =
-          b.vehicles[VehicleType.excavator50]!.digM3PerSec * speeds[2];
+      final dig = b.vehicles[VehicleType.excavator50]!.digM3PerSec * speeds[2];
       expect(
         eco.autoDigRate(jobWithAllVehicles(s), s),
         closeTo(haul < dig ? haul : dig, 1e-9),
@@ -82,16 +96,39 @@ void main() {
           const Vehicle(id: 'f', type: VehicleType.tir), // elemansız
         ],
         [
-          const Staff(id: 'd', role: StaffRole.driver, stars: 1, vehicleId: 'a'),
-          const Staff(id: 'o1', role: StaffRole.operator, stars: 1, vehicleId: 'b'),
-          const Staff(id: 'o2', role: StaffRole.operator, stars: 1, vehicleId: 'c'),
-          const Staff(id: 'o3', role: StaffRole.operator, stars: 1, vehicleId: 'e'),
+          const Staff(
+            id: 'd',
+            role: StaffRole.driver,
+            stars: 1,
+            vehicleId: 'a',
+          ),
+          const Staff(
+            id: 'o1',
+            role: StaffRole.operator,
+            stars: 1,
+            vehicleId: 'b',
+          ),
+          const Staff(
+            id: 'o2',
+            role: StaffRole.operator,
+            stars: 1,
+            vehicleId: 'c',
+          ),
+          const Staff(
+            id: 'o3',
+            role: StaffRole.operator,
+            stars: 1,
+            vehicleId: 'e',
+          ),
         ],
       );
       final haul = truck.haulM3PerSec * speeds[0] * (1 + loader.haulBoost);
       final dig = exc50.digM3PerSec * speeds[0];
       final expected = (haul < dig ? haul : dig) * (1 + dozer.siteBoost);
-      expect(eco.autoDigRate(jobWithAllVehicles(s), s), closeTo(expected, 1e-9));
+      expect(
+        eco.autoDigRate(jobWithAllVehicles(s), s),
+        closeTo(expected, 1e-9),
+      );
     });
 
     test('elemansız filo 0', () {
@@ -105,8 +142,10 @@ void main() {
     test('yağmur süresince slowMult uygulanır', () {
       final s = freshState(b);
       final base = eco.autoDigRate(jobWithAllVehicles(s), s);
-      final rainy = jobWithAllVehicles(s, elapsedSec: 5)
-          .copyWith(slowUntilSec: () => 10, slowMult: 0.8);
+      final rainy = jobWithAllVehicles(
+        s,
+        elapsedSec: 5,
+      ).copyWith(slowUntilSec: () => 10, slowMult: 0.8);
       expect(eco.autoDigRate(rainy, s), closeTo(base * 0.8, 1e-9));
       final after = rainy.copyWith(elapsedSec: 10);
       expect(eco.autoDigRate(after, s), closeTo(base, 1e-9));
@@ -117,11 +156,11 @@ void main() {
     test('expensePerSec = yakıt + kira (kiralık) + maaş', () {
       final s = freshState(b);
       final expected =
-          truck.fuelPerSec +
-          exc20.fuelPerSec +
-          exc20.rentPerSec +
-          2 * wages[0];
-      expect(eco.expensePerSec(jobWithAllVehicles(s), s), closeTo(expected, 1e-9));
+          truck.fuelPerSec + exc20.fuelPerSec + exc20.rentPerSec + 2 * wages[0];
+      expect(
+        eco.expensePerSec(jobWithAllVehicles(s), s),
+        closeTo(expected, 1e-9),
+      );
     });
 
     test('estimateCost = saniyelik gider × hacim/hız + döküm', () {
@@ -130,7 +169,8 @@ void main() {
       final rate = eco.autoDigRate(jobWithAllVehicles(s), s);
       final perSec = eco.expensePerSec(jobWithAllVehicles(s), s);
       final expected =
-          perSec * t.volumeM3 / rate + b.payment.d('dumpCostPerM3') * t.volumeM3;
+          perSec * t.volumeM3 / rate +
+          b.payment.d('dumpCostPerM3') * t.volumeM3;
       expect(eco.estimateCost(t, s), closeTo(expected, 3));
     });
 
@@ -138,9 +178,9 @@ void main() {
       final s = freshState(b);
       final t = tenderForTier(b, 1);
       final cut = b.managers.sub('accountant').dList('expenseCutByLevel')[0];
-      final withAcc = s.copyWith(managers: [
-        const ManagerCard(type: ManagerType.accountant, level: 1),
-      ]);
+      final withAcc = s.copyWith(
+        managers: [const ManagerCard(type: ManagerType.accountant, level: 1)],
+      );
       expect(
         eco.estimateCost(t, withAcc),
         closeTo(eco.estimateCost(t, s) * (1 - cut), 3),
@@ -190,14 +230,39 @@ void main() {
           const Vehicle(id: 'a', type: VehicleType.truck, staffId: 'd'),
           const Vehicle(id: 'b', type: VehicleType.excavator20, staffId: 'o1'),
           const Vehicle(id: 'c', type: VehicleType.excavator50, staffId: 'o2'),
-          const Vehicle(id: 'e', type: VehicleType.excavator30, staffId: 'o3', jobId: 'j'),
+          const Vehicle(
+            id: 'e',
+            type: VehicleType.excavator30,
+            staffId: 'o3',
+            jobId: 'j',
+          ),
           const Vehicle(id: 'f', type: VehicleType.tir),
         ],
         [
-          const Staff(id: 'd', role: StaffRole.driver, stars: 1, vehicleId: 'a'),
-          const Staff(id: 'o1', role: StaffRole.operator, stars: 1, vehicleId: 'b'),
-          const Staff(id: 'o2', role: StaffRole.operator, stars: 1, vehicleId: 'c'),
-          const Staff(id: 'o3', role: StaffRole.operator, stars: 1, vehicleId: 'e'),
+          const Staff(
+            id: 'd',
+            role: StaffRole.driver,
+            stars: 1,
+            vehicleId: 'a',
+          ),
+          const Staff(
+            id: 'o1',
+            role: StaffRole.operator,
+            stars: 1,
+            vehicleId: 'b',
+          ),
+          const Staff(
+            id: 'o2',
+            role: StaffRole.operator,
+            stars: 1,
+            vehicleId: 'c',
+          ),
+          const Staff(
+            id: 'o3',
+            role: StaffRole.operator,
+            stars: 1,
+            vehicleId: 'e',
+          ),
         ],
       );
       final picked = eco.pickVehiclesFor(tenderForTier(b, 1), s);
@@ -208,7 +273,9 @@ void main() {
       final s = freshState(b);
       final busy = s.copyWith(jobs: [jobWithAllVehicles(s)]);
       final withIdle = busy.copyWith(
-        vehicles: [for (final v in busy.vehicles) v.copyWith(jobId: () => null)],
+        vehicles: [
+          for (final v in busy.vehicles) v.copyWith(jobId: () => null),
+        ],
       );
       expect(eco.maxConcurrentSites(withIdle.company.level), 1);
       expect(eco.canTake(tenderForTier(b, 1), withIdle), isFalse);

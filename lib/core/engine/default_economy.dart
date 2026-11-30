@@ -154,8 +154,7 @@ class DefaultEconomy implements Economy {
   }
 
   @override
-  double tapBucketM3(Job job, GameState state) =>
-      balance.site.d('tapBucketM3');
+  double tapBucketM3(Job job, GameState state) => balance.site.d('tapBucketM3');
 
   @override
   double expensePerSec(Job job, GameState state) {
@@ -183,7 +182,8 @@ class DefaultEconomy implements Economy {
   @override
   ProfitLevel profitLevel(int bid, int estimatedCost) {
     final m = profitMargin(bid, estimatedCost);
-    if (m >= balance.tender.d('profitGreenMinMargin')) return ProfitLevel.profit;
+    if (m >= balance.tender.d('profitGreenMinMargin'))
+      return ProfitLevel.profit;
     if (m >= balance.tender.d('profitYellowMinMargin')) {
       return ProfitLevel.breakEven;
     }
@@ -267,10 +267,7 @@ class DefaultEconomy implements Economy {
     if (haulers.length < tender.minHaul || diggers.length < tender.minDig) {
       return const [];
     }
-    return [
-      ...haulers.take(tender.minHaul),
-      ...diggers.take(tender.minDig),
-    ];
+    return [...haulers.take(tender.minHaul), ...diggers.take(tender.minDig)];
   }
 
   @override
@@ -279,7 +276,9 @@ class DefaultEconomy implements Economy {
 
   @override
   bool canTake(Tender tender, GameState state) {
-    final openSites = state.jobs.where((j) => j.status != JobStatus.paid).length;
+    final openSites = state.jobs
+        .where((j) => j.status != JobStatus.paid)
+        .length;
     if (openSites >= maxConcurrentSites(state.company.level)) return false;
     return pickVehiclesFor(tender, state).isNotEmpty;
   }
@@ -302,5 +301,4 @@ class DefaultEconomy implements Economy {
     final mine = state.company.totalDugM3;
     return 1 + state.rivals.where((r) => r.totalDugM3 > mine).length;
   }
-
 }

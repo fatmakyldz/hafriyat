@@ -35,7 +35,8 @@ void main() {
 
     // Dokunmadan bitene kadar ilerlet.
     var guard = 0;
-    while (c.read(gameStateProvider).jobById(jobId)!.status == JobStatus.active) {
+    while (c.read(gameStateProvider).jobById(jobId)!.status ==
+        JobStatus.active) {
       ctl.advance(dt);
       expect(++guard, lessThan(100000));
     }
@@ -83,7 +84,8 @@ void main() {
     final jobId = ctl.startJob(tender, tender.estimatedValue)!;
 
     var taps = 0;
-    while (c.read(gameStateProvider).jobById(jobId)!.status == JobStatus.active) {
+    while (c.read(gameStateProvider).jobById(jobId)!.status ==
+        JobStatus.active) {
       ctl.tapDig(jobId, b.site.i('comboMax'));
       taps++;
       ctl.advance(dt);
@@ -105,7 +107,10 @@ void main() {
     ctl.modifyJob(jobId, (j) => j.copyWith(volumeM3: 1));
     final got = ctl.tapDig(jobId, 5);
     expect(got, closeTo(1, 1e-9));
-    expect(c.read(gameStateProvider).jobById(jobId)!.status, JobStatus.finished);
+    expect(
+      c.read(gameStateProvider).jobById(jobId)!.status,
+      JobStatus.finished,
+    );
   });
 
   test('davetli iş tendersWon artırmaz; kaybedilen ihale sayılır', () {
@@ -188,7 +193,11 @@ void main() {
     final initial = base.copyWith(
       company: base.company.copyWith(totalDugM3: target),
     );
-    final c = makeContainer(balance: b, repo: InMemorySaveRepository(), initial: initial);
+    final c = makeContainer(
+      balance: b,
+      repo: InMemorySaveRepository(),
+      initial: initial,
+    );
     addTearDown(c.dispose);
     final ctl = c.read(gameControllerProvider.notifier);
     final rival0 = c.read(gameStateProvider).rivals.first.totalDugM3;
@@ -207,10 +216,7 @@ void main() {
     final bId = ctl.newId('tender');
     expect(a, isNot(bId));
     final s = c.read(gameStateProvider);
-    final used = {
-      ...s.vehicles.map((v) => v.id),
-      ...s.staff.map((x) => x.id),
-    };
+    final used = {...s.vehicles.map((v) => v.id), ...s.staff.map((x) => x.id)};
     expect(used.contains(a) || used.contains(bId), isFalse);
   });
 

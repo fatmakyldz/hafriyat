@@ -169,11 +169,12 @@ class GameController extends Notifier<GameState> implements GameActions {
 
   Future<void> _persist(GameState snapshot) {
     final repo = _repo;
-    _saveChain = _saveChain
-        .then((_) => repo.save(snapshot))
-        .catchError((Object e, StackTrace st) {
-          debugPrint('save failed: $e');
-        });
+    _saveChain = _saveChain.then((_) => repo.save(snapshot)).catchError((
+      Object e,
+      StackTrace st,
+    ) {
+      debugPrint('save failed: $e');
+    });
     return _saveChain;
   }
 
@@ -318,7 +319,11 @@ class GameController extends Notifier<GameState> implements GameActions {
     );
     if (i >= 0) {
       final job = s.jobs[i];
-      next = _replaceJob(next, i, job.copyWith(bonusCash: job.bonusCash + amount));
+      next = _replaceJob(
+        next,
+        i,
+        job.copyWith(bonusCash: job.bonusCash + amount),
+      );
     }
     state = next;
   }
@@ -328,9 +333,7 @@ class GameController extends Notifier<GameState> implements GameActions {
     final stats = state.company.stats;
     if (combo <= stats.bestCombo) return;
     state = state.copyWith(
-      company: state.company.copyWith(
-        stats: stats.copyWith(bestCombo: combo),
-      ),
+      company: state.company.copyWith(stats: stats.copyWith(bestCombo: combo)),
     );
   }
 

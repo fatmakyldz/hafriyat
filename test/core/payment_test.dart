@@ -46,7 +46,10 @@ void main() {
 
     test('erken bitiş primi her zaman pozitif', () {
       for (var e = 0.0; e <= duration; e += 7) {
-        expect(eco.computePayment(finished(s, e), s).timeAdjustment, greaterThan(0));
+        expect(
+          eco.computePayment(finished(s, e), s).timeAdjustment,
+          greaterThan(0),
+        );
       }
     });
   });
@@ -55,15 +58,15 @@ void main() {
     final s = freshState(b);
 
     test('acele primi tutulursa paymentMult, kaçarsa 1', () {
-      final kept = finished(s, 30).copyWith(
-        paymentMult: 2,
-        rushDeadlineSec: () => 60,
-      );
+      final kept = finished(
+        s,
+        30,
+      ).copyWith(paymentMult: 2, rushDeadlineSec: () => 60);
       expect(eco.computePayment(kept, s).gross, price * 2);
-      final missed = finished(s, 70).copyWith(
-        paymentMult: 2,
-        rushDeadlineSec: () => 60,
-      );
+      final missed = finished(
+        s,
+        70,
+      ).copyWith(paymentMult: 2, rushDeadlineSec: () => 60);
       expect(eco.computePayment(missed, s).gross, price);
       final none = finished(s, 30).copyWith(paymentMult: 2);
       expect(eco.computePayment(none, s).gross, price);
@@ -75,14 +78,24 @@ void main() {
       final exc = b.vehicles[VehicleType.excavator20]!;
       final wage = b.staff.dList('wagePerSecByStars')[0];
       final p = eco.computePayment(finished(s, elapsed), s);
-      expect(p.fuelCost, ((truck.fuelPerSec + exc.fuelPerSec) * elapsed).round());
-      expect(p.rentCost, (exc.rentPerSec * elapsed).round()); // yalnızca kiralık
+      expect(
+        p.fuelCost,
+        ((truck.fuelPerSec + exc.fuelPerSec) * elapsed).round(),
+      );
+      expect(
+        p.rentCost,
+        (exc.rentPerSec * elapsed).round(),
+      ); // yalnızca kiralık
       expect(p.wageCost, (2 * wage * elapsed).round());
       expect(p.dumpCost, (pay.d('dumpCostPerM3') * 500).round());
       expect(p.leaseDeduction, 0);
       expect(
         p.net,
-        p.gross + p.timeAdjustment - p.fuelCost - p.wageCost - p.rentCost -
+        p.gross +
+            p.timeAdjustment -
+            p.fuelCost -
+            p.wageCost -
+            p.rentCost -
             p.dumpCost,
       );
       expect(p.expenses, p.fuelCost + p.wageCost + p.rentCost + p.dumpCost);

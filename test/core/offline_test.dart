@@ -16,11 +16,17 @@ void main() {
 
   test('tavanı geçemez', () {
     final now = 1000 + (cap * 3 * 1000).round();
-    expect(offlineElapsedSec(lastActiveAtMs: 1000, nowMs: now, capSec: cap), cap);
+    expect(
+      offlineElapsedSec(lastActiveAtMs: 1000, nowMs: now, capSec: cap),
+      cap,
+    );
   });
 
   test('saat geri gittiyse ya da kayıt anı yoksa 0', () {
-    expect(offlineElapsedSec(lastActiveAtMs: 5000, nowMs: 1000, capSec: cap), 0);
+    expect(
+      offlineElapsedSec(lastActiveAtMs: 5000, nowMs: 1000, capSec: cap),
+      0,
+    );
     expect(offlineElapsedSec(lastActiveAtMs: 0, nowMs: 99999, capSec: cap), 0);
   });
 }

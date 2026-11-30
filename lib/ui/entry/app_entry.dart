@@ -9,14 +9,32 @@ import '../../l10n/app_localizations.dart';
 import '../kit/kit.dart';
 import '../shell/app_shell.dart';
 
-class AppEntry extends ConsumerStatefulWidget {
+class AppEntry extends StatelessWidget {
   const AppEntry({super.key});
 
   @override
-  ConsumerState<AppEntry> createState() => _AppEntryState();
+  Widget build(BuildContext context) => Localizations.override(
+    // Geçici: lib/app'teki MaterialApp material_ui'nin Malzeme yerelleştirmesini
+    // vermiyor (docs/requests/ajan5.md). Türkçe'de diyalog vb. çökmesin diye
+    // kabuk ve üstüne açılan tam ekran sayfalar bu iç Navigator'da yaşar.
+    context: context,
+    delegates: GlobalMaterialLocalizations.delegates,
+    child: Navigator(
+      onGenerateInitialRoutes: (_, _) => [
+        PageRouteBuilder<void>(pageBuilder: (_, _, _) => const _EntryRoot()),
+      ],
+    ),
+  );
 }
 
-class _AppEntryState extends ConsumerState<AppEntry> {
+class _EntryRoot extends ConsumerStatefulWidget {
+  const _EntryRoot();
+
+  @override
+  ConsumerState<_EntryRoot> createState() => _EntryRootState();
+}
+
+class _EntryRootState extends ConsumerState<_EntryRoot> {
   bool _started = false;
 
   void _start() {

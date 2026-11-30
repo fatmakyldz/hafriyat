@@ -6,3 +6,6 @@
   `stats.goldenBuckets++`. Şimdilik sayaç 0 kalıyor (günlük görevler Aşama 3'te buna bakacak).
 - **Bilgi:** Testlerde Timer/yaşam döngüsünü kapatmak için `lib/core/engine/game_controller.dart`
   içinde `gameEngineRuntimeProvider` (varsayılan true) var; `lib/app/overrides.dart` değişmeden çalışır.
+
+**Ajan 0 kararı (Aşama 1 sonu):** goldenBucket bayrağı kabul, altın kova Aşama 3'te geldiğinde
+sözleşmeye eklenecek; şimdi değişiklik yok. `gameEngineRuntimeProvider` bilgi olarak kayda geçti.

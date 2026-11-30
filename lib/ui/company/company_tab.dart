@@ -185,6 +185,8 @@ class _SettingsPanel extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final ok = await showDialog<bool>(
       context: context,
+      // AppEntry'nin iç Navigator'ı (Malzeme yerelleştirmesi orada).
+      useRootNavigator: false,
       barrierColor: AppColors.scrim,
       builder: (context) => ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: AppSizes.dialogMaxWidth),
