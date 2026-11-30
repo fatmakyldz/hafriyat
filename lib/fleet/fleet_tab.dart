@@ -10,6 +10,7 @@ import '../core/core.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/kit/kit.dart';
 import 'fleet_tokens.dart';
+import 'widgets/candidate_refresher.dart';
 import 'widgets/fleet_widgets.dart';
 
 class FleetTabPage extends ConsumerStatefulWidget {
@@ -36,6 +37,7 @@ class _FleetTabPageState extends ConsumerState<FleetTabPage> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(gameStateProvider);
+    ensureTodayCandidates(ref);
     final vehicles = state.vehicles;
     final selectedVehicle = _buyType != null
         ? null
@@ -347,29 +349,34 @@ class _VehiclePanel extends ConsumerWidget {
         : state.staffById(vehicle.staffId!);
     final job = vehicle.jobId == null ? null : state.jobById(vehicle.jobId!);
 
-    // Ana eylem: kiralıksa satın al, değilse yükselt.
-    final String actionLabel;
-    final String? reason;
-    final VoidCallback? onAction;
-    if (vehicle.rented) {
-      final price = economy.vehiclePrice(vehicle.type);
-      actionLabel = l.fleetBuyOutButton(formatMoney(context, price));
-      reason = fleetCashShortReason(context, cash, price);
-      onAction = () =>
-          runFleetPurchase(context, ref, (a) => a.buyOutRental(vehicle.id));
+    // Yükseltme her araçta (kirada da serbest); kiralıksa ayrıca "Satın al".
+    final upgradeCost = economy.upgradeCost(vehicle);
+    final String upgradeLabel;
+    final VoidCallback? onUpgrade;
+    if (upgradeCost == null) {
+      upgradeLabel = l.fleetMaxLevelButton;
+      onUpgrade = null;
     } else {
-      final cost = economy.upgradeCost(vehicle);
-      if (cost == null) {
-        actionLabel = l.fleetMaxLevelButton;
-        reason = l.fleetMaxLevelReason;
-        onAction = null;
-      } else {
-        actionLabel = l.fleetUpgradeButton(formatMoney(context, cost));
-        reason = fleetCashShortReason(context, cash, cost);
-        onAction = () =>
-            runFleetPurchase(context, ref, (a) => a.upgradeVehicle(vehicle.id));
-      }
+      upgradeLabel = l.fleetUpgradeButton(formatMoney(context, upgradeCost));
+      onUpgrade = fleetCashShortReason(context, cash, upgradeCost) != null
+          ? null
+          : () => runFleetPurchase(
+              context,
+              ref,
+              (a) => a.upgradeVehicle(vehicle.id),
+            );
     }
+    final String? reason = upgradeCost == null
+        ? l.fleetMaxLevelReason
+        : fleetCashShortReason(context, cash, upgradeCost);
+    final buyOutPrice = vehicle.rented
+        ? economy.vehiclePrice(vehicle.type)
+        : null;
+    final VoidCallback? onBuyOut =
+        buyOutPrice == null ||
+            fleetCashShortReason(context, cash, buyOutPrice) != null
+        ? null
+        : () => runFleetPurchase(context, ref, (a) => a.buyOutRental(vehicle.id));
 
     return SidePanel(
       title: l.vehicleName(vehicle.type),
@@ -390,10 +397,19 @@ class _VehiclePanel extends ConsumerWidget {
             ),
             const SizedBox(height: AppSizes.gap),
           ],
+          if (buyOutPrice != null) ...[
+            PrimaryButton(
+              expand: true,
+              color: AppColors.steel,
+              label: l.fleetBuyOutButton(formatMoney(context, buyOutPrice)),
+              onPressed: onBuyOut,
+            ),
+            const SizedBox(height: AppSizes.gap),
+          ],
           PrimaryButton(
             expand: true,
-            label: actionLabel,
-            onPressed: reason == null ? onAction : null,
+            label: upgradeLabel,
+            onPressed: onUpgrade,
           ),
         ],
       ),
@@ -414,7 +430,7 @@ class _VehiclePanel extends ConsumerWidget {
               _levelStat(context, l, spec, balance, vehicle.level),
             ),
           ),
-          if (!vehicle.rented && vehicle.level < maxLevel)
+          if (vehicle.level < maxLevel)
             FleetInfoRow(
               label: l.fleetNextLevelLabel,
               value: fleetValue(

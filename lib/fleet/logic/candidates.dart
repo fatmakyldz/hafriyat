@@ -5,20 +5,29 @@ import '../../core/core.dart';
 
 /// Günün adaylarını üretir.
 /// - Sayı: [count] (balance → staff.dailyCandidates).
-/// - Yıldız: 1..[maxStars] eşit olasılık (balance → staff.maxStars).
-/// - Rol: eşit olasılık; aday sayısı ≥ 2 ise her iki rolden en az biri bulunur
-///   (oyuncu hem şoför hem operatör bulabilsin).
+/// - Yıldız: [starWeights] ağırlıklarıyla 1..starWeights.length
+///   (balance → staff.candidateStarWeights; uzunluk staff.maxStars ile aynı).
+/// - Rol: [driverShare] olasılıkla şoför, kalanı operatör
+///   (balance → staff.candidateDriverShare); aday sayısı ≥ 2 ise her iki rolden
+///   en az biri bulunur (oyuncu hem şoför hem operatör bulabilsin).
 /// [newId] kayıtla çakışmayan kimlik verir (GameActions.newId).
+/// Eski çağrı biçimi ([maxStars], ağırlıksız) eşit yıldız ve eşit rol olasılığıyla
+/// çalışmaya devam eder; yeni kod [generateCandidatesFromBalance] kullanır.
 List<Staff> generateCandidates({
   required int count,
-  required int maxStars,
   required Random random,
   required String Function(String prefix) newId,
+  List<double>? starWeights,
+  int? maxStars,
+  double driverShare = 0.5,
 }) {
   if (count <= 0) return const [];
+  final weights =
+      starWeights ?? List<double>.filled(max(1, maxStars ?? 1), 1);
   const roles = StaffRole.values;
   final picked = [
-    for (var i = 0; i < count; i++) roles[random.nextInt(roles.length)],
+    for (var i = 0; i < count; i++)
+      random.nextDouble() < driverShare ? StaffRole.driver : StaffRole.operator,
   ];
   if (count >= roles.length) {
     for (final role in roles) {
@@ -40,10 +49,36 @@ List<Staff> generateCandidates({
       Staff(
         id: newId(candidateIdPrefix),
         role: role,
-        stars: 1 + random.nextInt(maxStars < 1 ? 1 : maxStars),
+        stars: pickWeightedStars(weights, random),
       ),
   ];
 }
+
+/// Ağırlıklara göre yıldız (1..weights.length). Ağırlıklar boş ya da toplamı
+/// sıfırsa 1 yıldız.
+int pickWeightedStars(List<double> weights, Random random) {
+  final total = weights.fold<double>(0, (a, w) => a + max<double>(0, w));
+  if (total <= 0) return 1;
+  var roll = random.nextDouble() * total;
+  for (var i = 0; i < weights.length; i++) {
+    roll -= max<double>(0, weights[i]);
+    if (roll < 0) return i + 1;
+  }
+  return weights.length;
+}
+
+/// balance → staff değerleriyle üretim (sekme yardımcısı ve testler aynı yolu kullanır).
+List<Staff> generateCandidatesFromBalance(
+  BalanceConfig balance, {
+  required Random random,
+  required String Function(String prefix) newId,
+}) => generateCandidates(
+  count: balance.staff.i('dailyCandidates'),
+  starWeights: balance.staff.dList('candidateStarWeights'),
+  driverShare: balance.staff.d('candidateDriverShare'),
+  random: random,
+  newId: newId,
+);
 
 /// Aday / eleman kimlik öneki.
 const candidateIdPrefix = 'staff';

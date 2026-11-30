@@ -2,8 +2,6 @@
 //
 // Ana alan: "ne eksik" özeti, Bugünün adayları, Elemanlarım, Yönetici kartları.
 // Sağ panel: seçili adayın / elemanın / kartın ayrıntısı ve ana eylem.
-import 'dart:math';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,7 +9,7 @@ import '../core/core.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/kit/kit.dart';
 import 'fleet_tokens.dart';
-import 'logic/candidates.dart';
+import 'widgets/candidate_refresher.dart';
 import 'widgets/fleet_widgets.dart';
 
 /// Sağ paneldeki seçim: aday, eleman ya da yönetici kartı.
@@ -42,34 +40,7 @@ class WorkforceTabPage extends ConsumerStatefulWidget {
 }
 
 class _WorkforceTabPageState extends ConsumerState<WorkforceTabPage> {
-  final _random = Random();
   _Selection? _selection;
-  bool _fillScheduled = false;
-
-  int _today() => localDayIndex(ref.read(clockProvider).nowMs());
-
-  /// Gün değiştiyse günün adaylarını üretip yazar (çizim sırasında durum değiştirilmez).
-  void _scheduleCandidates() {
-    if (_fillScheduled) return;
-    _fillScheduled = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _fillScheduled = false;
-      if (!mounted) return;
-      final today = _today();
-      if (!needsCandidates(ref.read(gameStateProvider), today)) return;
-      final balance = ref.read(balanceProvider);
-      final actions = ref.read(gameActionsProvider);
-      actions.setCandidates(
-        generateCandidates(
-          count: balance.staff.i('dailyCandidates'),
-          maxStars: balance.staff.i('maxStars'),
-          random: _random,
-          newId: actions.newId,
-        ),
-        today,
-      );
-    });
-  }
 
   /// Seçim geçersizse (aday işe alındı vb.) ilk uygun öğeye düşer.
   _Selection _resolve(GameState state) {
@@ -94,7 +65,7 @@ class _WorkforceTabPageState extends ConsumerState<WorkforceTabPage> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(gameStateProvider);
-    if (needsCandidates(state, _today())) _scheduleCandidates();
+    ensureTodayCandidates(ref);
     final sel = _resolve(state);
 
     final Widget panel = switch (sel) {

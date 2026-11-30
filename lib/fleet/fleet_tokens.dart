@@ -25,6 +25,9 @@ abstract final class FleetTokens {
   /// Saniye → saat dönüşümü (çevrimdışı tavanı metni).
   static const secPerHour = 3600;
 
+  /// Saniye → dakika dönüşümü (süre metni).
+  static const secPerMin = 60;
+
   /// Kesir → yüzde gösterimi.
   static const percent = 100;
 }

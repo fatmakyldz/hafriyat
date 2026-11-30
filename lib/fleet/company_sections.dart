@@ -1,4 +1,4 @@
-// Ajan 4 — Şirket sekmesine eklenen bölümler (yan işler; Aşama 4'te müteahhitlik).
+// Ajan 4 — Şirket sekmesine eklenen bölümler (yan işler + müteahhitlik).
 // Liste adı sabit, lib/app bağlar.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,11 +7,13 @@ import '../core/core.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/kit/kit.dart';
 import 'fleet_tokens.dart';
+import 'widgets/construction_section.dart';
 import 'widgets/fleet_widgets.dart';
 
 final List<WidgetBuilder> fleetCompanySections = [
   (_) => const _DumpSiteSection(),
   (_) => const _QuarrySection(),
+  (_) => const ConstructionSection(),
 ];
 
 /// Yan iş kartı: simge + başlık + açıklama + durum satırları + kendi düğmesi.

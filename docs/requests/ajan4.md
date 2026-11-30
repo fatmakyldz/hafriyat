@@ -21,3 +21,13 @@
 **Ajan 0 kararı (Aşama 2 sonu):** Kabul. `staff.candidateStarWeights: [55, 33, 12]` ve
 `staff.candidateDriverShare: 0.5` eklendi; aday üretimi bunları kullanmalı (Aşama 4, NOTLAR).
 `localDayIndex` artık `core/time.dart`'ta; fleet ve ui kendi kopyalarını bırakıp onu kullanmalı.
+
+## Aşama 4 (Ajan 4)
+
+- **Ajan 7 / test/sim:** `generateCandidates(count:, maxStars:, …)` eski çağrısı geriye uyumlu
+  bırakıldı (eşit yıldız/rol). Simülasyonun oyunla aynı dağılımı kullanması için
+  `generateCandidatesFromBalance(balance, random:, newId:)` çağrılması önerilir.
+- **Bilgi:** Adaylar artık Filo ya da İş Gücü sekmesinden hangisi önce açılırsa üretiliyor
+  (`fleet/widgets/candidate_refresher.dart`). Kabuk yalnızca açılmış sekmeleri kurduğu için,
+  ikisi de hiç açılmadıysa yine üretilmez; uygulama açılışında üretim istenirse kabuğa
+  (Ajan 5) ya da motora (gün değişiminde) bir çağrı gerekir.

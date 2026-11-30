@@ -99,7 +99,7 @@
   "fleetOwnedValue": "Sahipsin",
   "fleetRentedBadge": "Kiralık",
   "fleetLeaseBadge": "Leasing",
-  "fleetRentedHint": "Kiralık araç çalıştığı her saniye {amount} kira yazar. Satın alırsan kira biter.",
+  "fleetRentedHint": "Kiralık araç çalıştığı her saniye {amount} kira yazar. Satın alırsan kira biter. Kiradayken de yükseltebilirsin.",
   "@fleetRentedHint": {
     "placeholders": {
       "amount": {
@@ -366,5 +366,94 @@
   "fleetQuarryTitle": "Taş ocağı",
   "fleetQuarryDescription": "Mıcır ve kum satar: her seviyede pasif gelir artar.",
   "fleetPassiveIncomeLabel": "Pasif gelir",
-  "fleetTotalPassiveLabel": "Toplam pasif gelir"
+  "fleetTotalPassiveLabel": "Toplam pasif gelir",
+  "fleetConstructionTitle": "Müteahhitlik",
+  "fleetConstructionDescription": "Arsa al, temeli kendi filonla kaz, kaba inşaat bitince sat. Kazının hakedişi yok; giderleri kasadan düşer.",
+  "fleetConstructionRequiredLabel": "Gereken sıra",
+  "fleetConstructionTopValue": "İlk {rank}",
+  "@fleetConstructionTopValue": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetConstructionRankLabel": "Şu anki sıran",
+  "fleetRankValue": "{rank}.",
+  "@fleetRankValue": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetConstructionLocked": "Müteahhitlik Belgesi için sıralamada ilk {rank} firma arasına gir.",
+  "@fleetConstructionLocked": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetPlotTitle": "Arsa {number}",
+  "@fleetPlotTitle": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetPlotPriceLabel": "Arsa bedeli",
+  "fleetPlotDigLabel": "Temel kazısı",
+  "fleetPlotBuildLabel": "Kaba inşaat",
+  "fleetPlotSaleLabel": "Satış bedeli",
+  "fleetPlotProfitLabel": "Tahmini kâr",
+  "fleetPlotBuyButton": "Arsa al · {price}",
+  "@fleetPlotBuyButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetPlotBlockSites": "Şantiye sınırı dolu: önce bir işi bitir.",
+  "fleetPlotBlockFleet": "Boşta, elemanlı en az {haul} taşıyıcı ve {dig} kazıcı gerekli.",
+  "@fleetPlotBlockFleet": {
+    "placeholders": {
+      "haul": {
+        "type": "int"
+      },
+      "dig": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetPhaseExcavation": "Temel kazılıyor",
+  "fleetPhaseBuilding": "Kaba inşaat",
+  "fleetPhaseReady": "Satışa hazır",
+  "fleetPhaseDugValue": "Kazılan: %{pct}",
+  "@fleetPhaseDugValue": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetGoSiteButton": "Şantiyeye git",
+  "fleetBuildRemaining": "Kalan süre: {time}",
+  "@fleetBuildRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetSellButton": "Sat · {price}",
+  "@fleetSellButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  }
 }

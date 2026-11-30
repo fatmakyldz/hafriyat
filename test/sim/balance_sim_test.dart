@@ -98,9 +98,8 @@ void _run(String profile) {
       final day = localDayIndex(clock.nowMs());
       if (s.candidatesDay != day) {
         actions.setCandidates(
-          generateCandidates(
-            count: balance.staff.i('dailyCandidates'),
-            maxStars: balance.staff.i('maxStars'),
+          generateCandidatesFromBalance(
+            balance,
             random: rnd,
             newId: actions.newId,
           ),

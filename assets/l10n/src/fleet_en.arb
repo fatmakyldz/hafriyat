@@ -3,7 +3,7 @@
   "fleetTitle": "Fleet",
   "fleetWorkforceTitle": "Workforce",
   "fleetOwnedTitle": "My fleet",
-  "fleetOwnedEmpty": "You have no vehicles yet.",
+  "fleetOwnedEmpty": "No vehicles yet.",
   "fleetShopTitle": "Buy",
   "fleetRoleHaul": "Hauler",
   "fleetRoleDig": "Digger",
@@ -99,7 +99,7 @@
   "fleetOwnedValue": "Owned",
   "fleetRentedBadge": "Rented",
   "fleetLeaseBadge": "Lease",
-  "fleetRentedHint": "A rented vehicle costs {amount} rent per working second. Buy it to stop paying rent.",
+  "fleetRentedHint": "Rent: {amount} per working second. Buy it out to stop paying. Upgrades work while rented too.",
   "@fleetRentedHint": {
     "placeholders": {
       "amount": {
@@ -108,7 +108,7 @@
     }
   },
   "fleetLeaseRemainingLabel": "Lease remaining",
-  "fleetLeaseDeductionHint": "The rest is paid by deducting {pct}% from each payment. No interest.",
+  "fleetLeaseDeductionHint": "Paid off with {pct}% of each payment. No interest.",
   "@fleetLeaseDeductionHint": {
     "placeholders": {
       "pct": {
@@ -116,7 +116,7 @@
       }
     }
   },
-  "fleetCrewNeededHint": "This vehicle does not work without a {role}.",
+  "fleetCrewNeededHint": "Won't run without a {role}.",
   "@fleetCrewNeededHint": {
     "placeholders": {
       "role": {
@@ -163,7 +163,7 @@
   "fleetPriceLabel": "Price",
   "fleetLeaseDownLabel": "Lease down payment",
   "fleetLeaseRestLabel": "Deducted from payments",
-  "fleetLeaseHint": "Lease: {down}% down, the rest is deducted at {cut}% from later payments. No interest, no late fees, no repossession.",
+  "fleetLeaseHint": "Lease: {down}% down, the rest comes out of later payments at {cut}% each. No interest, no late fees, no repo.",
   "@fleetLeaseHint": {
     "placeholders": {
       "down": {
@@ -174,7 +174,7 @@
       }
     }
   },
-  "fleetBuyCrewHint": "Needs a {role} to work; an idle one is assigned automatically.",
+  "fleetBuyCrewHint": "Needs a {role}. An idle one hops in automatically.",
   "@fleetBuyCrewHint": {
     "placeholders": {
       "role": {
@@ -233,7 +233,7 @@
       }
     }
   },
-  "fleetSummaryNextSite": "Missing for a new site (idle): {haul} haulers · {dig} diggers",
+  "fleetSummaryNextSite": "Short for a new site (idle): {haul} haulers · {dig} diggers",
   "@fleetSummaryNextSite": {
     "placeholders": {
       "haul": {
@@ -244,7 +244,7 @@
       }
     }
   },
-  "fleetSummaryTarget": "{tier} needs {haul} haulers + {dig} diggers (missing: {missHaul} + {missDig})",
+  "fleetSummaryTarget": "{tier} needs {haul} haulers + {dig} diggers (short {missHaul} + {missDig})",
   "@fleetSummaryTarget": {
     "placeholders": {
       "tier": {
@@ -265,12 +265,12 @@
     }
   },
   "fleetCandidatesTitle": "Today's candidates",
-  "fleetCandidatesEmpty": "No candidates left today. New ones arrive tomorrow.",
-  "fleetCandidatesDailyHint": "New candidates arrive every day. Stars = speed.",
+  "fleetCandidatesEmpty": "That's everyone for today. New faces tomorrow.",
+  "fleetCandidatesDailyHint": "New candidates every day. More stars = faster.",
   "fleetStaffTitle": "My crew",
-  "fleetStaffEmpty": "You have no crew yet.",
+  "fleetStaffEmpty": "No crew yet.",
   "fleetStaffIdle": "Idle",
-  "fleetStaffIdleHint": "This crew member is assigned automatically when you get a matching vehicle.",
+  "fleetStaffIdleHint": "Hops into the next matching vehicle you get.",
   "fleetStarsLabel": "{stars} stars",
   "@fleetStarsLabel": {
     "placeholders": {
@@ -289,7 +289,7 @@
       }
     }
   },
-  "fleetWageLabel": "Wage (while working)",
+  "fleetWageLabel": "Wage (on the job)",
   "fleetPerSecValue": "{amount}/s",
   "@fleetPerSecValue": {
     "placeholders": {
@@ -307,8 +307,8 @@
       }
     }
   },
-  "fleetHireAutoAssign": "Assigned automatically to a matching idle vehicle when hired.",
-  "fleetHireNoSeat": "No vehicle is waiting for a {role}; they stay idle until you get one.",
+  "fleetHireAutoAssign": "Hops into a matching idle vehicle right away.",
+  "fleetHireNoSeat": "No vehicle needs a {role} right now. They'll wait until you get one.",
   "@fleetHireNoSeat": {
     "placeholders": {
       "role": {
@@ -329,7 +329,7 @@
       }
     }
   },
-  "fleetManagerEffectSiteChief": "Sites run at full speed without tapping; jobs keep progressing for up to {hours} hours while the game is closed.",
+  "fleetManagerEffectSiteChief": "Sites run at full speed without tapping and keep digging for up to {hours} h while you're away.",
   "@fleetManagerEffectSiteChief": {
     "placeholders": {
       "hours": {
@@ -337,7 +337,7 @@
       }
     }
   },
-  "fleetManagerEffectAccountant": "Payments are collected automatically, expenses drop by {pct}%.",
+  "fleetManagerEffectAccountant": "Collects payments for you and cuts expenses by {pct}%.",
   "@fleetManagerEffectAccountant": {
     "placeholders": {
       "pct": {
@@ -345,8 +345,8 @@
       }
     }
   },
-  "fleetManagerEffectTenderExpert": "Bids on tenders automatically down to the minimum margin you set.",
-  "fleetManagerEffectLogistics": "Shorter truck rounds: haul +{pct}%.",
+  "fleetManagerEffectTenderExpert": "Bids for you automatically, never below the margin you set.",
+  "fleetManagerEffectLogistics": "Faster truck rounds: haul +{pct}%.",
   "@fleetManagerEffectLogistics": {
     "placeholders": {
       "pct": {
@@ -355,7 +355,7 @@
     }
   },
   "fleetDumpSiteTitle": "Dump site",
-  "fleetDumpSiteDescription": "Dumping cost ({cost}/m³) drops to zero on every job, and other firms pay you to dump: passive income.",
+  "fleetDumpSiteDescription": "No dumping fees ({cost}/m³) on your jobs, and other firms pay to dump here: passive income.",
   "@fleetDumpSiteDescription": {
     "placeholders": {
       "cost": {
@@ -364,7 +364,96 @@
     }
   },
   "fleetQuarryTitle": "Quarry",
-  "fleetQuarryDescription": "Sells gravel and sand: passive income grows with every level.",
+  "fleetQuarryDescription": "Sells gravel and sand. Passive income grows with each level.",
   "fleetPassiveIncomeLabel": "Passive income",
-  "fleetTotalPassiveLabel": "Total passive income"
+  "fleetTotalPassiveLabel": "Total passive income",
+  "fleetConstructionTitle": "Contracting",
+  "fleetConstructionDescription": "Buy a plot, dig the foundation with your own fleet, sell once the shell is up. The dig pays nothing; its costs come out of your cash.",
+  "fleetConstructionRequiredLabel": "Required rank",
+  "fleetConstructionTopValue": "Top {rank}",
+  "@fleetConstructionTopValue": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetConstructionRankLabel": "Your rank",
+  "fleetRankValue": "#{rank}",
+  "@fleetRankValue": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetConstructionLocked": "Make the top {rank} to earn your contractor license.",
+  "@fleetConstructionLocked": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetPlotTitle": "Plot {number}",
+  "@fleetPlotTitle": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetPlotPriceLabel": "Plot price",
+  "fleetPlotDigLabel": "Foundation dig",
+  "fleetPlotBuildLabel": "Shell build",
+  "fleetPlotSaleLabel": "Sale price",
+  "fleetPlotProfitLabel": "Est. profit",
+  "fleetPlotBuyButton": "Buy plot · {price}",
+  "@fleetPlotBuyButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetPlotBlockSites": "All site slots are busy. Finish a job first.",
+  "fleetPlotBlockFleet": "Needs at least {haul} idle hauler(s) and {dig} digger(s) with crew.",
+  "@fleetPlotBlockFleet": {
+    "placeholders": {
+      "haul": {
+        "type": "int"
+      },
+      "dig": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetPhaseExcavation": "Digging",
+  "fleetPhaseBuilding": "Building",
+  "fleetPhaseReady": "Ready to sell",
+  "fleetPhaseDugValue": "Dug: {pct}%",
+  "@fleetPhaseDugValue": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetGoSiteButton": "Go to site",
+  "fleetBuildRemaining": "{time} left",
+  "@fleetBuildRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetSellButton": "Sell · {price}",
+  "@fleetSellButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  }
 }
