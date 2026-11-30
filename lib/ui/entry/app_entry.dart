@@ -96,6 +96,7 @@ class _Splash extends StatelessWidget {
                     icon: Icons.play_arrow_rounded,
                     large: true,
                     expand: true,
+                    feedback: true,
                     onPressed: onStart,
                   ),
                 ),

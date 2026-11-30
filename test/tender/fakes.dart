@@ -25,8 +25,9 @@ class FakeEconomy implements Economy {
   @override
   ProfitLevel profitLevel(int bid, int estimatedCost) {
     final m = profitMargin(bid, estimatedCost);
-    if (m >= balance.tender.d('profitGreenMinMargin'))
+    if (m >= balance.tender.d('profitGreenMinMargin')) {
       return ProfitLevel.profit;
+    }
     if (m >= balance.tender.d('profitYellowMinMargin')) {
       return ProfitLevel.breakEven;
     }

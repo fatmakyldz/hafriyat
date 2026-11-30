@@ -8,8 +8,8 @@ import 'tokens.dart';
 
 /// Kalın, 12 px köşeli, altında 4 px koyu gölge; basınca gölgenin içine çöker.
 /// Asgari dokunma alanı 48 px. [onPressed] null ise pasif (gri).
-/// Basınca düğme sesi + titreşim (`feedbackProvider.buttonTap`) verir;
-/// kendi sesini çalan ekranlar [feedback] = false geçer.
+/// [feedback] true ise basınca düğme sesi + titreşim (`feedbackProvider.buttonTap`)
+/// verir; varsayılan false, çünkü modüller buttonTap'i kendileri çağırıyor.
 class PrimaryButton extends ConsumerStatefulWidget {
   const PrimaryButton({
     super.key,
@@ -19,7 +19,7 @@ class PrimaryButton extends ConsumerStatefulWidget {
     this.color = AppColors.yellow,
     this.expand = false,
     this.large = false,
-    this.feedback = true,
+    this.feedback = false,
   });
 
   final String label;
@@ -33,7 +33,7 @@ class PrimaryButton extends ConsumerStatefulWidget {
   /// Büyük ana eylem düğmesi (ör. "%2 KIR", "Başla").
   final bool large;
 
-  /// Basınca buttonTap geri bildirimi.
+  /// Basınca buttonTap geri bildirimi (varsayılan kapalı).
   final bool feedback;
 
   @override

@@ -49,6 +49,7 @@ class BotProfile {
     required this.stopMarginMin,
     required this.stopMarginMax,
     this.aggressiveSec,
+    this.quitAfterSec,
   });
 
   factory BotProfile.fromBalance(BalanceConfig b, BotPersonality p) {
@@ -62,6 +63,7 @@ class BotProfile {
       stopMarginMin: s.d('stopMarginMin'),
       stopMarginMax: s.d('stopMarginMax'),
       aggressiveSec: s.has('aggressiveSec') ? s.d('aggressiveSec') : null,
+      quitAfterSec: s.has('quitAfterSec') ? s.d('quitAfterSec') : null,
     );
   }
 
@@ -75,6 +77,12 @@ class BotProfile {
 
   /// Blöfçü: yalnızca bu süre boyunca kırar, sonra çekilir.
   final double? aggressiveSec;
+
+  /// Temkinli: bu saniyeden sonra eksiltmeden çekilir (erken bırakır).
+  final double? quitAfterSec;
+
+  /// Bot bu saniyeden sonra teklif vermez (yoksa null).
+  double? get activeUntilSec => aggressiveSec ?? quitAfterSec;
 }
 
 /// Eksiltmedeki rakip firma.
@@ -271,8 +279,8 @@ class Auction {
   }
 
   void _botAct(int idx, AuctionBot bot) {
-    final aggressive = bot.profile.aggressiveSec;
-    if (aggressive != null && now > aggressive) {
+    final until = bot.profile.activeUntilSec;
+    if (until != null && now > until) {
       bot.out = true;
       return;
     }

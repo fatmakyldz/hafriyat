@@ -121,24 +121,29 @@ void main() {
     }
   });
 
-  test('bot sayısı botCountMin..Max; blöfçü aggressiveSec sonra kırmaz', () {
-    final t = balance.tender;
-    for (var seed = 0; seed < 100; seed++) {
-      final a = setup(seed);
-      expect(
-        a.bots.length,
-        inInclusiveRange(t.i('botCountMin'), t.i('botCountMax')),
-      );
-      expect(a.bots.map((b) => b.nameIndex).toSet().length, a.bots.length);
-      runToEnd(a);
-      for (final b in a.bids) {
-        final bot = a.bots[b.bidder];
-        if (bot.personality == BotPersonality.bluffer) {
-          expect(b.atSec, lessThanOrEqualTo(bot.profile.aggressiveSec!));
+  test(
+    'bot sayısı botCountMin..Max; blöfçü/temkinli süresi dolunca kırmaz',
+    () {
+      final t = balance.tender;
+      for (var seed = 0; seed < 100; seed++) {
+        final a = setup(seed);
+        expect(
+          a.bots.length,
+          inInclusiveRange(t.i('botCountMin'), t.i('botCountMax')),
+        );
+        expect(a.bots.map((b) => b.nameIndex).toSet().length, a.bots.length);
+        runToEnd(a);
+        for (final b in a.bids) {
+          final bot = a.bots[b.bidder];
+          if (bot.personality == BotPersonality.bluffer) {
+            expect(b.atSec, lessThanOrEqualTo(bot.profile.aggressiveSec!));
+          }
+          final until = bot.profile.activeUntilSec;
+          if (until != null) expect(b.atSec, lessThanOrEqualTo(until));
         }
       }
-    }
-  });
+    },
+  );
 
   test('ilk ihale: firstTender botları, oyuncu 30 sn içinde kârla kazanır', () {
     final economy = FakeEconomy(balance);

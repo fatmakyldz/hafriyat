@@ -113,7 +113,7 @@
     "profitYellowMinMargin": 0.0,
     "firstTender": { "botCount": 2, "personality": "cautious" },
     "bots": {
-      "cautious": { "cutFractionMin": 0.01, "cutFractionMax": 0.02, "thinkSecMin": 1.8, "thinkSecMax": 3.5, "stopMarginMin": 0.35, "stopMarginMax": 0.45 },
+      "cautious": { "cutFractionMin": 0.01, "cutFractionMax": 0.02, "thinkSecMin": 1.8, "thinkSecMax": 3.5, "stopMarginMin": 0.35, "stopMarginMax": 0.45, "quitAfterSec": 14 },
       "stubborn": { "cutFractionMin": 0.01, "cutFractionMax": 0.02, "thinkSecMin": 1.2, "thinkSecMax": 2.5, "stopMarginMin": 0.15, "stopMarginMax": 0.25 },
       "bluffer":  { "cutFractionMin": 0.04, "cutFractionMax": 0.06, "thinkSecMin": 0.8, "thinkSecMax": 1.6, "stopMarginMin": 0.30, "stopMarginMax": 0.40, "aggressiveSec": 7 }
     }

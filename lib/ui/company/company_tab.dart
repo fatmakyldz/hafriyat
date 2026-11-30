@@ -200,6 +200,7 @@ class _SettingsPanel extends ConsumerWidget {
             PrimaryButton(
               label: l.uiResetConfirm,
               color: AppColors.loss,
+              feedback: true,
               onPressed: () => Navigator.of(context).pop(true),
             ),
           ],
@@ -223,6 +224,7 @@ class _SettingsPanel extends ConsumerWidget {
         icon: Icons.restart_alt_rounded,
         color: AppColors.loss,
         expand: true,
+        feedback: true,
         onPressed: () => _confirmReset(context, ref),
       ),
       child: Column(

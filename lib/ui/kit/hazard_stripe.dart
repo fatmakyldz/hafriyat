@@ -21,7 +21,10 @@ class HazardStripe extends StatelessWidget {
     height: height,
     width: double.infinity,
     child: RepaintBoundary(
-      child: CustomPaint(painter: HazardStripePainter(band: band)),
+      child: CustomPaint(
+        size: Size.infinite,
+        painter: HazardStripePainter(band: band),
+      ),
     ),
   );
 }

@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hafriyat_patronu/core/core.dart';
 import 'package:hafriyat_patronu/tender/logic/tender_board.dart';
 
 import 'fakes.dart';
