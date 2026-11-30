@@ -271,3 +271,17 @@ içinde yalnızca reklam/izin anahtarları → Ajan 6 (Aşama 3).
 - `lib/app/overrides.dart` Ajan 6'nın gerçek servislerine Aşama 3 sonunda Ajan 0 tarafından
   bağlanır; giriş noktaları: `AdMobAdService(Ref)`, `StorePurchaseService(Ref)`,
   `LocalNotificationService(Ref)` (`lib/meta/services/`).
+
+## 13. Aşama 4 eki — Yayın (Ajan 0)
+
+| Yol | Sahip |
+|---|---|
+| `tool/art/**` (sprite / simge / ses üretim betikleri), `assets/sprites/**`, `assets/sounds/**`, `ios/Runner/Assets.xcassets/**` (AppIcon, LaunchImage) | Ajan 5 |
+| `docs/store/**` (App Store sayfası TR/EN, gizlilik metni, inceleme notları) | Ajan 6 |
+| `lib/fleet/**` müteahhitlik (Bölüm 4.6), `fleetCompanySections`'a bölüm olarak | Ajan 4 |
+| `docs/RELEASE.md` | Ajan 0 |
+
+- Ses paketi: `audioplayers`. Ses dosyaları `assets/sounds/` (pubspec'te kayıtlı). Yalnızca
+  `lib/ui/feedback/` çalar.
+- Sprite dosya adları Bölüm 12'deki gibidir ve kodda sabittir; görsel aynı adla bırakılır,
+  kod değişmez. Kart simgeleri `card_*.png` (lib/site/scene/site_sprites.dart).
