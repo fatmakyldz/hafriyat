@@ -1,50 +1,306 @@
-// Ajan 1 — iskelet Ajan 0'dan. Sözleşme: core/contracts/economy.dart.
+// Ajan 1 — ekonomi motoru. Sözleşme: core/contracts/economy.dart.
+//
+// Saf hesaplar: durum değiştirilmez. Tüm oyun sayıları balance.json'dan gelir.
+// estimateCost ve computePayment AYNI gider formülünü (_costs) kullanır (CONTRACTS §3.4).
+import 'dart:math' as math;
+
 import '../config/balance.dart';
 import '../contracts/economy.dart';
 import '../models/models.dart';
+
+/// Gider kalemleri (₺, pozitif). estimateCost ve computePayment ortak kullanır.
+class CostItems {
+  const CostItems({
+    required this.fuel,
+    required this.wage,
+    required this.rent,
+    required this.dump,
+  });
+
+  final int fuel;
+  final int wage;
+  final int rent;
+  final int dump;
+
+  int get total => fuel + wage + rent + dump;
+}
 
 class DefaultEconomy implements Economy {
   DefaultEconomy(this.balance);
 
   final BalanceConfig balance;
 
-  @override
-  double autoDigRate(Job job, GameState state) => throw UnimplementedError();
+  static const _roleHaul = 'haul';
+  static const _roleDig = 'dig';
+
+  // ── Yardımcılar ────────────────────────────────────────────────
+
+  Staff? _crewOf(Vehicle v, GameState state) =>
+      v.staffId == null ? null : state.staffById(v.staffId!);
+
+  double _starSpeed(Staff s) {
+    final speeds = balance.staff.dList('speedByStars');
+    return speeds[(s.stars - 1).clamp(0, speeds.length - 1)];
+  }
+
+  double _starWage(Staff s) {
+    final wages = balance.staff.dList('wagePerSecByStars');
+    return wages[(s.stars - 1).clamp(0, wages.length - 1)];
+  }
+
+  double _upgradeMult(Vehicle v) =>
+      1 + balance.upgrades.d('statBonusPerLevel') * (v.level - 1);
+
+  /// Aracın eleman + yükseltme çarpanı. Elemansız araç 0 döner (çalışmaz).
+  double _workMult(Vehicle v, GameState state) {
+    final crew = _crewOf(v, state);
+    if (crew == null) return 0;
+    return _starSpeed(crew) * _upgradeMult(v);
+  }
+
+  double _haulRate(Vehicle v, GameState state) =>
+      balance.vehicles[v.type]!.haulM3PerSec * _workMult(v, state);
+
+  double _digRate(Vehicle v, GameState state) =>
+      balance.vehicles[v.type]!.digM3PerSec * _workMult(v, state);
+
+  /// Muhasebeci gider indirimi (0 = sahip değil).
+  double _expenseCut(GameState state) {
+    final card = state.manager(ManagerType.accountant);
+    if (!card.owned) return 0;
+    final cuts = balance.managers.sub('accountant').dList('expenseCutByLevel');
+    return cuts[(card.level - 1).clamp(0, cuts.length - 1)];
+  }
+
+  /// Lojistik Şefi taşıma artışı (0 = sahip değil).
+  double _logisticsBoost(GameState state) {
+    final card = state.manager(ManagerType.logisticsChief);
+    if (!card.owned) return 0;
+    final boosts = balance.managers
+        .sub('logisticsChief')
+        .dList('haulBoostByLevel');
+    return boosts[(card.level - 1).clamp(0, boosts.length - 1)];
+  }
+
+  /// Bir araç kümesinin dokunmadan kazı hızı (yağmur hariç), m³/sn.
+  double fleetRate(List<Vehicle> vehicles, GameState state) {
+    var dig = 0.0;
+    var haul = 0.0;
+    var haulBoost = 0.0;
+    var siteBoost = 0.0;
+    for (final v in vehicles) {
+      final spec = balance.vehicles[v.type]!;
+      if (_crewOf(v, state) == null) continue;
+      dig += _digRate(v, state);
+      haul += _haulRate(v, state);
+      haulBoost += spec.haulBoost;
+      siteBoost += spec.siteBoost;
+    }
+    haul *= 1 + haulBoost + _logisticsBoost(state);
+    return math.min(dig, haul) * (1 + siteBoost);
+  }
+
+  /// Bir araç kümesinin saniyelik gider kalemleri (indirim öncesi): yakıt, maaş, kira.
+  ({double fuel, double wage, double rent}) _perSec(
+    List<Vehicle> vehicles,
+    GameState state,
+  ) {
+    var fuel = 0.0;
+    var wage = 0.0;
+    var rent = 0.0;
+    for (final v in vehicles) {
+      final spec = balance.vehicles[v.type]!;
+      fuel += spec.fuelPerSec;
+      if (v.rented) rent += spec.rentPerSec;
+      final crew = _crewOf(v, state);
+      if (crew != null) wage += _starWage(crew);
+    }
+    return (fuel: fuel, wage: wage, rent: rent);
+  }
+
+  /// Ortak gider formülü: (yakıt + maaş + kira)/sn × süre + döküm × m³,
+  /// her kalem muhasebeci indirimiyle.
+  CostItems costsFor(
+    List<Vehicle> vehicles,
+    double durationSec,
+    double volumeM3,
+    GameState state,
+  ) {
+    final keep = 1 - _expenseCut(state);
+    final p = _perSec(vehicles, state);
+    final dumpPerM3 = balance.payment.d('dumpCostPerM3');
+    return CostItems(
+      fuel: (p.fuel * durationSec * keep).round(),
+      wage: (p.wage * durationSec * keep).round(),
+      rent: (p.rent * durationSec * keep).round(),
+      dump: (dumpPerM3 * volumeM3 * keep).round(),
+    );
+  }
+
+  List<Vehicle> _jobVehicles(Job job, GameState state) => [
+    for (final id in job.vehicleIds) ?state.vehicleById(id),
+  ];
+
+  // ── Economy ────────────────────────────────────────────────────
 
   @override
-  double tapBucketM3(Job job, GameState state) => throw UnimplementedError();
+  double autoDigRate(Job job, GameState state) {
+    final rate = fleetRate(_jobVehicles(job, state), state);
+    final slowUntil = job.slowUntilSec;
+    if (slowUntil != null && job.elapsedSec < slowUntil) {
+      return rate * job.slowMult;
+    }
+    return rate;
+  }
 
   @override
-  double expensePerSec(Job job, GameState state) => throw UnimplementedError();
+  double tapBucketM3(Job job, GameState state) =>
+      balance.site.d('tapBucketM3');
 
   @override
-  int estimateCost(Tender tender, GameState state) =>
-      throw UnimplementedError();
+  double expensePerSec(Job job, GameState state) {
+    final p = _perSec(_jobVehicles(job, state), state);
+    return (p.fuel + p.wage + p.rent) * (1 - _expenseCut(state));
+  }
 
   @override
-  double profitMargin(int bid, int estimatedCost) => throw UnimplementedError();
+  int estimateCost(Tender tender, GameState state) {
+    var vehicles = pickVehiclesFor(tender, state);
+    // Filo şu an meşgulse, araçlar boşalmış gibi tahmin et (gösterge yine anlamlı kalsın).
+    if (vehicles.isEmpty) {
+      vehicles = _pick(tender, state, requireIdle: false);
+    }
+    final rate = fleetRate(vehicles, state);
+    if (vehicles.isEmpty || rate <= 0) return tender.estimatedValue;
+    final duration = tender.volumeM3 / rate;
+    return costsFor(vehicles, duration, tender.volumeM3, state).total;
+  }
 
   @override
-  ProfitLevel profitLevel(int bid, int estimatedCost) =>
-      throw UnimplementedError();
+  double profitMargin(int bid, int estimatedCost) =>
+      bid == 0 ? -1 : (bid - estimatedCost) / bid;
 
   @override
-  PaymentBreakdown computePayment(Job job, GameState state) =>
-      throw UnimplementedError();
+  ProfitLevel profitLevel(int bid, int estimatedCost) {
+    final m = profitMargin(bid, estimatedCost);
+    if (m >= balance.tender.d('profitGreenMinMargin')) return ProfitLevel.profit;
+    if (m >= balance.tender.d('profitYellowMinMargin')) {
+      return ProfitLevel.breakEven;
+    }
+    return ProfitLevel.loss;
+  }
+
+  @override
+  PaymentBreakdown computePayment(Job job, GameState state) {
+    final pay = balance.payment;
+
+    final rush = job.rushDeadlineSec;
+    final rushKept = rush != null && job.elapsedSec <= rush;
+    final gross = (job.contractPrice * (rushKept ? job.paymentMult : 1))
+        .round();
+
+    // Erken bitiş: kalan süre oranıyla doğrusal prim; geç bitiş: sabit kesinti.
+    final int timeAdjustment;
+    if (job.elapsedSec <= job.durationSec && job.durationSec > 0) {
+      final early = ((job.durationSec - job.elapsedSec) / job.durationSec)
+          .clamp(0.0, 1.0);
+      final minB = pay.d('earlyBonusMin');
+      final maxB = pay.d('earlyBonusMax');
+      timeAdjustment = (job.contractPrice * (minB + (maxB - minB) * early))
+          .round();
+    } else {
+      timeAdjustment = -(job.contractPrice * pay.d('lateCut')).round();
+    }
+
+    final costs = costsFor(
+      _jobVehicles(job, state),
+      job.elapsedSec,
+      job.volumeM3,
+      state,
+    );
+
+    // Leasing: brütün sabit oranı, toplam kalan borçla ve eksiye düşürmeyecek kadarla sınırlı.
+    final debt = state.vehicles.fold<int>(0, (a, v) => a + v.leaseRemaining);
+    final beforeLease = gross + timeAdjustment - costs.total;
+    final lease = debt <= 0
+        ? 0
+        : math.min(
+            math.min(
+              (gross * balance.lease.d('deductionFraction')).round(),
+              debt,
+            ),
+            math.max(0, beforeLease),
+          );
+
+    return PaymentBreakdown(
+      jobId: job.id,
+      gross: gross,
+      timeAdjustment: timeAdjustment,
+      fuelCost: costs.fuel,
+      wageCost: costs.wage,
+      rentCost: costs.rent,
+      dumpCost: costs.dump,
+      leaseDeduction: lease,
+      bonusCash: job.bonusCash,
+    );
+  }
+
+  List<Vehicle> _pick(
+    Tender tender,
+    GameState state, {
+    required bool requireIdle,
+  }) {
+    final usable = [
+      for (final v in state.vehicles)
+        if ((!requireIdle || v.isIdle) && _crewOf(v, state) != null) v,
+    ];
+    List<Vehicle> best(String role, double Function(Vehicle) rate) {
+      final list = [
+        for (final v in usable)
+          if (balance.vehicles[v.type]!.role == role) v,
+      ]..sort((a, b) => rate(b).compareTo(rate(a)));
+      return list;
+    }
+
+    final haulers = best(_roleHaul, (v) => _haulRate(v, state));
+    final diggers = best(_roleDig, (v) => _digRate(v, state));
+    if (haulers.length < tender.minHaul || diggers.length < tender.minDig) {
+      return const [];
+    }
+    return [
+      ...haulers.take(tender.minHaul),
+      ...diggers.take(tender.minDig),
+    ];
+  }
 
   @override
   List<Vehicle> pickVehiclesFor(Tender tender, GameState state) =>
-      throw UnimplementedError();
+      _pick(tender, state, requireIdle: true);
 
   @override
-  bool canTake(Tender tender, GameState state) => throw UnimplementedError();
+  bool canTake(Tender tender, GameState state) {
+    final openSites = state.jobs.where((j) => j.status != JobStatus.paid).length;
+    if (openSites >= maxConcurrentSites(state.company.level)) return false;
+    return pickVehiclesFor(tender, state).isNotEmpty;
+  }
 
   @override
-  int companyLevelFor(double totalDugM3) => throw UnimplementedError();
+  int companyLevelFor(double totalDugM3) {
+    final thresholds = balance.company.dList('levelThresholdsM3');
+    final reached = thresholds.where((t) => totalDugM3 >= t).length;
+    return reached.clamp(1, thresholds.length);
+  }
 
   @override
-  int maxConcurrentSites(int level) => throw UnimplementedError();
+  int maxConcurrentSites(int level) {
+    final sites = balance.company.iList('maxSitesByLevel');
+    return sites[(level - 1).clamp(0, sites.length - 1)];
+  }
 
   @override
-  int playerRank(GameState state) => throw UnimplementedError();
+  int playerRank(GameState state) {
+    final mine = state.company.totalDugM3;
+    return 1 + state.rivals.where((r) => r.totalDugM3 > mine).length;
+  }
+
 }
