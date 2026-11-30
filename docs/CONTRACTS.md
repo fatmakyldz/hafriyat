@@ -253,3 +253,21 @@ Tipli erişim: `balance.sideBusinesses`, `.construction`, `.wheel`, `.missions`,
 `lib/fleet/**`, `test/fleet/**`, `assets/l10n/src/fleet_*.arb` → Ajan 4.
 `lib/meta/**` (mock dahil), `test/meta/**`, `assets/l10n/src/meta_*.arb`, `ios/Runner/Info.plist`
 içinde yalnızca reklam/izin anahtarları → Ajan 6 (Aşama 3).
+
+## 12. Aşama 3 eki (Ajan 0)
+
+- Paketler: `google_mobile_ads`, `in_app_purchase`, `flutter_local_notifications`,
+  `app_tracking_transparency`. Yalnızca `lib/meta/` import eder.
+- iOS: `Info.plist` → `GADApplicationIdentifier` (Google TEST kimliği), `SKAdNetworkItems`,
+  `NSUserTrackingUsageDescription`; `AppDelegate.swift` bildirim delegesi. Gerçek kimlikler yayın
+  öncesi kullanıcı tarafından verilir.
+- Reklam birimi ve ürün kimlikleri koda gömülmez: `--dart-define` ile gelir
+  (`ADMOB_REWARDED_ID`, `ADMOB_INTERSTITIAL_ID`, `IAP_REMOVE_ADS_ID`); verilmezse Google test
+  birimleri ve varsayılan ürün kimliği kullanılır. Bu sabitler `lib/meta/meta_config.dart` içinde
+  tek yerde, açıklamalı durur (`// num-ok` / `// l10n-ok` gerekmez: metin değil kimlik).
+- Testlerde ve `flutter test`'te eklenti kanalları yoktur: `lib/app/overrides.dart` gerçek
+  servisleri bağlar; testler mock kullanır. Gerçek servisler `init()` hatasında sessizce mock
+  davranışına düşmelidir (oyun reklamsız da oynanır).
+- `lib/app/overrides.dart` Ajan 6'nın gerçek servislerine Aşama 3 sonunda Ajan 0 tarafından
+  bağlanır; giriş noktaları: `AdMobAdService(Ref)`, `StorePurchaseService(Ref)`,
+  `LocalNotificationService(Ref)` (`lib/meta/services/`).
