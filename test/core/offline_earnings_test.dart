@@ -16,14 +16,21 @@ void main() {
   GameState withChief(GameState s, {bool chief = true}) => s.copyWith(
     managers: [
       for (final t in ManagerType.values)
-        ManagerCard(type: t, level: t == ManagerType.siteChief && chief ? 1 : 0),
+        ManagerCard(
+          type: t,
+          level: t == ManagerType.siteChief && chief ? 1 : 0,
+        ),
     ],
   );
 
   /// Başlangıç filosu bir tier-1 işinde, [lastActiveMs]'de kaydedilmiş durum.
-  GameState savedWithJob({bool chief = true, bool passive = false}) {
+  GameState savedWithJob({
+    bool chief = true,
+    bool passive = false,
+    double volumeM3 = 500,
+  }) {
     var s = withChief(freshState(b), chief: chief);
-    final job = jobWithAllVehicles(s, id: 'job_off');
+    final job = jobWithAllVehicles(s, id: 'job_off', volumeM3: volumeM3);
     s = s.copyWith(
       jobs: [job],
       vehicles: [for (final v in s.vehicles) v.copyWith(jobId: () => job.id)],
@@ -91,7 +98,7 @@ void main() {
     });
 
     test('bitmeyen iş süre kadar ilerler, para yok', () {
-      final s = savedWithJob();
+      final s = savedWithJob(volumeM3: 50000);
       final job = s.jobs.single;
       final rate = eco.autoDigRate(job, s);
       final seconds = job.volumeM3 / rate / 2;

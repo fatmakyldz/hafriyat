@@ -40,7 +40,10 @@ void main() {
       const v = Vehicle(id: 'v', type: VehicleType.excavator20);
       expect(eco.upgradeCost(v), (price * fr[0]).round());
       expect(eco.upgradeCost(v.copyWith(level: 2)), (price * fr[1]).round());
-      expect(eco.upgradeCost(v.copyWith(level: b.upgrades.i('maxLevel'))), null);
+      expect(
+        eco.upgradeCost(v.copyWith(level: b.upgrades.i('maxLevel'))),
+        null,
+      );
     });
 
     test('eleman, yönetici, döküm sahası, taş ocağı bedeli', () {
@@ -71,7 +74,9 @@ void main() {
       final dump = b.sideBusinesses.sub('dumpSite').d('passiveIncomePerSec');
       final q = b.sideBusinesses.sub('quarry').dList('incomePerSecByLevel');
       expect(
-        eco.passiveIncomePerSec(s.copyWith(dumpSiteOwned: true, quarryLevel: 2)),
+        eco.passiveIncomePerSec(
+          s.copyWith(dumpSiteOwned: true, quarryLevel: 2),
+        ),
         dump + q[1],
       );
     });
@@ -83,7 +88,8 @@ void main() {
       expect(eco.computePayment(job, s).dumpCost, greaterThan(0));
       expect(eco.computePayment(job, owned).dumpCost, 0);
       final tender = tenderForTier(b, 1);
-      final diff = eco.estimateCost(tender, s) - eco.estimateCost(tender, owned);
+      final diff =
+          eco.estimateCost(tender, s) - eco.estimateCost(tender, owned);
       expect(diff, (tender.volumeM3 * b.payment.d('dumpCostPerM3')).round());
     });
 
@@ -112,42 +118,48 @@ void main() {
     test('müteahhitlik belgesi sıralamaya bağlı', () {
       final s = freshState(b);
       expect(eco.contractorLicensed(s), isFalse);
-      final top = s.copyWith(
-        company: s.company.copyWith(totalDugM3: 1e12),
-      );
+      final top = s.copyWith(company: s.company.copyWith(totalDugM3: 1e12));
       expect(eco.contractorLicensed(top), isTrue);
     });
   });
 
   group('alımlar', () {
-    test('araç peşin: kasa düşer, purchases++, boştaki uygun eleman atanır', () {
-      final s0 = freshState(b);
-      // Boşta bir şoför ekle.
-      final idle = s0.copyWith(
-        staff: [
-          ...s0.staff,
-          const Staff(id: 'staff_x', role: StaffRole.driver, stars: 2),
-        ],
-      );
-      final c = container(idle);
-      final a = c.read(gameActionsProvider);
-      expect(a.buyVehicle(VehicleType.truck), isTrue);
-      final s = c.read(gameStateProvider);
-      expect(s.company.cash, s0.company.cash - eco.vehiclePrice(VehicleType.truck));
-      expect(s.company.stats.purchases, 1);
-      final bought = s.vehicles.last;
-      expect(bought.type, VehicleType.truck);
-      expect(bought.rented, isFalse);
-      expect(bought.leaseRemaining, 0);
-      expect(bought.staffId, 'staff_x');
-      expect(s.staffById('staff_x')!.vehicleId, bought.id);
-    });
+    test(
+      'araç peşin: kasa düşer, purchases++, boştaki uygun eleman atanır',
+      () {
+        final s0 = freshState(b);
+        // Boşta bir şoför ekle.
+        final idle = s0.copyWith(
+          staff: [
+            ...s0.staff,
+            const Staff(id: 'staff_x', role: StaffRole.driver, stars: 2),
+          ],
+        );
+        final c = container(idle);
+        final a = c.read(gameActionsProvider);
+        expect(a.buyVehicle(VehicleType.truck), isTrue);
+        final s = c.read(gameStateProvider);
+        expect(
+          s.company.cash,
+          s0.company.cash - eco.vehiclePrice(VehicleType.truck),
+        );
+        expect(s.company.stats.purchases, 1);
+        final bought = s.vehicles.last;
+        expect(bought.type, VehicleType.truck);
+        expect(bought.rented, isFalse);
+        expect(bought.leaseRemaining, 0);
+        expect(bought.staffId, 'staff_x');
+        expect(s.staffById('staff_x')!.vehicleId, bought.id);
+      },
+    );
 
     test('araç leasing: yalnızca peşinat, kalan borç olur', () {
       final s0 = freshState(b);
       final c = container(s0);
       expect(
-        c.read(gameActionsProvider).buyVehicle(VehicleType.excavator30, lease: true),
+        c
+            .read(gameActionsProvider)
+            .buyVehicle(VehicleType.excavator30, lease: true),
         isTrue,
       );
       final s = c.read(gameStateProvider);
@@ -227,40 +239,43 @@ void main() {
       expect(eco.computePayment(job, s).rentCost, 0);
     });
 
-    test('eleman al: ücret, adaylardan çıkar, elemansız uygun araca atanır', () {
-      final s0 = freshState(b);
-      final c = container(s0);
-      final a = c.read(gameActionsProvider);
-      // Elemansız araç: leasing ile kamyon (boşta şoför yok).
-      expect(a.buyVehicle(VehicleType.truck, lease: true), isTrue);
-      final truckId = c.read(gameStateProvider).vehicles.last.id;
-      a.setCandidates([
-        const Staff(id: 'cand_op', role: StaffRole.operator, stars: 3),
-        const Staff(id: 'cand_dr', role: StaffRole.driver, stars: 2),
-      ], 7);
-      var s = c.read(gameStateProvider);
-      expect(s.candidatesDay, 7);
-      final cash = s.company.cash;
+    test(
+      'eleman al: ücret, adaylardan çıkar, elemansız uygun araca atanır',
+      () {
+        final s0 = freshState(b);
+        final c = container(s0);
+        final a = c.read(gameActionsProvider);
+        // Elemansız araç: leasing ile kamyon (boşta şoför yok).
+        expect(a.buyVehicle(VehicleType.truck, lease: true), isTrue);
+        final truckId = c.read(gameStateProvider).vehicles.last.id;
+        a.setCandidates([
+          const Staff(id: 'cand_op', role: StaffRole.operator, stars: 3),
+          const Staff(id: 'cand_dr', role: StaffRole.driver, stars: 2),
+        ], 7);
+        var s = c.read(gameStateProvider);
+        expect(s.candidatesDay, 7);
+        final cash = s.company.cash;
 
-      // Operatör: uygun elemansız araç yok, boşta kalır.
-      expect(a.hireStaff('cand_op'), isTrue);
-      s = c.read(gameStateProvider);
-      expect(s.company.cash, cash - eco.hireCost(3));
-      expect(s.staffById('cand_op')!.vehicleId, isNull);
+        // Operatör: uygun elemansız araç yok, boşta kalır.
+        expect(a.hireStaff('cand_op'), isTrue);
+        s = c.read(gameStateProvider);
+        expect(s.company.cash, cash - eco.hireCost(3));
+        expect(s.staffById('cand_op')!.vehicleId, isNull);
 
-      // Şoför: elemansız kamyona atanır.
-      expect(a.hireStaff('cand_dr'), isTrue);
-      s = c.read(gameStateProvider);
-      expect(s.candidates, isEmpty);
-      expect(s.staffById('cand_dr')!.vehicleId, truckId);
-      expect(s.vehicleById(truckId)!.staffId, 'cand_dr');
-      expect(s.company.stats.purchases, 3);
+        // Şoför: elemansız kamyona atanır.
+        expect(a.hireStaff('cand_dr'), isTrue);
+        s = c.read(gameStateProvider);
+        expect(s.candidates, isEmpty);
+        expect(s.staffById('cand_dr')!.vehicleId, truckId);
+        expect(s.vehicleById(truckId)!.staffId, 'cand_dr');
+        expect(s.company.stats.purchases, 3);
 
-      // Ardından ekskavatör alınınca boştaki operatör ona geçer.
-      expect(a.buyVehicle(VehicleType.excavator20, lease: true), isTrue);
-      s = c.read(gameStateProvider);
-      expect(s.vehicles.last.staffId, 'cand_op');
-    });
+        // Ardından ekskavatör alınınca boştaki operatör ona geçer.
+        expect(a.buyVehicle(VehicleType.excavator20, lease: true), isTrue);
+        s = c.read(gameStateProvider);
+        expect(s.vehicles.last.staffId, 'cand_op');
+      },
+    );
 
     test('yönetici kartı, döküm sahası, taş ocağı', () {
       final s0 = withCash(freshState(b), 1 << 40);
@@ -312,7 +327,10 @@ void main() {
       final a = c.read(gameActionsProvider);
       expect(a.buyVehicle(VehicleType.truck, lease: true), isTrue);
       final leased = c.read(gameStateProvider).vehicles.last.id;
-      final debt0 = c.read(gameStateProvider).vehicleById(leased)!.leaseRemaining;
+      final debt0 = c
+          .read(gameStateProvider)
+          .vehicleById(leased)!
+          .leaseRemaining;
 
       final tender = tenderForTier(b, 1);
       final jobId = a.startJob(tender, tender.estimatedValue)!;
