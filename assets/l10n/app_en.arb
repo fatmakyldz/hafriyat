@@ -670,7 +670,7 @@
       }
     }
   },
-  "siteInstantFinish": "Watch ad, finish now",
+  "siteInstantFinish": "Ad: finish now",
   "siteRushLabel": "Rush bonus · {mult}x",
   "@siteRushLabel": {
     "placeholders": {

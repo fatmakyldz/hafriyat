@@ -56,6 +56,16 @@ class AdMobAdService implements AdService {
   /// UMP: onay bilgisini günceller, gerekiyorsa formu gösterir.
   Future<void> _gatherConsent() {
     final done = Completer<void>();
+    // requestConsentInfoUpdate yalnızca PlatformException yakalar; eklenti yoksa
+    // (MissingPluginException) hata bölgeye düşer — burada yakalanır.
+    runZonedGuarded(() => _requestConsent(done), (e, _) {
+      debugPrint('UMP unavailable: $e');
+      if (!done.isCompleted) done.completeError(e);
+    });
+    return done.future;
+  }
+
+  void _requestConsent(Completer<void> done) {
     ConsentInformation.instance.requestConsentInfoUpdate(
       ConsentRequestParameters(),
       () async {
@@ -73,7 +83,6 @@ class AdMobAdService implements AdService {
         if (!done.isCompleted) done.complete();
       },
     );
-    return done.future;
   }
 
   /// Ayarlarda "Gizlilik seçenekleri" düğmesi gerekiyor mu (UMP).

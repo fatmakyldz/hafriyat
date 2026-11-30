@@ -25,8 +25,9 @@ class _TopIcon extends StatelessWidget {
   final WidgetBuilder page;
 
   @override
-  Widget build(BuildContext context) => Tooltip(
-    message: tooltip,
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: tooltip,
     child: InkResponse(
       radius: MetaTokens.topIconBox / 2,
       onTap: () =>

@@ -832,7 +832,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get siteInstantFinish => 'Reklam izle, hemen bitir';
+  String get siteInstantFinish => 'Reklamla bitir';
 
   @override
   String siteRushLabel(String mult) {
