@@ -1,0 +1,370 @@
+{
+  "@@locale": "tr",
+  "fleetTitle": "Filo",
+  "fleetWorkforceTitle": "İş Gücü",
+  "fleetOwnedTitle": "Filom",
+  "fleetOwnedEmpty": "Henüz aracın yok.",
+  "fleetShopTitle": "Satın al",
+  "fleetRoleHaul": "Taşıyıcı",
+  "fleetRoleDig": "Kazıcı",
+  "fleetRoleLoad": "Yükleyici",
+  "fleetRolePush": "İtici",
+  "fleetRoleLabel": "Rolü",
+  "fleetStatLabel": "Katkı",
+  "fleetRateValue": "{value} m³/sn",
+  "@fleetRateValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStatHaul": "Taşıma {rate}",
+  "@fleetStatHaul": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStatDig": "Kazma {rate}",
+  "@fleetStatDig": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStatHaulBoost": "Kamyon beklemesi −%{pct}",
+  "@fleetStatHaulBoost": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStatSiteBoost": "Saha hızı +%{pct}",
+  "@fleetStatSiteBoost": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStatLevelBonus": "Seviye katkısı +%{pct}",
+  "@fleetStatLevelBonus": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetLevelLabel": "Seviye",
+  "fleetLevelValue": "{level}/{max}",
+  "@fleetLevelValue": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetNextLevelLabel": "Sonraki seviye",
+  "fleetCrewLabel": "Eleman",
+  "fleetCrewValue": "{role} {stars}★",
+  "@fleetCrewValue": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetNoCrew": "Eleman yok",
+  "fleetJobLabel": "İş",
+  "fleetIdle": "Boşta",
+  "fleetOnJob": "İşte: {job}",
+  "@fleetOnJob": {
+    "placeholders": {
+      "job": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetOwnershipLabel": "Mülkiyet",
+  "fleetOwnedValue": "Sahipsin",
+  "fleetRentedBadge": "Kiralık",
+  "fleetLeaseBadge": "Leasing",
+  "fleetRentedHint": "Kiralık araç çalıştığı her saniye {amount} kira yazar. Satın alırsan kira biter.",
+  "@fleetRentedHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetLeaseRemainingLabel": "Kalan leasing",
+  "fleetLeaseDeductionHint": "Kalan tutar her hakedişten %{pct} kesilerek ödenir. Faiz yok.",
+  "@fleetLeaseDeductionHint": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetCrewNeededHint": "Bu araç başında {role} olmadan çalışmaz.",
+  "@fleetCrewNeededHint": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetGoWorkforceButton": "Eleman gerekli → İş Gücü",
+  "fleetGoFleetButton": "Araç al → Filo",
+  "fleetBuyOutButton": "Satın al · {price}",
+  "@fleetBuyOutButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetUpgradeButton": "Yükselt · {price}",
+  "@fleetUpgradeButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetMaxLevelButton": "En üst seviye",
+  "fleetMaxLevelReason": "En üst seviyede.",
+  "fleetBuyButton": "Peşin al · {price}",
+  "@fleetBuyButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetLeaseButton": "Leasing · {price} peşinat",
+  "@fleetLeaseButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetPriceLabel": "Fiyat",
+  "fleetLeaseDownLabel": "Leasing peşinatı",
+  "fleetLeaseRestLabel": "Hakedişlerden kesilecek",
+  "fleetLeaseHint": "Leasing: %{down} peşinat, kalanı sonraki hakedişlerden %{cut} kesilerek ödenir. Faiz, gecikme, haciz yok.",
+  "@fleetLeaseHint": {
+    "placeholders": {
+      "down": {
+        "type": "String"
+      },
+      "cut": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetBuyCrewHint": "Çalışması için bir {role} gerekir; boşta varsa otomatik atanır.",
+  "@fleetBuyCrewHint": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetLeaseOnlyHint": "Peşine kasa yetmiyor, leasing ile alabilirsin.",
+  "fleetNotEnoughCash": "Kasa yetmiyor: {amount} eksik.",
+  "@fleetNotEnoughCash": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetActionFailed": "İşlem yapılamadı.",
+  "fleetSummarySites": "Şantiye: {active}/{max}",
+  "@fleetSummarySites": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetSummaryIdle": "Boşta, elemanlı: {haul} taşıyıcı · {dig} kazıcı",
+  "@fleetSummaryIdle": {
+    "placeholders": {
+      "haul": {
+        "type": "int"
+      },
+      "dig": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetSummaryCrewless": "Elemansız araç: {count}",
+  "@fleetSummaryCrewless": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetSummaryIdleStaff": "Boşta eleman: {drivers} şoför · {operators} operatör",
+  "@fleetSummaryIdleStaff": {
+    "placeholders": {
+      "drivers": {
+        "type": "int"
+      },
+      "operators": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetSummaryNextSite": "Yeni şantiye için boşta eksik: {haul} taşıyıcı · {dig} kazıcı",
+  "@fleetSummaryNextSite": {
+    "placeholders": {
+      "haul": {
+        "type": "int"
+      },
+      "dig": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetSummaryTarget": "{tier} için {haul} taşıyıcı + {dig} kazıcı gerekir (eksik: {missHaul} + {missDig})",
+  "@fleetSummaryTarget": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "haul": {
+        "type": "int"
+      },
+      "dig": {
+        "type": "int"
+      },
+      "missHaul": {
+        "type": "int"
+      },
+      "missDig": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetCandidatesTitle": "Bugünün adayları",
+  "fleetCandidatesEmpty": "Bugünlük aday kalmadı. Yarın yenileri gelir.",
+  "fleetCandidatesDailyHint": "Her gün yeni adaylar gelir. Yıldız = hız.",
+  "fleetStaffTitle": "Elemanlarım",
+  "fleetStaffEmpty": "Henüz elemanın yok.",
+  "fleetStaffIdle": "Boşta",
+  "fleetStaffIdleHint": "Uygun bir araç alınca bu eleman otomatik atanır.",
+  "fleetStarsLabel": "{stars} yıldız",
+  "@fleetStarsLabel": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetStarsLabelShort": "Yıldız",
+  "fleetSpeedLabel": "Hız",
+  "fleetSpeedValue": "×{mult}",
+  "@fleetSpeedValue": {
+    "placeholders": {
+      "mult": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetWageLabel": "Maaş (çalışırken)",
+  "fleetPerSecValue": "{amount}/sn",
+  "@fleetPerSecValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetHireCostLabel": "İşe alma bedeli",
+  "fleetHireButton": "İşe al · {price}",
+  "@fleetHireButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetHireAutoAssign": "İşe alınca boştaki uygun araca otomatik atanır.",
+  "fleetHireNoSeat": "{role} bekleyen boş araç yok; eleman araç alınana kadar boşta bekler.",
+  "@fleetHireNoSeat": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetVehicleLabel": "Araç",
+  "fleetManagersTitle": "Yönetici kartları",
+  "fleetManagerLocked": "Yok",
+  "fleetManagerNowLabel": "Şimdiki etki",
+  "fleetManagerOnBuyLabel": "Alınca",
+  "fleetManagerBuyButton": "Al · {price}",
+  "@fleetManagerBuyButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetManagerEffectSiteChief": "Saha dokunmadan da tam hızda çalışır; oyun kapalıyken işler {hours} saate kadar ilerler.",
+  "@fleetManagerEffectSiteChief": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetManagerEffectAccountant": "Hakediş kendiliğinden kasaya girer, giderler %{pct} düşer.",
+  "@fleetManagerEffectAccountant": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetManagerEffectTenderExpert": "Belirlediğin asgari kâr marjıyla ihalelere otomatik girer.",
+  "fleetManagerEffectLogistics": "Kamyon tur süresi kısalır: taşıma +%{pct}.",
+  "@fleetManagerEffectLogistics": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetDumpSiteTitle": "Döküm sahası",
+  "fleetDumpSiteDescription": "Her işte döküm gideri ({cost}/m³) sıfırlanır, başka firmaların dökümünden pasif gelir gelir.",
+  "@fleetDumpSiteDescription": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetQuarryTitle": "Taş ocağı",
+  "fleetQuarryDescription": "Mıcır ve kum satar: her seviyede pasif gelir artar.",
+  "fleetPassiveIncomeLabel": "Pasif gelir",
+  "fleetTotalPassiveLabel": "Toplam pasif gelir"
+}

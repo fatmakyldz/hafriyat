@@ -1,0 +1,370 @@
+{
+  "@@locale": "en",
+  "fleetTitle": "Fleet",
+  "fleetWorkforceTitle": "Workforce",
+  "fleetOwnedTitle": "My fleet",
+  "fleetOwnedEmpty": "You have no vehicles yet.",
+  "fleetShopTitle": "Buy",
+  "fleetRoleHaul": "Hauler",
+  "fleetRoleDig": "Digger",
+  "fleetRoleLoad": "Loader",
+  "fleetRolePush": "Pusher",
+  "fleetRoleLabel": "Role",
+  "fleetStatLabel": "Output",
+  "fleetRateValue": "{value} m³/s",
+  "@fleetRateValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStatHaul": "Haul {rate}",
+  "@fleetStatHaul": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStatDig": "Dig {rate}",
+  "@fleetStatDig": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStatHaulBoost": "Truck wait −{pct}%",
+  "@fleetStatHaulBoost": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStatSiteBoost": "Site speed +{pct}%",
+  "@fleetStatSiteBoost": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStatLevelBonus": "Level bonus +{pct}%",
+  "@fleetStatLevelBonus": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetLevelLabel": "Level",
+  "fleetLevelValue": "{level}/{max}",
+  "@fleetLevelValue": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetNextLevelLabel": "Next level",
+  "fleetCrewLabel": "Crew",
+  "fleetCrewValue": "{role} {stars}★",
+  "@fleetCrewValue": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetNoCrew": "No crew",
+  "fleetJobLabel": "Job",
+  "fleetIdle": "Idle",
+  "fleetOnJob": "On job: {job}",
+  "@fleetOnJob": {
+    "placeholders": {
+      "job": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetOwnershipLabel": "Ownership",
+  "fleetOwnedValue": "Owned",
+  "fleetRentedBadge": "Rented",
+  "fleetLeaseBadge": "Lease",
+  "fleetRentedHint": "A rented vehicle costs {amount} rent per working second. Buy it to stop paying rent.",
+  "@fleetRentedHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetLeaseRemainingLabel": "Lease remaining",
+  "fleetLeaseDeductionHint": "The rest is paid by deducting {pct}% from each payment. No interest.",
+  "@fleetLeaseDeductionHint": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetCrewNeededHint": "This vehicle does not work without a {role}.",
+  "@fleetCrewNeededHint": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetGoWorkforceButton": "Crew needed → Workforce",
+  "fleetGoFleetButton": "Buy a vehicle → Fleet",
+  "fleetBuyOutButton": "Buy out · {price}",
+  "@fleetBuyOutButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetUpgradeButton": "Upgrade · {price}",
+  "@fleetUpgradeButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetMaxLevelButton": "Max level",
+  "fleetMaxLevelReason": "Already at max level.",
+  "fleetBuyButton": "Buy · {price}",
+  "@fleetBuyButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetLeaseButton": "Lease · {price} down",
+  "@fleetLeaseButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetPriceLabel": "Price",
+  "fleetLeaseDownLabel": "Lease down payment",
+  "fleetLeaseRestLabel": "Deducted from payments",
+  "fleetLeaseHint": "Lease: {down}% down, the rest is deducted at {cut}% from later payments. No interest, no late fees, no repossession.",
+  "@fleetLeaseHint": {
+    "placeholders": {
+      "down": {
+        "type": "String"
+      },
+      "cut": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetBuyCrewHint": "Needs a {role} to work; an idle one is assigned automatically.",
+  "@fleetBuyCrewHint": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetLeaseOnlyHint": "Not enough cash to buy outright, but you can lease it.",
+  "fleetNotEnoughCash": "Not enough cash: {amount} short.",
+  "@fleetNotEnoughCash": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetActionFailed": "Could not complete that.",
+  "fleetSummarySites": "Sites: {active}/{max}",
+  "@fleetSummarySites": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetSummaryIdle": "Idle with crew: {haul} haulers · {dig} diggers",
+  "@fleetSummaryIdle": {
+    "placeholders": {
+      "haul": {
+        "type": "int"
+      },
+      "dig": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetSummaryCrewless": "Vehicles without crew: {count}",
+  "@fleetSummaryCrewless": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetSummaryIdleStaff": "Idle crew: {drivers} drivers · {operators} operators",
+  "@fleetSummaryIdleStaff": {
+    "placeholders": {
+      "drivers": {
+        "type": "int"
+      },
+      "operators": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetSummaryNextSite": "Missing for a new site (idle): {haul} haulers · {dig} diggers",
+  "@fleetSummaryNextSite": {
+    "placeholders": {
+      "haul": {
+        "type": "int"
+      },
+      "dig": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetSummaryTarget": "{tier} needs {haul} haulers + {dig} diggers (missing: {missHaul} + {missDig})",
+  "@fleetSummaryTarget": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "haul": {
+        "type": "int"
+      },
+      "dig": {
+        "type": "int"
+      },
+      "missHaul": {
+        "type": "int"
+      },
+      "missDig": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetCandidatesTitle": "Today's candidates",
+  "fleetCandidatesEmpty": "No candidates left today. New ones arrive tomorrow.",
+  "fleetCandidatesDailyHint": "New candidates arrive every day. Stars = speed.",
+  "fleetStaffTitle": "My crew",
+  "fleetStaffEmpty": "You have no crew yet.",
+  "fleetStaffIdle": "Idle",
+  "fleetStaffIdleHint": "This crew member is assigned automatically when you get a matching vehicle.",
+  "fleetStarsLabel": "{stars} stars",
+  "@fleetStarsLabel": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetStarsLabelShort": "Stars",
+  "fleetSpeedLabel": "Speed",
+  "fleetSpeedValue": "×{mult}",
+  "@fleetSpeedValue": {
+    "placeholders": {
+      "mult": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetWageLabel": "Wage (while working)",
+  "fleetPerSecValue": "{amount}/s",
+  "@fleetPerSecValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetHireCostLabel": "Hiring cost",
+  "fleetHireButton": "Hire · {price}",
+  "@fleetHireButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetHireAutoAssign": "Assigned automatically to a matching idle vehicle when hired.",
+  "fleetHireNoSeat": "No vehicle is waiting for a {role}; they stay idle until you get one.",
+  "@fleetHireNoSeat": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetVehicleLabel": "Vehicle",
+  "fleetManagersTitle": "Manager cards",
+  "fleetManagerLocked": "Not owned",
+  "fleetManagerNowLabel": "Current effect",
+  "fleetManagerOnBuyLabel": "When bought",
+  "fleetManagerBuyButton": "Buy · {price}",
+  "@fleetManagerBuyButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetManagerEffectSiteChief": "Sites run at full speed without tapping; jobs keep progressing for up to {hours} hours while the game is closed.",
+  "@fleetManagerEffectSiteChief": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetManagerEffectAccountant": "Payments are collected automatically, expenses drop by {pct}%.",
+  "@fleetManagerEffectAccountant": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetManagerEffectTenderExpert": "Bids on tenders automatically down to the minimum margin you set.",
+  "fleetManagerEffectLogistics": "Shorter truck rounds: haul +{pct}%.",
+  "@fleetManagerEffectLogistics": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetDumpSiteTitle": "Dump site",
+  "fleetDumpSiteDescription": "Dumping cost ({cost}/m³) drops to zero on every job, and other firms pay you to dump: passive income.",
+  "@fleetDumpSiteDescription": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetQuarryTitle": "Quarry",
+  "fleetQuarryDescription": "Sells gravel and sand: passive income grows with every level.",
+  "fleetPassiveIncomeLabel": "Passive income",
+  "fleetTotalPassiveLabel": "Total passive income"
+}

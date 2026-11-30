@@ -1,0 +1,291 @@
+// Ajan 4 — Filo / İş Gücü / yan işler ekranlarında ortak küçük parçalar.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/core.dart';
+import '../../l10n/app_localizations.dart';
+import '../../ui/kit/kit.dart';
+import '../fleet_tokens.dart';
+import '../logic/fleet_summary.dart';
+
+/// Kesir → "12,5" (yüzde işaretini ARB metni koyar).
+String fleetPercent(BuildContext context, double fraction) {
+  final locale = Localizations.localeOf(context).toString();
+  return NumberFormat('#,##0.#', locale).format(fraction * FleetTokens.percent);
+}
+
+/// m³/sn hız metni.
+String fleetRate(BuildContext context, double m3PerSec) {
+  final locale = Localizations.localeOf(context).toString();
+  return AppLocalizations.of(context)
+      .fleetRateValue(NumberFormat('#,##0.#', locale).format(m3PerSec));
+}
+
+/// Satın alım / işe alım eylemini çalıştırır: düğme sesi, başarıda para sesi,
+/// başarısızlıkta kısa uyarı.
+void runFleetPurchase(
+  BuildContext context,
+  WidgetRef ref,
+  bool Function(GameActions actions) action,
+) {
+  final feedback = ref.read(feedbackProvider)..buttonTap();
+  final ok = action(ref.read(gameActionsProvider));
+  if (ok) {
+    feedback.coin();
+    return;
+  }
+  ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+    SnackBar(content: Text(AppLocalizations.of(context).fleetActionFailed)),
+  );
+}
+
+/// Kasa yetmiyorsa "Kasa yetmiyor: X eksik" metni, yetiyorsa null.
+String? fleetCashShortReason(BuildContext context, int cash, int price) {
+  if (cash >= price) return null;
+  return AppLocalizations.of(context)
+      .fleetNotEnoughCash(formatMoney(context, price - cash));
+}
+
+class FleetSectionTitle extends StatelessWidget {
+  const FleetSectionTitle(this.text, {super.key, this.trailing});
+
+  final String text;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(
+      AppSizes.gapTiny,
+      AppSizes.gapMedium,
+      AppSizes.gapTiny,
+      AppSizes.gap,
+    ),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: displayStyle(
+              FleetTokens.sectionTitleText,
+              color: AppColors.yellow,
+            ),
+          ),
+        ),
+        ?trailing,
+      ],
+    ),
+  );
+}
+
+/// Sağ panelde etiket + değer satırı.
+class FleetInfoRow extends StatelessWidget {
+  const FleetInfoRow({super.key, required this.label, required this.value});
+
+  final String label;
+  final Widget value;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: AppSizes.gap),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: bodyStyle(AppSizes.smallText, color: AppColors.steel),
+          ),
+        ),
+        const SizedBox(width: AppSizes.gap),
+        Flexible(
+          child: DefaultTextStyle.merge(
+            style: displayStyle(FleetTokens.valueText),
+            textAlign: TextAlign.end,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerEnd,
+              child: value,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+Text fleetValue(String s, {Color color = AppColors.text}) => Text(
+  s,
+  maxLines: 1,
+  style: displayStyle(FleetTokens.valueText, color: color),
+);
+
+/// Açıklama / uyarı paragrafı.
+class FleetNote extends StatelessWidget {
+  const FleetNote(this.text, {super.key, this.color = AppColors.steel});
+
+  final String text;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: AppSizes.gap),
+    child: Text(text, style: bodyStyle(AppSizes.smallText, color: color)),
+  );
+}
+
+class FleetStars extends StatelessWidget {
+  const FleetStars({
+    super.key,
+    required this.stars,
+    required this.max,
+    this.size = FleetTokens.starIcon,
+  });
+
+  final int stars;
+  final int max;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: AppLocalizations.of(context).fleetStarsLabel(stars),
+    excludeSemantics: true,
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < max; i++)
+          Icon(
+            i < stars ? Icons.star : Icons.star_border,
+            size: size,
+            color: i < stars ? AppColors.yellow : AppColors.steel,
+          ),
+      ],
+    ),
+  );
+}
+
+class FleetBadge extends StatelessWidget {
+  const FleetBadge(this.text, {super.key, this.color = AppColors.steel});
+
+  final String text;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(
+      horizontal: FleetTokens.badgePadH,
+      vertical: FleetTokens.badgePadV,
+    ),
+    decoration: BoxDecoration(
+      border: Border.all(color: color),
+      borderRadius: BorderRadius.circular(FleetTokens.badgeRadius),
+    ),
+    child: Text(
+      text,
+      maxLines: 1,
+      style: bodyStyle(
+        FleetTokens.badgeText,
+        color: color,
+        weight: FontWeight.w600,
+      ),
+    ),
+  );
+}
+
+/// Seviye çubukları (ör. 3/5).
+class FleetLevelPips extends StatelessWidget {
+  const FleetLevelPips({super.key, required this.level, required this.max});
+
+  final int level;
+  final int max;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: AppLocalizations.of(context).fleetLevelValue(level, max),
+    excludeSemantics: true,
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < max; i++)
+          Container(
+            width: FleetTokens.levelPipWidth,
+            height: FleetTokens.levelPipHeight,
+            margin: const EdgeInsetsDirectional.only(
+              end: FleetTokens.levelPipGap,
+            ),
+            decoration: BoxDecoration(
+              color: i < level ? AppColors.yellow : AppColors.divider,
+              borderRadius: BorderRadius.circular(FleetTokens.levelPipGap),
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
+/// "Ne eksik" kartı: boştaki elemanlı araçlar, elemansız araçlar, boştaki
+/// elemanlar, şantiye doluluğu ve bir sonraki kademenin filo şartı.
+class FleetCapacityCard extends ConsumerWidget {
+  const FleetCapacityCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final state = ref.watch(gameStateProvider);
+    final s = FleetSummary.of(
+      state,
+      ref.watch(balanceProvider),
+      ref.watch(economyProvider),
+    );
+    final lines = <(String, Color)>[
+      (l.fleetSummarySites(s.activeSites, s.maxSites), AppColors.text),
+      (l.fleetSummaryIdle(s.idleHaul, s.idleDig), AppColors.text),
+      if (s.crewlessVehicles > 0)
+        (l.fleetSummaryCrewless(s.crewlessVehicles), AppColors.warning),
+      if (s.idleDrivers + s.idleOperators > 0)
+        (
+          l.fleetSummaryIdleStaff(s.idleDrivers, s.idleOperators),
+          AppColors.steel,
+        ),
+      if (s.nextSiteTier != null &&
+          (s.missingIdleHaul > 0 || s.missingIdleDig > 0))
+        (
+          l.fleetSummaryNextSite(s.missingIdleHaul, s.missingIdleDig),
+          AppColors.warning,
+        ),
+      if (s.targetTier != null)
+        (
+          l.fleetSummaryTarget(
+            l.jobTierName(s.targetTier!.tier),
+            s.targetTier!.minHaul,
+            s.targetTier!.minDig,
+            s.missingTargetHaul,
+            s.missingTargetDig,
+          ),
+          AppColors.yellow,
+        ),
+    ];
+    return GameCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final (text, color) in lines)
+            Text(text, style: bodyStyle(AppSizes.smallText, color: color)),
+        ],
+      ),
+    );
+  }
+}
+
+/// balance.staff içindeki yıldıza göre listeden değer (hız, maaş).
+double starValue(BalanceConfig balance, String key, int stars) {
+  final list = balance.staff.dList(key);
+  return list[(stars - 1).clamp(0, list.length - 1)];
+}
+
+/// Çarpan metni: 1.2 → "1,2".
+String fleetMult(BuildContext context, double value) {
+  final locale = Localizations.localeOf(context).toString();
+  return NumberFormat('#,##0.##', locale).format(value);
+}

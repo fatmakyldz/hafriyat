@@ -1,0 +1,19 @@
+# Ajan 4 istekleri
+
+## staff (balance.json — Ajan 1 bölümü)
+
+- **Aday yıldız dağılımı ve rol dengesi için sayı yok.** Şimdilik `staff.maxStars` ile eşit
+  olasılık (1..3 yıldız eşit), rol eşit olasılık; aday sayısı ≥ 2 ise her iki rol de garanti
+  (sayı gerektirmeyen kural). Öneri: `staff` bölümüne
+  `"candidateStarWeights": [60, 30, 10]` (yıldız 1..maxStars ağırlıkları) ve
+  `"candidateDriverShare": 0.5` eklenmesi. Kabul edilirse `lib/fleet/logic/candidates.dart`
+  bunları `has()` ile okuyacak şekilde güncellenir.
+
+## Motor davranışı (Ajan 1 — bilgi / onay)
+
+- `hireStaff(candidateId)`: arayüz, adayın kimliğini (`GameActions.newId('staff')` ile üretildi)
+  işe alınan elemanın kimliği olarak kullanılacağını varsayar; seçim durumu buna dayanmıyor, sorun değil.
+- Kiralık araçta arayüz yalnızca "Kiralığı satın al"ı sunar; `upgradeVehicle` kiralık için
+  çağrılmaz. Motor kiralık yükseltmeye izin veriyorsa da arayüz göstermez.
+- Leasing düğmesi kasa ≥ `leaseDownPayment` iken açıktır; motor ek şart koyuyorsa (ör. aynı
+  anda tek leasing) false döner ve arayüz "İşlem yapılamadı" uyarısı gösterir.
