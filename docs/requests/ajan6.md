@@ -48,3 +48,6 @@ sahte servis kullanır). 3 kullanıcıya bildirildi (README).
 
 ## Bilgi: yeni balance anahtarı
 - `notifications.wheelReadyHour` (10): "Çarkın hazır" ertesi gün bu yerel saatte çalar.
+
+**Ajan 0 kararı (Aşama 4 sonu):** Madde 5 kabul ve uygulandı — `ios/Runner/{en,tr}.lproj/InfoPlist.strings`
+(Xcode projesine variant group olarak eklendi), `CFBundleLocalizations` [tr, en].
