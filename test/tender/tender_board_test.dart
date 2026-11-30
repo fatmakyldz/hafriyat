@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hafriyat_patronu/core/core.dart';
 import 'package:hafriyat_patronu/tender/logic/tender_board.dart';
 
 import 'fakes.dart';
@@ -104,5 +105,35 @@ void main() {
     final gen = TenderBoardGenerator(balance, random: Random(5));
     final x = gen.generate(stateWith(regions: const []), 'x');
     expect(x.regionId, balance.start.s('regionId'));
+  });
+
+  test('akış durmaz: filonun karşılayabildiği ihale panoda kalır (Ajan 7)', () {
+    final gen = TenderBoardGenerator(balance, random: Random(5));
+    final ids = IdCounter();
+    // Seviye 5, ama filo yalnızca 1 kamyon + 1 ekskavatör (elemanlı).
+    final base = stateWith(level: 5);
+    final fleet = base.copyWith(
+      vehicles: const [
+        Vehicle(id: 'v1', type: VehicleType.truck, staffId: 's1'),
+        Vehicle(id: 'v2', type: VehicleType.excavator20, staffId: 's2'),
+      ],
+    );
+    final tier5 = balance.tiers.last;
+    final big = [
+      for (var i = 0; i < t.i('boardSize'); i++)
+        gen.build(
+          tier: tier5,
+          region: balance.regions.first,
+          volumeM3: tier5.volumeM3,
+          id: 'big_$i',
+        ),
+    ];
+    final board = gen.fill(fleet.copyWith(tenderBoard: big), ids.call);
+    expect(
+      board.where((x) => !x.invited).any((x) => gen.fleetCanMeet(fleet, x)),
+      isTrue,
+    );
+    final invited = board.firstWhere((x) => x.invited);
+    expect(gen.fleetCanMeet(fleet, invited), isTrue);
   });
 }

@@ -43,24 +43,26 @@
     "speedByStars": [1.0, 1.2, 1.4],
     "wagePerSecByStars": [60, 90, 130],
     "hireCostByStars": [40000, 90000, 180000],
-    "dailyCandidates": 3
+    "dailyCandidates": 3,
+    "candidateStarWeights": [55, 33, 12],
+    "candidateDriverShare": 0.5
   },
 
   "managers": {
     "maxLevel": 5,
-    "siteChief":      { "costByLevel": [400000, 900000, 1800000, 3500000, 7000000] },
-    "accountant":     { "costByLevel": [350000, 800000, 1600000, 3200000, 6500000], "expenseCutByLevel": [0.05, 0.075, 0.10, 0.125, 0.15] },
-    "tenderExpert":   { "costByLevel": [500000, 1100000, 2200000, 4400000, 8800000] },
-    "logisticsChief": { "costByLevel": [450000, 1000000, 2000000, 4000000, 8000000], "haulBoostByLevel": [0.05, 0.10, 0.15, 0.20, 0.25] }
+    "siteChief":      { "costByLevel": [1800000,  7700000,  17000000,  37000000,  82000000] },
+    "accountant":     { "costByLevel": [1600000,  6600000,  14500000,  32000000,  70000000], "expenseCutByLevel": [0.05, 0.075, 0.10, 0.125, 0.15] },
+    "tenderExpert":   { "costByLevel": [2000000,  8800000,  19400000,  42600000,  94000000] },
+    "logisticsChief": { "costByLevel": [1700000,  7000000,  15500000,  34000000,  75000000], "haulBoostByLevel": [0.05, 0.10, 0.15, 0.20, 0.25] }
   },
 
   "tiers": [
     { "tier": 1, "volumeM3": 500,     "durationSec": 90,   "unitPrice": 360, "unlockLevel": 1, "minFleet": { "haul": 1,  "dig": 1  } },
-    { "tier": 2, "volumeM3": 3000,    "durationSec": 240,  "unitPrice": 330, "unlockLevel": 2, "minFleet": { "haul": 2,  "dig": 1  } },
-    { "tier": 3, "volumeM3": 15000,   "durationSec": 600,  "unitPrice": 300, "unlockLevel": 3, "minFleet": { "haul": 4,  "dig": 2  } },
-    { "tier": 4, "volumeM3": 60000,   "durationSec": 1200, "unitPrice": 280, "unlockLevel": 4, "minFleet": { "haul": 8,  "dig": 3  } },
-    { "tier": 5, "volumeM3": 250000,  "durationSec": 2400, "unitPrice": 260, "unlockLevel": 5, "minFleet": { "haul": 15, "dig": 5  } },
-    { "tier": 6, "volumeM3": 2000000, "durationSec": 7200, "unitPrice": 240, "unlockLevel": 5, "minFleet": { "haul": 40, "dig": 12 } }
+    { "tier": 2, "volumeM3": 3000,    "durationSec": 240,  "unitPrice": 380, "unlockLevel": 2, "minFleet": { "haul": 2,  "dig": 1  } },
+    { "tier": 3, "volumeM3": 15000,   "durationSec": 600,  "unitPrice": 350, "unlockLevel": 3, "minFleet": { "haul": 3,  "dig": 2  } },
+    { "tier": 4, "volumeM3": 60000,   "durationSec": 1200, "unitPrice": 330, "unlockLevel": 4, "minFleet": { "haul": 6,  "dig": 3  } },
+    { "tier": 5, "volumeM3": 250000,  "durationSec": 2400, "unitPrice": 310, "unlockLevel": 5, "minFleet": { "haul": 10, "dig": 4  } },
+    { "tier": 6, "volumeM3": 2000000, "durationSec": 7200, "unitPrice": 290, "unlockLevel": 5, "minFleet": { "haul": 40, "dig": 12 } }
   ],
 
   "regions": [
@@ -85,15 +87,15 @@
   },
 
   "company": {
-    "levelThresholdsM3": [0, 1500, 10000, 60000, 250000],
+    "levelThresholdsM3": [0, 5000, 25000, 100000, 400000],
     "maxSitesByLevel": [1, 2, 3, 4, 5],
     "keepPaidJobs": 5
   },
 
   "rivals": {
     "count": 19,
-    "initialM3":    [2400000, 1500000, 950000, 600000, 380000, 240000, 150000, 95000, 60000, 38000, 24000, 15000, 9500, 6000, 3800, 2400, 1500, 900, 400],
-    "growthPerSec": [6.0,     4.5,     3.4,    2.6,    2.0,    1.5,    1.1,    0.8,   0.6,   0.45,  0.32,  0.22,  0.15, 0.10, 0.07, 0.05, 0.035, 0.02, 0.01]
+    "initialM3":    [14000000,  9000000,  6000000,  4000000,  2500000,  1600000,  1000000,  650000,  400000,  250000,  160000,  100000,  60000,  35000,  18000,  11000,  6000,  2500,  800],
+    "growthPerSec": [35.0,  22.5,  15.0,  10.0,  6.25,  4.0,  2.5,  1.625,  1.0,  0.625,  0.4,  0.25,  0.15,  0.0875,  0.045,  0.0275,  0.015,  0.0063,  0.002]
   },
 
   "sideBusinesses": {

@@ -66,10 +66,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                 // Çentik / yuvarlak köşe: güvenli alan her iki yanda.
                 child: SafeArea(top: false, bottom: false, child: content),
               ),
-              _BottomNav(
-                selected: tab,
-                seenCandidatesDay: _seenCandidatesDay,
-              ),
+              _BottomNav(selected: tab, seenCandidatesDay: _seenCandidatesDay),
             ],
           ),
           const Positioned.fill(child: TutorialOverlay()),

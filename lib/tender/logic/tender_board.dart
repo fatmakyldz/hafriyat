@@ -35,9 +35,46 @@ class TenderBoardGenerator {
       normals.add(generate(state, newId('tender')));
     }
     while (invited.length < invitedCount) {
-      invited.add(generate(state, newId('tender'), invited: true));
+      invited.add(
+        generate(
+          state,
+          newId('tender'),
+          invited: true,
+          tier: feasibleTier(state),
+        ),
+      );
+    }
+    // Akış asla durmaz (Bölüm 3.1): filonun karşılayabildiği en az bir normal ihale olsun.
+    // Yoksa en eskisi, karşılanabilir kademeden yenisiyle değiştirilir (Ajan 7 düzeltmesi).
+    final feasible = feasibleTier(state);
+    final canMeetAny =
+        feasible.minHaul <= _crewed(state, 'haul') &&
+        feasible.minDig <= _crewed(state, 'dig');
+    if (canMeetAny &&
+        normals.isNotEmpty &&
+        !normals.any((t) => fleetCanMeet(state, t))) {
+      normals[0] = generate(state, newId('tender'), tier: feasible);
     }
     return [...normals, ...invited];
+  }
+
+  int _crewed(GameState state, String role) => state.vehicles
+      .where((v) => v.hasCrew && balance.vehicles[v.type]!.role == role)
+      .length;
+
+  /// Elemanlı filonun (meşgul olanlar dahil) ihalenin asgari filo şartını karşılayıp karşılamadığı.
+  bool fleetCanMeet(GameState state, Tender t) =>
+      _crewed(state, 'haul') >= t.minHaul && _crewed(state, 'dig') >= t.minDig;
+
+  /// Açılmış kademeler içinde elemanlı filonun karşılayabildiği en yüksek kademe
+  /// (hiçbiri yoksa ilk kademe).
+  TierSpec feasibleTier(GameState state) {
+    final haul = _crewed(state, 'haul'), dig = _crewed(state, 'dig');
+    final ok = [
+      for (final t in unlockedTiers(state.company))
+        if (t.minHaul <= haul && t.minDig <= dig) t,
+    ];
+    return ok.isEmpty ? balance.tiers.first : ok.last;
   }
 
   /// Açılmış kademeler: unlockLevel ≤ şirket seviyesi.
@@ -58,10 +95,15 @@ class TenderBoardGenerator {
     return open.isEmpty ? [balance.region(balance.start.s('regionId'))] : open;
   }
 
-  Tender generate(GameState state, String id, {bool invited = false}) {
+  Tender generate(
+    GameState state,
+    String id, {
+    bool invited = false,
+    TierSpec? tier,
+  }) {
     final tiers = unlockedTiers(state.company);
     final regions = unlockedRegions(state.company);
-    final tier = tiers[random.nextInt(tiers.length)];
+    tier ??= tiers[random.nextInt(tiers.length)];
     final region = regions[random.nextInt(regions.length)];
     final jitter = _t.d('volumeJitter');
     final volume =

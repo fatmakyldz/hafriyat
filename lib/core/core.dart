@@ -11,5 +11,8 @@ export 'contracts/providers.dart';
 export 'contracts/purchase_service.dart';
 export 'contracts/save_repository.dart';
 export 'contracts/shell.dart';
+export 'engine/missions_progress.dart'
+    show missionProgress, missionComplete, missionCounter;
 export 'l10n_names.dart';
 export 'models/models.dart';
+export 'time.dart';

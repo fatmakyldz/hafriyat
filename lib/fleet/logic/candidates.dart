@@ -3,14 +3,6 @@ import 'dart:math';
 
 import '../../core/core.dart';
 
-/// Yerel takvim günü: epoch'tan bu yana gün sayısı (DailyState.dayIndex ile aynı ölçek).
-/// Yerel gece yarısında değişir; yaz saati geçişinden etkilenmez.
-int localDayIndex(int epochMs) {
-  final local = DateTime.fromMillisecondsSinceEpoch(epochMs);
-  final utcMidnight = DateTime.utc(local.year, local.month, local.day);
-  return utcMidnight.millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
-}
-
 /// Günün adaylarını üretir.
 /// - Sayı: [count] (balance → staff.dailyCandidates).
 /// - Yıldız: 1..[maxStars] eşit olasılık (balance → staff.maxStars).

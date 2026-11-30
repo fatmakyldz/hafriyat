@@ -208,7 +208,8 @@ class _TutorialOverlayState extends ConsumerState<TutorialOverlay> {
               right: width - (actionRect.left - AppSizes.gapTiny),
               width: w,
               bottom:
-                  height - (actionRect.center.dy + AppSizes.tutorialArrow + lift),
+                  height -
+                  (actionRect.center.dy + AppSizes.tutorialArrow + lift),
               child: _ArrowAnchor(offset: lift, child: bubble),
             );
           case _Target.panelAction:

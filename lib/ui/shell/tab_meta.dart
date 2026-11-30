@@ -34,11 +34,3 @@ class ShellTabScope extends InheritedWidget {
   @override
   bool updateShouldNotify(ShellTabScope oldWidget) => oldWidget.tab != tab;
 }
-
-/// Yerel takvim günü, epoch'tan gün sayısı (GameState.candidatesDay /
-/// DailyState.dayIndex ölçeği).
-int localDayIndex(int nowMs) {
-  final now = DateTime.fromMillisecondsSinceEpoch(nowMs);
-  return DateTime.utc(now.year, now.month, now.day).millisecondsSinceEpoch ~/
-      Duration.millisecondsPerDay;
-}

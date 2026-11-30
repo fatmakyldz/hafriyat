@@ -206,4 +206,48 @@ void main() {
     expect(state.company.stats.jobsCompleted, 1);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('C: Aşama 2 — tüm sekmeler açılır, alımlar kayıttan geri gelir', (
+    tester,
+  ) async {
+    await setUpView(tester);
+    final repo = InMemorySaveRepository();
+    await tester.pumpWidget(appWith(repo, null));
+    await tester.pump(const Duration(seconds: 1));
+    await tapText(tester, 'Başla');
+    await tester.pump(const Duration(seconds: 1));
+    final c = containerOf(tester);
+
+    for (final tab in ShellTab.values) {
+      c.read(currentTabProvider.notifier).go(tab);
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.takeException(), isNull, reason: '$tab açılırken hata');
+    }
+
+    final actions = c.read(gameActionsProvider);
+    expect(actions.buyVehicle(VehicleType.truck, lease: true), isTrue);
+    c.read(currentTabProvider.notifier).go(ShellTab.workforce);
+    await tester.pump(const Duration(seconds: 1));
+    final candidates = c.read(gameStateProvider).candidates;
+    expect(candidates, isNotEmpty, reason: 'günün adayları üretilmedi');
+    final driver = candidates.where((x) => x.role == StaffRole.driver);
+    if (driver.isNotEmpty) expect(actions.hireStaff(driver.first.id), isTrue);
+    expect(actions.upgradeManager(ManagerType.accountant), isTrue);
+    c.read(currentTabProvider.notifier).go(ShellTab.fleet);
+    await tester.pump(const Duration(seconds: 1));
+    expect(tester.takeException(), isNull);
+
+    final before = c.read(gameStateProvider);
+    await actions.flush();
+    await tester.pumpWidget(const SizedBox());
+    final reloaded = (await repo.load())!;
+    expect(reloaded.vehicles.length, before.vehicles.length);
+    expect(reloaded.staff.length, before.staff.length);
+    expect(reloaded.company.cash, before.company.cash);
+    expect(reloaded.manager(ManagerType.accountant).level, 1);
+    expect(
+      reloaded.vehicles.fold<int>(0, (a, v) => a + v.leaseRemaining),
+      before.vehicles.fold<int>(0, (a, v) => a + v.leaseRemaining),
+    );
+  });
 }

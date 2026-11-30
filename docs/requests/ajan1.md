@@ -28,3 +28,7 @@ sözleşmeye eklenecek; şimdi değişiklik yok. `gameEngineRuntimeProvider` bil
   (Ajan 3) bu işleri görmez. Sonradan `collectPayment` çağrılırsa önbellekteki döküm döner.
   Müteahhitlik temel kazısı işi (`constructionId != null`) bitince motor aynı tick'te kapatır.
 - **Bilgi:** `balance.json → clock.passiveIncomeSec` eklendi (pasif gelirin kasaya yazılma aralığı).
+
+**Ajan 0 kararı (Aşama 2 sonu):** Kabul. `missionProgress`, `missionComplete`, `missionCounter`
+`core/core.dart`'tan dışa açıldı. Ortak gün tanımı `core/time.dart` → `localDayIndex`,
+`untilNextLocalDay`.

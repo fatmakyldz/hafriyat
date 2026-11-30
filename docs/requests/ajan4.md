@@ -17,3 +17,7 @@
   çağrılmaz. Motor kiralık yükseltmeye izin veriyorsa da arayüz göstermez.
 - Leasing düğmesi kasa ≥ `leaseDownPayment` iken açıktır; motor ek şart koyuyorsa (ör. aynı
   anda tek leasing) false döner ve arayüz "İşlem yapılamadı" uyarısı gösterir.
+
+**Ajan 0 kararı (Aşama 2 sonu):** Kabul. `staff.candidateStarWeights: [55, 33, 12]` ve
+`staff.candidateDriverShare: 0.5` eklendi; aday üretimi bunları kullanmalı (Aşama 4, NOTLAR).
+`localDayIndex` artık `core/time.dart`'ta; fleet ve ui kendi kopyalarını bırakıp onu kullanmalı.
