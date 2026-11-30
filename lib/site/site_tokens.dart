@@ -210,6 +210,7 @@ abstract final class SiteUiTokens {
   static const chanceIconSize = 26.0;
   static const chanceTitleSize = 18.0;
   static const chanceBodySize = 13.0;
+  static const chanceBodyMaxLines = 3;
   static const chanceButtonText = 15.0;
   static const chanceButtonPadH = 12.0;
   static const chanceSlideDuration = Duration(milliseconds: 250);

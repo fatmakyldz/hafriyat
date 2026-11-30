@@ -311,7 +311,7 @@ class _CardBody extends StatelessWidget {
                         ),
                         Text(
                           body,
-                          maxLines: 3,
+                          maxLines: SiteUiTokens.chanceBodyMaxLines,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             color: AppColors.text,

@@ -84,12 +84,13 @@ class _SiteTabPageState extends ConsumerState<SiteTabPage> {
                 Positioned(
                   top: AppSizes.gap,
                   right: AppSizes.gap,
-                  child: ChanceCardHost(job: job, autoDigRate: rate),
-                ),
-                const Positioned(
-                  top: AppSizes.gap,
-                  left: AppSizes.gap,
-                  child: AutoPaidBanner(),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      const AutoPaidBanner(),
+                      ChanceCardHost(job: job, autoDigRate: rate),
+                    ],
+                  ),
                 ),
               ],
             ),

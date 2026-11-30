@@ -72,8 +72,9 @@ class _AutoPaidBannerState extends ConsumerState<AutoPaidBanner> {
             '${l.regionName(jobs.first.regionId)}',
           )
         : l.siteAutoPaidCount(jobs.length);
-    return ConstrainedBox(
+    return Container(
       constraints: const BoxConstraints(maxWidth: SiteUiTokens.noticeMaxWidth),
+      padding: const EdgeInsets.only(bottom: AppSizes.gap),
       child: Material(
         color: AppColors.card,
         shape: RoundedRectangleBorder(
