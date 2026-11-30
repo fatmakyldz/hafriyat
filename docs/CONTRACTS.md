@@ -1,0 +1,196 @@
+# Sözleşmeler (Ajan 0)
+
+Bu dosya modüller arası tek anlaşmadır. `HAFRIYAT_PATRONU.md` ile çelişirse o dosya kazanır.
+Sözleşmede değişiklik gerekiyorsa koda dokunma: `docs/requests/<ajan>.md` dosyasına istek yaz,
+Ajan 0 karar verir. O arada kendi klasöründe geçici bir çözümle devam et.
+
+## 1. Platform ve araçlar
+
+- Hedef: **iOS (App Store)**, yalnızca yatay. Derleme Mac'te Xcode ile. Android yok.
+- Flutter 3.50 / Dart 3.14. **Material importu:** `package:material_ui/material_ui.dart`
+  (`package:flutter/material.dart` bu sürümde kullanımdan kalktı).
+- Paketler: `flame`, `flutter_riverpod` (3.x), `hive_ce` + `hive_ce_flutter`, `intl`,
+  `flutter_localizations`. **Yeni paket ekleme** — gerekiyorsa istek yaz (`pubspec.yaml` Ajan 0'ındır).
+- Yön kilidi hazır: `ios/Runner/Info.plist` yalnızca yatay + `bootstrap()` içinde `SystemChrome`.
+
+## 2. Klasör sahipliği
+
+| Yol | Sahip | Not |
+|---|---|---|
+| `lib/core/models/`, `lib/core/contracts/`, `lib/core/config/`, `lib/core/core.dart`, `lib/core/l10n_names.dart` | Ajan 0 | **Dondurulmuş.** Okunur, değiştirilmez |
+| `lib/core/engine/`, `lib/core/save/`, `test/core/` | Ajan 1 | |
+| `lib/tender/`, `test/tender/` | Ajan 2 | |
+| `lib/site/`, `test/site/` | Ajan 3 | |
+| `lib/fleet/` | Ajan 4 | Aşama 2 |
+| `lib/ui/`, `assets/fonts/` | Ajan 5 | |
+| `lib/meta/` | Ajan 6 | Aşama 1-2'de yalnızca `meta/mock/` (Ajan 0 tohumu) |
+| `lib/app/`, `lib/main.dart`, `lib/l10n/` (üretilmiş), `pubspec.yaml`, `ios/`, `tool/`, `docs/CONTRACTS.md` | Ajan 0 | |
+| `test/smoke/`, `docs/NOTLAR.md` | Ajan 7 | |
+| `assets/l10n/src/<modül>_tr.arb`, `<modül>_en.arb` | modülün ajanı | bkz. §6 |
+| `assets/config/balance.json` | Ajan 0 | ajan yalnızca **kendi bölümünü** düzenler, bkz. §5 |
+
+Kendi klasöründe istediğin kadar dosya açabilirsin. Başka bir ajanın dosyasına yazmak yasak.
+
+## 3. Modüller arası erişim
+
+Bir modül başka bir modülü **import etmez**. İzin verilen importlar:
+
+- `package:hafriyat_patronu/core/core.dart` — modeller, arayüzler, sağlayıcılar, ARB ad eşlemeleri
+- `package:hafriyat_patronu/ui/kit/kit.dart` — ortak bileşenler (Ajan 5'in yayımladığı tek yüzey)
+- `package:hafriyat_patronu/l10n/app_localizations.dart` — metinler
+
+`lib/core/engine/` ve `lib/core/save/` dışarıdan import edilmez; yalnızca `lib/app/overrides.dart` bağlar.
+
+### 3.1 Sağlayıcılar (`core/contracts/providers.dart`, `shell.dart`)
+
+| Sağlayıcı | Tip | Kullanım |
+|---|---|---|
+| `balanceProvider` | `BalanceConfig` | denge değerleri |
+| `gameStateProvider` | `GameState` | `ref.watch` — güncel durum |
+| `gameActionsProvider` | `GameActions` | `ref.read(...).startJob(...)` — durumu değiştirmenin tek yolu |
+| `economyProvider` | `Economy` | saf hesaplar (kâr, hız, hakediş) |
+| `adServiceProvider` | `AdService` | Aşama 1: `MockAdService` (her zaman ödül verir) |
+| `purchaseServiceProvider` | `PurchaseService` | Aşama 1: `MockPurchaseService` |
+| `feedbackProvider` | `GameFeedback` | ses + titreşim tetikleri |
+| `clockProvider` | `GameClock` | duvar saati (testte sahte) |
+| `saveRepositoryProvider`, `initialGameStateProvider` | — | yalnızca motor kullanır |
+| `currentTabProvider` | `ShellTab` | `ref.read(currentTabProvider.notifier).go(ShellTab.sites)` |
+| `shellPagesProvider` | `Map<ShellTab, WidgetBuilder>` | yalnızca kabuk okur |
+
+Testte: `ProviderContainer(overrides: [balanceProvider.overrideWithValue(...), ...])`.
+`Override` tipi `package:flutter_riverpod/misc.dart` içindedir.
+
+### 3.2 Modeller (`core/models/`)
+
+`Vehicle`, `Staff`, `ManagerCard`, `Tender`, `Job`, `Company` (+ `CompanyStats`, `Rival`),
+`GameState` (+ `GameSettings`), `PaymentBreakdown`, enumlar (`VehicleType`, `StaffRole`,
+`ManagerType`, `BotPersonality`, `JobStatus`, `ProfitLevel`, `ShellTab`).
+Hepsi değişmez (immutable), `copyWith` + `toJson`/`fromJson`. Para `int` ₺, hacim `double` m³,
+süre `double`/`int` saniye. Alan anlamları dosyalardaki belge yorumlarındadır.
+
+### 3.3 `GameActions` — kim neyi çağırır
+
+| Metot | Çağıran | Ne olur |
+|---|---|---|
+| `setTenderBoard(list)` | Ajan 2 | pano değişir |
+| `newId(prefix)` | Ajan 2, 3 | benzersiz kimlik |
+| `startJob(tender, price)` | Ajan 2 | araçlar atanır, Job açılır, ihale panodan düşer → Job id (olmazsa null) |
+| `recordTenderLost(id)` | Ajan 2 | ihale panodan düşer |
+| `tapDig(jobId, combo)` | Ajan 3 | kova kazılır → kazılan m³ |
+| `addJobBonusCash(jobId, n)` | Ajan 3 | altın kova vb. nakit kasaya |
+| `recordCombo(n)` | Ajan 3 | en iyi kombo |
+| `modifyJob(jobId, fn)` | Ajan 3 (Aşama 3) | şans kartı alanları |
+| `collectPayment(jobId, multiplier:)` | Ajan 3 | hakediş kasaya, araçlar boşa, iş `paid` |
+| `setTutorialStep`, `updateSettings` | Ajan 5 | ilk kullanım, ayarlar |
+| `addCash`, `setRemoveAds`, `resetInterstitialCounter` | Ajan 6 (Aşama 3) | |
+| `flush()`, `resetGame()` | Ajan 5 (ayarlar), motorun kendisi | |
+
+**Motor kendiliğinden yapar (tick):** aktif işleri `autoDigRate` ile ilerletir, `elapsedSec`
+artırır, hacim dolunca işi `finished` yapar, botları büyütür, seviyeyi ve açılan bölgeleri
+günceller, `playTimeSec` artırır, `clock.autosaveSec`'te bir ve uygulama arka plana geçerken
+kaydeder. Modüller tick çağırmaz, kendi Timer'larıyla para/hacim değiştirmez.
+
+### 3.4 `Economy` — tutarlılık kuralı
+
+İhale kâr göstergesi `economy.profitLevel(teklif, economy.estimateCost(tender, state))` ile
+boyanır. `estimateCost` ve `computePayment` **aynı gider formülünü** kullanır
+(yakıt + maaş + kira saniyede × süre, + döküm × m³). Tahmin süresi dokunmadan geçen süredir;
+dokunarak erken bitiren oyuncu tahminden fazla kâr eder, asla daha az değil (erken prim de
+pozitiftir). Böylece yeşil gösterilen teklif gerçekte zarar etmez.
+
+### 3.5 Akış (Aşama 1)
+
+```
+AppEntry (Ajan 5: açılış, 1 dokunuş) → AppShell, sekme = tenders
+  TenderTabPage (Ajan 2): 3 ihale + 1 davetli; pano eksikse doldurur (setTenderBoard)
+    ihaleyi seç → "Teklif ver" (2. dokunuş) → tam ekran eksiltme (Navigator.push)
+    kazanınca startJob → currentTab.go(ShellTab.sites) ; kaybedince recordTenderLost
+  SiteTabPage (Ajan 3): activeJobs için Flame sahnesi, dokun-kaz (tapDig)
+    iş finished olunca tam ekran hakediş → collectPayment → adService.maybeShowInterstitial()
+AppShell üst şerit: kasa (MoneyText), seviye, sıra (economy.playerRank)
+AppShell alt menü: sites sekmesinde finishedJobs varsa turuncu nokta
+```
+
+### 3.6 Sabit giriş noktaları (lib/app bağlar — ad ve kurucu değişmez)
+
+| Sınıf | Dosya | Sahip |
+|---|---|---|
+| `TenderTabPage()` | `lib/tender/tender_tab.dart` | Ajan 2 |
+| `SiteTabPage()` | `lib/site/site_tab.dart` | Ajan 3 |
+| `AppEntry()`, `AppShell()` | `lib/ui/entry/app_entry.dart`, `lib/ui/shell/app_shell.dart` | Ajan 5 |
+| `CompanyTabPage()`, `ComingSoonTabPage()` | `lib/ui/company/company_tab.dart`, `lib/ui/shell/coming_soon_page.dart` | Ajan 5 |
+| `AppFeedback(Ref)` | `lib/ui/feedback/app_feedback.dart` | Ajan 5 |
+| `gameControllerProvider`, `GameController` | `lib/core/engine/game_controller.dart` | Ajan 1 |
+| `DefaultEconomy(BalanceConfig)` | `lib/core/engine/default_economy.dart` | Ajan 1 |
+| `HiveSaveRepository.open()` | `lib/core/save/hive_save_repository.dart` | Ajan 1 |
+
+### 3.7 UI kit yüzeyi (`ui/kit/kit.dart`) — imzalar sabit, görünüm Ajan 5'in
+
+`AppColors`, `AppSizes`, `AppFonts`, `AppDurations`, `buildAppTheme()`, `displayStyle(size)`,
+`PrimaryButton(label:, onPressed:, icon:, color:, expand:)`, `GameCard(child:, onTap:, selected:)`,
+`HazardStripe()`, `formatMoney(context, amount)`, `MoneyText(amount, size:, color:)`,
+`PanelLayout(main:, panel:)` (sekme sayfaları), `FullScreenLayout(main:, panel:)` (eksiltme, hakediş).
+Ajan 5 yeni ortak bileşen ekleyebilir (kit.dart'tan export ederek); var olan imzayı bozamaz.
+
+## 4. Sayılar
+
+- Oyun sayıları **yalnızca** `assets/config/balance.json`. Kodda `ref.watch(balanceProvider)`.
+- Çekirdek bölümler tipli: `balance.vehicles[VehicleType.truck]!.price`, `balance.tier(1)`,
+  `balance.region('kartal')`. Diğerleri: `balance.tender.d('auctionSec')`, `.i()`, `.s()`,
+  `.dList()`, `.sub('bots').sub('cautious')`. Eksik anahtar `StateError` fırlatır.
+- Görsel ölçüler (px, süre animasyonu) denge değildir: `*tokens.dart` adlı dosyada tutulur
+  (UI kit'te `AppSizes`/`AppDurations`; modül kendine `lib/<modül>/<modül>_tokens.dart` açabilir).
+- 0, 1, 2, -1, 0.5, 100 serbest. Kaçınılmaz durumda satır sonuna `// num-ok`.
+
+## 5. `balance.json` bölüm sahipliği
+
+| Bölüm | Düzenleyen |
+|---|---|
+| `start`, `clock`, `vehicles`, `upgrades`, `staff`, `managers`, `tiers`, `regions`, `payment`, `lease`, `company`, `rivals` | Ajan 1 |
+| `tender` | Ajan 2 |
+| `site`, `chanceCards` | Ajan 3 |
+| `ads` | Ajan 6 |
+| `schemaVersion` | Ajan 0 |
+
+Düzenleme kuralı: dosyayı baştan yazma; Edit aracıyla yalnızca kendi bölümündeki satırları
+değiştir ya da bölümüne anahtar ekle (paralel ajanlar aynı dosyaya yazar). Yeni üst düzey bölüm
+gerekiyorsa istek yaz. `BalanceConfig`'in tipli sınıfları değişmez; yeni anahtarı genel
+erişimciyle oku.
+
+## 6. Metinler (ARB)
+
+- Her modül kendi parçasına yazar: `assets/l10n/src/<önek>_tr.arb` ve `<önek>_en.arb`.
+  Önekler: `core`, `tender`, `site`, `ui`, `fleet`, `meta`. Her anahtar önekle başlar
+  (`tenderCutButton`, `siteComboLabel`, `uiTabTenders` …). Türkçe ve İngilizce ikisi de yazılır.
+- `tool/l10n.sh` birleştirir (`assets/l10n/app_*.arb`) ve `lib/l10n/` kodunu üretir. Bu çıktılar
+  elle düzenlenmez. Kullanım: `AppLocalizations.of(context).tenderCutButton`.
+- Enum / kimlik adları için `core/l10n_names.dart`: `l.jobTierName(t)`, `l.regionName(id)`,
+  `l.vehicleName(type)`, `l.rivalName(i)`, `l.botPersonalityName(p)` …
+- Para her yerde `formatMoney` / `MoneyText`; birimler ARB'de (`coreVolumeM3`, `coreDurationSec`).
+- Koda gömülü metin yasak: `tool/scan_hardcoded.py` Türkçe harfli dizeleri ve
+  `Text('…')`/`label: '…'` kalıplarını HATA sayar. Hata/assert mesajları muaftır.
+
+## 7. Görseller
+
+Sprite beklenmez: her sprite için renkli dikdörtgen yer tutucu. Dosya adları Bölüm 12'deki
+gibi sabittir (`assets/sprites/truck.png` …); yer tutucu kodu bu adları sabit olarak tutar
+ve dosya yoksa dikdörtgen çizer. Renkler `AppColors`'tan.
+
+## 8. Testler
+
+Birim testi yalnızca para hesabında zorunlu: ekonomi motoru, hakediş, leasing kesintisi,
+ihale kâr hesabı, çevrimdışı kazanç. Arayüz ve sahne için test yazılmaz.
+Testler kendi `test/<modül>/` klasöründe; denge değerleri `File('assets/config/balance.json')`
+ile okunur (`BalanceConfig.fromJsonString`).
+
+## 9. Denetim
+
+`tool/check.sh` (Linux'ta `--quick`): l10n üretimi → `flutter analyze` → `flutter test` →
+gömülü metin/sayı taraması → (macOS'ta) `flutter build ios --no-codesign`.
+Paralel çalışırken kendi işini `flutter analyze lib/<modül> test/<modül>` ile doğrula;
+başka modüllerin yarım kalmış hataları seni ilgilendirmez. `flutter pub get` çalıştırma.
+
+## 10. İstekler
+
+Sözleşme değişikliği isteği: `docs/requests/ajan<N>.md` içine madde olarak yaz
+(ne, neden, önerilen imza). Ajan 0 bir sonraki aşama başında karar verir.

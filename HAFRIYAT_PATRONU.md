@@ -19,7 +19,7 @@
 
 | Konu | Karar |
 |---|---|
-| Platform | Android (Google Play), önce Android; iOS sonra |
+| Platform | iOS (App Store). Derleme Mac'te Xcode ile yapılır. Android v1'de yok |
 | Yön | Yatay. Uygulama yataya kilitlidir, dikey desteklenmez |
 | Motor | Flutter + Flame (yalnızca şantiye sahnesi Flame, geri kalan normal Flutter ekranı) |
 | Durum yönetimi | Riverpod |
@@ -275,7 +275,7 @@ docs/CONTRACTS.md                                                       (Ajan 0)
 
 ### Ajan 5 — Arayüz Kabuğu
 - Tema (Bölüm 6) ve yatay kabuk (Bölüm 6.1): üst şerit, ana alan, sağ panel, alt simge menüsü. Diğer ajanlar ekranlarını bu kabuğun içine yerleştirir.
-- Uygulamayı yataya kilitler (Android manifest + SystemChrome).
+- Uygulamayı yataya kilitler (iOS Info.plist + SystemChrome).
 - Ortak bileşenler: düğme, kart, para sayacı, ikaz şeridi.
 - Açılış ekranı, Şirket sekmesi (kasa, seviye, sıralama, ayarlar, dil).
 - İlk kullanım: 4 adımlı, atlanabilir, elle tutan yönlendirme (ilk ihale → ilk kazı → ilk hakediş → ilk satın alma).
@@ -333,7 +333,7 @@ Aşama içindeki ajanlar **paralel** çalışır ve birbirini beklemez. Denetçi
 
 ## 11. Kapsam dışı (v1'de yapılmayacak)
 
-Gerçek oyunculu ihale · sohbet · ortaklık · hesap ve bulut kaydı · 3D · sürüş · konuşan NPC · kredi ve borç · arıza ve ceza · birden çok şehir · para paketi satışı · iOS.
+Gerçek oyunculu ihale · sohbet · ortaklık · hesap ve bulut kaydı · 3D · sürüş · konuşan NPC · kredi ve borç · arıza ve ceza · birden çok şehir · para paketi satışı · Android.
 
 Bunlardan biri "hızlıca ekleyelim" diye gelirse ajan eklemez; eklenmişse Denetçi aşama sonunda çıkarttırır.
 

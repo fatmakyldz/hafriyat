@@ -1,0 +1,47 @@
+// Ajan 0 — dondurulmuş sözleşme. Uygulayan: Ajan 1 (core/engine/default_economy.dart).
+import '../models/models.dart';
+
+/// Saf hesap motoru: durumu DEĞİŞTİRMEZ, yalnızca hesaplar.
+/// Tüm sayılar balance.json'dan gelir. Para hesabı yapan her metodun birim testi zorunludur.
+abstract interface class Economy {
+  /// İşe atanmış araçlarla (dokunmadan) kazı hızı, m³/sn.
+  /// = min(kazıcı toplamı, taşıyıcı toplamı) × eleman yıldız hızı × yükseltme × yağmur.
+  /// Başında elemanı olmayan araç sayılmaz.
+  double autoDigRate(Job job, GameState state);
+
+  /// Tek dokunuşta kazılan m³ (kombo çarpanı HARİÇ; çağıran çarpar).
+  double tapBucketM3(Job job, GameState state);
+
+  /// İş sürerken saniyelik gider (yakıt + maaş + kira), ₺/sn.
+  double expensePerSec(Job job, GameState state);
+
+  /// [tender] şu anki boştaki filoyla alınırsa tahmini toplam gider (₺).
+  /// Süre = hacim / autoDigRate (dokunmadan). Döküm gideri dahil.
+  /// İhale kâr göstergesi bununla hesaplanır; [computePayment] ile aynı formülü
+  /// kullanmak zorundadır (Aşama 1 kabul: gösterge rengi gerçek kârla tutarlı).
+  int estimateCost(Tender tender, GameState state);
+
+  /// (teklif - gider) / teklif. teklif 0 ise -1.
+  double profitMargin(int bid, int estimatedCost);
+
+  /// Marj eşikleri balance.json → tender.profitGreenMinMargin / profitYellowMinMargin.
+  ProfitLevel profitLevel(int bid, int estimatedCost);
+
+  /// Biten işin hakediş dökümü (erken prim / geç kesinti, giderler, leasing kesintisi).
+  PaymentBreakdown computePayment(Job job, GameState state);
+
+  /// [tender] için atanacak boştaki, elemanlı araçlar. Şart sağlanmıyorsa boş liste.
+  List<Vehicle> pickVehiclesFor(Tender tender, GameState state);
+
+  /// Filo şartı sağlanıyor ve şantiye sınırı dolmamış mı.
+  bool canTake(Tender tender, GameState state);
+
+  /// Toplam kazılan hacme göre şirket seviyesi (1..5).
+  int companyLevelFor(double totalDugM3);
+
+  /// Seviyeye göre aynı anda yürütülebilecek şantiye sayısı.
+  int maxConcurrentSites(int level);
+
+  /// Oyuncunun sıralamadaki yeri, 1 = birinci.
+  int playerRank(GameState state);
+}

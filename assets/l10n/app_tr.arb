@@ -1,0 +1,82 @@
+{
+  "@@locale": "tr",
+  "coreJobTier1": "Villa temeli",
+  "coreJobTier2": "Apartman temeli",
+  "coreJobTier3": "Site",
+  "coreJobTier4": "AVM / plaza",
+  "coreJobTier5": "Metro istasyonu",
+  "coreJobTier6": "Mega proje",
+  "coreRegionKartal": "Kartal",
+  "coreRegionPendik": "Pendik",
+  "coreRegionMaltepe": "Maltepe",
+  "coreRegionKadikoy": "Kadıköy",
+  "coreRegionSisli": "Şişli",
+  "coreVehicleTruck": "Damperli kamyon",
+  "coreVehicleTir": "Tır",
+  "coreVehicleExcavator20": "Ekskavatör 20t",
+  "coreVehicleExcavator30": "Ekskavatör 30t",
+  "coreVehicleExcavator50": "Ekskavatör 50t",
+  "coreVehicleLoader": "Loder",
+  "coreVehicleDozer": "Dozer",
+  "coreStaffDriver": "Şoför",
+  "coreStaffOperator": "Operatör",
+  "coreManagerSiteChief": "Şantiye Şefi",
+  "coreManagerAccountant": "Muhasebeci",
+  "coreManagerTenderExpert": "İhale Uzmanı",
+  "coreManagerLogisticsChief": "Lojistik Şefi",
+  "coreBotCautious": "Temkinli",
+  "coreBotStubborn": "İnatçı",
+  "coreBotBluffer": "Blöfçü",
+  "corePlayerCompany": "Senin Firman",
+  "coreCurrency": "₺",
+  "coreMoneyThousand": "Bin",
+  "coreMoneyMillion": "Mn",
+  "coreMoneyBillion": "Mr",
+  "coreVolumeM3": "{value} m³",
+  "@coreVolumeM3": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "coreDurationMinSec": "{min} dk {sec} sn",
+  "@coreDurationMinSec": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "sec": {
+        "type": "int"
+      }
+    }
+  },
+  "coreDurationSec": "{sec} sn",
+  "@coreDurationSec": {
+    "placeholders": {
+      "sec": {
+        "type": "int"
+      }
+    }
+  },
+  "coreRivalName1": "Kepçe Kardeşler Hafriyat",
+  "coreRivalName2": "Toprakaltı Yapı",
+  "coreRivalName3": "Demirkova İnşaat",
+  "coreRivalName4": "Çukurbaşı Hafriyat",
+  "coreRivalName5": "Yamaç Kazı",
+  "coreRivalName6": "Bozkır Toprak İşleri",
+  "coreRivalName7": "Kırmızı Damper Lojistik",
+  "coreRivalName8": "Derinova Hafriyat",
+  "coreRivalName9": "Sarıkepçe Yapı",
+  "coreRivalName10": "Kayalı Tepe Kazı",
+  "coreRivalName11": "Altınkürek İnşaat",
+  "coreRivalName12": "Paletli Usta Hafriyat",
+  "coreRivalName13": "Dörtyol Toprak",
+  "coreRivalName14": "Mavi Kova Kazı",
+  "coreRivalName15": "Taşlıdere Hafriyat",
+  "coreRivalName16": "Gürkepçe Yapı",
+  "coreRivalName17": "Yokuşbaşı Hafriyat",
+  "coreRivalName18": "Tozduman Kazı",
+  "coreRivalName19": "Ufuk Damper",
+  "coreAppTitle": "Hafriyat Patronu"
+}

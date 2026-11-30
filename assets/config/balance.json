@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+
+  "start": {
+    "cash": 5000000,
+    "regionId": "kartal",
+    "vehicles": [
+      { "type": "truck", "rented": false },
+      { "type": "excavator20", "rented": true }
+    ],
+    "staff": [
+      { "role": "driver", "stars": 1 },
+      { "role": "operator", "stars": 1 }
+    ]
+  },
+
+  "clock": {
+    "tickMs": 100,
+    "autosaveSec": 5,
+    "offlineCapSec": 14400
+  },
+
+  "vehicles": {
+    "truck":       { "role": "haul", "crew": "driver",   "price": 2400000, "haulM3PerSec": 7.0,  "digM3PerSec": 0.0,  "fuelPerSec": 120, "rentPerSec": 200 },
+    "tir":         { "role": "haul", "crew": "driver",   "price": 4500000, "haulM3PerSec": 14.0, "digM3PerSec": 0.0,  "fuelPerSec": 200, "rentPerSec": 380 },
+    "excavator20": { "role": "dig",  "crew": "operator", "price": 3200000, "haulM3PerSec": 0.0,  "digM3PerSec": 6.5,  "fuelPerSec": 150, "rentPerSec": 250 },
+    "excavator30": { "role": "dig",  "crew": "operator", "price": 5500000, "haulM3PerSec": 0.0,  "digM3PerSec": 10.0, "fuelPerSec": 220, "rentPerSec": 420 },
+    "excavator50": { "role": "dig",  "crew": "operator", "price": 9000000, "haulM3PerSec": 0.0,  "digM3PerSec": 16.0, "fuelPerSec": 340, "rentPerSec": 700 },
+    "loader":      { "role": "load", "crew": "operator", "price": 2800000, "haulM3PerSec": 0.0,  "digM3PerSec": 0.0,  "fuelPerSec": 110, "rentPerSec": 220, "haulBoost": 0.15 },
+    "dozer":       { "role": "push", "crew": "operator", "price": 4000000, "haulM3PerSec": 0.0,  "digM3PerSec": 0.0,  "fuelPerSec": 160, "rentPerSec": 320, "siteBoost": 0.10 }
+  },
+
+  "upgrades": {
+    "maxLevel": 5,
+    "statBonusPerLevel": 0.15,
+    "costFractionOfPrice": [0.06, 0.10, 0.16, 0.24]
+  },
+
+  "staff": {
+    "maxStars": 3,
+    "speedByStars": [1.0, 1.2, 1.4],
+    "wagePerSecByStars": [60, 90, 130],
+    "hireCostByStars": [40000, 90000, 180000],
+    "dailyCandidates": 3
+  },
+
+  "managers": {
+    "maxLevel": 5,
+    "siteChief":      { "costByLevel": [400000, 900000, 1800000, 3500000, 7000000] },
+    "accountant":     { "costByLevel": [350000, 800000, 1600000, 3200000, 6500000], "expenseCutByLevel": [0.05, 0.075, 0.10, 0.125, 0.15] },
+    "tenderExpert":   { "costByLevel": [500000, 1100000, 2200000, 4400000, 8800000] },
+    "logisticsChief": { "costByLevel": [450000, 1000000, 2000000, 4000000, 8000000], "haulBoostByLevel": [0.05, 0.10, 0.15, 0.20, 0.25] }
+  },
+
+  "tiers": [
+    { "tier": 1, "volumeM3": 500,     "durationSec": 90,   "unitPrice": 360, "unlockLevel": 1, "minFleet": { "haul": 1,  "dig": 1  } },
+    { "tier": 2, "volumeM3": 3000,    "durationSec": 240,  "unitPrice": 330, "unlockLevel": 2, "minFleet": { "haul": 2,  "dig": 1  } },
+    { "tier": 3, "volumeM3": 15000,   "durationSec": 600,  "unitPrice": 300, "unlockLevel": 3, "minFleet": { "haul": 4,  "dig": 2  } },
+    { "tier": 4, "volumeM3": 60000,   "durationSec": 1200, "unitPrice": 280, "unlockLevel": 4, "minFleet": { "haul": 8,  "dig": 3  } },
+    { "tier": 5, "volumeM3": 250000,  "durationSec": 2400, "unitPrice": 260, "unlockLevel": 5, "minFleet": { "haul": 15, "dig": 5  } },
+    { "tier": 6, "volumeM3": 2000000, "durationSec": 7200, "unitPrice": 240, "unlockLevel": 5, "minFleet": { "haul": 40, "dig": 12 } }
+  ],
+
+  "regions": [
+    { "id": "kartal",  "priceMult": 1.0,  "unlockRank": 20 },
+    { "id": "pendik",  "priceMult": 1.15, "unlockRank": 16 },
+    { "id": "maltepe", "priceMult": 1.3,  "unlockRank": 12 },
+    { "id": "kadikoy", "priceMult": 1.5,  "unlockRank": 8 },
+    { "id": "sisli",   "priceMult": 1.8,  "unlockRank": 4 }
+  ],
+
+  "payment": {
+    "dumpCostPerM3": 30,
+    "earlyBonusMin": 0.10,
+    "earlyBonusMax": 0.25,
+    "lateCut": 0.10,
+    "rewardedAdMultiplier": 2
+  },
+
+  "lease": {
+    "downPaymentFraction": 0.30,
+    "deductionFraction": 0.10
+  },
+
+  "company": {
+    "levelThresholdsM3": [0, 2000, 10000, 40000, 150000],
+    "maxSitesByLevel": [1, 2, 3, 4, 5]
+  },
+
+  "rivals": {
+    "count": 19,
+    "initialM3":    [2400000, 1500000, 950000, 600000, 380000, 240000, 150000, 95000, 60000, 38000, 24000, 15000, 9500, 6000, 3800, 2400, 1500, 900, 400],
+    "growthPerSec": [6.0,     4.5,     3.4,    2.6,    2.0,    1.5,    1.1,    0.8,   0.6,   0.45,  0.32,  0.22,  0.15, 0.10, 0.07, 0.05, 0.035, 0.02, 0.01]
+  },
+
+  "tender": {
+    "boardSize": 3,
+    "invitedCount": 1,
+    "auctionSec": 20,
+    "extendWindowSec": 5,
+    "extendBySec": 3,
+    "maxExtends": 3,
+    "playerCutFraction": 0.02,
+    "startPriceMult": 1.0,
+    "volumeJitter": 0.2,
+    "invitedPriceMult": 0.85,
+    "botCountMin": 2,
+    "botCountMax": 4,
+    "botEstimateNoise": 0.08,
+    "profitGreenMinMargin": 0.10,
+    "profitYellowMinMargin": 0.0,
+    "firstTender": { "botCount": 2, "personality": "cautious" },
+    "bots": {
+      "cautious": { "cutFractionMin": 0.01, "cutFractionMax": 0.02, "thinkSecMin": 1.8, "thinkSecMax": 3.5, "stopMarginMin": 0.35, "stopMarginMax": 0.45 },
+      "stubborn": { "cutFractionMin": 0.01, "cutFractionMax": 0.02, "thinkSecMin": 1.2, "thinkSecMax": 2.5, "stopMarginMin": 0.15, "stopMarginMax": 0.25 },
+      "bluffer":  { "cutFractionMin": 0.04, "cutFractionMax": 0.06, "thinkSecMin": 0.8, "thinkSecMax": 1.6, "stopMarginMin": 0.30, "stopMarginMax": 0.40, "aggressiveSec": 7 }
+    }
+  },
+
+  "site": {
+    "tapBucketM3": 2.0,
+    "comboMax": 5,
+    "comboTapsPerStep": 6,
+    "comboTapWindowSec": 0.6,
+    "comboDecaySec": 2.0,
+    "goldenBucketChance": 0.04,
+    "goldenBucketVisibleSec": 2.5,
+    "goldenBucketCashMin": 5000,
+    "goldenBucketCashMax": 15000,
+    "sceneTruckLoadM3": 12,
+    "maxPitDepthFraction": 0.6
+  },
+
+  "chanceCards": {
+    "probabilityPerJob": 0.35,
+    "triggerProgressMin": 0.2,
+    "triggerProgressMax": 0.6,
+    "extraWork":  { "volumeFraction": 0.4 },
+    "rushBonus":  { "windowSec": 60, "paymentMult": 2.0 },
+    "fillBuyer":  { "cashPerM3": 40 },
+    "rockVein":   { "breakerCost": 60000, "rockValue": 140000 },
+    "rain":       { "slowMult": 0.8, "durationSec": 30 },
+    "scrap":      { "cashMin": 8000, "cashMax": 20000 }
+  },
+
+  "ads": {
+    "interstitialEveryJobs": 3,
+    "interstitialGraceSec": 600,
+    "mockAdDurationMs": 1500
+  }
+}

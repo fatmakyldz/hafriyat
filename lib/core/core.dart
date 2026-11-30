@@ -1,0 +1,14 @@
+// Ajan 0 — core barrel. Diğer modüller yalnızca bunu import eder:
+//   import 'package:hafriyat_patronu/core/core.dart';
+export 'config/balance.dart';
+export 'contracts/ad_service.dart';
+export 'contracts/economy.dart';
+export 'contracts/feedback.dart';
+export 'contracts/game_actions.dart';
+export 'contracts/game_clock.dart';
+export 'contracts/providers.dart';
+export 'contracts/purchase_service.dart';
+export 'contracts/save_repository.dart';
+export 'contracts/shell.dart';
+export 'l10n_names.dart';
+export 'models/models.dart';
