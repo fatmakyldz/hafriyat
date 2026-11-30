@@ -190,7 +190,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fleetOwnedTitle => 'My fleet';
 
   @override
-  String get fleetOwnedEmpty => 'You have no vehicles yet.';
+  String get fleetOwnedEmpty => 'No vehicles yet.';
 
   @override
   String get fleetShopTitle => 'Buy';
@@ -290,7 +290,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fleetRentedHint(String amount) {
-    return 'A rented vehicle costs $amount rent per working second. Buy it to stop paying rent.';
+    return 'Rent: $amount per working second. Buy it out to stop paying. Upgrades work while rented too.';
   }
 
   @override
@@ -298,12 +298,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fleetLeaseDeductionHint(String pct) {
-    return 'The rest is paid by deducting $pct% from each payment. No interest.';
+    return 'Paid off with $pct% of each payment. No interest.';
   }
 
   @override
   String fleetCrewNeededHint(String role) {
-    return 'This vehicle does not work without a $role.';
+    return 'Won\'t run without a $role.';
   }
 
   @override
@@ -349,12 +349,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fleetLeaseHint(String down, String cut) {
-    return 'Lease: $down% down, the rest is deducted at $cut% from later payments. No interest, no late fees, no repossession.';
+    return 'Lease: $down% down, the rest comes out of later payments at $cut% each. No interest, no late fees, no repo.';
   }
 
   @override
   String fleetBuyCrewHint(String role) {
-    return 'Needs a $role to work; an idle one is assigned automatically.';
+    return 'Needs a $role. An idle one hops in automatically.';
   }
 
   @override
@@ -391,7 +391,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fleetSummaryNextSite(int haul, int dig) {
-    return 'Missing for a new site (idle): $haul haulers · $dig diggers';
+    return 'Short for a new site (idle): $haul haulers · $dig diggers';
   }
 
   @override
@@ -402,7 +402,7 @@ class AppLocalizationsEn extends AppLocalizations {
     int missHaul,
     int missDig,
   ) {
-    return '$tier needs $haul haulers + $dig diggers (missing: $missHaul + $missDig)';
+    return '$tier needs $haul haulers + $dig diggers (short $missHaul + $missDig)';
   }
 
   @override
@@ -410,24 +410,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fleetCandidatesEmpty =>
-      'No candidates left today. New ones arrive tomorrow.';
+      'That\'s everyone for today. New faces tomorrow.';
 
   @override
   String get fleetCandidatesDailyHint =>
-      'New candidates arrive every day. Stars = speed.';
+      'New candidates every day. More stars = faster.';
 
   @override
   String get fleetStaffTitle => 'My crew';
 
   @override
-  String get fleetStaffEmpty => 'You have no crew yet.';
+  String get fleetStaffEmpty => 'No crew yet.';
 
   @override
   String get fleetStaffIdle => 'Idle';
 
   @override
   String get fleetStaffIdleHint =>
-      'This crew member is assigned automatically when you get a matching vehicle.';
+      'Hops into the next matching vehicle you get.';
 
   @override
   String fleetStarsLabel(int stars) {
@@ -446,7 +446,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get fleetWageLabel => 'Wage (while working)';
+  String get fleetWageLabel => 'Wage (on the job)';
 
   @override
   String fleetPerSecValue(String amount) {
@@ -463,11 +463,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fleetHireAutoAssign =>
-      'Assigned automatically to a matching idle vehicle when hired.';
+      'Hops into a matching idle vehicle right away.';
 
   @override
   String fleetHireNoSeat(String role) {
-    return 'No vehicle is waiting for a $role; they stay idle until you get one.';
+    return 'No vehicle needs a $role right now. They\'ll wait until you get one.';
   }
 
   @override
@@ -492,21 +492,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fleetManagerEffectSiteChief(int hours) {
-    return 'Sites run at full speed without tapping; jobs keep progressing for up to $hours hours while the game is closed.';
+    return 'Sites run at full speed without tapping and keep digging for up to $hours h while you\'re away.';
   }
 
   @override
   String fleetManagerEffectAccountant(String pct) {
-    return 'Payments are collected automatically, expenses drop by $pct%.';
+    return 'Collects payments for you and cuts expenses by $pct%.';
   }
 
   @override
   String get fleetManagerEffectTenderExpert =>
-      'Bids on tenders automatically down to the minimum margin you set.';
+      'Bids for you automatically, never below the margin you set.';
 
   @override
   String fleetManagerEffectLogistics(String pct) {
-    return 'Shorter truck rounds: haul +$pct%.';
+    return 'Faster truck rounds: haul +$pct%.';
   }
 
   @override
@@ -514,7 +514,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fleetDumpSiteDescription(String cost) {
-    return 'Dumping cost ($cost/m³) drops to zero on every job, and other firms pay you to dump: passive income.';
+    return 'No dumping fees ($cost/m³) on your jobs, and other firms pay to dump here: passive income.';
   }
 
   @override
@@ -522,13 +522,102 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fleetQuarryDescription =>
-      'Sells gravel and sand: passive income grows with every level.';
+      'Sells gravel and sand. Passive income grows with each level.';
 
   @override
   String get fleetPassiveIncomeLabel => 'Passive income';
 
   @override
   String get fleetTotalPassiveLabel => 'Total passive income';
+
+  @override
+  String get fleetConstructionTitle => 'Contracting';
+
+  @override
+  String get fleetConstructionDescription =>
+      'Buy a plot, dig the foundation with your own fleet, sell once the shell is up. The dig pays nothing; its costs come out of your cash.';
+
+  @override
+  String get fleetConstructionRequiredLabel => 'Required rank';
+
+  @override
+  String fleetConstructionTopValue(int rank) {
+    return 'Top $rank';
+  }
+
+  @override
+  String get fleetConstructionRankLabel => 'Your rank';
+
+  @override
+  String fleetRankValue(int rank) {
+    return '#$rank';
+  }
+
+  @override
+  String fleetConstructionLocked(int rank) {
+    return 'Make the top $rank to earn your contractor license.';
+  }
+
+  @override
+  String fleetPlotTitle(int number) {
+    return 'Plot $number';
+  }
+
+  @override
+  String get fleetPlotPriceLabel => 'Plot price';
+
+  @override
+  String get fleetPlotDigLabel => 'Foundation dig';
+
+  @override
+  String get fleetPlotBuildLabel => 'Shell build';
+
+  @override
+  String get fleetPlotSaleLabel => 'Sale price';
+
+  @override
+  String get fleetPlotProfitLabel => 'Est. profit';
+
+  @override
+  String fleetPlotBuyButton(String price) {
+    return 'Buy plot · $price';
+  }
+
+  @override
+  String get fleetPlotBlockSites =>
+      'All site slots are busy. Finish a job first.';
+
+  @override
+  String fleetPlotBlockFleet(int haul, int dig) {
+    return 'Needs at least $haul idle hauler(s) and $dig digger(s) with crew.';
+  }
+
+  @override
+  String get fleetPhaseExcavation => 'Digging';
+
+  @override
+  String get fleetPhaseBuilding => 'Building';
+
+  @override
+  String get fleetPhaseReady => 'Ready to sell';
+
+  @override
+  String fleetPhaseDugValue(String pct) {
+    return 'Dug: $pct%';
+  }
+
+  @override
+  String get fleetGoSiteButton => 'Go to site';
+
+  @override
+  String fleetBuildRemaining(String time) {
+    return '$time left';
+  }
+
+  @override
+  String fleetSellButton(String price) {
+    return 'Sell · $price';
+  }
 
   @override
   String get metaWheelTitle => 'Daily Wheel';
@@ -540,7 +629,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get metaWheelSpinFree => 'Free spin';
 
   @override
-  String get metaWheelSpinAd => 'Watch ad, spin';
+  String get metaWheelSpinAd => 'Watch an ad to spin';
 
   @override
   String metaWheelFreeLeft(int n) {
@@ -553,10 +642,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get metaWheelNoSpins => 'No spins left today. Come back tomorrow!';
+  String get metaWheelNoSpins => 'No spins left today. Come back tomorrow.';
 
   @override
-  String get metaWheelWon => 'You won!';
+  String get metaWheelWon => 'Bonus added to company cash';
 
   @override
   String metaWheelNextFree(String time) {
@@ -564,7 +653,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get metaAdNotReady => 'Ad not ready, try again in a moment.';
+  String get metaAdNotReady => 'Ad isn\'t ready yet. Try again in a moment.';
 
   @override
   String get metaClose => 'Close';
@@ -577,7 +666,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get metaMissionsHint =>
-      'Complete a mission, claim the reward. 3 new missions every day.';
+      'Finish a mission to claim its reward. New missions every day.';
 
   @override
   String metaMissionsResetIn(String time) {
@@ -634,7 +723,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get metaRemoveAdsBody =>
-      'Interstitial ads are removed for good. Rewarded ads stay optional: you can still watch them for bonuses like double payment.';
+      'Removes interstitial ads for good. Rewarded ads stay optional, so you can still watch one for bonuses like double payment.';
 
   @override
   String get metaRemoveAdsBuy => 'Buy';
@@ -651,10 +740,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get metaRestore => 'Restore purchases';
 
   @override
-  String get metaRestoreDone => 'Your purchase has been restored.';
+  String get metaRestoreDone => 'Purchase restored.';
 
   @override
-  String get metaRestoreNone => 'No purchases to restore.';
+  String get metaRestoreNone => 'No purchases found to restore.';
 
   @override
   String get metaBuyDone => 'Thank you! Ads removed.';
@@ -682,7 +771,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String metaOfflineDouble(int mult) {
-    return 'Watch ad, ${mult}x';
+    return 'Watch an ad, get ${mult}x';
   }
 
   @override
@@ -699,13 +788,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get metaNotifJobDoneTitle => 'Job done!';
 
   @override
-  String get metaNotifJobDoneBody => 'Your payment is waiting at the site.';
+  String get metaNotifJobDoneBody => 'Your payment is ready to collect.';
 
   @override
   String get metaNotifWheelTitle => 'Your wheel is ready';
 
   @override
-  String get metaNotifWheelBody => 'Today\'s free spin is waiting for you.';
+  String get metaNotifWheelBody => 'Today\'s free spin is ready.';
 
   @override
   String get siteEmptyTitle => 'No active sites';

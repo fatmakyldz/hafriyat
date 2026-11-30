@@ -88,7 +88,7 @@ void main() {
     final s1 = c.read(gameStateProvider);
     expect(s1.daily.freeSpinsUsed, 1);
     expect(s1.company.cash, greaterThan(s0.company.cash));
-    expect(find.text('Kazandın!'), findsOneWidget);
+    expect(find.text('Şirket kasasına prim eklendi'), findsOneWidget);
     expect(find.text('Reklam izle, çevir'), findsOneWidget);
     await tester.tap(find.text('Reklam izle, çevir'));
     await tester.pump();

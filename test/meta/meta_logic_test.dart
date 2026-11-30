@@ -258,7 +258,10 @@ void main() {
 
   group('bildirim planı', () {
     final max = balance.notifications.i('maxPerDay');
+    final hour = balance.notifications.i('wheelReadyHour');
     final noon = DateTime(2026, 3, 10, 12).millisecondsSinceEpoch;
+    int at(int day, int h, [int m = 0]) =>
+        DateTime(2026, 3, day, h, m).millisecondsSinceEpoch;
 
     test('iki tür de kurulur', () {
       final plan = planNotifications(
@@ -266,7 +269,7 @@ void main() {
         maxPerDay: max,
         notificationsToday: 0,
         jobDoneIn: const Duration(minutes: 5),
-        wheelReadyIn: untilNextLocalDay(noon),
+        wheelReadyIn: untilWheelReminder(noon, hour),
       );
       expect(plan.map((p) => p.kind), [
         MetaNotificationKind.jobDone,
@@ -280,7 +283,7 @@ void main() {
         maxPerDay: max,
         notificationsToday: max,
         jobDoneIn: const Duration(minutes: 5),
-        wheelReadyIn: untilNextLocalDay(noon),
+        wheelReadyIn: untilWheelReminder(noon, hour),
       );
       expect(plan.map((p) => p.kind), [MetaNotificationKind.wheelReady]);
     });
@@ -290,6 +293,116 @@ void main() {
         planNotifications(nowMs: noon, maxPerDay: max, notificationsToday: 0),
         isEmpty,
       );
+    });
+
+    test('çark hatırlatması gece yarısı değil, ertesi gün sabah saatinde', () {
+      expect(hour, greaterThan(0), reason: 'balance: gece yarısı olmamalı');
+      for (final now in [at(10, 0, 5), noon, at(10, 23, 59)]) {
+        final fire = DateTime.fromMillisecondsSinceEpoch(
+          now + untilWheelReminder(now, hour).inMilliseconds,
+        );
+        expect(fire, DateTime(2026, 3, 11, hour));
+      }
+    });
+
+    test('gece yarısını geçen iş bildirimi kurulmaz', () {
+      final plan = planNotifications(
+        nowMs: at(10, 23),
+        maxPerDay: max,
+        notificationsToday: 0,
+        jobDoneIn: const Duration(hours: 2),
+        wheelReadyIn: untilWheelReminder(at(10, 23), hour),
+      );
+      expect(plan.map((p) => p.kind), [MetaNotificationKind.wheelReady]);
+    });
+
+    test('bugüne düşenler kurulurken sayılır, yarınki sayılmaz', () {
+      final plan = planNotifications(
+        nowMs: noon,
+        maxPerDay: max,
+        notificationsToday: 0,
+        jobDoneIn: const Duration(minutes: 5),
+        wheelReadyIn: untilWheelReminder(noon, hour),
+      );
+      expect(reservedToday(plan, noon), 1);
+    });
+
+    test('öne gelişte yalnızca çalmamış bugünkü bildirim iade edilir', () {
+      final plan = planNotifications(
+        nowMs: noon,
+        maxPerDay: max,
+        notificationsToday: 0,
+        jobDoneIn: const Duration(minutes: 5),
+        wheelReadyIn: untilWheelReminder(noon, hour),
+      );
+      final before = noon + const Duration(minutes: 1).inMilliseconds;
+      final after = noon + const Duration(minutes: 10).inMilliseconds;
+      expect(
+        refundOnResume(planned: plan, plannedAtMs: noon, nowMs: before),
+        1,
+      );
+      expect(refundOnResume(planned: plan, plannedAtMs: noon, nowMs: after), 0);
+      expect(
+        refundOnResume(planned: plan, plannedAtMs: noon, nowMs: at(11, 9)),
+        0,
+        reason: 'gün değişti: sayaç zaten sıfırlandı',
+      );
+    });
+
+    test('yeni gün: dünkü çark hatırlatması saati geçtiyse sayılır', () {
+      final yesterday = localDayIndex(noon);
+      expect(
+        carriedOverNotifications(
+          previousDayIndex: yesterday,
+          nowMs: at(11, hour - 1),
+          wheelHour: hour,
+        ),
+        0,
+        reason: 'saatinden önce açıldı: iptal edilir, çalmadı',
+      );
+      expect(
+        carriedOverNotifications(
+          previousDayIndex: yesterday,
+          nowMs: at(11, hour),
+          wheelHour: hour,
+        ),
+        1,
+      );
+      expect(
+        carriedOverNotifications(
+          previousDayIndex: yesterday - 1,
+          nowMs: at(11, hour + 1),
+          wheelHour: hour,
+        ),
+        0,
+        reason: 'daha eski günün planı geçmişte kaldı',
+      );
+    });
+
+    test('uygulama kapatılsa da günde en fazla maxPerDay bildirim', () {
+      // Her oturum: aç → arka plana at (plan) → iş bildirimi çalar → uygulama
+      // tamamen kapatılır (bellekteki plan kaybolur, iade yok).
+      final day = localDayIndex(noon);
+      var counter = carriedOverNotifications(
+        previousDayIndex: day - 1,
+        nowMs: at(10, hour + 1),
+        wheelHour: hour,
+      );
+      var delivered = counter; // sabah çalan çark hatırlatması
+      for (var h = hour + 1; h < 23; h++) {
+        final now = at(10, h);
+        final plan = planNotifications(
+          nowMs: now,
+          maxPerDay: max,
+          notificationsToday: counter,
+          jobDoneIn: const Duration(minutes: 5),
+          wheelReadyIn: untilWheelReminder(now, hour),
+        );
+        counter += reservedToday(plan, now);
+        delivered += plan.where((p) => localDayIndex(p.fireAtMs) == day).length;
+      }
+      expect(delivered, max);
+      expect(counter, max);
     });
 
     test('Şantiye Şefi yoksa iş bildirimi süresi yok', () {

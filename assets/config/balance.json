@@ -125,7 +125,8 @@
   },
 
   "notifications": {
-    "maxPerDay": 2
+    "maxPerDay": 2,
+    "wheelReadyHour": 10
   },
 
   "offline": {

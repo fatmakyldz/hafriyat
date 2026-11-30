@@ -611,7 +611,7 @@ abstract class AppLocalizations {
   /// No description provided for @fleetRentedHint.
   ///
   /// In tr, this message translates to:
-  /// **'Kiralık araç çalıştığı her saniye {amount} kira yazar. Satın alırsan kira biter.'**
+  /// **'Kiralık araç çalıştığı her saniye {amount} kira yazar. Satın alırsan kira biter. Kiradayken de yükseltebilirsin.'**
   String fleetRentedHint(String amount);
 
   /// No description provided for @fleetLeaseRemainingLabel.
@@ -968,6 +968,144 @@ abstract class AppLocalizations {
   /// **'Toplam pasif gelir'**
   String get fleetTotalPassiveLabel;
 
+  /// No description provided for @fleetConstructionTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Müteahhitlik'**
+  String get fleetConstructionTitle;
+
+  /// No description provided for @fleetConstructionDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arsa al, temeli kendi filonla kaz, kaba inşaat bitince sat. Kazının hakedişi yok; giderleri kasadan düşer.'**
+  String get fleetConstructionDescription;
+
+  /// No description provided for @fleetConstructionRequiredLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gereken sıra'**
+  String get fleetConstructionRequiredLabel;
+
+  /// No description provided for @fleetConstructionTopValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk {rank}'**
+  String fleetConstructionTopValue(int rank);
+
+  /// No description provided for @fleetConstructionRankLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu anki sıran'**
+  String get fleetConstructionRankLabel;
+
+  /// No description provided for @fleetRankValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{rank}.'**
+  String fleetRankValue(int rank);
+
+  /// No description provided for @fleetConstructionLocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Müteahhitlik Belgesi için sıralamada ilk {rank} firma arasına gir.'**
+  String fleetConstructionLocked(int rank);
+
+  /// No description provided for @fleetPlotTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arsa {number}'**
+  String fleetPlotTitle(int number);
+
+  /// No description provided for @fleetPlotPriceLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arsa bedeli'**
+  String get fleetPlotPriceLabel;
+
+  /// No description provided for @fleetPlotDigLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temel kazısı'**
+  String get fleetPlotDigLabel;
+
+  /// No description provided for @fleetPlotBuildLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaba inşaat'**
+  String get fleetPlotBuildLabel;
+
+  /// No description provided for @fleetPlotSaleLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satış bedeli'**
+  String get fleetPlotSaleLabel;
+
+  /// No description provided for @fleetPlotProfitLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmini kâr'**
+  String get fleetPlotProfitLabel;
+
+  /// No description provided for @fleetPlotBuyButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arsa al · {price}'**
+  String fleetPlotBuyButton(String price);
+
+  /// No description provided for @fleetPlotBlockSites.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şantiye sınırı dolu: önce bir işi bitir.'**
+  String get fleetPlotBlockSites;
+
+  /// No description provided for @fleetPlotBlockFleet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boşta, elemanlı en az {haul} taşıyıcı ve {dig} kazıcı gerekli.'**
+  String fleetPlotBlockFleet(int haul, int dig);
+
+  /// No description provided for @fleetPhaseExcavation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temel kazılıyor'**
+  String get fleetPhaseExcavation;
+
+  /// No description provided for @fleetPhaseBuilding.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaba inşaat'**
+  String get fleetPhaseBuilding;
+
+  /// No description provided for @fleetPhaseReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satışa hazır'**
+  String get fleetPhaseReady;
+
+  /// No description provided for @fleetPhaseDugValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazılan: %{pct}'**
+  String fleetPhaseDugValue(String pct);
+
+  /// No description provided for @fleetGoSiteButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şantiyeye git'**
+  String get fleetGoSiteButton;
+
+  /// No description provided for @fleetBuildRemaining.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan süre: {time}'**
+  String fleetBuildRemaining(String time);
+
+  /// No description provided for @fleetSellButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sat · {price}'**
+  String fleetSellButton(String price);
+
   /// No description provided for @metaWheelTitle.
   ///
   /// In tr, this message translates to:
@@ -1013,7 +1151,7 @@ abstract class AppLocalizations {
   /// No description provided for @metaWheelWon.
   ///
   /// In tr, this message translates to:
-  /// **'Kazandın!'**
+  /// **'Şirket kasasına prim eklendi'**
   String get metaWheelWon;
 
   /// No description provided for @metaWheelNextFree.
@@ -1049,7 +1187,7 @@ abstract class AppLocalizations {
   /// No description provided for @metaMissionsHint.
   ///
   /// In tr, this message translates to:
-  /// **'Görevi tamamla, ödülünü al. Her gün 3 yeni görev.'**
+  /// **'Görevi tamamla, ödülünü al. Her gün yeni görevler.'**
   String get metaMissionsHint;
 
   /// No description provided for @metaMissionsResetIn.

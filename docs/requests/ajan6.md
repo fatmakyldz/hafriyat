@@ -35,3 +35,16 @@ notificationServiceProvider.overrideWith(LocalNotificationService.new),
 
 **Ajan 0 kararı (Aşama 3 sonu):** 1 ve 2 kabul ve uygulandı (`realServices` bayrağıyla; testler
 sahte servis kullanır). 3 kullanıcıya bildirildi (README).
+
+# Ajan 6 istekleri (Aşama 4)
+
+## 5. ATT izin metni İngilizce (ios/ — Ajan 0 / kullanıcı)
+- **Ne:** `ios/Runner/en.lproj/InfoPlist.strings` (ve `tr.lproj`) ile
+  `NSUserTrackingUsageDescription` yerelleştirmesi; Xcode'da Runner hedefine "Localizations:
+  English, Turkish" eklenmeli. Önerilen EN metin:
+  `"NSUserTrackingUsageDescription" = "Used to show you more relevant ads. The game works the same if you don't allow it.";`
+- **Neden:** Info.plist'teki metin yalnızca Türkçe; İngilizce cihazda ATT penceresi Türkçe
+  çıkar, App Review bunu reddedebilir (5.1.1). Aşama 4'te Info.plist yazma iznim yok.
+
+## Bilgi: yeni balance anahtarı
+- `notifications.wheelReadyHour` (10): "Çarkın hazır" ertesi gün bu yerel saatte çalar.

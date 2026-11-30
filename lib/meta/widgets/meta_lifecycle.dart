@@ -81,16 +81,24 @@ class _MetaLifecycleState extends ConsumerState<MetaLifecycle> {
   void _rollDay() {
     if (!mounted) return;
     final state = ref.read(gameStateProvider);
-    final today = localDayIndex(ref.read(clockProvider).nowMs());
+    final balance = ref.read(balanceProvider);
+    final now = ref.read(clockProvider).nowMs();
+    final today = localDayIndex(now);
     if (state.daily.dayIndex == today) return;
     ref
         .read(gameActionsProvider)
         .setDaily(
           newDailyState(
-            balance: ref.read(balanceProvider),
+            balance: balance,
             state: state,
             dayIndex: today,
             random: _random,
+          ).copyWith(
+            notificationsToday: carriedOverNotifications(
+              previousDayIndex: state.daily.dayIndex,
+              nowMs: now,
+              wheelHour: balance.notifications.i('wheelReadyHour'),
+            ),
           ),
         );
   }
@@ -114,7 +122,10 @@ class _MetaLifecycleState extends ConsumerState<MetaLifecycle> {
               economy: ref.read(economyProvider),
               offlineCapSec: balance.clock.d('offlineCapSec'),
             ),
-            wheelReadyIn: untilNextLocalDay(now),
+            wheelReadyIn: untilWheelReminder(
+              now,
+              balance.notifications.i('wheelReadyHour'),
+            ),
           ),
     );
   }

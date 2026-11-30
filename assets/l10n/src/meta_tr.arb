@@ -21,7 +21,7 @@
     }
   },
   "metaWheelNoSpins": "Bugünlük hakların bitti. Yarın yine gel!",
-  "metaWheelWon": "Kazandın!",
+  "metaWheelWon": "Şirket kasasına prim eklendi",
   "metaWheelNextFree": "Sıradaki bedava çevirme: {time}",
   "@metaWheelNextFree": {
     "placeholders": {
@@ -34,7 +34,7 @@
   "metaClose": "Kapat",
   "metaMissionsTitle": "Günlük Görevler",
   "metaMissionsTooltip": "Günlük görevler",
-  "metaMissionsHint": "Görevi tamamla, ödülünü al. Her gün 3 yeni görev.",
+  "metaMissionsHint": "Görevi tamamla, ödülünü al. Her gün yeni görevler.",
   "metaMissionsResetIn": "Yeni görevler: {time}",
   "@metaMissionsResetIn": {
     "placeholders": {

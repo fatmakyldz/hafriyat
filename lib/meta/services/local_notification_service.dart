@@ -2,6 +2,7 @@
 //   notificationServiceProvider.overrideWith(LocalNotificationService.new)
 // Yalnızca "işin bitti" ve "çarkın hazır"; günde en fazla notifications.maxPerDay.
 // Metinler ARB'den: bildirim kurulurken context yok, lookupAppLocalizations kullanılır.
+import 'dart:math' as math;
 import 'dart:ui' show Locale, PlatformDispatcher;
 
 import 'package:flutter/foundation.dart';
@@ -26,9 +27,10 @@ class LocalNotificationService implements NotificationService {
   Future<void>? _initFuture;
   bool _ready = false;
 
-  /// Son kurulan planın ateşlenme anları. Bir sonraki planda ya da iptalde,
-  /// zamanı geçmiş olanlar gönderilmiş sayılır (recordNotification).
+  /// Son kurulan plan ve kurulma anı. Bugüne düşenler kurulurken sayılır;
+  /// iptalde henüz çalmamış olanlar iade edilir (logic/notification_plan.dart).
   List<PlannedNotification> _planned = const [];
+  int _plannedAtMs = 0;
 
   @override
   Future<void> init() => _initFuture ??= _init();
@@ -83,6 +85,8 @@ class LocalNotificationService implements NotificationService {
       wheelReadyIn: wheelReadyIn,
     );
     if (plan.isEmpty) return;
+    // Önce sayaca yaz: uygulama hemen kapatılsa da bugünkü bildirimler sayılmış olur.
+    _addToday(reservedToday(plan, now));
     final l = _localizations(state.settings.localeCode);
     final scheduled = <PlannedNotification>[];
     for (final p in plan) {
@@ -117,12 +121,14 @@ class LocalNotificationService implements NotificationService {
         debugPrint('Notification schedule error: $e');
       }
     }
+    _addToday(reservedToday(scheduled, now) - reservedToday(plan, now));
     _planned = scheduled;
+    _plannedAtMs = now;
   }
 
   @override
   Future<void> cancelAll() async {
-    _settleDelivered();
+    _refundCancelled();
     if (!_ready) return;
     try {
       await _plugin.cancelAll();
@@ -131,18 +137,32 @@ class LocalNotificationService implements NotificationService {
     }
   }
 
-  /// Zamanı gelmiş (gönderilmiş) bugünkü bildirimleri günlük sayaca yazar.
-  void _settleDelivered() {
+  /// Çalmadan iptal edilen bugünkü bildirimler sayaçtan düşülür.
+  void _refundCancelled() {
     if (_planned.isEmpty) return;
-    final now = ref.read(clockProvider).nowMs();
-    final today = localDayIndex(now);
-    final actions = ref.read(gameActionsProvider);
-    for (final p in _planned) {
-      if (p.fireAtMs <= now && localDayIndex(p.fireAtMs) == today) {
-        actions.recordNotification();
-      }
-    }
+    final refund = refundOnResume(
+      planned: _planned,
+      plannedAtMs: _plannedAtMs,
+      nowMs: ref.read(clockProvider).nowMs(),
+    );
     _planned = const [];
+    _addToday(-refund);
+  }
+
+  /// Bugünün bildirim sayacına [delta] ekler (sıfırın altına inmez). Gün henüz
+  /// kurulmamışsa yazmaz.
+  void _addToday(int delta) {
+    if (delta == 0) return;
+    final daily = ref.read(gameStateProvider).daily;
+    final today = localDayIndex(ref.read(clockProvider).nowMs());
+    if (daily.dayIndex != today) return;
+    ref
+        .read(gameActionsProvider)
+        .setDaily(
+          daily.copyWith(
+            notificationsToday: math.max(0, daily.notificationsToday + delta),
+          ),
+        );
   }
 
   /// Ayardaki dil, yoksa cihaz dili; desteklenmiyorsa ilk desteklenen dil.

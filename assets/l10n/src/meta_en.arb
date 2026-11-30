@@ -3,7 +3,7 @@
   "metaWheelTitle": "Daily Wheel",
   "metaWheelTooltip": "Daily wheel",
   "metaWheelSpinFree": "Free spin",
-  "metaWheelSpinAd": "Watch ad, spin",
+  "metaWheelSpinAd": "Watch an ad to spin",
   "metaWheelFreeLeft": "Free spins: {n}",
   "@metaWheelFreeLeft": {
     "placeholders": {
@@ -20,8 +20,8 @@
       }
     }
   },
-  "metaWheelNoSpins": "No spins left today. Come back tomorrow!",
-  "metaWheelWon": "You won!",
+  "metaWheelNoSpins": "No spins left today. Come back tomorrow.",
+  "metaWheelWon": "Bonus added to company cash",
   "metaWheelNextFree": "Next free spin: {time}",
   "@metaWheelNextFree": {
     "placeholders": {
@@ -30,11 +30,11 @@
       }
     }
   },
-  "metaAdNotReady": "Ad not ready, try again in a moment.",
+  "metaAdNotReady": "Ad isn't ready yet. Try again in a moment.",
   "metaClose": "Close",
   "metaMissionsTitle": "Daily Missions",
   "metaMissionsTooltip": "Daily missions",
-  "metaMissionsHint": "Complete a mission, claim the reward. 3 new missions every day.",
+  "metaMissionsHint": "Finish a mission to claim its reward. New missions every day.",
   "metaMissionsResetIn": "New missions in: {time}",
   "@metaMissionsResetIn": {
     "placeholders": {
@@ -100,7 +100,7 @@
   "metaShopTitle": "Shop",
   "metaShopTooltip": "Shop",
   "metaRemoveAdsTitle": "Remove Ads",
-  "metaRemoveAdsBody": "Interstitial ads are removed for good. Rewarded ads stay optional: you can still watch them for bonuses like double payment.",
+  "metaRemoveAdsBody": "Removes interstitial ads for good. Rewarded ads stay optional, so you can still watch one for bonuses like double payment.",
   "metaRemoveAdsBuy": "Buy",
   "metaRemoveAdsBuyPrice": "Buy · {price}",
   "@metaRemoveAdsBuyPrice": {
@@ -112,8 +112,8 @@
   },
   "metaRemoveAdsOwned": "Ads removed",
   "metaRestore": "Restore purchases",
-  "metaRestoreDone": "Your purchase has been restored.",
-  "metaRestoreNone": "No purchases to restore.",
+  "metaRestoreDone": "Purchase restored.",
+  "metaRestoreNone": "No purchases found to restore.",
   "metaBuyDone": "Thank you! Ads removed.",
   "metaBuyFailed": "Purchase not completed.",
   "metaPrivacyOptions": "Privacy options",
@@ -122,7 +122,7 @@
   "metaOfflineDug": "Dug",
   "metaOfflineEarned": "Earnings",
   "metaOfflineCollect": "Collect",
-  "metaOfflineDouble": "Watch ad, {mult}x",
+  "metaOfflineDouble": "Watch an ad, get {mult}x",
   "@metaOfflineDouble": {
     "placeholders": {
       "mult": {
@@ -150,7 +150,7 @@
     }
   },
   "metaNotifJobDoneTitle": "Job done!",
-  "metaNotifJobDoneBody": "Your payment is waiting at the site.",
+  "metaNotifJobDoneBody": "Your payment is ready to collect.",
   "metaNotifWheelTitle": "Your wheel is ready",
-  "metaNotifWheelBody": "Today's free spin is waiting for you."
+  "metaNotifWheelBody": "Today's free spin is ready."
 }

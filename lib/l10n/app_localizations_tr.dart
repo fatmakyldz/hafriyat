@@ -290,7 +290,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String fleetRentedHint(String amount) {
-    return 'Kiralık araç çalıştığı her saniye $amount kira yazar. Satın alırsan kira biter.';
+    return 'Kiralık araç çalıştığı her saniye $amount kira yazar. Satın alırsan kira biter. Kiradayken de yükseltebilirsin.';
   }
 
   @override
@@ -531,6 +531,94 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fleetTotalPassiveLabel => 'Toplam pasif gelir';
 
   @override
+  String get fleetConstructionTitle => 'Müteahhitlik';
+
+  @override
+  String get fleetConstructionDescription =>
+      'Arsa al, temeli kendi filonla kaz, kaba inşaat bitince sat. Kazının hakedişi yok; giderleri kasadan düşer.';
+
+  @override
+  String get fleetConstructionRequiredLabel => 'Gereken sıra';
+
+  @override
+  String fleetConstructionTopValue(int rank) {
+    return 'İlk $rank';
+  }
+
+  @override
+  String get fleetConstructionRankLabel => 'Şu anki sıran';
+
+  @override
+  String fleetRankValue(int rank) {
+    return '$rank.';
+  }
+
+  @override
+  String fleetConstructionLocked(int rank) {
+    return 'Müteahhitlik Belgesi için sıralamada ilk $rank firma arasına gir.';
+  }
+
+  @override
+  String fleetPlotTitle(int number) {
+    return 'Arsa $number';
+  }
+
+  @override
+  String get fleetPlotPriceLabel => 'Arsa bedeli';
+
+  @override
+  String get fleetPlotDigLabel => 'Temel kazısı';
+
+  @override
+  String get fleetPlotBuildLabel => 'Kaba inşaat';
+
+  @override
+  String get fleetPlotSaleLabel => 'Satış bedeli';
+
+  @override
+  String get fleetPlotProfitLabel => 'Tahmini kâr';
+
+  @override
+  String fleetPlotBuyButton(String price) {
+    return 'Arsa al · $price';
+  }
+
+  @override
+  String get fleetPlotBlockSites => 'Şantiye sınırı dolu: önce bir işi bitir.';
+
+  @override
+  String fleetPlotBlockFleet(int haul, int dig) {
+    return 'Boşta, elemanlı en az $haul taşıyıcı ve $dig kazıcı gerekli.';
+  }
+
+  @override
+  String get fleetPhaseExcavation => 'Temel kazılıyor';
+
+  @override
+  String get fleetPhaseBuilding => 'Kaba inşaat';
+
+  @override
+  String get fleetPhaseReady => 'Satışa hazır';
+
+  @override
+  String fleetPhaseDugValue(String pct) {
+    return 'Kazılan: %$pct';
+  }
+
+  @override
+  String get fleetGoSiteButton => 'Şantiyeye git';
+
+  @override
+  String fleetBuildRemaining(String time) {
+    return 'Kalan süre: $time';
+  }
+
+  @override
+  String fleetSellButton(String price) {
+    return 'Sat · $price';
+  }
+
+  @override
   String get metaWheelTitle => 'Günlük Çark';
 
   @override
@@ -556,7 +644,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get metaWheelNoSpins => 'Bugünlük hakların bitti. Yarın yine gel!';
 
   @override
-  String get metaWheelWon => 'Kazandın!';
+  String get metaWheelWon => 'Şirket kasasına prim eklendi';
 
   @override
   String metaWheelNextFree(String time) {
@@ -577,7 +665,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get metaMissionsHint =>
-      'Görevi tamamla, ödülünü al. Her gün 3 yeni görev.';
+      'Görevi tamamla, ödülünü al. Her gün yeni görevler.';
 
   @override
   String metaMissionsResetIn(String time) {
