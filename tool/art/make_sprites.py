@@ -632,10 +632,12 @@ TAB = 144
 
 def tab_tenders():
     s = Sprite(TAB, TAB)
-    s.line([(46, 98), (100, 44)], WHITE, 20)
-    s.d.polygon(Sprite._p(_rot_rect(98, 46, 64, 30, -45)), fill=(255, 255, 255, 255))
-    s.line([(44, 100), (14, 130)], WHITE, 14)
-    s.rect(64, 120, 134, 134, WHITE, r=5)
+    s.line([(28, 116), (78, 66)], WHITE, 16)  # sap
+    s.d.polygon(Sprite._p(_rot_rect(88, 56, 84, 38, 45)), fill=(255, 255, 255, 255))  # baş
+    for k in (-1, 1):  # baş bantları
+        cx, cy = 88 + k * 24 * math.cos(math.radians(45)), 56 + k * 24 * math.sin(math.radians(45))
+        s.d.polygon(Sprite._p(_rot_rect(cx, cy, 7, 46, 45)), fill=(0, 0, 0, 0))
+    s.rect(70, 120, 136, 134, WHITE, r=5)  # örs
     return s
 
 
