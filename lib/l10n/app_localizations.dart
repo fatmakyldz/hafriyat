@@ -968,6 +968,300 @@ abstract class AppLocalizations {
   /// **'Toplam pasif gelir'**
   String get fleetTotalPassiveLabel;
 
+  /// No description provided for @metaWheelTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük Çark'**
+  String get metaWheelTitle;
+
+  /// No description provided for @metaWheelTooltip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük çark'**
+  String get metaWheelTooltip;
+
+  /// No description provided for @metaWheelSpinFree.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bedava çevir'**
+  String get metaWheelSpinFree;
+
+  /// No description provided for @metaWheelSpinAd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklam izle, çevir'**
+  String get metaWheelSpinAd;
+
+  /// No description provided for @metaWheelFreeLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bedava çevirme: {n}'**
+  String metaWheelFreeLeft(int n);
+
+  /// No description provided for @metaWheelAdLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklamlı çevirme: {n}'**
+  String metaWheelAdLeft(int n);
+
+  /// No description provided for @metaWheelNoSpins.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünlük hakların bitti. Yarın yine gel!'**
+  String get metaWheelNoSpins;
+
+  /// No description provided for @metaWheelWon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazandın!'**
+  String get metaWheelWon;
+
+  /// No description provided for @metaWheelNextFree.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki bedava çevirme: {time}'**
+  String metaWheelNextFree(String time);
+
+  /// No description provided for @metaAdNotReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklam hazır değil, biraz sonra tekrar dene.'**
+  String get metaAdNotReady;
+
+  /// No description provided for @metaClose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapat'**
+  String get metaClose;
+
+  /// No description provided for @metaMissionsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük Görevler'**
+  String get metaMissionsTitle;
+
+  /// No description provided for @metaMissionsTooltip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük görevler'**
+  String get metaMissionsTooltip;
+
+  /// No description provided for @metaMissionsHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevi tamamla, ödülünü al. Her gün 3 yeni görev.'**
+  String get metaMissionsHint;
+
+  /// No description provided for @metaMissionsResetIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni görevler: {time}'**
+  String metaMissionsResetIn(String time);
+
+  /// No description provided for @metaMissionWinTenders.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} ihale kazan'**
+  String metaMissionWinTenders(int n);
+
+  /// No description provided for @metaMissionDigM3.
+  ///
+  /// In tr, this message translates to:
+  /// **'{volume} kaz'**
+  String metaMissionDigM3(String volume);
+
+  /// No description provided for @metaMissionReachCombo.
+  ///
+  /// In tr, this message translates to:
+  /// **'x{n} komboya ulaş'**
+  String metaMissionReachCombo(int n);
+
+  /// No description provided for @metaMissionCompleteJobs.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} iş tamamla'**
+  String metaMissionCompleteJobs(int n);
+
+  /// No description provided for @metaMissionGoldenBuckets.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} altın kova yakala'**
+  String metaMissionGoldenBuckets(int n);
+
+  /// No description provided for @metaMissionProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done} / {target}'**
+  String metaMissionProgress(String done, String target);
+
+  /// No description provided for @metaMissionClaim.
+  ///
+  /// In tr, this message translates to:
+  /// **'Al'**
+  String get metaMissionClaim;
+
+  /// No description provided for @metaMissionClaimed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alındı'**
+  String get metaMissionClaimed;
+
+  /// No description provided for @metaMissionReward.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödül'**
+  String get metaMissionReward;
+
+  /// No description provided for @metaShopTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dükkân'**
+  String get metaShopTitle;
+
+  /// No description provided for @metaShopTooltip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dükkân'**
+  String get metaShopTooltip;
+
+  /// No description provided for @metaRemoveAdsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklamları Kaldır'**
+  String get metaRemoveAdsTitle;
+
+  /// No description provided for @metaRemoveAdsBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçiş reklamları tamamen kalkar. Ödüllü reklamlar isteğe bağlı kalır: 2 kat hakediş gibi ödülleri yine izleyerek alabilirsin.'**
+  String get metaRemoveAdsBody;
+
+  /// No description provided for @metaRemoveAdsBuy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın al'**
+  String get metaRemoveAdsBuy;
+
+  /// No description provided for @metaRemoveAdsBuyPrice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın al · {price}'**
+  String metaRemoveAdsBuyPrice(String price);
+
+  /// No description provided for @metaRemoveAdsOwned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklamlar kaldırıldı'**
+  String get metaRemoveAdsOwned;
+
+  /// No description provided for @metaRestore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alımları geri yükle'**
+  String get metaRestore;
+
+  /// No description provided for @metaRestoreDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alımın geri yüklendi.'**
+  String get metaRestoreDone;
+
+  /// No description provided for @metaRestoreNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri yüklenecek satın alım bulunamadı.'**
+  String get metaRestoreNone;
+
+  /// No description provided for @metaBuyDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teşekkürler! Reklamlar kaldırıldı.'**
+  String get metaBuyDone;
+
+  /// No description provided for @metaBuyFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alım tamamlanmadı.'**
+  String get metaBuyFailed;
+
+  /// No description provided for @metaPrivacyOptions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gizlilik seçenekleri'**
+  String get metaPrivacyOptions;
+
+  /// No description provided for @metaOfflineTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen yokken'**
+  String get metaOfflineTitle;
+
+  /// No description provided for @metaOfflineDuration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçen süre'**
+  String get metaOfflineDuration;
+
+  /// No description provided for @metaOfflineDug.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazılan'**
+  String get metaOfflineDug;
+
+  /// No description provided for @metaOfflineEarned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazanç'**
+  String get metaOfflineEarned;
+
+  /// No description provided for @metaOfflineCollect.
+  ///
+  /// In tr, this message translates to:
+  /// **'Topla'**
+  String get metaOfflineCollect;
+
+  /// No description provided for @metaOfflineDouble.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklam izle, {mult} katı'**
+  String metaOfflineDouble(int mult);
+
+  /// No description provided for @metaDurationHm.
+  ///
+  /// In tr, this message translates to:
+  /// **'{h} sa {m} dk'**
+  String metaDurationHm(int h, int m);
+
+  /// No description provided for @metaDurationM.
+  ///
+  /// In tr, this message translates to:
+  /// **'{m} dk'**
+  String metaDurationM(int m);
+
+  /// No description provided for @metaNotifJobDoneTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İş bitti!'**
+  String get metaNotifJobDoneTitle;
+
+  /// No description provided for @metaNotifJobDoneBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şantiyede hakedişin seni bekliyor.'**
+  String get metaNotifJobDoneBody;
+
+  /// No description provided for @metaNotifWheelTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çarkın hazır'**
+  String get metaNotifWheelTitle;
+
+  /// No description provided for @metaNotifWheelBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün bedava çevirmesi seni bekliyor.'**
+  String get metaNotifWheelBody;
+
   /// No description provided for @siteEmptyTitle.
   ///
   /// In tr, this message translates to:
@@ -1159,6 +1453,186 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{mult} KAT!'**
   String sitePaymentMultiplied(int mult);
+
+  /// No description provided for @siteComboLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'KOMBO'**
+  String get siteComboLabel;
+
+  /// No description provided for @siteComboValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'x{mult}'**
+  String siteComboValue(int mult);
+
+  /// No description provided for @siteComboHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ritimle dokun, kombo doldur'**
+  String get siteComboHint;
+
+  /// No description provided for @siteGoldenBucketCash.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{amount}'**
+  String siteGoldenBucketCash(String amount);
+
+  /// No description provided for @siteInstantFinish.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklam izle, hemen bitir'**
+  String get siteInstantFinish;
+
+  /// No description provided for @siteRushLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acele primi · {mult} kat'**
+  String siteRushLabel(String mult);
+
+  /// No description provided for @siteRainLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yağmur · %{pct} yavaş'**
+  String siteRainLabel(int pct);
+
+  /// No description provided for @siteAutoPaidTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hakediş kasaya girdi'**
+  String get siteAutoPaidTitle;
+
+  /// No description provided for @siteAutoPaidBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{site} · Muhasebeci tahsil etti'**
+  String siteAutoPaidBody(String site);
+
+  /// No description provided for @siteAutoPaidCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} iş · Muhasebeci tahsil etti'**
+  String siteAutoPaidCount(int count);
+
+  /// No description provided for @siteChanceSkip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geç'**
+  String get siteChanceSkip;
+
+  /// No description provided for @siteChanceExtraWorkTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ek iş'**
+  String get siteChanceExtraWorkTitle;
+
+  /// No description provided for @siteChanceExtraWorkBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yan parseli de kaz: +{volume}, sözleşme +{price}'**
+  String siteChanceExtraWorkBody(String volume, String price);
+
+  /// No description provided for @siteChanceExtraWorkAccept.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaz'**
+  String get siteChanceExtraWorkAccept;
+
+  /// No description provided for @siteChanceRushTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Acele primi'**
+  String get siteChanceRushTitle;
+
+  /// No description provided for @siteChanceRushBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} içinde bitir: hakediş {mult} katı!'**
+  String siteChanceRushBody(String time, String mult);
+
+  /// No description provided for @siteChanceRushAccept.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yetiştiririm'**
+  String get siteChanceRushAccept;
+
+  /// No description provided for @siteChanceFillTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dolgu alıcısı'**
+  String get siteChanceFillTitle;
+
+  /// No description provided for @siteChanceFillBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toprağı dolgu isteyene sat: +{cash}'**
+  String siteChanceFillBody(String cash);
+
+  /// No description provided for @siteChanceFillAccept.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sat'**
+  String get siteChanceFillAccept;
+
+  /// No description provided for @siteChanceRockTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaya damarı'**
+  String get siteChanceRockTitle;
+
+  /// No description provided for @siteChanceRockBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kırıcı kirala ({cost}), kayayı sat ({value}): net +{net}'**
+  String siteChanceRockBody(String cost, String value, String net);
+
+  /// No description provided for @siteChanceRockAccept.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kır, sat'**
+  String get siteChanceRockAccept;
+
+  /// No description provided for @siteChanceRainTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yağmur'**
+  String get siteChanceRainTitle;
+
+  /// No description provided for @siteChanceRainBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklam izle, branda çek: hiç etkilenme.'**
+  String get siteChanceRainBody;
+
+  /// No description provided for @siteChanceRainAccept.
+  ///
+  /// In tr, this message translates to:
+  /// **'Branda çek'**
+  String get siteChanceRainAccept;
+
+  /// No description provided for @siteChanceRainSkip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geç: {time} %{pct} yavaş'**
+  String siteChanceRainSkip(String time, int pct);
+
+  /// No description provided for @siteChanceScrapTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hurda çıktı'**
+  String get siteChanceScrapTitle;
+
+  /// No description provided for @siteChanceScrapBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Topla, hurdacıya sat: +{cash}'**
+  String siteChanceScrapBody(String cash);
+
+  /// No description provided for @siteChanceScrapAccept.
+  ///
+  /// In tr, this message translates to:
+  /// **'Topla'**
+  String get siteChanceScrapAccept;
 
   /// No description provided for @tenderBoardTitle.
   ///
@@ -1369,6 +1843,54 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kaybettin. Panoya yeni ihale geldi.'**
   String get tenderLost;
+
+  /// No description provided for @tenderWonTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'KAZANDIN!'**
+  String get tenderWonTitle;
+
+  /// No description provided for @tenderWonContract.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sözleşme bedeli'**
+  String get tenderWonContract;
+
+  /// No description provided for @tenderMegaBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'MEGA İHALE'**
+  String get tenderMegaBadge;
+
+  /// No description provided for @tenderMegaHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dev iş: yalnızca sıralamanın üst sıralarındaki firmalara açılır.'**
+  String get tenderMegaHint;
+
+  /// No description provided for @tenderAutoBidTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otomatik teklif · İhale Uzmanı {level}. seviye'**
+  String tenderAutoBidTitle(int level);
+
+  /// No description provided for @tenderAutoBidMinMargin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Asgari marj %{percent}'**
+  String tenderAutoBidMinMargin(String percent);
+
+  /// No description provided for @tenderAutoBidWon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzman kazandı: {tender} · {amount}'**
+  String tenderAutoBidWon(String tender, String amount);
+
+  /// No description provided for @tenderAutoBidLost.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzman kaybetti: {tender}'**
+  String tenderAutoBidLost(String tender);
 
   /// No description provided for @uiStart.
   ///

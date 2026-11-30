@@ -1,23 +1,25 @@
 // Ajan 3 — tam ekran hakediş (Bölüm 3.4). Alt menü görünmez.
 // Önizleme economy.computePayment; "Topla" → collectPayment; "Reklam izle" →
 // showRewarded(doublePayment) → collectPayment(multiplier). Kapanırken (yalnızca burada)
-// adService.maybeShowInterstitial(), sonra İhaleler sekmesine dönülür.
+// adService.maybeShowInterstitial(); başka biten iş varsa onun hakedişi sırayla açılır,
+// hepsi bitince İhaleler sekmesine dönülür.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/core.dart';
 import '../../l10n/app_localizations.dart';
 import '../../ui/kit/kit.dart';
+import '../site_providers.dart';
 import '../site_tokens.dart';
 import 'payment_view.dart';
 
 Future<void> openPaymentScreen(BuildContext context, String jobId) =>
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        fullscreenDialog: true,
-        builder: (_) => PaymentScreen(jobId: jobId),
-      ),
-    );
+    Navigator.of(context).push(_route(jobId));
+
+MaterialPageRoute<void> _route(String jobId) => MaterialPageRoute<void>(
+  fullscreenDialog: true,
+  builder: (_) => PaymentScreen(jobId: jobId),
+);
 
 class PaymentScreen extends ConsumerStatefulWidget {
   const PaymentScreen({super.key, required this.jobId});
@@ -106,6 +108,18 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
   Future<void> _close() async {
     await ref.read(adServiceProvider).maybeShowInterstitial();
     if (!mounted) return;
+    final next = ref
+        .read(gameStateProvider)
+        .finishedJobs
+        .where((j) => j.id != widget.jobId && j.constructionId == null)
+        .firstOrNull;
+    if (next != null) {
+      // Sıradaki hakediş: İhaleler'e gitmeden aynı yerde açılır.
+      ref.read(shownPaymentsProvider.notifier).mark(next.id);
+      ref.read(selectedSiteProvider.notifier).select(next.id);
+      await Navigator.of(context).pushReplacement(_route(next.id));
+      return;
+    }
     ref.read(currentTabProvider.notifier).go(ShellTab.tenders);
     Navigator.of(context).pop();
   }

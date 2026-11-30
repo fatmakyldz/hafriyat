@@ -1,0 +1,156 @@
+{
+  "@@locale": "en",
+  "metaWheelTitle": "Daily Wheel",
+  "metaWheelTooltip": "Daily wheel",
+  "metaWheelSpinFree": "Free spin",
+  "metaWheelSpinAd": "Watch ad, spin",
+  "metaWheelFreeLeft": "Free spins: {n}",
+  "@metaWheelFreeLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaWheelAdLeft": "Ad spins: {n}",
+  "@metaWheelAdLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaWheelNoSpins": "No spins left today. Come back tomorrow!",
+  "metaWheelWon": "You won!",
+  "metaWheelNextFree": "Next free spin: {time}",
+  "@metaWheelNextFree": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAdNotReady": "Ad not ready, try again in a moment.",
+  "metaClose": "Close",
+  "metaMissionsTitle": "Daily Missions",
+  "metaMissionsTooltip": "Daily missions",
+  "metaMissionsHint": "Complete a mission, claim the reward. 3 new missions every day.",
+  "metaMissionsResetIn": "New missions in: {time}",
+  "@metaMissionsResetIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "metaMissionWinTenders": "Win {n} tenders",
+  "@metaMissionWinTenders": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaMissionDigM3": "Dig {volume}",
+  "@metaMissionDigM3": {
+    "placeholders": {
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "metaMissionReachCombo": "Reach a x{n} combo",
+  "@metaMissionReachCombo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaMissionCompleteJobs": "Complete {n} jobs",
+  "@metaMissionCompleteJobs": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaMissionGoldenBuckets": "Catch {n} golden buckets",
+  "@metaMissionGoldenBuckets": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaMissionProgress": "{done} / {target}",
+  "@metaMissionProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "metaMissionClaim": "Claim",
+  "metaMissionClaimed": "Claimed",
+  "metaMissionReward": "Reward",
+  "metaShopTitle": "Shop",
+  "metaShopTooltip": "Shop",
+  "metaRemoveAdsTitle": "Remove Ads",
+  "metaRemoveAdsBody": "Interstitial ads are removed for good. Rewarded ads stay optional: you can still watch them for bonuses like double payment.",
+  "metaRemoveAdsBuy": "Buy",
+  "metaRemoveAdsBuyPrice": "Buy · {price}",
+  "@metaRemoveAdsBuyPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "metaRemoveAdsOwned": "Ads removed",
+  "metaRestore": "Restore purchases",
+  "metaRestoreDone": "Your purchase has been restored.",
+  "metaRestoreNone": "No purchases to restore.",
+  "metaBuyDone": "Thank you! Ads removed.",
+  "metaBuyFailed": "Purchase not completed.",
+  "metaPrivacyOptions": "Privacy options",
+  "metaOfflineTitle": "While you were away",
+  "metaOfflineDuration": "Time away",
+  "metaOfflineDug": "Dug",
+  "metaOfflineEarned": "Earnings",
+  "metaOfflineCollect": "Collect",
+  "metaOfflineDouble": "Watch ad, {mult}x",
+  "@metaOfflineDouble": {
+    "placeholders": {
+      "mult": {
+        "type": "int"
+      }
+    }
+  },
+  "metaDurationHm": "{h} h {m} min",
+  "@metaDurationHm": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "metaDurationM": "{m} min",
+  "@metaDurationM": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "metaNotifJobDoneTitle": "Job done!",
+  "metaNotifJobDoneBody": "Your payment is waiting at the site.",
+  "metaNotifWheelTitle": "Your wheel is ready",
+  "metaNotifWheelBody": "Today's free spin is waiting for you."
+}

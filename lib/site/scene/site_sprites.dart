@@ -33,6 +33,15 @@ abstract final class SiteSprites {
 
   static const goldenBucket = 'golden_bucket.png'; // Aşama 3
 
+  /// Şans kartı simgeleri (Bölüm 12: "6 şans kartı simgesi"). Dosya gelene kadar
+  /// kart, chance_card_view.dart'taki Material simgesini yer tutucu olarak çizer.
+  static const chanceExtraWork = 'card_extra_work.png';
+  static const chanceRushBonus = 'card_rush_bonus.png';
+  static const chanceFillBuyer = 'card_fill_buyer.png';
+  static const chanceRockVein = 'card_rock_vein.png';
+  static const chanceRain = 'card_rain.png';
+  static const chanceScrap = 'card_scrap.png';
+
   /// Araç tipi → tam araç sprite'ı.
   static const vehicles = {
     VehicleType.truck: truck,

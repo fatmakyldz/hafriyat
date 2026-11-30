@@ -422,6 +422,159 @@
   "fleetQuarryDescription": "Sells gravel and sand: passive income grows with every level.",
   "fleetPassiveIncomeLabel": "Passive income",
   "fleetTotalPassiveLabel": "Total passive income",
+  "metaWheelTitle": "Daily Wheel",
+  "metaWheelTooltip": "Daily wheel",
+  "metaWheelSpinFree": "Free spin",
+  "metaWheelSpinAd": "Watch ad, spin",
+  "metaWheelFreeLeft": "Free spins: {n}",
+  "@metaWheelFreeLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaWheelAdLeft": "Ad spins: {n}",
+  "@metaWheelAdLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaWheelNoSpins": "No spins left today. Come back tomorrow!",
+  "metaWheelWon": "You won!",
+  "metaWheelNextFree": "Next free spin: {time}",
+  "@metaWheelNextFree": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAdNotReady": "Ad not ready, try again in a moment.",
+  "metaClose": "Close",
+  "metaMissionsTitle": "Daily Missions",
+  "metaMissionsTooltip": "Daily missions",
+  "metaMissionsHint": "Complete a mission, claim the reward. 3 new missions every day.",
+  "metaMissionsResetIn": "New missions in: {time}",
+  "@metaMissionsResetIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "metaMissionWinTenders": "Win {n} tenders",
+  "@metaMissionWinTenders": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaMissionDigM3": "Dig {volume}",
+  "@metaMissionDigM3": {
+    "placeholders": {
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "metaMissionReachCombo": "Reach a x{n} combo",
+  "@metaMissionReachCombo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaMissionCompleteJobs": "Complete {n} jobs",
+  "@metaMissionCompleteJobs": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaMissionGoldenBuckets": "Catch {n} golden buckets",
+  "@metaMissionGoldenBuckets": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaMissionProgress": "{done} / {target}",
+  "@metaMissionProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "metaMissionClaim": "Claim",
+  "metaMissionClaimed": "Claimed",
+  "metaMissionReward": "Reward",
+  "metaShopTitle": "Shop",
+  "metaShopTooltip": "Shop",
+  "metaRemoveAdsTitle": "Remove Ads",
+  "metaRemoveAdsBody": "Interstitial ads are removed for good. Rewarded ads stay optional: you can still watch them for bonuses like double payment.",
+  "metaRemoveAdsBuy": "Buy",
+  "metaRemoveAdsBuyPrice": "Buy · {price}",
+  "@metaRemoveAdsBuyPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "metaRemoveAdsOwned": "Ads removed",
+  "metaRestore": "Restore purchases",
+  "metaRestoreDone": "Your purchase has been restored.",
+  "metaRestoreNone": "No purchases to restore.",
+  "metaBuyDone": "Thank you! Ads removed.",
+  "metaBuyFailed": "Purchase not completed.",
+  "metaPrivacyOptions": "Privacy options",
+  "metaOfflineTitle": "While you were away",
+  "metaOfflineDuration": "Time away",
+  "metaOfflineDug": "Dug",
+  "metaOfflineEarned": "Earnings",
+  "metaOfflineCollect": "Collect",
+  "metaOfflineDouble": "Watch ad, {mult}x",
+  "@metaOfflineDouble": {
+    "placeholders": {
+      "mult": {
+        "type": "int"
+      }
+    }
+  },
+  "metaDurationHm": "{h} h {m} min",
+  "@metaDurationHm": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "metaDurationM": "{m} min",
+  "@metaDurationM": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "metaNotifJobDoneTitle": "Job done!",
+  "metaNotifJobDoneBody": "Your payment is waiting at the site.",
+  "metaNotifWheelTitle": "Your wheel is ready",
+  "metaNotifWheelBody": "Today's free spin is waiting for you.",
   "siteEmptyTitle": "No active sites",
   "siteEmptyBody": "Win a tender and digging starts right away.",
   "siteGoToTenders": "Go to tenders",
@@ -499,6 +652,135 @@
       }
     }
   },
+  "siteComboLabel": "COMBO",
+  "siteComboValue": "x{mult}",
+  "@siteComboValue": {
+    "placeholders": {
+      "mult": {
+        "type": "int"
+      }
+    }
+  },
+  "siteComboHint": "Tap in rhythm to build a combo",
+  "siteGoldenBucketCash": "+{amount}",
+  "@siteGoldenBucketCash": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "siteInstantFinish": "Watch ad, finish now",
+  "siteRushLabel": "Rush bonus · {mult}x",
+  "@siteRushLabel": {
+    "placeholders": {
+      "mult": {
+        "type": "String"
+      }
+    }
+  },
+  "siteRainLabel": "Rain · {pct}% slower",
+  "@siteRainLabel": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "siteAutoPaidTitle": "Payment deposited",
+  "siteAutoPaidBody": "{site} · collected by your accountant",
+  "@siteAutoPaidBody": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "siteAutoPaidCount": "{count} jobs · collected by your accountant",
+  "@siteAutoPaidCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "siteChanceSkip": "Skip",
+  "siteChanceExtraWorkTitle": "Extra work",
+  "siteChanceExtraWorkBody": "Dig the next plot too: +{volume}, contract +{price}",
+  "@siteChanceExtraWorkBody": {
+    "placeholders": {
+      "volume": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "siteChanceExtraWorkAccept": "Dig it",
+  "siteChanceRushTitle": "Rush bonus",
+  "siteChanceRushBody": "Finish within {time}: {mult}x payment!",
+  "@siteChanceRushBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "mult": {
+        "type": "String"
+      }
+    }
+  },
+  "siteChanceRushAccept": "I'm on it",
+  "siteChanceFillTitle": "Fill buyer",
+  "siteChanceFillBody": "Sell the soil as fill: +{cash}",
+  "@siteChanceFillBody": {
+    "placeholders": {
+      "cash": {
+        "type": "String"
+      }
+    }
+  },
+  "siteChanceFillAccept": "Sell",
+  "siteChanceRockTitle": "Rock vein",
+  "siteChanceRockBody": "Rent a breaker ({cost}), sell the rock ({value}): net +{net}",
+  "@siteChanceRockBody": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "net": {
+        "type": "String"
+      }
+    }
+  },
+  "siteChanceRockAccept": "Break & sell",
+  "siteChanceRainTitle": "Rain",
+  "siteChanceRainBody": "Watch an ad, pull the tarp: no slowdown.",
+  "siteChanceRainAccept": "Pull the tarp",
+  "siteChanceRainSkip": "Skip: {pct}% slower for {time}",
+  "@siteChanceRainSkip": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "siteChanceScrapTitle": "Scrap found",
+  "siteChanceScrapBody": "Collect and sell it: +{cash}",
+  "@siteChanceScrapBody": {
+    "placeholders": {
+      "cash": {
+        "type": "String"
+      }
+    }
+  },
+  "siteChanceScrapAccept": "Collect",
   "tenderBoardTitle": "Open tenders",
   "tenderBoardLoading": "New tenders on the way…",
   "tenderInvitedBadge": "Invited job",
@@ -586,6 +868,45 @@
   },
   "tenderWon": "You won the tender!",
   "tenderLost": "You lost. A new tender is on the board.",
+  "tenderWonTitle": "YOU WON!",
+  "tenderWonContract": "Contract price",
+  "tenderMegaBadge": "MEGA TENDER",
+  "tenderMegaHint": "Giant job: open only to firms at the top of the ranking.",
+  "tenderAutoBidTitle": "Auto bid · Tender Expert level {level}",
+  "@tenderAutoBidTitle": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderAutoBidMinMargin": "Min. margin {percent}%",
+  "@tenderAutoBidMinMargin": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderAutoBidWon": "Expert won: {tender} · {amount}",
+  "@tenderAutoBidWon": {
+    "placeholders": {
+      "tender": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderAutoBidLost": "Expert lost: {tender}",
+  "@tenderAutoBidLost": {
+    "placeholders": {
+      "tender": {
+        "type": "String"
+      }
+    }
+  },
   "uiStart": "Start",
   "uiEntryTagline": "Bid, win, dig, get paid, grow your fleet.",
   "uiTabTenders": "Tenders",

@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../core/core.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/kit/kit.dart';
+import 'chance/chance_card_view.dart';
+import 'payment/auto_paid_notice.dart';
 import 'payment/payment_screen.dart';
 import 'site_panel.dart';
 import 'site_providers.dart';
@@ -49,6 +51,14 @@ class _SiteTabPageState extends ConsumerState<SiteTabPage> {
         (_) => _maybeOpenPayment(),
       ),
     );
+    // Muhasebeci hakedişi kendisi tahsil edince küçük bildirim.
+    ref.listen(gameStateProvider, (prev, next) {
+      final paid = autoPaidJobs(prev, next, ref.read(shownPaymentsProvider));
+      if (paid.isEmpty) return;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) ref.read(autoPaidNoticesProvider.notifier).add(paid);
+      });
+    });
     final state = ref.watch(gameStateProvider);
     final jobs = state.jobs.where((j) => j.status != JobStatus.paid).toList();
     if (jobs.isEmpty) return const _EmptySites();
@@ -67,7 +77,22 @@ class _SiteTabPageState extends ConsumerState<SiteTabPage> {
         children: [
           if (jobs.length > 1) _SiteTabs(jobs: jobs, selectedId: job.id),
           Expanded(
-            child: SiteSceneView(job: job, autoDigRate: rate),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                SiteSceneView(job: job, autoDigRate: rate),
+                Positioned(
+                  top: AppSizes.gap,
+                  right: AppSizes.gap,
+                  child: ChanceCardHost(job: job, autoDigRate: rate),
+                ),
+                const Positioned(
+                  top: AppSizes.gap,
+                  left: AppSizes.gap,
+                  child: AutoPaidBanner(),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -172,32 +197,43 @@ class _EmptySites extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     return PanelLayout(
-      main: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSizes.gapLarge),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.construction_rounded,
-                size: SiteUiTokens.emptyIconSize,
-                color: AppColors.steel,
+      main: Stack(
+        children: [
+          Positioned.fill(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(AppSizes.gapLarge),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.construction_rounded,
+                      size: SiteUiTokens.emptyIconSize,
+                      color: AppColors.steel,
+                    ),
+                    const SizedBox(height: AppSizes.gap),
+                    Text(
+                      l.siteEmptyTitle,
+                      textAlign: TextAlign.center,
+                      style: displayStyle(SiteUiTokens.emptyTitleSize),
+                    ),
+                    const SizedBox(height: AppSizes.gap),
+                    Text(
+                      l.siteEmptyBody,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: AppColors.steel),
+                    ),
+                  ],
+                ),
               ),
-              const SizedBox(height: AppSizes.gap),
-              Text(
-                l.siteEmptyTitle,
-                textAlign: TextAlign.center,
-                style: displayStyle(SiteUiTokens.emptyTitleSize),
-              ),
-              const SizedBox(height: AppSizes.gap),
-              Text(
-                l.siteEmptyBody,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.steel),
-              ),
-            ],
+            ),
           ),
-        ),
+          const Positioned(
+            top: AppSizes.gap,
+            left: AppSizes.gap,
+            child: AutoPaidBanner(),
+          ),
+        ],
       ),
       panel: Padding(
         padding: const EdgeInsets.all(SiteUiTokens.panelPadding),

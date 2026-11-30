@@ -1,6 +1,7 @@
-// Ajan 3 — dokun-kaz akışı. Aşama 1'de kombo sabit 1; Aşama 3'te [ComboCounter]'ın
-// gerçek uygulaması (balance.site: comboMax, comboTapsPerStep, comboTapWindowSec,
-// comboDecaySec) [FixedCombo]'nun yerine verilir, çağıran kod değişmez.
+// Ajan 3 — dokun-kaz akışı: kombo → tapDig(jobId, çarpan) → recordCombo (en iyi).
+// Gerçek kombo: combo.dart (RhythmCombo). Para/hacim DEĞİŞTİRMEZ; yalnızca GameActions'ı çağırır.
+import 'package:flutter/foundation.dart';
+
 import '../../core/core.dart';
 
 /// Dokunuş ritminden kombo çarpanı üretir.
@@ -14,7 +15,7 @@ abstract interface class ComboCounter {
   void reset();
 }
 
-/// Aşama 1: kombo yok, her dokunuş x1.
+/// Kombo yok, her dokunuş x1 (yedek / test).
 class FixedCombo implements ComboCounter {
   const FixedCombo();
 
@@ -28,18 +29,35 @@ class FixedCombo implements ComboCounter {
   void reset() {}
 }
 
-/// Tek dokunuşun motor tarafı: kombo → tapDig → (ileride) recordCombo.
-/// Para/hacim DEĞİŞTİRMEZ; yalnızca GameActions'ı çağırır.
-class TapDigger {
-  TapDigger({this.combo = const FixedCombo()});
+/// Tek dokunuşun motor tarafı. Sağ paneldeki kombo sayacı aynı nesneyi dinler
+/// (her dokunuşta [notifyListeners]); sönme, sayacın kendi Ticker'ıyla çizilir.
+class TapDigger extends ChangeNotifier {
+  TapDigger({this.combo = const FixedCombo(), Duration Function()? now})
+    : _now = now ?? (Stopwatch()..start()).elapsedFunc;
 
   final ComboCounter combo;
-  final Stopwatch _clock = Stopwatch()..start();
+  final Duration Function() _now;
 
-  /// Kazılan m³ (iş aktif değilse 0).
+  /// Son dokunuşta çarpan bir arttıysa true (kısa vurgu için).
+  bool lastTapLeveledUp = false;
+  int _lastMultiplier = 1;
+
+  Duration now() => _now();
+
+  /// Kazılan m³ (iş aktif değilse 0, kombo da ilerlemez).
   double tap(GameActions actions, Job job) {
     if (job.status != JobStatus.active) return 0;
-    final multiplier = combo.onTap(_clock.elapsed);
-    return actions.tapDig(job.id, multiplier);
+    final multiplier = combo.onTap(_now());
+    lastTapLeveledUp = multiplier > _lastMultiplier;
+    _lastMultiplier = multiplier;
+    final dug = actions.tapDig(job.id, multiplier);
+    if (lastTapLeveledUp) actions.recordCombo(multiplier);
+    notifyListeners();
+    return dug;
   }
+}
+
+extension on Stopwatch {
+  Duration Function() get elapsedFunc =>
+      () => elapsed;
 }

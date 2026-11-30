@@ -66,7 +66,13 @@ class SiteGame extends FlameGame {
   late final _Excavator _excavator;
   late final List<_Truck> _trucks;
   late final _DirtParticles _dirt;
+  late final _GoldenBucket _golden;
+  late final _DirtParticles _sparks;
   int _parked = 0;
+
+  /// Ekskavatör her kova döngüsünü tamamladığında (iş sürerken) çağrılır;
+  /// altın kova zarını görünüm atar (bkz. [showGolden]).
+  void Function()? onBucket;
 
   @override
   Color backgroundColor() => SiteSceneColors.sky;
@@ -76,8 +82,17 @@ class SiteGame extends FlameGame {
     _backdrop = _Backdrop();
     _excavator = _Excavator();
     _trucks = [_Truck(), _Truck()];
-    _dirt = _DirtParticles(_rng);
-    await addAll([_backdrop, ..._trucks, _excavator, _dirt]);
+    _dirt = _DirtParticles(_rng, SiteSceneColors.dirt);
+    _golden = _GoldenBucket();
+    _sparks = _DirtParticles(_rng, SiteSceneColors.sparks);
+    await addAll([
+      _backdrop,
+      ..._trucks,
+      _excavator,
+      _dirt,
+      _golden,
+      _sparks,
+    ]);
     _trucks[0].park();
     _trucks[1].hide();
     final snap = _snap;
@@ -97,6 +112,7 @@ class SiteGame extends FlameGame {
       load(_excavator.arm, SiteSprites.excArm),
       load(_excavator.bucket, SiteSprites.excBucket),
       for (final t in _trucks) load(t.body, SiteSprites.truck),
+      load(_golden.bucket, SiteSprites.goldenBucket),
     ]);
   }
 
@@ -133,6 +149,7 @@ class SiteGame extends FlameGame {
     _trucks[0].park();
     _trucks[1].hide();
     _excavator.resetCycle();
+    _golden.hide();
   }
 
   /// Görsel kamyon yükü: hızlı işlerde kamyonlar ekrandan uçmasın diye büyütülür.
@@ -169,6 +186,33 @@ class SiteGame extends FlameGame {
     final left = size.x * _T.pitLeftFrac + size.x * _T.pitSlopeFrac;
     final right = size.x * _T.pitRightFrac - size.x * _T.pitSlopeFrac;
     _dirt.burst(at.x.clamp(left, right), floor);
+  }
+
+  // ── Altın kova ─────────────────────────────────────────────────
+
+  void _bucketCompleted() {
+    final s = _snap;
+    if (s == null || s.finished) return;
+    onBucket?.call();
+  }
+
+  bool get goldenVisible => isLoaded && _golden.visible;
+
+  /// Altın kovayı [visibleSec] boyunca kazı alanının üstünde gösterir.
+  void showGolden(double visibleSec) {
+    if (!isLoaded || _golden.visible || (_snap?.finished ?? true)) return;
+    final x = size.x * _lerp(_T.goldenXMinFrac, _T.goldenXMaxFrac, _rng.nextDouble());
+    final y = size.y * _lerp(_T.goldenYMinFrac, _T.goldenYMaxFrac, _rng.nextDouble());
+    _golden.show(Vector2(x, y), visibleSec);
+  }
+
+  /// [at] altın kovaya isabet ettiyse toplar (kıvılcım) ve true döner.
+  bool tryCollectGolden(Vector2 at) {
+    if (!isLoaded || !_golden.hits(at, size.y)) return false;
+    final c = _golden.center;
+    _golden.hide();
+    _sparks.burst(c.x, c.y);
+    return true;
   }
 
   // ── Ortak ölçüler ───────────────────────────────────────────────
@@ -263,9 +307,14 @@ class _Excavator extends Component with HasGameReference<SiteGame> {
 
   void kick() {
     _kick = 1;
-    if (game.excavatorCycleSec != null) {
-      _phase = (_phase + _T.tapPhaseBoost) % 1;
-    }
+    if (game.excavatorCycleSec != null) _advance(_T.tapPhaseBoost);
+  }
+
+  /// Döngüyü ilerletir; 1'i geçince bir kova tamamlanmış olur.
+  void _advance(double by) {
+    final next = _phase + by;
+    _phase = next % 1;
+    if (next >= 1) game._bucketCompleted();
   }
 
   @override
@@ -278,7 +327,7 @@ class _Excavator extends Component with HasGameReference<SiteGame> {
       _bucketA = _T.bucketRest;
       return;
     }
-    _phase = (_phase + dt / cycle) % 1;
+    _advance(dt / cycle);
     _pose(_phase);
   }
 
@@ -452,10 +501,10 @@ class _Truck extends Component with HasGameReference<SiteGame> {
 // ── Toprak parçacıkları: sabit havuz, dokunuşta component üretilmez ──
 
 class _DirtParticles extends Component with HasGameReference<SiteGame> {
-  _DirtParticles(this._rng);
+  _DirtParticles(this._rng, Color color) : _paint = Paint()..color = color;
 
   final math.Random _rng;
-  final _paint = Paint()..color = SiteSceneColors.dirt;
+  final Paint _paint;
   final _x = List<double>.filled(_T.dirtPoolSize, 0);
   final _y = List<double>.filled(_T.dirtPoolSize, 0);
   final _vx = List<double>.filled(_T.dirtPoolSize, 0);
@@ -504,6 +553,72 @@ class _DirtParticles extends Component with HasGameReference<SiteGame> {
         _paint,
       );
     }
+  }
+}
+
+// ── Altın kova: gökyüzünde süzülür, dokunulursa toplanır ─────────────
+
+class _GoldenBucket extends Component with HasGameReference<SiteGame> {
+  final bucket = PlaceholderSprite(SiteSceneColors.golden);
+  final _glow = Paint()..color = SiteSceneColors.goldenGlow;
+  final _handle = Paint()
+    ..color = SiteSceneColors.goldenHandle
+    ..style = PaintingStyle.stroke;
+
+  final Vector2 _pos = Vector2.zero();
+  double _left = 0;
+  double _total = 0;
+  double _t = 0;
+
+  bool get visible => _left > 0;
+
+  Vector2 get center => Vector2(_pos.x, _pos.y + _bob);
+
+  double get _bob =>
+      game.size.y * _T.goldenBobAmp * math.sin(_t * _T.goldenBobRadPerSec);
+
+  void show(Vector2 at, double sec) {
+    _pos.setFrom(at);
+    _left = sec;
+    _total = sec;
+    _t = 0;
+  }
+
+  void hide() => _left = 0;
+
+  bool hits(Vector2 p, double h) {
+    if (!visible) return false;
+    final r = h * (_T.goldenSize / 2 + _T.goldenHitPad);
+    return center.distanceTo(p) <= r;
+  }
+
+  @override
+  void update(double dt) {
+    if (!visible) return;
+    _t += dt;
+    _left = math.max(0, _left - dt);
+  }
+
+  @override
+  void render(Canvas canvas) {
+    if (!visible) return;
+    final blinking = _total > 0 && _left / _total < _T.goldenBlinkShare;
+    if (blinking && (_t * _T.goldenBlinkHz).floor().isOdd) return;
+    final s = game.size.y * _T.goldenSize;
+    final c = center;
+    canvas.drawCircle(Offset(c.x, c.y), s * _T.goldenGlowRadius, _glow);
+    _handle.strokeWidth = s * _T.goldenHandleStroke;
+    canvas.drawArc(
+      Rect.fromCenter(center: Offset(c.x, c.y - s / 2), width: s, height: s),
+      math.pi,
+      math.pi,
+      false,
+      _handle,
+    );
+    bucket.render(
+      canvas,
+      Rect.fromCenter(center: Offset(c.x, c.y), width: s, height: s * _T.goldenAspect),
+    );
   }
 }
 

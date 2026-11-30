@@ -76,5 +76,134 @@
         "type": "int"
       }
     }
-  }
+  },
+  "siteComboLabel": "COMBO",
+  "siteComboValue": "x{mult}",
+  "@siteComboValue": {
+    "placeholders": {
+      "mult": {
+        "type": "int"
+      }
+    }
+  },
+  "siteComboHint": "Tap in rhythm to build a combo",
+  "siteGoldenBucketCash": "+{amount}",
+  "@siteGoldenBucketCash": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "siteInstantFinish": "Watch ad, finish now",
+  "siteRushLabel": "Rush bonus · {mult}x",
+  "@siteRushLabel": {
+    "placeholders": {
+      "mult": {
+        "type": "String"
+      }
+    }
+  },
+  "siteRainLabel": "Rain · {pct}% slower",
+  "@siteRainLabel": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "siteAutoPaidTitle": "Payment deposited",
+  "siteAutoPaidBody": "{site} · collected by your accountant",
+  "@siteAutoPaidBody": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "siteAutoPaidCount": "{count} jobs · collected by your accountant",
+  "@siteAutoPaidCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "siteChanceSkip": "Skip",
+  "siteChanceExtraWorkTitle": "Extra work",
+  "siteChanceExtraWorkBody": "Dig the next plot too: +{volume}, contract +{price}",
+  "@siteChanceExtraWorkBody": {
+    "placeholders": {
+      "volume": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "siteChanceExtraWorkAccept": "Dig it",
+  "siteChanceRushTitle": "Rush bonus",
+  "siteChanceRushBody": "Finish within {time}: {mult}x payment!",
+  "@siteChanceRushBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "mult": {
+        "type": "String"
+      }
+    }
+  },
+  "siteChanceRushAccept": "I'm on it",
+  "siteChanceFillTitle": "Fill buyer",
+  "siteChanceFillBody": "Sell the soil as fill: +{cash}",
+  "@siteChanceFillBody": {
+    "placeholders": {
+      "cash": {
+        "type": "String"
+      }
+    }
+  },
+  "siteChanceFillAccept": "Sell",
+  "siteChanceRockTitle": "Rock vein",
+  "siteChanceRockBody": "Rent a breaker ({cost}), sell the rock ({value}): net +{net}",
+  "@siteChanceRockBody": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "net": {
+        "type": "String"
+      }
+    }
+  },
+  "siteChanceRockAccept": "Break & sell",
+  "siteChanceRainTitle": "Rain",
+  "siteChanceRainBody": "Watch an ad, pull the tarp: no slowdown.",
+  "siteChanceRainAccept": "Pull the tarp",
+  "siteChanceRainSkip": "Skip: {pct}% slower for {time}",
+  "@siteChanceRainSkip": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "siteChanceScrapTitle": "Scrap found",
+  "siteChanceScrapBody": "Collect and sell it: +{cash}",
+  "@siteChanceScrapBody": {
+    "placeholders": {
+      "cash": {
+        "type": "String"
+      }
+    }
+  },
+  "siteChanceScrapAccept": "Collect"
 }

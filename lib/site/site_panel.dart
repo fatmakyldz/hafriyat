@@ -1,4 +1,5 @@
-// Ajan 3 — Şantiyeler sağ paneli: ilerleme, süre, hız, gider, bedel + ana eylem düğmesi.
+// Ajan 3 — Şantiyeler sağ paneli: kombo sayacı, ilerleme, süre, hız, gider, bedel,
+// şans kartı etkileri + ana eylem düğmesi (iş erken aşamadaysa "Reklam izle, hemen bitir").
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/core.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/kit/kit.dart';
+import 'dig/combo_meter.dart';
 import 'site_tokens.dart';
 
 class SitePanel extends ConsumerWidget {
@@ -32,6 +34,22 @@ class SitePanel extends ConsumerWidget {
 
     final remaining = (job.durationSec - job.elapsedSec).ceil();
     final late = remaining < 0;
+    final rush = job.rushDeadlineSec;
+    final rushLeft = rush == null || job.paymentMult <= 1
+        ? null
+        : (rush - job.elapsedSec).ceil();
+    final slowUntil = job.slowUntilSec;
+    final rainLeft = slowUntil == null || job.slowMult >= 1
+        ? null
+        : (slowUntil - job.elapsedSec).ceil();
+    final instantMax = ref
+        .watch(balanceProvider)
+        .site
+        .d('instantFinishMaxProgress');
+    final canInstant =
+        !finished &&
+        job.progress < instantMax &&
+        ref.watch(adServiceProvider).rewardedReady;
 
     return Padding(
       padding: const EdgeInsets.all(SiteUiTokens.panelPadding),
@@ -48,6 +66,10 @@ class SitePanel extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: SiteUiTokens.statGap),
+          if (!finished) ...[
+            const ComboMeter(),
+            const SizedBox(height: SiteUiTokens.statGap),
+          ],
           Expanded(
             child: SingleChildScrollView(
               child: Column(
@@ -82,6 +104,24 @@ class SitePanel extends ConsumerWidget {
                         : formatSiteDuration(l, remaining),
                     color: late ? AppColors.warning : AppColors.text,
                   ),
+                  if (!finished && rushLeft != null && rushLeft >= 0) ...[
+                    const SizedBox(height: SiteUiTokens.statGap),
+                    _Stat(
+                      label: l.siteRushLabel(oneDecimal.format(job.paymentMult)),
+                      value: formatSiteDuration(l, rushLeft),
+                      color: AppColors.yellow,
+                    ),
+                  ],
+                  if (!finished && rainLeft != null && rainLeft > 0) ...[
+                    const SizedBox(height: SiteUiTokens.statGap),
+                    _Stat(
+                      label: l.siteRainLabel(
+                        ((1 - job.slowMult) * 100).round(),
+                      ),
+                      value: formatSiteDuration(l, rainLeft),
+                      color: AppColors.steel,
+                    ),
+                  ],
                   const SizedBox(height: SiteUiTokens.statGap),
                   _Stat(
                     label: l.siteAutoRateLabel,
@@ -117,6 +157,8 @@ class SitePanel extends ConsumerWidget {
                 onOpenPayment();
               },
             )
+          else if (canInstant)
+            _InstantFinishButton(jobId: job.id)
           else
             PrimaryButton(
               label: l.siteBackToTenders,
@@ -131,6 +173,51 @@ class SitePanel extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Ödüllü reklam "işi anında bitir" (Bölüm 5): showRewarded(instantFinish) →
+/// finishJobInstantly. Geçen süre değişmez, erken prim buna göre hesaplanır.
+class _InstantFinishButton extends ConsumerStatefulWidget {
+  const _InstantFinishButton({required this.jobId});
+
+  final String jobId;
+
+  @override
+  ConsumerState<_InstantFinishButton> createState() =>
+      _InstantFinishButtonState();
+}
+
+class _InstantFinishButtonState extends ConsumerState<_InstantFinishButton> {
+  bool _busy = false;
+
+  Future<void> _watch() async {
+    if (_busy) return;
+    ref.read(feedbackProvider).buttonTap();
+    setState(() => _busy = true);
+    final ok = await ref
+        .read(adServiceProvider)
+        .showRewarded(RewardedPlacement.instantFinish);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!ok) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context).sitePaymentAdFailed),
+        ),
+      );
+      return;
+    }
+    ref.read(gameActionsProvider).finishJobInstantly(widget.jobId);
+  }
+
+  @override
+  Widget build(BuildContext context) => PrimaryButton(
+    label: AppLocalizations.of(context).siteInstantFinish,
+    icon: Icons.play_circle_fill_rounded,
+    color: AppColors.profit,
+    expand: true,
+    onPressed: _busy ? null : _watch,
+  );
 }
 
 /// "1 dk 05 sn" / "45 sn".

@@ -531,6 +531,183 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fleetTotalPassiveLabel => 'Toplam pasif gelir';
 
   @override
+  String get metaWheelTitle => 'Günlük Çark';
+
+  @override
+  String get metaWheelTooltip => 'Günlük çark';
+
+  @override
+  String get metaWheelSpinFree => 'Bedava çevir';
+
+  @override
+  String get metaWheelSpinAd => 'Reklam izle, çevir';
+
+  @override
+  String metaWheelFreeLeft(int n) {
+    return 'Bedava çevirme: $n';
+  }
+
+  @override
+  String metaWheelAdLeft(int n) {
+    return 'Reklamlı çevirme: $n';
+  }
+
+  @override
+  String get metaWheelNoSpins => 'Bugünlük hakların bitti. Yarın yine gel!';
+
+  @override
+  String get metaWheelWon => 'Kazandın!';
+
+  @override
+  String metaWheelNextFree(String time) {
+    return 'Sıradaki bedava çevirme: $time';
+  }
+
+  @override
+  String get metaAdNotReady => 'Reklam hazır değil, biraz sonra tekrar dene.';
+
+  @override
+  String get metaClose => 'Kapat';
+
+  @override
+  String get metaMissionsTitle => 'Günlük Görevler';
+
+  @override
+  String get metaMissionsTooltip => 'Günlük görevler';
+
+  @override
+  String get metaMissionsHint =>
+      'Görevi tamamla, ödülünü al. Her gün 3 yeni görev.';
+
+  @override
+  String metaMissionsResetIn(String time) {
+    return 'Yeni görevler: $time';
+  }
+
+  @override
+  String metaMissionWinTenders(int n) {
+    return '$n ihale kazan';
+  }
+
+  @override
+  String metaMissionDigM3(String volume) {
+    return '$volume kaz';
+  }
+
+  @override
+  String metaMissionReachCombo(int n) {
+    return 'x$n komboya ulaş';
+  }
+
+  @override
+  String metaMissionCompleteJobs(int n) {
+    return '$n iş tamamla';
+  }
+
+  @override
+  String metaMissionGoldenBuckets(int n) {
+    return '$n altın kova yakala';
+  }
+
+  @override
+  String metaMissionProgress(String done, String target) {
+    return '$done / $target';
+  }
+
+  @override
+  String get metaMissionClaim => 'Al';
+
+  @override
+  String get metaMissionClaimed => 'Alındı';
+
+  @override
+  String get metaMissionReward => 'Ödül';
+
+  @override
+  String get metaShopTitle => 'Dükkân';
+
+  @override
+  String get metaShopTooltip => 'Dükkân';
+
+  @override
+  String get metaRemoveAdsTitle => 'Reklamları Kaldır';
+
+  @override
+  String get metaRemoveAdsBody =>
+      'Geçiş reklamları tamamen kalkar. Ödüllü reklamlar isteğe bağlı kalır: 2 kat hakediş gibi ödülleri yine izleyerek alabilirsin.';
+
+  @override
+  String get metaRemoveAdsBuy => 'Satın al';
+
+  @override
+  String metaRemoveAdsBuyPrice(String price) {
+    return 'Satın al · $price';
+  }
+
+  @override
+  String get metaRemoveAdsOwned => 'Reklamlar kaldırıldı';
+
+  @override
+  String get metaRestore => 'Satın alımları geri yükle';
+
+  @override
+  String get metaRestoreDone => 'Satın alımın geri yüklendi.';
+
+  @override
+  String get metaRestoreNone => 'Geri yüklenecek satın alım bulunamadı.';
+
+  @override
+  String get metaBuyDone => 'Teşekkürler! Reklamlar kaldırıldı.';
+
+  @override
+  String get metaBuyFailed => 'Satın alım tamamlanmadı.';
+
+  @override
+  String get metaPrivacyOptions => 'Gizlilik seçenekleri';
+
+  @override
+  String get metaOfflineTitle => 'Sen yokken';
+
+  @override
+  String get metaOfflineDuration => 'Geçen süre';
+
+  @override
+  String get metaOfflineDug => 'Kazılan';
+
+  @override
+  String get metaOfflineEarned => 'Kazanç';
+
+  @override
+  String get metaOfflineCollect => 'Topla';
+
+  @override
+  String metaOfflineDouble(int mult) {
+    return 'Reklam izle, $mult katı';
+  }
+
+  @override
+  String metaDurationHm(int h, int m) {
+    return '$h sa $m dk';
+  }
+
+  @override
+  String metaDurationM(int m) {
+    return '$m dk';
+  }
+
+  @override
+  String get metaNotifJobDoneTitle => 'İş bitti!';
+
+  @override
+  String get metaNotifJobDoneBody => 'Şantiyede hakedişin seni bekliyor.';
+
+  @override
+  String get metaNotifWheelTitle => 'Çarkın hazır';
+
+  @override
+  String get metaNotifWheelBody => 'Bugünün bedava çevirmesi seni bekliyor.';
+
+  @override
   String get siteEmptyTitle => 'Aktif şantiye yok';
 
   @override
@@ -637,6 +814,120 @@ class AppLocalizationsTr extends AppLocalizations {
   String sitePaymentMultiplied(int mult) {
     return '$mult KAT!';
   }
+
+  @override
+  String get siteComboLabel => 'KOMBO';
+
+  @override
+  String siteComboValue(int mult) {
+    return 'x$mult';
+  }
+
+  @override
+  String get siteComboHint => 'Ritimle dokun, kombo doldur';
+
+  @override
+  String siteGoldenBucketCash(String amount) {
+    return '+$amount';
+  }
+
+  @override
+  String get siteInstantFinish => 'Reklam izle, hemen bitir';
+
+  @override
+  String siteRushLabel(String mult) {
+    return 'Acele primi · $mult kat';
+  }
+
+  @override
+  String siteRainLabel(int pct) {
+    return 'Yağmur · %$pct yavaş';
+  }
+
+  @override
+  String get siteAutoPaidTitle => 'Hakediş kasaya girdi';
+
+  @override
+  String siteAutoPaidBody(String site) {
+    return '$site · Muhasebeci tahsil etti';
+  }
+
+  @override
+  String siteAutoPaidCount(int count) {
+    return '$count iş · Muhasebeci tahsil etti';
+  }
+
+  @override
+  String get siteChanceSkip => 'Geç';
+
+  @override
+  String get siteChanceExtraWorkTitle => 'Ek iş';
+
+  @override
+  String siteChanceExtraWorkBody(String volume, String price) {
+    return 'Yan parseli de kaz: +$volume, sözleşme +$price';
+  }
+
+  @override
+  String get siteChanceExtraWorkAccept => 'Kaz';
+
+  @override
+  String get siteChanceRushTitle => 'Acele primi';
+
+  @override
+  String siteChanceRushBody(String time, String mult) {
+    return '$time içinde bitir: hakediş $mult katı!';
+  }
+
+  @override
+  String get siteChanceRushAccept => 'Yetiştiririm';
+
+  @override
+  String get siteChanceFillTitle => 'Dolgu alıcısı';
+
+  @override
+  String siteChanceFillBody(String cash) {
+    return 'Toprağı dolgu isteyene sat: +$cash';
+  }
+
+  @override
+  String get siteChanceFillAccept => 'Sat';
+
+  @override
+  String get siteChanceRockTitle => 'Kaya damarı';
+
+  @override
+  String siteChanceRockBody(String cost, String value, String net) {
+    return 'Kırıcı kirala ($cost), kayayı sat ($value): net +$net';
+  }
+
+  @override
+  String get siteChanceRockAccept => 'Kır, sat';
+
+  @override
+  String get siteChanceRainTitle => 'Yağmur';
+
+  @override
+  String get siteChanceRainBody => 'Reklam izle, branda çek: hiç etkilenme.';
+
+  @override
+  String get siteChanceRainAccept => 'Branda çek';
+
+  @override
+  String siteChanceRainSkip(String time, int pct) {
+    return 'Geç: $time %$pct yavaş';
+  }
+
+  @override
+  String get siteChanceScrapTitle => 'Hurda çıktı';
+
+  @override
+  String siteChanceScrapBody(String cash) {
+    return 'Topla, hurdacıya sat: +$cash';
+  }
+
+  @override
+  String get siteChanceScrapAccept => 'Topla';
 
   @override
   String get tenderBoardTitle => 'Açık ihaleler';
@@ -757,6 +1048,39 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tenderLost => 'Kaybettin. Panoya yeni ihale geldi.';
+
+  @override
+  String get tenderWonTitle => 'KAZANDIN!';
+
+  @override
+  String get tenderWonContract => 'Sözleşme bedeli';
+
+  @override
+  String get tenderMegaBadge => 'MEGA İHALE';
+
+  @override
+  String get tenderMegaHint =>
+      'Dev iş: yalnızca sıralamanın üst sıralarındaki firmalara açılır.';
+
+  @override
+  String tenderAutoBidTitle(int level) {
+    return 'Otomatik teklif · İhale Uzmanı $level. seviye';
+  }
+
+  @override
+  String tenderAutoBidMinMargin(String percent) {
+    return 'Asgari marj %$percent';
+  }
+
+  @override
+  String tenderAutoBidWon(String tender, String amount) {
+    return 'Uzman kazandı: $tender · $amount';
+  }
+
+  @override
+  String tenderAutoBidLost(String tender) {
+    return 'Uzman kaybetti: $tender';
+  }
 
   @override
   String get uiStart => 'Başla';

@@ -1,4 +1,8 @@
 // Ajan 3 — ana alan: Flame sahnesi + dokun-kaz alanı (ana alanın tamamı).
+// Dokunuş: önce altın kovaya isabet mi bakılır (nakit), sonra her durumda kova kazılır
+// (kombo çarpanıyla, tapDiggerProvider).
+import 'dart:math' as math;
+
 import 'package:flame/game.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,8 +10,9 @@ import 'package:material_ui/material_ui.dart';
 import '../core/core.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/kit/kit.dart';
-import 'dig/tap_dig.dart';
+import 'bonus/golden_bucket.dart';
 import 'scene/site_game.dart';
+import 'site_providers.dart';
 import 'site_tokens.dart';
 
 class SiteSceneView extends ConsumerStatefulWidget {
@@ -24,26 +29,57 @@ class SiteSceneView extends ConsumerStatefulWidget {
   ConsumerState<SiteSceneView> createState() => _SiteSceneViewState();
 }
 
+class _CashPop {
+  _CashPop(this.id, this.at, this.amount);
+
+  final int id;
+  final Offset at;
+  final int amount;
+}
+
 class _SiteSceneViewState extends ConsumerState<SiteSceneView> {
   late final SiteGame _game;
-  final _digger = TapDigger();
+  late final GoldenBucketRules _golden;
+  final _rng = math.Random();
+  final _pops = <_CashPop>[];
+  int _popId = 0;
 
   @override
   void initState() {
     super.initState();
-    final site = ref.read(balanceProvider).site;
+    final balance = ref.read(balanceProvider);
+    final site = balance.site;
+    _golden = GoldenBucketRules.fromBalance(balance);
     _game = SiteGame(
       SiteSceneConfig(
         truckLoadM3: site.d('sceneTruckLoadM3'),
         maxPitDepthFraction: site.d('maxPitDepthFraction'),
       ),
-    );
+    )..onBucket = _onBucket;
+  }
+
+  /// Her kovada altın kova zarı.
+  void _onBucket() {
+    if (widget.job.status != JobStatus.active) return;
+    if (_golden.roll(_rng)) _game.showGolden(_golden.visibleSec);
   }
 
   void _onTap(PointerDownEvent e) {
-    final dug = _digger.tap(ref.read(gameActionsProvider), widget.job);
+    final job = widget.job;
+    final at = Vector2(e.localPosition.dx, e.localPosition.dy);
+    if (job.status == JobStatus.active && _game.tryCollectGolden(at)) {
+      final cash = _golden.cash(_rng);
+      ref
+          .read(gameActionsProvider)
+          .addJobBonusCash(job.id, cash, goldenBucket: true);
+      ref.read(feedbackProvider).coin();
+      setState(() => _pops.add(_CashPop(_popId++, e.localPosition, cash)));
+    }
+    final dug = ref
+        .read(tapDiggerProvider)
+        .tap(ref.read(gameActionsProvider), job);
     if (dug <= 0) return;
-    _game.onTapDig(Vector2(e.localPosition.dx, e.localPosition.dy));
+    _game.onTapDig(at);
     ref.read(feedbackProvider).dig();
   }
 
@@ -68,6 +104,12 @@ class _SiteSceneViewState extends ConsumerState<SiteSceneView> {
         fit: StackFit.expand,
         children: [
           RepaintBoundary(child: GameWidget(game: _game)),
+          for (final pop in _pops)
+            _FlyingCash(
+              key: ValueKey(pop.id),
+              pop: pop,
+              onDone: () => setState(() => _pops.remove(pop)),
+            ),
           Positioned(
             left: 0,
             right: 0,
@@ -99,6 +141,52 @@ class _SiteSceneViewState extends ConsumerState<SiteSceneView> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Altın kova nakdi: dokunulan yerden yukarı süzülüp söner.
+class _FlyingCash extends StatelessWidget {
+  const _FlyingCash({super.key, required this.pop, required this.onDone});
+
+  final _CashPop pop;
+  final VoidCallback onDone;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Positioned(
+      left: pop.at.dx - SiteUiTokens.cashPopOffsetX,
+      top: pop.at.dy - SiteUiTokens.cashPopSize,
+      child: IgnorePointer(
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1),
+          duration: SiteUiTokens.cashPopDuration,
+          curve: Curves.easeOutCubic,
+          onEnd: onDone,
+          builder: (context, t, child) => Transform.translate(
+            offset: Offset(0, -SiteUiTokens.cashPopRise * t),
+            child: Opacity(opacity: (1 - t).clamp(0.0, 1.0), child: child),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.monetization_on_rounded,
+                color: AppColors.yellow,
+                size: SiteUiTokens.cashPopIcon,
+              ),
+              Text(
+                l.siteGoldenBucketCash(formatMoney(context, pop.amount)),
+                style: displayStyle(
+                  SiteUiTokens.cashPopSize,
+                  color: AppColors.profit,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

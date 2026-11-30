@@ -1,0 +1,156 @@
+{
+  "@@locale": "tr",
+  "metaWheelTitle": "Günlük Çark",
+  "metaWheelTooltip": "Günlük çark",
+  "metaWheelSpinFree": "Bedava çevir",
+  "metaWheelSpinAd": "Reklam izle, çevir",
+  "metaWheelFreeLeft": "Bedava çevirme: {n}",
+  "@metaWheelFreeLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaWheelAdLeft": "Reklamlı çevirme: {n}",
+  "@metaWheelAdLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaWheelNoSpins": "Bugünlük hakların bitti. Yarın yine gel!",
+  "metaWheelWon": "Kazandın!",
+  "metaWheelNextFree": "Sıradaki bedava çevirme: {time}",
+  "@metaWheelNextFree": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAdNotReady": "Reklam hazır değil, biraz sonra tekrar dene.",
+  "metaClose": "Kapat",
+  "metaMissionsTitle": "Günlük Görevler",
+  "metaMissionsTooltip": "Günlük görevler",
+  "metaMissionsHint": "Görevi tamamla, ödülünü al. Her gün 3 yeni görev.",
+  "metaMissionsResetIn": "Yeni görevler: {time}",
+  "@metaMissionsResetIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "metaMissionWinTenders": "{n} ihale kazan",
+  "@metaMissionWinTenders": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaMissionDigM3": "{volume} kaz",
+  "@metaMissionDigM3": {
+    "placeholders": {
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "metaMissionReachCombo": "x{n} komboya ulaş",
+  "@metaMissionReachCombo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaMissionCompleteJobs": "{n} iş tamamla",
+  "@metaMissionCompleteJobs": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaMissionGoldenBuckets": "{n} altın kova yakala",
+  "@metaMissionGoldenBuckets": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metaMissionProgress": "{done} / {target}",
+  "@metaMissionProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "metaMissionClaim": "Al",
+  "metaMissionClaimed": "Alındı",
+  "metaMissionReward": "Ödül",
+  "metaShopTitle": "Dükkân",
+  "metaShopTooltip": "Dükkân",
+  "metaRemoveAdsTitle": "Reklamları Kaldır",
+  "metaRemoveAdsBody": "Geçiş reklamları tamamen kalkar. Ödüllü reklamlar isteğe bağlı kalır: 2 kat hakediş gibi ödülleri yine izleyerek alabilirsin.",
+  "metaRemoveAdsBuy": "Satın al",
+  "metaRemoveAdsBuyPrice": "Satın al · {price}",
+  "@metaRemoveAdsBuyPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "metaRemoveAdsOwned": "Reklamlar kaldırıldı",
+  "metaRestore": "Satın alımları geri yükle",
+  "metaRestoreDone": "Satın alımın geri yüklendi.",
+  "metaRestoreNone": "Geri yüklenecek satın alım bulunamadı.",
+  "metaBuyDone": "Teşekkürler! Reklamlar kaldırıldı.",
+  "metaBuyFailed": "Satın alım tamamlanmadı.",
+  "metaPrivacyOptions": "Gizlilik seçenekleri",
+  "metaOfflineTitle": "Sen yokken",
+  "metaOfflineDuration": "Geçen süre",
+  "metaOfflineDug": "Kazılan",
+  "metaOfflineEarned": "Kazanç",
+  "metaOfflineCollect": "Topla",
+  "metaOfflineDouble": "Reklam izle, {mult} katı",
+  "@metaOfflineDouble": {
+    "placeholders": {
+      "mult": {
+        "type": "int"
+      }
+    }
+  },
+  "metaDurationHm": "{h} sa {m} dk",
+  "@metaDurationHm": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "metaDurationM": "{m} dk",
+  "@metaDurationM": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "metaNotifJobDoneTitle": "İş bitti!",
+  "metaNotifJobDoneBody": "Şantiyede hakedişin seni bekliyor.",
+  "metaNotifWheelTitle": "Çarkın hazır",
+  "metaNotifWheelBody": "Bugünün bedava çevirmesi seni bekliyor."
+}

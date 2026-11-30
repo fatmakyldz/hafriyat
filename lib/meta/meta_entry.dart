@@ -2,8 +2,19 @@
 // Liste adları sabit, lib/app bağlar.
 import 'package:material_ui/material_ui.dart';
 
-/// Üst şerit eylem simgeleri (çark, görevler).
-final List<WidgetBuilder> metaTopActions = [];
+import 'widgets/meta_lifecycle.dart';
+import 'widgets/offline_overlay.dart';
+import 'widgets/top_actions.dart';
 
-/// Kabuk üstü katmanlar ("Sen yokken" özeti vb.).
-final List<WidgetBuilder> metaOverlays = [];
+/// Üst şerit eylem simgeleri (çark, görevler, dükkân).
+final List<WidgetBuilder> metaTopActions = [
+  (_) => const WheelTopAction(),
+  (_) => const MissionsTopAction(),
+  (_) => const ShopTopAction(),
+];
+
+/// Kabuk üstü katmanlar: servis başlatma + gün değişimi (görünmez), "Sen yokken" özeti.
+final List<WidgetBuilder> metaOverlays = [
+  (_) => const MetaLifecycle(),
+  (_) => const OfflineReportOverlay(),
+];

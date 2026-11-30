@@ -97,6 +97,21 @@ abstract final class SiteSceneTokens {
   static const dirtSizeMin = 0.012; // h
   static const dirtSizeMax = 0.028; // h
   static const dirtSpreadRad = math.pi / 3;
+
+  // ── Altın kova ────────────────────────────────────────────────────
+  static const goldenSize = 0.14; // h
+  static const goldenXMinFrac = 0.10; // w
+  static const goldenXMaxFrac = 0.42; // w
+  static const goldenYMinFrac = 0.10; // h (gökyüzü)
+  static const goldenYMaxFrac = 0.26; // h
+  static const goldenHitPad = 0.10; // h, parmak için cömert isabet payı
+  static const goldenBobAmp = 0.015; // h
+  static const goldenBobRadPerSec = 6.0;
+  static const goldenGlowRadius = 0.85; // boyun
+  static const goldenBlinkShare = 0.3; // son bu oranda yanıp söner
+  static const goldenBlinkHz = 8.0;
+  static const goldenHandleStroke = 0.12; // boyun
+  static const goldenAspect = 0.75; // yükseklik / genişlik
 }
 
 /// Yer tutucu renkleri (sprite gelene kadar). Hepsi AppColors'tan türetilir.
@@ -127,6 +142,10 @@ abstract final class SiteSceneColors {
   static const truckWheel = AppColors.asphalt;
   static const truckLoad = AppColors.soilLight;
   static const dirt = AppColors.soilLight;
+  static const golden = AppColors.yellow;
+  static final goldenGlow = AppColors.yellow.withValues(alpha: 0.35);
+  static const goldenHandle = AppColors.yellowDark;
+  static const sparks = AppColors.yellow;
 }
 
 /// Şantiyeler sekmesi ve hakediş ekranı arayüz ölçüleri.
@@ -163,4 +182,43 @@ abstract final class SiteUiTokens {
   static const paymentRowFade =
       0.35; // her satırın görünme payı (0..1 aralığında)
   static const paymentDoubledHold = Duration(milliseconds: 1500);
+
+  // Kombo sayacı (sağ panel)
+  static const comboLabelSize = 14.0;
+  static const comboValueSize = 44.0;
+  static const comboHintSize = 12.0;
+  static const comboBarHeight = 6.0;
+  static const comboPopScale = 1.35;
+  static const comboPopDuration = Duration(milliseconds: 280);
+  static const comboPadding = 8.0;
+  static const comboRadius = 12.0;
+  static const comboBorder = 2.0;
+
+  // Altın kova uçan para
+  static const cashPopDuration = Duration(milliseconds: 1000);
+  static const cashPopRise = 80.0;
+  static const cashPopSize = 26.0;
+  static const cashPopIcon = 24.0;
+  static const cashPopOffsetX = 40.0;
+
+  // Şans kartı (ana alanın üstünde)
+  static const chanceCardWidth = 300.0;
+  static const chanceCardPadding = 10.0;
+  static const chanceCardRadius = 12.0;
+  static const chanceCardBorder = 2.0;
+  static const chanceIconBox = 40.0;
+  static const chanceIconSize = 26.0;
+  static const chanceTitleSize = 18.0;
+  static const chanceBodySize = 13.0;
+  static const chanceButtonText = 15.0;
+  static const chanceButtonPadH = 12.0;
+  static const chanceSlideDuration = Duration(milliseconds: 250);
+  static const chanceSlideOffset = -0.3;
+
+  // Muhasebeci bildirimi
+  static const noticeMaxWidth = 340.0;
+  static const noticeTitleSize = 16.0;
+  static const noticeBodySize = 13.0;
+  static const noticeIconSize = 22.0;
+  static const noticeVisible = Duration(seconds: 5);
 }

@@ -531,6 +531,183 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fleetTotalPassiveLabel => 'Total passive income';
 
   @override
+  String get metaWheelTitle => 'Daily Wheel';
+
+  @override
+  String get metaWheelTooltip => 'Daily wheel';
+
+  @override
+  String get metaWheelSpinFree => 'Free spin';
+
+  @override
+  String get metaWheelSpinAd => 'Watch ad, spin';
+
+  @override
+  String metaWheelFreeLeft(int n) {
+    return 'Free spins: $n';
+  }
+
+  @override
+  String metaWheelAdLeft(int n) {
+    return 'Ad spins: $n';
+  }
+
+  @override
+  String get metaWheelNoSpins => 'No spins left today. Come back tomorrow!';
+
+  @override
+  String get metaWheelWon => 'You won!';
+
+  @override
+  String metaWheelNextFree(String time) {
+    return 'Next free spin: $time';
+  }
+
+  @override
+  String get metaAdNotReady => 'Ad not ready, try again in a moment.';
+
+  @override
+  String get metaClose => 'Close';
+
+  @override
+  String get metaMissionsTitle => 'Daily Missions';
+
+  @override
+  String get metaMissionsTooltip => 'Daily missions';
+
+  @override
+  String get metaMissionsHint =>
+      'Complete a mission, claim the reward. 3 new missions every day.';
+
+  @override
+  String metaMissionsResetIn(String time) {
+    return 'New missions in: $time';
+  }
+
+  @override
+  String metaMissionWinTenders(int n) {
+    return 'Win $n tenders';
+  }
+
+  @override
+  String metaMissionDigM3(String volume) {
+    return 'Dig $volume';
+  }
+
+  @override
+  String metaMissionReachCombo(int n) {
+    return 'Reach a x$n combo';
+  }
+
+  @override
+  String metaMissionCompleteJobs(int n) {
+    return 'Complete $n jobs';
+  }
+
+  @override
+  String metaMissionGoldenBuckets(int n) {
+    return 'Catch $n golden buckets';
+  }
+
+  @override
+  String metaMissionProgress(String done, String target) {
+    return '$done / $target';
+  }
+
+  @override
+  String get metaMissionClaim => 'Claim';
+
+  @override
+  String get metaMissionClaimed => 'Claimed';
+
+  @override
+  String get metaMissionReward => 'Reward';
+
+  @override
+  String get metaShopTitle => 'Shop';
+
+  @override
+  String get metaShopTooltip => 'Shop';
+
+  @override
+  String get metaRemoveAdsTitle => 'Remove Ads';
+
+  @override
+  String get metaRemoveAdsBody =>
+      'Interstitial ads are removed for good. Rewarded ads stay optional: you can still watch them for bonuses like double payment.';
+
+  @override
+  String get metaRemoveAdsBuy => 'Buy';
+
+  @override
+  String metaRemoveAdsBuyPrice(String price) {
+    return 'Buy · $price';
+  }
+
+  @override
+  String get metaRemoveAdsOwned => 'Ads removed';
+
+  @override
+  String get metaRestore => 'Restore purchases';
+
+  @override
+  String get metaRestoreDone => 'Your purchase has been restored.';
+
+  @override
+  String get metaRestoreNone => 'No purchases to restore.';
+
+  @override
+  String get metaBuyDone => 'Thank you! Ads removed.';
+
+  @override
+  String get metaBuyFailed => 'Purchase not completed.';
+
+  @override
+  String get metaPrivacyOptions => 'Privacy options';
+
+  @override
+  String get metaOfflineTitle => 'While you were away';
+
+  @override
+  String get metaOfflineDuration => 'Time away';
+
+  @override
+  String get metaOfflineDug => 'Dug';
+
+  @override
+  String get metaOfflineEarned => 'Earnings';
+
+  @override
+  String get metaOfflineCollect => 'Collect';
+
+  @override
+  String metaOfflineDouble(int mult) {
+    return 'Watch ad, ${mult}x';
+  }
+
+  @override
+  String metaDurationHm(int h, int m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String metaDurationM(int m) {
+    return '$m min';
+  }
+
+  @override
+  String get metaNotifJobDoneTitle => 'Job done!';
+
+  @override
+  String get metaNotifJobDoneBody => 'Your payment is waiting at the site.';
+
+  @override
+  String get metaNotifWheelTitle => 'Your wheel is ready';
+
+  @override
+  String get metaNotifWheelBody => 'Today\'s free spin is waiting for you.';
+
+  @override
   String get siteEmptyTitle => 'No active sites';
 
   @override
@@ -637,6 +814,120 @@ class AppLocalizationsEn extends AppLocalizations {
   String sitePaymentMultiplied(int mult) {
     return '${mult}x!';
   }
+
+  @override
+  String get siteComboLabel => 'COMBO';
+
+  @override
+  String siteComboValue(int mult) {
+    return 'x$mult';
+  }
+
+  @override
+  String get siteComboHint => 'Tap in rhythm to build a combo';
+
+  @override
+  String siteGoldenBucketCash(String amount) {
+    return '+$amount';
+  }
+
+  @override
+  String get siteInstantFinish => 'Watch ad, finish now';
+
+  @override
+  String siteRushLabel(String mult) {
+    return 'Rush bonus · ${mult}x';
+  }
+
+  @override
+  String siteRainLabel(int pct) {
+    return 'Rain · $pct% slower';
+  }
+
+  @override
+  String get siteAutoPaidTitle => 'Payment deposited';
+
+  @override
+  String siteAutoPaidBody(String site) {
+    return '$site · collected by your accountant';
+  }
+
+  @override
+  String siteAutoPaidCount(int count) {
+    return '$count jobs · collected by your accountant';
+  }
+
+  @override
+  String get siteChanceSkip => 'Skip';
+
+  @override
+  String get siteChanceExtraWorkTitle => 'Extra work';
+
+  @override
+  String siteChanceExtraWorkBody(String volume, String price) {
+    return 'Dig the next plot too: +$volume, contract +$price';
+  }
+
+  @override
+  String get siteChanceExtraWorkAccept => 'Dig it';
+
+  @override
+  String get siteChanceRushTitle => 'Rush bonus';
+
+  @override
+  String siteChanceRushBody(String time, String mult) {
+    return 'Finish within $time: ${mult}x payment!';
+  }
+
+  @override
+  String get siteChanceRushAccept => 'I\'m on it';
+
+  @override
+  String get siteChanceFillTitle => 'Fill buyer';
+
+  @override
+  String siteChanceFillBody(String cash) {
+    return 'Sell the soil as fill: +$cash';
+  }
+
+  @override
+  String get siteChanceFillAccept => 'Sell';
+
+  @override
+  String get siteChanceRockTitle => 'Rock vein';
+
+  @override
+  String siteChanceRockBody(String cost, String value, String net) {
+    return 'Rent a breaker ($cost), sell the rock ($value): net +$net';
+  }
+
+  @override
+  String get siteChanceRockAccept => 'Break & sell';
+
+  @override
+  String get siteChanceRainTitle => 'Rain';
+
+  @override
+  String get siteChanceRainBody => 'Watch an ad, pull the tarp: no slowdown.';
+
+  @override
+  String get siteChanceRainAccept => 'Pull the tarp';
+
+  @override
+  String siteChanceRainSkip(String time, int pct) {
+    return 'Skip: $pct% slower for $time';
+  }
+
+  @override
+  String get siteChanceScrapTitle => 'Scrap found';
+
+  @override
+  String siteChanceScrapBody(String cash) {
+    return 'Collect and sell it: +$cash';
+  }
+
+  @override
+  String get siteChanceScrapAccept => 'Collect';
 
   @override
   String get tenderBoardTitle => 'Open tenders';
@@ -757,6 +1048,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tenderLost => 'You lost. A new tender is on the board.';
+
+  @override
+  String get tenderWonTitle => 'YOU WON!';
+
+  @override
+  String get tenderWonContract => 'Contract price';
+
+  @override
+  String get tenderMegaBadge => 'MEGA TENDER';
+
+  @override
+  String get tenderMegaHint =>
+      'Giant job: open only to firms at the top of the ranking.';
+
+  @override
+  String tenderAutoBidTitle(int level) {
+    return 'Auto bid · Tender Expert level $level';
+  }
+
+  @override
+  String tenderAutoBidMinMargin(String percent) {
+    return 'Min. margin $percent%';
+  }
+
+  @override
+  String tenderAutoBidWon(String tender, String amount) {
+    return 'Expert won: $tender · $amount';
+  }
+
+  @override
+  String tenderAutoBidLost(String tender) {
+    return 'Expert lost: $tender';
+  }
 
   @override
   String get uiStart => 'Start';

@@ -76,5 +76,134 @@
         "type": "int"
       }
     }
-  }
+  },
+  "siteComboLabel": "KOMBO",
+  "siteComboValue": "x{mult}",
+  "@siteComboValue": {
+    "placeholders": {
+      "mult": {
+        "type": "int"
+      }
+    }
+  },
+  "siteComboHint": "Ritimle dokun, kombo doldur",
+  "siteGoldenBucketCash": "+{amount}",
+  "@siteGoldenBucketCash": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "siteInstantFinish": "Reklam izle, hemen bitir",
+  "siteRushLabel": "Acele primi · {mult} kat",
+  "@siteRushLabel": {
+    "placeholders": {
+      "mult": {
+        "type": "String"
+      }
+    }
+  },
+  "siteRainLabel": "Yağmur · %{pct} yavaş",
+  "@siteRainLabel": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "siteAutoPaidTitle": "Hakediş kasaya girdi",
+  "siteAutoPaidBody": "{site} · Muhasebeci tahsil etti",
+  "@siteAutoPaidBody": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "siteAutoPaidCount": "{count} iş · Muhasebeci tahsil etti",
+  "@siteAutoPaidCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "siteChanceSkip": "Geç",
+  "siteChanceExtraWorkTitle": "Ek iş",
+  "siteChanceExtraWorkBody": "Yan parseli de kaz: +{volume}, sözleşme +{price}",
+  "@siteChanceExtraWorkBody": {
+    "placeholders": {
+      "volume": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "siteChanceExtraWorkAccept": "Kaz",
+  "siteChanceRushTitle": "Acele primi",
+  "siteChanceRushBody": "{time} içinde bitir: hakediş {mult} katı!",
+  "@siteChanceRushBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "mult": {
+        "type": "String"
+      }
+    }
+  },
+  "siteChanceRushAccept": "Yetiştiririm",
+  "siteChanceFillTitle": "Dolgu alıcısı",
+  "siteChanceFillBody": "Toprağı dolgu isteyene sat: +{cash}",
+  "@siteChanceFillBody": {
+    "placeholders": {
+      "cash": {
+        "type": "String"
+      }
+    }
+  },
+  "siteChanceFillAccept": "Sat",
+  "siteChanceRockTitle": "Kaya damarı",
+  "siteChanceRockBody": "Kırıcı kirala ({cost}), kayayı sat ({value}): net +{net}",
+  "@siteChanceRockBody": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "net": {
+        "type": "String"
+      }
+    }
+  },
+  "siteChanceRockAccept": "Kır, sat",
+  "siteChanceRainTitle": "Yağmur",
+  "siteChanceRainBody": "Reklam izle, branda çek: hiç etkilenme.",
+  "siteChanceRainAccept": "Branda çek",
+  "siteChanceRainSkip": "Geç: {time} %{pct} yavaş",
+  "@siteChanceRainSkip": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "siteChanceScrapTitle": "Hurda çıktı",
+  "siteChanceScrapBody": "Topla, hurdacıya sat: +{cash}",
+  "@siteChanceScrapBody": {
+    "placeholders": {
+      "cash": {
+        "type": "String"
+      }
+    }
+  },
+  "siteChanceScrapAccept": "Topla"
 }
