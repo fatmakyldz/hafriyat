@@ -47,6 +47,7 @@ void main() {
             balance: balance,
             saveRepository: InMemorySaveRepository(),
             savedState: saved,
+            realServices: false,
           ),
           gameEngineRuntimeProvider.overrideWithValue(false),
         ],

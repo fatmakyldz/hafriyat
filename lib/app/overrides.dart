@@ -11,6 +11,9 @@ import '../fleet/workforce_tab.dart';
 import '../meta/meta_entry.dart';
 import '../meta/mock/mock_ad_service.dart';
 import '../meta/mock/mock_purchase_service.dart';
+import '../meta/services/admob_ad_service.dart';
+import '../meta/services/local_notification_service.dart';
+import '../meta/services/store_purchase_service.dart';
 import '../site/site_tab.dart';
 import '../tender/tender_tab.dart';
 import '../ui/company/company_tab.dart';
@@ -20,6 +23,9 @@ List<Override> appOverrides({
   required BalanceConfig balance,
   required SaveRepository saveRepository,
   required GameState? savedState,
+
+  /// false: reklam / satın alım / bildirim için sahte servisler (testler).
+  bool realServices = true,
 }) => [
   balanceProvider.overrideWithValue(balance),
   saveRepositoryProvider.overrideWithValue(saveRepository),
@@ -31,10 +37,16 @@ List<Override> appOverrides({
   gameActionsProvider.overrideWith(
     (ref) => ref.watch(gameControllerProvider.notifier),
   ),
-  adServiceProvider.overrideWith(
-    (ref) => MockAdService(ref.watch(balanceProvider)),
-  ),
-  purchaseServiceProvider.overrideWith((ref) => MockPurchaseService()),
+  if (realServices) ...[
+    adServiceProvider.overrideWith(AdMobAdService.new),
+    purchaseServiceProvider.overrideWith(StorePurchaseService.new),
+    notificationServiceProvider.overrideWith(LocalNotificationService.new),
+  ] else ...[
+    adServiceProvider.overrideWith(
+      (ref) => MockAdService(ref.watch(balanceProvider)),
+    ),
+    purchaseServiceProvider.overrideWith((ref) => MockPurchaseService()),
+  ],
   feedbackProvider.overrideWith(AppFeedback.new),
   shellPagesProvider.overrideWithValue({
     ShellTab.tenders: (_) => const TenderTabPage(),

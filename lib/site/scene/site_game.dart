@@ -85,14 +85,7 @@ class SiteGame extends FlameGame {
     _dirt = _DirtParticles(_rng, SiteSceneColors.dirt);
     _golden = _GoldenBucket();
     _sparks = _DirtParticles(_rng, SiteSceneColors.sparks);
-    await addAll([
-      _backdrop,
-      ..._trucks,
-      _excavator,
-      _dirt,
-      _golden,
-      _sparks,
-    ]);
+    await addAll([_backdrop, ..._trucks, _excavator, _dirt, _golden, _sparks]);
     _trucks[0].park();
     _trucks[1].hide();
     final snap = _snap;
@@ -201,8 +194,10 @@ class SiteGame extends FlameGame {
   /// Altın kovayı [visibleSec] boyunca kazı alanının üstünde gösterir.
   void showGolden(double visibleSec) {
     if (!isLoaded || _golden.visible || (_snap?.finished ?? true)) return;
-    final x = size.x * _lerp(_T.goldenXMinFrac, _T.goldenXMaxFrac, _rng.nextDouble());
-    final y = size.y * _lerp(_T.goldenYMinFrac, _T.goldenYMaxFrac, _rng.nextDouble());
+    final x =
+        size.x * _lerp(_T.goldenXMinFrac, _T.goldenXMaxFrac, _rng.nextDouble());
+    final y =
+        size.y * _lerp(_T.goldenYMinFrac, _T.goldenYMaxFrac, _rng.nextDouble());
     _golden.show(Vector2(x, y), visibleSec);
   }
 
@@ -617,7 +612,11 @@ class _GoldenBucket extends Component with HasGameReference<SiteGame> {
     );
     bucket.render(
       canvas,
-      Rect.fromCenter(center: Offset(c.x, c.y), width: s, height: s * _T.goldenAspect),
+      Rect.fromCenter(
+        center: Offset(c.x, c.y),
+        width: s,
+        height: s * _T.goldenAspect,
+      ),
     );
   }
 }

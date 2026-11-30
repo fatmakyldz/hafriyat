@@ -32,3 +32,6 @@ notificationServiceProvider.overrideWith(LocalNotificationService.new),
 - "Çarkın hazır" bildirimi sözleşme gereği yerel gece yarısında kurulur. Gece sesli bildirim
   rahatsız edebilir; istenirse `notifications.wheelNotifyHour` gibi bir anahtarla sabaha
   kaydırılabilir (şu an yok, eklenmedi).
+
+**Ajan 0 kararı (Aşama 3 sonu):** 1 ve 2 kabul ve uygulandı (`realServices` bayrağıyla; testler
+sahte servis kullanır). 3 kullanıcıya bildirildi (README).

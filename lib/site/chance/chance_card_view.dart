@@ -83,9 +83,8 @@ class _ChanceCardHostState extends ConsumerState<ChanceCardHost> {
     pending.open(job.id, PendingChanceCard(type: type, cash: cash));
   }
 
-  void _close() => ref.read(pendingChanceCardsProvider.notifier).close(
-    widget.job.id,
-  );
+  void _close() =>
+      ref.read(pendingChanceCardsProvider.notifier).close(widget.job.id);
 
   void _cash(int amount) {
     if (amount > 0) {

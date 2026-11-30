@@ -42,6 +42,7 @@ void main() {
             balance: balance,
             saveRepository: repo,
             savedState: saved,
+            realServices: false,
           ),
           gameEngineRuntimeProvider.overrideWithValue(false),
         ],
@@ -250,4 +251,31 @@ void main() {
       before.vehicles.fold<int>(0, (a, v) => a + v.leaseRemaining),
     );
   });
+
+  testWidgets(
+    'D: gerçek reklam/satın alım/bildirim servisleriyle açılış çökmez',
+    (tester) async {
+      await setUpView(tester);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            ...appOverrides(
+              balance: balance,
+              saveRepository: InMemorySaveRepository(),
+              savedState: null,
+            ),
+            gameEngineRuntimeProvider.overrideWithValue(false),
+          ],
+          child: const HafriyatApp(),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 1));
+      await tapText(tester, 'Başla');
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
+      expect(tester.takeException(), isNull);
+      expect(find.text('Teklif ver'), findsWidgets);
+    },
+  );
 }

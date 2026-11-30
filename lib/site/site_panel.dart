@@ -107,7 +107,9 @@ class SitePanel extends ConsumerWidget {
                   if (!finished && rushLeft != null && rushLeft >= 0) ...[
                     const SizedBox(height: SiteUiTokens.statGap),
                     _Stat(
-                      label: l.siteRushLabel(oneDecimal.format(job.paymentMult)),
+                      label: l.siteRushLabel(
+                        oneDecimal.format(job.paymentMult),
+                      ),
                       value: formatSiteDuration(l, rushLeft),
                       color: AppColors.yellow,
                     ),

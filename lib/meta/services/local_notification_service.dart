@@ -9,7 +9,6 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 // timezone flutter_local_notifications'ın bağımlılığı; zonedSchedule TZDateTime ister.
 // Doğrudan bağımlılık isteği: docs/requests/ajan6.md.
-// ignore: depend_on_referenced_packages
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../core/core.dart';

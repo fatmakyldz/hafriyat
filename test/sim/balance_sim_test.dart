@@ -4,7 +4,7 @@
 //
 // Çalıştır: flutter test test/sim --reporter expanded
 //
-// Oyuncu politikası (Aşama 2 ölçeği; kombo/şans kartı yok):
+// Oyuncu politikası (Aşama 3: ortalama kombo avgCombo; şans kartı, çark ve görev geliri yok):
 // - Her ihale eksiltmesi auctionSec sürer; oyuncu tahmini giderin üstünde playerMargin
 //   kârla kazanır (ilk ihale botları temkinli olduğu için daha yüksek kârla).
 // - Aktif işlerde saniyede tapsPerSec dokunur (yalnızca ilk iş ekranda: tek şantiyeye).
@@ -22,8 +22,11 @@ import 'package:hafriyat_patronu/core/engine/game_controller.dart';
 import 'package:hafriyat_patronu/fleet/logic/candidates.dart';
 import 'package:hafriyat_patronu/tender/logic/tender_board.dart';
 
-const tapsPerSec = 2.0;
+var tapsPerSec = 2.0;
 const playerMargin = 0.25;
+
+/// Aşama 3: ritimli dokunuşla ortalama kombo çarpanı.
+var avgCombo = 3;
 const firstTenderMargin = 0.35;
 const simSeconds = 8 * 3600;
 
@@ -34,7 +37,20 @@ class _Clock implements GameClock {
 }
 
 void main() {
-  test('denge simülasyonu — Bölüm 7 kilometre taşları', () {
+  for (final (name, taps, combo) in const [
+    ('aktif', 2.0, 3),
+    ('rahat', 0.5, 2),
+  ]) {
+    test('denge simülasyonu ($name) — Bölüm 7 kilometre taşları', () {
+      tapsPerSec = taps;
+      avgCombo = combo;
+      _run(name);
+    }, timeout: const Timeout(Duration(minutes: 5)));
+  }
+}
+
+void _run(String profile) {
+  {
     final balance = BalanceConfig.fromJsonString(
       File(BalanceConfig.assetPath).readAsStringSync(),
     );
@@ -202,7 +218,7 @@ void main() {
       if (active.isNotEmpty) {
         tapCarry += tapsPerSec;
         while (tapCarry >= 1) {
-          actions.tapDig(active.first.id, 1);
+          actions.tapDig(active.first.id, avgCombo);
           tapCarry -= 1;
         }
       }
@@ -246,7 +262,7 @@ void main() {
       'Kademe 5 iş alındı': '1. hafta',
     };
     final out = StringBuffer(
-      '\nDENGE SİMÜLASYONU (${simSeconds ~/ 3600} sa, dokunuş $tapsPerSec/sn)\n',
+      '\nDENGE SİMÜLASYONU [$profile] (${simSeconds ~/ 3600} sa, dokunuş $tapsPerSec/sn, kombo x$avgCombo)\n',
     );
     targets.forEach((k, v) {
       out.writeln(
@@ -262,10 +278,10 @@ void main() {
     out.write(snapshots);
     // ignore: avoid_print
     print(out);
-    File('build/balance_sim.txt')
+    File('build/balance_sim_$profile.txt')
       ..createSync(recursive: true)
       ..writeAsStringSync(out.toString());
-  }, timeout: const Timeout(Duration(minutes: 5)));
+  }
 }
 
 int _idle(GameState s, BalanceConfig b, String role) => s.vehicles

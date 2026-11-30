@@ -110,25 +110,28 @@ void main() {
     expect(rules.decay, greaterThan(rules.window));
   });
 
-  test('TapDigger çarpanı tapDig\'e verir, yalnızca seviye atlayınca recordCombo', () {
-    var now = Duration.zero;
-    final digger = TapDigger(combo: RhythmCombo(_rules), now: () => now);
-    final actions = _FakeActions();
-    for (var i = 0; i < 7; i++) {
-      digger.tap(actions, _job);
-      now += _ms(300);
-    }
-    expect(actions.combos, [1, 1, 2, 2, 2, 3, 3]);
-    expect(actions.recorded, [2, 3]);
-  });
+  test(
+    'TapDigger çarpanı tapDig\'e verir, yalnızca seviye atlayınca recordCombo',
+    () {
+      var now = Duration.zero;
+      final digger = TapDigger(combo: RhythmCombo(_rules), now: () => now);
+      final actions = _FakeActions();
+      for (var i = 0; i < 7; i++) {
+        digger.tap(actions, _job);
+        now += _ms(300);
+      }
+      expect(actions.combos, [1, 1, 2, 2, 2, 3, 3]);
+      expect(actions.recorded, [2, 3]);
+    },
+  );
 
   test('aktif olmayan işte kazmaz, kombo ilerlemez', () {
-    final digger = TapDigger(combo: RhythmCombo(_rules), now: () => Duration.zero);
-    final actions = _FakeActions();
-    expect(
-      digger.tap(actions, _job.copyWith(status: JobStatus.finished)),
-      0,
+    final digger = TapDigger(
+      combo: RhythmCombo(_rules),
+      now: () => Duration.zero,
     );
+    final actions = _FakeActions();
+    expect(digger.tap(actions, _job.copyWith(status: JobStatus.finished)), 0);
     expect(actions.combos, isEmpty);
   });
 }

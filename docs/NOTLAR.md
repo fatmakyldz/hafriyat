@@ -43,3 +43,24 @@ Kademe 2–6 birim fiyatı 380/350/330/310/290; staff.candidateStarWeights, cand
 - [Ajan 1] Çevrimdışında yağmur yavaşlaması ve bot büyümesi işlenmiyor.
 - [Ajan 1] Muhasebeci varken biten işler hakediş ekranı olmadan kasaya giriyor; oyuncuya küçük bir "hakediş yattı" bildirimi iyi olur (Ajan 3/5).
 - [Ajan 2] İhale panosunda ihaleler süresiz duruyor (yenilenme yok); oyuncu kaybedene kadar aynı 3 ihale kalabilir.
+
+## Aşama 3 sonu (2026-11-30)
+
+Durduran madde yok. check.sh --quick YEŞİL (178 test). Duman testi D: gerçek reklam / satın alım /
+bildirim servisleriyle (eklenti yokken) açılış çökmüyor. Ajan 0: gerçek servisler
+`lib/app/overrides.dart`'a bağlandı (`realServices`, testler sahte servis kullanır); `timezone`
+doğrudan bağımlılık oldu.
+
+Denge simülasyonu iki profil (8 sa): [rahat 0,5 dokunuş/sn, x2] ikinci şantiye 9:24 · Kademe 2
+11:56 · 5 basamak 28:16 · Kademe 3 46:26 · ikinci bölge 2:02 — hedeflerle uyumlu.
+[aktif 2/sn, x3] her taş ~2 kat erken (aktif oynamanın ödülü; bilinçli bırakıldı).
+
+- [Denge] İlk yönetici kartı her iki profilde de geç (1–5 sa); simülasyon oyuncusu araca öncelik veriyor. Gerçek cihaz denemesinde bakılmalı; gerekirse managers.*.costByLevel[0] düşürülür.
+- [Denge] Şans kartı / çark / görev nakit gelirleri simülasyonda yok; kaya damarı ve hurda tutarları sabit, büyük kademelerde küçük kalıyor (Ajan 3 notu).
+- [Ajan 3] İş %80'in altındayken sağ alttaki ana düğme "Reklamla bitir" oluyor; ana eylemin reklam olması baskıcı görünebilir — ikincil düğme olması önerilir (Ajan 5 ile).
+- [Ajan 3] İlk kullanım 3. adım balonu artık "Reklamla bitir" düğmesini gösteriyor (docs/requests/ajan3.md).
+- [Ajan 6] "Çarkın hazır" bildirimi gece yarısı çalıyor; sabah saatine kaydırılmalı (Aşama 4).
+- [Ajan 6] Uygulama tamamen kapatılırsa gönderilen bildirim sayaca yazılmıyor; günde 2 sınırı yalnızca planlamada uygulanıyor.
+- [Ajan 2] İhalenin panoya geliş anı kayda yazılmıyor; yeniden açılışta yenilenme süresi baştan başlıyor.
+- [Ajan 2] İhale Uzmanı otomatik teklifi uygulama içinde uçtan uca denenmedi (yalnızca saf mantık testleri).
+- [Yayın] Gerçek AdMob uygulama kimliği (Info.plist), ADMOB_REWARDED_ID, ADMOB_INTERSTITIAL_ID, IAP_REMOVE_ADS_ID ve App Store Connect non-consumable ürün kullanıcı tarafından verilecek.

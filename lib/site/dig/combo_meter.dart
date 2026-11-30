@@ -94,7 +94,10 @@ class _ComboMeterState extends ConsumerState<ComboMeter>
               children: [
                 Text(
                   l.siteComboLabel,
-                  style: displayStyle(SiteUiTokens.comboLabelSize, color: color),
+                  style: displayStyle(
+                    SiteUiTokens.comboLabelSize,
+                    color: color,
+                  ),
                 ),
                 if (level <= 1 && step <= 0)
                   Text(

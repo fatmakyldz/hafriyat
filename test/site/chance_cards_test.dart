@@ -71,11 +71,14 @@ void main() {
       );
     });
 
-    test('kaya damarı: net = kaya değeri − kırıcı ücreti, asla negatif değil', () {
-      final rock = c.sub('rockVein');
-      expect(rules.rockVeinNet, rock.i('rockValue') - rock.i('breakerCost'));
-      expect(rules.rockVeinNet, greaterThan(0));
-    });
+    test(
+      'kaya damarı: net = kaya değeri − kırıcı ücreti, asla negatif değil',
+      () {
+        final rock = c.sub('rockVein');
+        expect(rules.rockVeinNet, rock.i('rockValue') - rock.i('breakerCost'));
+        expect(rules.rockVeinNet, greaterThan(0));
+      },
+    );
 
     test('hurda: cashMin..cashMax', () {
       final s = c.sub('scrap');
@@ -140,10 +143,7 @@ void main() {
       expect(plan.isDue(_job.copyWith(dugM3: 100)), isFalse); // 0.2
       expect(plan.isDue(_job.copyWith(dugM3: 150)), isTrue); // 0.3
       expect(plan.isDue(_job.copyWith(chanceCardShown: true)), isFalse);
-      expect(
-        plan.isDue(_job.copyWith(status: JobStatus.finished)),
-        isFalse,
-      );
+      expect(plan.isDue(_job.copyWith(status: JobStatus.finished)), isFalse);
       const none = ChancePlan(
         hasCard: false,
         triggerProgress: 0.3,
