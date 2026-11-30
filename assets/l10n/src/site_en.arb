@@ -1,0 +1,80 @@
+{
+  "@@locale": "en",
+  "siteEmptyTitle": "No active sites",
+  "siteEmptyBody": "Win a tender and digging starts right away.",
+  "siteGoToTenders": "Go to tenders",
+  "siteBackToTenders": "Back to tenders",
+  "siteOpenPayment": "Collect payment",
+  "siteProgressLabel": "Dug",
+  "siteProgressValue": "{dug} / {total}",
+  "@siteProgressValue": {
+    "placeholders": {
+      "dug": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "siteTimeLeftLabel": "Time left",
+  "siteLateLabel": "Overdue",
+  "siteLateValue": "+{time}",
+  "@siteLateValue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "siteAutoRateLabel": "Idle speed",
+  "siteRateValue": "{value} m³/s",
+  "@siteRateValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "siteExpenseLabel": "Running cost",
+  "siteExpenseValue": "{value}/s",
+  "@siteExpenseValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "siteContractLabel": "Contract value",
+  "siteTapHint": "Tap to dig!",
+  "siteFinishedBanner": "Dig complete!",
+  "sitePaymentTitle": "PAYMENT",
+  "sitePaymentGross": "Contract value",
+  "sitePaymentEarlyBonus": "Early finish bonus",
+  "sitePaymentLateCut": "Late deduction",
+  "sitePaymentFuel": "Fuel",
+  "sitePaymentWage": "Wages",
+  "sitePaymentRent": "Rent",
+  "sitePaymentDump": "Dumping",
+  "sitePaymentLease": "Lease deduction",
+  "sitePaymentBonusCash": "Collected during the job",
+  "sitePaymentNet": "NET",
+  "sitePaymentCollect": "Collect",
+  "sitePaymentWatchAd": "Watch an ad, get {mult}x",
+  "@sitePaymentWatchAd": {
+    "placeholders": {
+      "mult": {
+        "type": "int"
+      }
+    }
+  },
+  "sitePaymentAdFailed": "The ad did not finish",
+  "sitePaymentMultiplied": "{mult}x!",
+  "@sitePaymentMultiplied": {
+    "placeholders": {
+      "mult": {
+        "type": "int"
+      }
+    }
+  }
+}

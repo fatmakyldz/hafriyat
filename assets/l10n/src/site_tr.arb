@@ -1,0 +1,80 @@
+{
+  "@@locale": "tr",
+  "siteEmptyTitle": "Aktif şantiye yok",
+  "siteEmptyBody": "İhale kazan, kazı hemen başlasın.",
+  "siteGoToTenders": "İhalelere git",
+  "siteBackToTenders": "İhalelere dön",
+  "siteOpenPayment": "Hakedişi al",
+  "siteProgressLabel": "Kazılan",
+  "siteProgressValue": "{dug} / {total}",
+  "@siteProgressValue": {
+    "placeholders": {
+      "dug": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "siteTimeLeftLabel": "Kalan süre",
+  "siteLateLabel": "Gecikme",
+  "siteLateValue": "+{time}",
+  "@siteLateValue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "siteAutoRateLabel": "Dokunmadan hız",
+  "siteRateValue": "{value} m³/sn",
+  "@siteRateValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "siteExpenseLabel": "Anlık gider",
+  "siteExpenseValue": "{value}/sn",
+  "@siteExpenseValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "siteContractLabel": "Sözleşme bedeli",
+  "siteTapHint": "Dokun, kaz!",
+  "siteFinishedBanner": "Kazı bitti!",
+  "sitePaymentTitle": "HAKEDİŞ",
+  "sitePaymentGross": "Sözleşme bedeli",
+  "sitePaymentEarlyBonus": "Erken bitirme primi",
+  "sitePaymentLateCut": "Gecikme kesintisi",
+  "sitePaymentFuel": "Yakıt",
+  "sitePaymentWage": "Maaş",
+  "sitePaymentRent": "Kira",
+  "sitePaymentDump": "Döküm",
+  "sitePaymentLease": "Leasing kesintisi",
+  "sitePaymentBonusCash": "İş sırasında kasaya giren",
+  "sitePaymentNet": "NET",
+  "sitePaymentCollect": "Topla",
+  "sitePaymentWatchAd": "Reklam izle, {mult} katını al",
+  "@sitePaymentWatchAd": {
+    "placeholders": {
+      "mult": {
+        "type": "int"
+      }
+    }
+  },
+  "sitePaymentAdFailed": "Reklam tamamlanmadı",
+  "sitePaymentMultiplied": "{mult} KAT!",
+  "@sitePaymentMultiplied": {
+    "placeholders": {
+      "mult": {
+        "type": "int"
+      }
+    }
+  }
+}

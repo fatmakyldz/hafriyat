@@ -1,0 +1,75 @@
+// Ajan 3 — şantiye sahnesinin sprite dosya adları (HAFRIYAT_PATRONU.md Bölüm 12).
+// Dosyalar sonradan assets/sprites/ altına AYNI adla konur. Dosya yoksa
+// sahne her parçayı site_tokens.dart'taki renkle dikdörtgen olarak çizer.
+import 'dart:ui';
+
+import 'package:flame/cache.dart';
+import 'package:flame/components.dart';
+
+import '../../core/core.dart';
+
+abstract final class SiteSprites {
+  static const prefix = 'assets/sprites/';
+
+  static const sky = 'sky.png';
+  static const groundTop = 'ground_top.png';
+  static const soilTile = 'soil_tile.png';
+  static const rockTile = 'rock_tile.png';
+
+  static const truck = 'truck.png';
+  static const tir = 'tir.png';
+  static const excavator20 = 'excavator_20.png';
+  static const excavator30 = 'excavator_30.png';
+  static const excavator50 = 'excavator_50.png';
+  static const loader = 'loader.png';
+  static const dozer = 'dozer.png';
+
+  static const excBody = 'exc_body.png';
+  static const excBoom = 'exc_boom.png';
+  static const excArm = 'exc_arm.png';
+  static const excBucket = 'exc_bucket.png';
+
+  static const goldenBucket = 'golden_bucket.png'; // Aşama 3
+
+  /// Araç tipi → tam araç sprite'ı.
+  static const vehicles = {
+    VehicleType.truck: truck,
+    VehicleType.tir: tir,
+    VehicleType.excavator20: excavator20,
+    VehicleType.excavator30: excavator30,
+    VehicleType.excavator50: excavator50,
+    VehicleType.loader: loader,
+    VehicleType.dozer: dozer,
+  };
+}
+
+/// Sprite dosyası varsa onu, yoksa null döndürür (yer tutucu çizilir).
+Future<Sprite?> tryLoadSprite(Images images, String file) async {
+  try {
+    return Sprite(await images.load(file));
+  } on Object {
+    return null;
+  }
+}
+
+/// Bir dikdörtgene sprite ya da (yoksa) düz renk çizer.
+class PlaceholderSprite {
+  PlaceholderSprite(this.color) : _paint = Paint()..color = color;
+
+  final Color color;
+  final Paint _paint;
+  final Vector2 _pos = Vector2.zero();
+  final Vector2 _size = Vector2.zero();
+  Sprite? sprite;
+
+  void render(Canvas canvas, Rect rect) {
+    final s = sprite;
+    if (s == null) {
+      canvas.drawRect(rect, _paint);
+    } else {
+      _pos.setValues(rect.left, rect.top);
+      _size.setValues(rect.width, rect.height);
+      s.render(canvas, position: _pos, size: _size);
+    }
+  }
+}
