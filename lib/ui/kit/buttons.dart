@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/contracts/providers.dart';
+import 'panel_actions.dart';
 import 'theme.dart';
 import 'tokens.dart';
 
@@ -55,7 +56,14 @@ class _PrimaryButtonState extends ConsumerState<PrimaryButton> {
   }
 
   @override
+  void dispose() {
+    PanelActions.untrack(context);
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    PanelActions.track(context);
     final fill = _enabled ? widget.color : AppColors.disabledFill;
     final shadow = _enabled
         ? Color.lerp(fill, Colors.black, AppColors.shadowDarken)!

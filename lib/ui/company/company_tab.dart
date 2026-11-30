@@ -24,16 +24,58 @@ class _RankRow {
   final bool player;
 }
 
-class _CompanyMain extends ConsumerWidget {
+class _CompanyMain extends ConsumerStatefulWidget {
   const _CompanyMain();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_CompanyMain> createState() => _CompanyMainState();
+}
+
+class _CompanyMainState extends ConsumerState<_CompanyMain> {
+  final _rankScroll = ScrollController();
+  int? _scrolledToRank;
+
+  @override
+  void dispose() {
+    _rankScroll.dispose();
+    super.dispose();
+  }
+
+  /// Oyuncu satırını sıralama kutusunun ortasına kaydırır (sıra değişince).
+  void _revealPlayer(int rank) {
+    if (_scrolledToRank == rank) return;
+    final first = _scrolledToRank == null;
+    _scrolledToRank = rank;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_rankScroll.hasClients) return;
+      final pos = _rankScroll.position;
+      final target =
+          ((rank - 1) * AppSizes.rankRowHeight -
+                  (pos.viewportDimension - AppSizes.rankRowHeight) / 2)
+              .clamp(pos.minScrollExtent, pos.maxScrollExtent);
+      if (first) {
+        _rankScroll.jumpTo(target);
+      } else {
+        _rankScroll.animateTo(
+          target,
+          duration: AppDurations.rankScroll,
+          curve: Curves.easeOutCubic,
+        );
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final s = ref.watch(gameStateProvider);
-    final rank = ref.watch(economyProvider).playerRank(s);
+    final economy = ref.watch(economyProvider);
+    final balance = ref.watch(balanceProvider);
+    final sections = ref.watch(companySectionsProvider);
+    final rank = economy.playerRank(s);
     final locale = Localizations.localeOf(context).toString();
     final volume = NumberFormat.decimalPattern(locale);
+    String m3(double v) => l.coreVolumeM3(volume.format(v.round()));
 
     final rows = [
       _RankRow(l.corePlayerCompany, s.company.totalDugM3, player: true),
@@ -44,79 +86,266 @@ class _CompanyMain extends ConsumerWidget {
     final playerRow = rows.firstWhere((r) => r.player);
     rows.remove(playerRow);
     rows.insert((rank - 1).clamp(0, rows.length), playerRow);
+    _revealPlayer(rank);
+
+    final openSites = s.jobs.where((j) => j.status != JobStatus.paid).length;
+    final maxSites = economy.maxConcurrentSites(s.company.level);
+
+    const hPad = EdgeInsets.symmetric(horizontal: AppSizes.gapLarge);
+    Widget title(String text) => Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSizes.gapLarge,
+        AppSizes.gapMedium,
+        AppSizes.gapLarge,
+        AppSizes.gapTiny,
+      ),
+      child: Text(
+        text,
+        style: displayStyle(AppSizes.bodyText, color: AppColors.steel),
+      ),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ScreenHeader(title: l.uiTabCompany),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSizes.gapLarge,
-            AppSizes.gapMedium,
-            AppSizes.gapLarge,
-            AppSizes.gap,
-          ),
-          child: Row(
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.only(bottom: AppSizes.gapLarge),
             children: [
-              Expanded(
-                flex: 2,
-                child: StatTile(
-                  label: l.uiCompanyCash,
-                  value: MoneyText(s.company.cash, color: AppColors.yellow),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSizes.gapLarge,
+                  AppSizes.gapMedium,
+                  AppSizes.gapLarge,
+                  0,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: StatTile(
+                        label: l.uiCompanyCash,
+                        value: MoneyText(
+                          s.company.cash,
+                          color: AppColors.yellow,
+                          countDownColor: AppColors.loss,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: StatTile(
+                        label: l.uiCompanyLevel,
+                        value: Text(s.company.level.toString()),
+                      ),
+                    ),
+                    Expanded(
+                      child: StatTile(
+                        label: l.uiCompanyRank,
+                        value: Text(l.uiRankOf(rank, rows.length)),
+                      ),
+                    ),
+                    Expanded(
+                      child: StatTile(
+                        label: l.uiCompanySites,
+                        value: Text(l.uiSitesOf(openSites, maxSites)),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              Expanded(
-                child: StatTile(
-                  label: l.uiCompanyLevel,
-                  value: Text(s.company.level.toString()),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSizes.gapLarge,
+                  AppSizes.gapMedium,
+                  AppSizes.gapLarge,
+                  0,
+                ),
+                child: _LevelProgress(
+                  level: s.company.level,
+                  totalDugM3: s.company.totalDugM3,
+                  thresholds: balance.company.dList('levelThresholdsM3'),
+                  m3: m3,
                 ),
               ),
-              Expanded(
-                child: StatTile(
-                  label: l.uiCompanyRank,
-                  value: Text(l.uiRankOf(rank, rows.length)),
+              title(l.uiRegionsTitle),
+              Padding(
+                padding: hPad,
+                child: Wrap(
+                  spacing: AppSizes.gap,
+                  runSpacing: AppSizes.gap,
+                  children: [
+                    for (final r in balance.regions)
+                      _RegionChip(
+                        name: l.regionName(r.id),
+                        unlocked:
+                            s.company.unlockedRegionIds.contains(r.id) ||
+                            rank <= r.unlockRank,
+                        unlockRank: r.unlockRank,
+                      ),
+                  ],
                 ),
               ),
-              Expanded(
-                flex: 2,
-                child: StatTile(
-                  label: l.uiCompanyTotalDug,
-                  value: Text(
-                    l.coreVolumeM3(volume.format(s.company.totalDugM3.round())),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+              title(l.uiRankingTitle(rows.length)),
+              Padding(
+                padding: hPad,
+                child: SizedBox(
+                  height: AppSizes.rankRowHeight * AppSizes.rankVisibleRows,
+                  child: ListView.builder(
+                    controller: _rankScroll,
+                    padding: EdgeInsets.zero,
+                    itemExtent: AppSizes.rankRowHeight,
+                    itemCount: rows.length,
+                    itemBuilder: (context, i) => _RankTile(
+                      position: i + 1,
+                      row: rows[i],
+                      volume: m3(rows[i].dugM3),
+                    ),
                   ),
                 ),
               ),
+              // Kabuk yuvası: sıralamanın altına modül bölümleri (Ajan 4).
+              for (final b in sections)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSizes.gapLarge,
+                    AppSizes.gapLarge,
+                    AppSizes.gapLarge,
+                    0,
+                  ),
+                  child: Builder(builder: b),
+                ),
             ],
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSizes.gapLarge),
-          child: Text(
-            l.uiRankingTitle(rows.length),
-            style: displayStyle(AppSizes.bodyText, color: AppColors.steel),
-          ),
+      ],
+    );
+  }
+}
+
+/// Seviye ilerleme çubuğu: toplam kazı → bir sonraki seviye eşiği.
+class _LevelProgress extends StatelessWidget {
+  const _LevelProgress({
+    required this.level,
+    required this.totalDugM3,
+    required this.thresholds,
+    required this.m3,
+  });
+
+  final int level;
+  final double totalDugM3;
+  final List<double> thresholds;
+  final String Function(double) m3;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final atMax = level >= thresholds.length;
+    final from = thresholds[(level - 1).clamp(0, thresholds.length - 1)];
+    final to = atMax ? from : thresholds[level];
+    final progress = atMax || to <= from
+        ? 1.0
+        : ((totalDugM3 - from) / (to - from)).clamp(0.0, 1.0);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                atMax
+                    ? l.uiLevelMaxTitle(level)
+                    : l.uiLevelProgressTitle(level, level + 1),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: displayStyle(AppSizes.bodyText),
+              ),
+            ),
+            Text(
+              atMax
+                  ? m3(totalDugM3)
+                  : l.uiProgressValue(m3(totalDugM3), m3(to)),
+              maxLines: 1,
+              style: displayStyle(AppSizes.bodyText, color: AppColors.steel),
+            ),
+          ],
         ),
         const SizedBox(height: AppSizes.gapTiny),
-        Expanded(
-          child: ListView.builder(
-            padding: const EdgeInsets.fromLTRB(
-              AppSizes.gapLarge,
-              0,
-              AppSizes.gapLarge,
-              AppSizes.gapLarge,
-            ),
-            itemExtent: AppSizes.rankRowHeight,
-            itemCount: rows.length,
-            itemBuilder: (context, i) => _RankTile(
-              position: i + 1,
-              row: rows[i],
-              volume: l.coreVolumeM3(volume.format(rows[i].dugM3.round())),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(AppSizes.progressHeight),
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(end: progress),
+            duration: AppDurations.moneyCountUp,
+            curve: Curves.easeOutCubic,
+            builder: (context, v, _) => LinearProgressIndicator(
+              value: v,
+              minHeight: AppSizes.progressHeight,
+              color: AppColors.yellow,
+              backgroundColor: AppColors.card,
             ),
           ),
         ),
       ],
+    );
+  }
+}
+
+class _RegionChip extends StatelessWidget {
+  const _RegionChip({
+    required this.name,
+    required this.unlocked,
+    required this.unlockRank,
+  });
+
+  final String name;
+  final bool unlocked;
+  final int unlockRank;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final color = unlocked ? AppColors.text : AppColors.steel;
+    return Semantics(
+      label: unlocked ? name : '$name, ${l.uiRegionLocked}',
+      excludeSemantics: true,
+      child: Container(
+        height: AppSizes.regionChipHeight,
+        padding: const EdgeInsets.symmetric(horizontal: AppSizes.gapMedium),
+        decoration: BoxDecoration(
+          color: unlocked ? AppColors.card : AppColors.asphalt,
+          borderRadius: BorderRadius.circular(AppSizes.gap),
+          border: Border.all(
+            color: unlocked ? AppColors.yellow : AppColors.divider,
+            width: AppSizes.cardBorder,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              unlocked ? Icons.location_on_rounded : Icons.lock_rounded,
+              size: AppSizes.topBarIcon,
+              color: unlocked ? AppColors.yellow : AppColors.steel,
+            ),
+            const SizedBox(width: AppSizes.gapTiny),
+            Text(
+              name,
+              style: bodyStyle(
+                AppSizes.smallText,
+                color: color,
+                weight: FontWeight.w600,
+              ),
+            ),
+            if (!unlocked) ...[
+              const SizedBox(width: AppSizes.gap),
+              Text(
+                l.uiRegionUnlockRank(unlockRank),
+                style: displayStyle(AppSizes.smallText, color: color),
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }
@@ -185,8 +414,6 @@ class _SettingsPanel extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final ok = await showDialog<bool>(
       context: context,
-      // AppEntry'nin iç Navigator'ı (Malzeme yerelleştirmesi orada).
-      useRootNavigator: false,
       barrierColor: AppColors.scrim,
       builder: (context) => ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: AppSizes.dialogMaxWidth),

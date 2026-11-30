@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/core.dart';
 import '../../l10n/app_localizations.dart';
 import '../kit/kit.dart';
+import '../kit/panel_actions.dart';
 
 /// Adım kimlikleri (GameState.tutorialStep). [done] = bitti.
 abstract final class TutorialSteps {
@@ -54,6 +55,31 @@ class TutorialOverlay extends ConsumerStatefulWidget {
 
 class _TutorialOverlayState extends ConsumerState<TutorialOverlay> {
   int? _saving;
+
+  /// Sağ paneldeki ana düğmenin yüzü (bu katmanın koordinatlarında). Balonun oku
+  /// buna hizalanır; modüllerin panel dolgusu farklı olsa da kayma olmaz.
+  Rect? _actionRect;
+  bool _measureScheduled = false;
+
+  void _scheduleMeasure() {
+    if (_measureScheduled) return;
+    _measureScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _measureScheduled = false;
+      if (!mounted) return;
+      final box = context.findRenderObject();
+      if (box is! RenderBox || !box.hasSize) return;
+      final rect = PanelActions.lowestVisible(box);
+      final old = _actionRect;
+      final same =
+          rect == null && old == null ||
+          rect != null &&
+              old != null &&
+              (rect.center - old.center).distance < 1 &&
+              (rect.left - old.left).abs() < 1;
+      if (!same) setState(() => _actionRect = rect);
+    });
+  }
 
   /// Kazanılan adımı kaydeder (build dışında, kare sonunda).
   void _sync(GameState s) {
@@ -114,9 +140,16 @@ class _TutorialOverlayState extends ConsumerState<TutorialOverlay> {
         ShellTab.sites,
         l.uiTutorialPayment,
       ),
+      // Filo/İş Gücü gerçek: 4. adım ilk satın almayla (stats.purchases) biter.
+      _ when tab == ShellTab.fleet => (
+        _Target.panelAction,
+        ShellTab.fleet,
+        l.uiTutorialPurchaseFleet,
+      ),
       _ => (_Target.navTab, ShellTab.fleet, l.uiTutorialPurchase),
     };
-    final last = step == TutorialSteps.purchase;
+    if (target == _Target.panelAction) _scheduleMeasure();
+    final actionRect = target == _Target.panelAction ? _actionRect : null;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -136,10 +169,11 @@ class _TutorialOverlayState extends ConsumerState<TutorialOverlay> {
         final bubble = _Bubble(
           step: step,
           text: text,
-          actionLabel: last ? l.uiTutorialGotIt : l.uiTutorialSkip,
-          onAction: () => _finish(last ? TutorialSteps.done : step),
+          actionLabel: l.uiTutorialSkip,
+          onAction: () => _finish(step),
           arrow: switch (target) {
             _Target.navTab => AxisDirection.down,
+            _Target.panelAction when actionRect == null => null,
             _Target.panelAction => AxisDirection.right,
             _Target.mainTop => null,
           },
@@ -165,21 +199,21 @@ class _TutorialOverlayState extends ConsumerState<TutorialOverlay> {
               bottom: height - navTop,
               child: _ArrowAnchor(offset: cx - bx, child: bubble),
             );
-          case _Target.panelAction:
+          case _Target.panelAction when actionRect != null:
             final w = _bubbleWidth(mainWidth - AppSizes.gapLarge);
+            // Okun ortası düğme yüzünün ortasına: ok, balonun altından
+            // tutorialArrowLift kadar yukarıdan çıkar.
+            const lift = AppSizes.tutorialArrowLift;
             placed = Positioned(
-              right: width - (left + mainWidth),
+              right: width - (actionRect.left - AppSizes.gapTiny),
               width: w,
-              bottom: height - navTop + AppSizes.gapMedium,
-              child: _ArrowAnchor(
-                // Ok, paneldeki ana düğmenin ortasına bakar.
-                offset:
-                    (AppSizes.minTouch + AppSizes.buttonShadow) / 2 -
-                    AppSizes.tutorialArrow,
-                child: bubble,
-              ),
+              bottom:
+                  height - (actionRect.center.dy + AppSizes.tutorialArrow + lift),
+              child: _ArrowAnchor(offset: lift, child: bubble),
             );
+          case _Target.panelAction:
           case _Target.mainTop:
+            // Panel düğmesi henüz ölçülmediyse (ilk kare) ya da yoksa: ana alanın üstü.
             final w = _bubbleWidth(mainWidth - AppSizes.gapLarge * 2);
             placed = Positioned(
               left: left + (mainWidth - w) / 2,
@@ -194,7 +228,7 @@ class _TutorialOverlayState extends ConsumerState<TutorialOverlay> {
           layoutBuilder: (current, previous) =>
               Stack(children: [...previous, ?current]),
           child: Stack(
-            key: ValueKey((step, target, targetTab)),
+            key: ValueKey((step, target, targetTab, actionRect != null)),
             children: [placed],
           ),
         );

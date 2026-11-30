@@ -9,32 +9,16 @@ import '../../l10n/app_localizations.dart';
 import '../kit/kit.dart';
 import '../shell/app_shell.dart';
 
-class AppEntry extends StatelessWidget {
+/// Kabuk MaterialApp'in kök Navigator'ında yaşar: tam ekran sayfalar (eksiltme,
+/// hakediş) `Navigator.of(context).push` ile, diyaloglar varsayılan ayarla açılır.
+class AppEntry extends ConsumerStatefulWidget {
   const AppEntry({super.key});
 
   @override
-  Widget build(BuildContext context) => Localizations.override(
-    // Geçici: lib/app'teki MaterialApp material_ui'nin Malzeme yerelleştirmesini
-    // vermiyor (docs/requests/ajan5.md). Türkçe'de diyalog vb. çökmesin diye
-    // kabuk ve üstüne açılan tam ekran sayfalar bu iç Navigator'da yaşar.
-    context: context,
-    delegates: GlobalMaterialLocalizations.delegates,
-    child: Navigator(
-      onGenerateInitialRoutes: (_, _) => [
-        PageRouteBuilder<void>(pageBuilder: (_, _, _) => const _EntryRoot()),
-      ],
-    ),
-  );
+  ConsumerState<AppEntry> createState() => _AppEntryState();
 }
 
-class _EntryRoot extends ConsumerStatefulWidget {
-  const _EntryRoot();
-
-  @override
-  ConsumerState<_EntryRoot> createState() => _EntryRootState();
-}
-
-class _EntryRootState extends ConsumerState<_EntryRoot> {
+class _AppEntryState extends ConsumerState<AppEntry> {
   bool _started = false;
 
   void _start() {
@@ -88,11 +72,6 @@ class _Splash extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: AppSizes.gapMedium),
-                    const SizedBox(
-                      width: AppSizes.entryStripeWidth,
-                      child: HazardStripe(height: AppSizes.entryStripeHeight),
-                    ),
-                    const SizedBox(height: AppSizes.gapLarge),
                     Text(
                       l.uiEntryTagline,
                       style: bodyStyle(

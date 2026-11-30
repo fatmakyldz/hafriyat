@@ -21,11 +21,21 @@ class _AppShellState extends ConsumerState<AppShell> {
   /// (IndexedStack): sekme değişince sayfa durumu kaybolmaz.
   final Set<ShellTab> _built = {};
 
+  /// İş Gücü sekmesinde görülmüş son aday günü (kabuk içi geçici durum).
+  int? _seenCandidatesDay;
+
   @override
   Widget build(BuildContext context) {
     final tab = ref.watch(currentTabProvider);
     final pages = ref.watch(shellPagesProvider);
+    final overlays = ref.watch(shellOverlaysProvider);
     _built.add(tab);
+    if (tab == ShellTab.workforce) {
+      // Sekme açıkken gelen adaylar da görülmüş sayılır.
+      _seenCandidatesDay = ref.watch(
+        gameStateProvider.select((s) => s.candidatesDay),
+      );
+    }
 
     final content = IndexedStack(
       index: tab.index,
@@ -56,10 +66,20 @@ class _AppShellState extends ConsumerState<AppShell> {
                 // Çentik / yuvarlak köşe: güvenli alan her iki yanda.
                 child: SafeArea(top: false, bottom: false, child: content),
               ),
-              _BottomNav(selected: tab),
+              _BottomNav(
+                selected: tab,
+                seenCandidatesDay: _seenCandidatesDay,
+              ),
             ],
           ),
           const Positioned.fill(child: TutorialOverlay()),
+          // Kabuk yuvası: her katman kendi konumunu ve görünürlüğünü yönetir.
+          if (overlays.isNotEmpty)
+            Positioned.fill(
+              child: Stack(
+                children: [for (final b in overlays) Builder(builder: b)],
+              ),
+            ),
         ],
       ),
     );
@@ -81,6 +101,7 @@ class _TopBar extends ConsumerWidget {
     );
     final economy = ref.watch(economyProvider);
     final rank = ref.watch(gameStateProvider.select(economy.playerRank));
+    final actions = ref.watch(shellTopActionsProvider);
     final textStyle = displayStyle(AppSizes.topBarText);
 
     return ColoredBox(
@@ -101,8 +122,22 @@ class _TopBar extends ConsumerWidget {
                 const SizedBox(width: AppSizes.gap),
                 Semantics(
                   label: l.uiCompanyCash,
-                  child: MoneyText(cash, size: AppSizes.topBarMoney),
+                  child: MoneyText(
+                    cash,
+                    size: AppSizes.topBarMoney,
+                    countDownColor: AppColors.loss,
+                  ),
                 ),
+                // Kabuk yuvası: kasanın sağında küçük eylem simgeleri.
+                for (final b in actions) ...[
+                  const SizedBox(width: AppSizes.gapMedium),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxHeight: AppSizes.topBarHeight,
+                    ),
+                    child: Builder(builder: b),
+                  ),
+                ],
                 const Spacer(),
                 _TopChip(
                   icon: Icons.trending_up_rounded,
@@ -162,15 +197,52 @@ class _TopChip extends StatelessWidget {
 // ── Alt simge menüsü (56 px, 5 sekme, ortalanmış) ──────────────────────
 
 class _BottomNav extends ConsumerWidget {
-  const _BottomNav({required this.selected});
+  const _BottomNav({required this.selected, required this.seenCandidatesDay});
 
   final ShellTab selected;
+  final int? seenCandidatesDay;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final hasPayment = ref.watch(
       gameStateProvider.select((s) => s.finishedJobs.isNotEmpty),
     );
+    final balance = ref.watch(balanceProvider);
+    // Başında eleman olmayan araç var mı / boştaki elemanla eşleşir mi.
+    final (crewless, idleMatch) = ref.watch(
+      gameStateProvider.select((s) {
+        final needs = {
+          for (final v in s.vehicles)
+            if (!v.hasCrew) balance.vehicles[v.type]!.crew,
+        };
+        return (
+          needs.isNotEmpty,
+          s.staff.any((m) => m.vehicleId == null && needs.contains(m.role)),
+        );
+      }),
+    );
+    final today = localDayIndex(ref.read(clockProvider).nowMs());
+    final newCandidates = ref.watch(
+      gameStateProvider.select(
+        (s) =>
+            s.candidatesDay == today &&
+            s.candidates.isNotEmpty &&
+            s.candidatesDay != seenCandidatesDay,
+      ),
+    );
+    final badges = {
+      ShellTab.sites: hasPayment,
+      ShellTab.fleet: crewless,
+      ShellTab.workforce: newCandidates || idleMatch,
+    };
+    final l = AppLocalizations.of(context);
+    final hints = {
+      ShellTab.sites: l.uiSiteBadgeHint,
+      ShellTab.fleet: l.uiFleetBadgeHint,
+      ShellTab.workforce: newCandidates
+          ? l.uiWorkforceBadgeHint
+          : l.uiWorkforceIdleBadgeHint,
+    };
     return DecoratedBox(
       decoration: const BoxDecoration(
         color: AppColors.bar,
@@ -194,7 +266,7 @@ class _BottomNav extends ConsumerWidget {
                       child: _NavItem(
                         tab: tab,
                         selected: tab == selected,
-                        badge: tab == ShellTab.sites && hasPayment,
+                        badgeHint: (badges[tab] ?? false) ? hints[tab] : null,
                       ),
                     ),
                 ],
@@ -211,22 +283,25 @@ class _NavItem extends ConsumerWidget {
   const _NavItem({
     required this.tab,
     required this.selected,
-    required this.badge,
+    required this.badgeHint,
   });
 
   final ShellTab tab;
   final bool selected;
-  final bool badge;
+
+  /// null değilse simgenin köşesinde turuncu nokta; erişilebilirlik metni.
+  final String? badgeHint;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final color = selected ? AppColors.yellow : AppColors.steel;
     final label = shellTabLabel(l, tab);
+    final badge = badgeHint != null;
     return Semantics(
       button: true,
       selected: selected,
-      label: badge ? '$label, ${l.uiSiteBadgeHint}' : label,
+      label: badge ? '$label, $badgeHint' : label,
       excludeSemantics: true,
       child: InkResponse(
         onTap: () {

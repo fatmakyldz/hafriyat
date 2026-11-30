@@ -128,7 +128,10 @@ class DefaultEconomy implements Economy {
   ) {
     final keep = 1 - _expenseCut(state);
     final p = _perSec(vehicles, state);
-    final dumpPerM3 = balance.payment.d('dumpCostPerM3');
+    // Döküm sahası sahibinin döküm gideri yoktur.
+    final dumpPerM3 = state.dumpSiteOwned
+        ? 0.0
+        : balance.payment.d('dumpCostPerM3');
     return CostItems(
       fuel: (p.fuel * durationSec * keep).round(),
       wage: (p.wage * durationSec * keep).round(),
@@ -182,8 +185,9 @@ class DefaultEconomy implements Economy {
   @override
   ProfitLevel profitLevel(int bid, int estimatedCost) {
     final m = profitMargin(bid, estimatedCost);
-    if (m >= balance.tender.d('profitGreenMinMargin'))
+    if (m >= balance.tender.d('profitGreenMinMargin')) {
       return ProfitLevel.profit;
+    }
     if (m >= balance.tender.d('profitYellowMinMargin')) {
       return ProfitLevel.breakEven;
     }
@@ -302,33 +306,66 @@ class DefaultEconomy implements Economy {
     return 1 + state.rivals.where((r) => r.totalDugM3 > mine).length;
   }
 
-  // ── Aşama 2 eki — TODO(Ajan1) ───────────────────────────────────
+  // ── Aşama 2 eki ─────────────────────────────────────────────────
+
+  BalanceSection get _dumpSite => balance.sideBusinesses.sub('dumpSite');
+  BalanceSection get _quarry => balance.sideBusinesses.sub('quarry');
 
   @override
-  int vehiclePrice(VehicleType type) => throw UnimplementedError();
+  int vehiclePrice(VehicleType type) => balance.vehicles[type]!.price;
 
   @override
-  int leaseDownPayment(VehicleType type) => throw UnimplementedError();
+  int leaseDownPayment(VehicleType type) =>
+      (vehiclePrice(type) * balance.lease.d('downPaymentFraction')).round();
 
   @override
-  int? upgradeCost(Vehicle vehicle) => throw UnimplementedError();
+  int? upgradeCost(Vehicle vehicle) {
+    final fractions = balance.upgrades.dList('costFractionOfPrice');
+    final maxLevel = balance.upgrades.i('maxLevel');
+    final idx = vehicle.level - 1;
+    if (vehicle.level >= maxLevel || idx < 0 || idx >= fractions.length) {
+      return null;
+    }
+    return (vehiclePrice(vehicle.type) * fractions[idx]).round();
+  }
 
   @override
-  int hireCost(int stars) => throw UnimplementedError();
+  int hireCost(int stars) {
+    final costs = balance.staff.iList('hireCostByStars');
+    return costs[(stars - 1).clamp(0, costs.length - 1)];
+  }
 
   @override
-  int? managerUpgradeCost(ManagerType type, GameState state) =>
-      throw UnimplementedError();
+  int? managerUpgradeCost(ManagerType type, GameState state) {
+    final level = state.manager(type).level;
+    final costs = balance.managers.sub(type.name).iList('costByLevel');
+    final maxLevel = balance.managers.i('maxLevel');
+    if (level < 0 || level >= maxLevel || level >= costs.length) return null;
+    return costs[level];
+  }
 
   @override
-  int dumpSitePrice() => throw UnimplementedError();
+  int dumpSitePrice() => _dumpSite.i('price');
 
   @override
-  int? quarryUpgradeCost(int currentLevel) => throw UnimplementedError();
+  int? quarryUpgradeCost(int currentLevel) {
+    final costs = _quarry.iList('costByLevel');
+    if (currentLevel < 0 || currentLevel >= costs.length) return null;
+    return costs[currentLevel];
+  }
 
   @override
-  double passiveIncomePerSec(GameState state) => throw UnimplementedError();
+  double passiveIncomePerSec(GameState state) {
+    var income = 0.0;
+    if (state.dumpSiteOwned) income += _dumpSite.d('passiveIncomePerSec');
+    if (state.quarryLevel > 0) {
+      final byLevel = _quarry.dList('incomePerSecByLevel');
+      income += byLevel[(state.quarryLevel - 1).clamp(0, byLevel.length - 1)];
+    }
+    return income;
+  }
 
   @override
-  bool contractorLicensed(GameState state) => throw UnimplementedError();
+  bool contractorLicensed(GameState state) =>
+      playerRank(state) <= balance.construction.i('licenseRank');
 }

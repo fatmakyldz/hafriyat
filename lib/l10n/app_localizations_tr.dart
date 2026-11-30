@@ -181,6 +181,356 @@ class AppLocalizationsTr extends AppLocalizations {
   String get coreAppTitle => 'Hafriyat Patronu';
 
   @override
+  String get fleetTitle => 'Filo';
+
+  @override
+  String get fleetWorkforceTitle => 'İş Gücü';
+
+  @override
+  String get fleetOwnedTitle => 'Filom';
+
+  @override
+  String get fleetOwnedEmpty => 'Henüz aracın yok.';
+
+  @override
+  String get fleetShopTitle => 'Satın al';
+
+  @override
+  String get fleetRoleHaul => 'Taşıyıcı';
+
+  @override
+  String get fleetRoleDig => 'Kazıcı';
+
+  @override
+  String get fleetRoleLoad => 'Yükleyici';
+
+  @override
+  String get fleetRolePush => 'İtici';
+
+  @override
+  String get fleetRoleLabel => 'Rolü';
+
+  @override
+  String get fleetStatLabel => 'Katkı';
+
+  @override
+  String fleetRateValue(String value) {
+    return '$value m³/sn';
+  }
+
+  @override
+  String fleetStatHaul(String rate) {
+    return 'Taşıma $rate';
+  }
+
+  @override
+  String fleetStatDig(String rate) {
+    return 'Kazma $rate';
+  }
+
+  @override
+  String fleetStatHaulBoost(String pct) {
+    return 'Kamyon beklemesi −%$pct';
+  }
+
+  @override
+  String fleetStatSiteBoost(String pct) {
+    return 'Saha hızı +%$pct';
+  }
+
+  @override
+  String fleetStatLevelBonus(String pct) {
+    return 'Seviye katkısı +%$pct';
+  }
+
+  @override
+  String get fleetLevelLabel => 'Seviye';
+
+  @override
+  String fleetLevelValue(int level, int max) {
+    return '$level/$max';
+  }
+
+  @override
+  String get fleetNextLevelLabel => 'Sonraki seviye';
+
+  @override
+  String get fleetCrewLabel => 'Eleman';
+
+  @override
+  String fleetCrewValue(String role, int stars) {
+    return '$role $stars★';
+  }
+
+  @override
+  String get fleetNoCrew => 'Eleman yok';
+
+  @override
+  String get fleetJobLabel => 'İş';
+
+  @override
+  String get fleetIdle => 'Boşta';
+
+  @override
+  String fleetOnJob(String job) {
+    return 'İşte: $job';
+  }
+
+  @override
+  String get fleetOwnershipLabel => 'Mülkiyet';
+
+  @override
+  String get fleetOwnedValue => 'Sahipsin';
+
+  @override
+  String get fleetRentedBadge => 'Kiralık';
+
+  @override
+  String get fleetLeaseBadge => 'Leasing';
+
+  @override
+  String fleetRentedHint(String amount) {
+    return 'Kiralık araç çalıştığı her saniye $amount kira yazar. Satın alırsan kira biter.';
+  }
+
+  @override
+  String get fleetLeaseRemainingLabel => 'Kalan leasing';
+
+  @override
+  String fleetLeaseDeductionHint(String pct) {
+    return 'Kalan tutar her hakedişten %$pct kesilerek ödenir. Faiz yok.';
+  }
+
+  @override
+  String fleetCrewNeededHint(String role) {
+    return 'Bu araç başında $role olmadan çalışmaz.';
+  }
+
+  @override
+  String get fleetGoWorkforceButton => 'Eleman gerekli → İş Gücü';
+
+  @override
+  String get fleetGoFleetButton => 'Araç al → Filo';
+
+  @override
+  String fleetBuyOutButton(String price) {
+    return 'Satın al · $price';
+  }
+
+  @override
+  String fleetUpgradeButton(String price) {
+    return 'Yükselt · $price';
+  }
+
+  @override
+  String get fleetMaxLevelButton => 'En üst seviye';
+
+  @override
+  String get fleetMaxLevelReason => 'En üst seviyede.';
+
+  @override
+  String fleetBuyButton(String price) {
+    return 'Peşin al · $price';
+  }
+
+  @override
+  String fleetLeaseButton(String price) {
+    return 'Leasing · $price peşinat';
+  }
+
+  @override
+  String get fleetPriceLabel => 'Fiyat';
+
+  @override
+  String get fleetLeaseDownLabel => 'Leasing peşinatı';
+
+  @override
+  String get fleetLeaseRestLabel => 'Hakedişlerden kesilecek';
+
+  @override
+  String fleetLeaseHint(String down, String cut) {
+    return 'Leasing: %$down peşinat, kalanı sonraki hakedişlerden %$cut kesilerek ödenir. Faiz, gecikme, haciz yok.';
+  }
+
+  @override
+  String fleetBuyCrewHint(String role) {
+    return 'Çalışması için bir $role gerekir; boşta varsa otomatik atanır.';
+  }
+
+  @override
+  String get fleetLeaseOnlyHint =>
+      'Peşine kasa yetmiyor, leasing ile alabilirsin.';
+
+  @override
+  String fleetNotEnoughCash(String amount) {
+    return 'Kasa yetmiyor: $amount eksik.';
+  }
+
+  @override
+  String get fleetActionFailed => 'İşlem yapılamadı.';
+
+  @override
+  String fleetSummarySites(int active, int max) {
+    return 'Şantiye: $active/$max';
+  }
+
+  @override
+  String fleetSummaryIdle(int haul, int dig) {
+    return 'Boşta, elemanlı: $haul taşıyıcı · $dig kazıcı';
+  }
+
+  @override
+  String fleetSummaryCrewless(int count) {
+    return 'Elemansız araç: $count';
+  }
+
+  @override
+  String fleetSummaryIdleStaff(int drivers, int operators) {
+    return 'Boşta eleman: $drivers şoför · $operators operatör';
+  }
+
+  @override
+  String fleetSummaryNextSite(int haul, int dig) {
+    return 'Yeni şantiye için boşta eksik: $haul taşıyıcı · $dig kazıcı';
+  }
+
+  @override
+  String fleetSummaryTarget(
+    String tier,
+    int haul,
+    int dig,
+    int missHaul,
+    int missDig,
+  ) {
+    return '$tier için $haul taşıyıcı + $dig kazıcı gerekir (eksik: $missHaul + $missDig)';
+  }
+
+  @override
+  String get fleetCandidatesTitle => 'Bugünün adayları';
+
+  @override
+  String get fleetCandidatesEmpty =>
+      'Bugünlük aday kalmadı. Yarın yenileri gelir.';
+
+  @override
+  String get fleetCandidatesDailyHint =>
+      'Her gün yeni adaylar gelir. Yıldız = hız.';
+
+  @override
+  String get fleetStaffTitle => 'Elemanlarım';
+
+  @override
+  String get fleetStaffEmpty => 'Henüz elemanın yok.';
+
+  @override
+  String get fleetStaffIdle => 'Boşta';
+
+  @override
+  String get fleetStaffIdleHint =>
+      'Uygun bir araç alınca bu eleman otomatik atanır.';
+
+  @override
+  String fleetStarsLabel(int stars) {
+    return '$stars yıldız';
+  }
+
+  @override
+  String get fleetStarsLabelShort => 'Yıldız';
+
+  @override
+  String get fleetSpeedLabel => 'Hız';
+
+  @override
+  String fleetSpeedValue(String mult) {
+    return '×$mult';
+  }
+
+  @override
+  String get fleetWageLabel => 'Maaş (çalışırken)';
+
+  @override
+  String fleetPerSecValue(String amount) {
+    return '$amount/sn';
+  }
+
+  @override
+  String get fleetHireCostLabel => 'İşe alma bedeli';
+
+  @override
+  String fleetHireButton(String price) {
+    return 'İşe al · $price';
+  }
+
+  @override
+  String get fleetHireAutoAssign =>
+      'İşe alınca boştaki uygun araca otomatik atanır.';
+
+  @override
+  String fleetHireNoSeat(String role) {
+    return '$role bekleyen boş araç yok; eleman araç alınana kadar boşta bekler.';
+  }
+
+  @override
+  String get fleetVehicleLabel => 'Araç';
+
+  @override
+  String get fleetManagersTitle => 'Yönetici kartları';
+
+  @override
+  String get fleetManagerLocked => 'Yok';
+
+  @override
+  String get fleetManagerNowLabel => 'Şimdiki etki';
+
+  @override
+  String get fleetManagerOnBuyLabel => 'Alınca';
+
+  @override
+  String fleetManagerBuyButton(String price) {
+    return 'Al · $price';
+  }
+
+  @override
+  String fleetManagerEffectSiteChief(int hours) {
+    return 'Saha dokunmadan da tam hızda çalışır; oyun kapalıyken işler $hours saate kadar ilerler.';
+  }
+
+  @override
+  String fleetManagerEffectAccountant(String pct) {
+    return 'Hakediş kendiliğinden kasaya girer, giderler %$pct düşer.';
+  }
+
+  @override
+  String get fleetManagerEffectTenderExpert =>
+      'Belirlediğin asgari kâr marjıyla ihalelere otomatik girer.';
+
+  @override
+  String fleetManagerEffectLogistics(String pct) {
+    return 'Kamyon tur süresi kısalır: taşıma +%$pct.';
+  }
+
+  @override
+  String get fleetDumpSiteTitle => 'Döküm sahası';
+
+  @override
+  String fleetDumpSiteDescription(String cost) {
+    return 'Her işte döküm gideri ($cost/m³) sıfırlanır, başka firmaların dökümünden pasif gelir gelir.';
+  }
+
+  @override
+  String get fleetQuarryTitle => 'Taş ocağı';
+
+  @override
+  String get fleetQuarryDescription =>
+      'Mıcır ve kum satar: her seviyede pasif gelir artar.';
+
+  @override
+  String get fleetPassiveIncomeLabel => 'Pasif gelir';
+
+  @override
+  String get fleetTotalPassiveLabel => 'Toplam pasif gelir';
+
+  @override
   String get siteEmptyTitle => 'Aktif şantiye yok';
 
   @override
@@ -586,8 +936,55 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get uiTutorialPurchase =>
-      'Hakedişle filonu büyüt: araç alımı Filo sekmesinde yakında.';
+      'Hakedişle filonu büyüt: Filo sekmesine geç, yeni bir araç al.';
 
   @override
   String get uiSiteBadgeHint => 'Hakediş hazır';
+
+  @override
+  String get uiTutorialPurchaseFleet =>
+      'Bir araç seç ve sağ alttaki düğmeyle satın al. Daha çok araç, daha büyük ihale!';
+
+  @override
+  String get uiFleetBadgeHint => 'Başında eleman olmayan araç var';
+
+  @override
+  String get uiWorkforceBadgeHint => 'Bugünün adayları geldi';
+
+  @override
+  String get uiWorkforceIdleBadgeHint => 'Boşta eleman ve elemansız araç var';
+
+  @override
+  String uiLevelProgressTitle(int from, int to) {
+    return 'Seviye $from → $to';
+  }
+
+  @override
+  String uiLevelMaxTitle(int level) {
+    return 'Seviye $level — en üst seviye';
+  }
+
+  @override
+  String uiProgressValue(String current, String target) {
+    return '$current / $target';
+  }
+
+  @override
+  String get uiRegionsTitle => 'Bölgeler';
+
+  @override
+  String uiRegionUnlockRank(int rank) {
+    return 'Sıra $rank';
+  }
+
+  @override
+  String get uiRegionLocked => 'Kilitli';
+
+  @override
+  String get uiCompanySites => 'Şantiye';
+
+  @override
+  String uiSitesOf(int open, int max) {
+    return '$open/$max';
+  }
 }

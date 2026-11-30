@@ -112,6 +112,62 @@
   "uiTutorialDig": "Şantiyeye dokun: her dokunuş bir kova! Ritimle dokunursan kombo dolar.",
   "uiTutorialGoSites": "İşin başladı! Şantiyeler sekmesine geç.",
   "uiTutorialPayment": "Kazı bitince hakedişini al; para kasaya sayarak girer.",
-  "uiTutorialPurchase": "Hakedişle filonu büyüt: araç alımı Filo sekmesinde yakında.",
-  "uiSiteBadgeHint": "Hakediş hazır"
+  "uiTutorialPurchase": "Hakedişle filonu büyüt: Filo sekmesine geç, yeni bir araç al.",
+  "uiSiteBadgeHint": "Hakediş hazır",
+  "uiTutorialPurchaseFleet": "Bir araç seç ve sağ alttaki düğmeyle satın al. Daha çok araç, daha büyük ihale!",
+  "uiFleetBadgeHint": "Başında eleman olmayan araç var",
+  "uiWorkforceBadgeHint": "Bugünün adayları geldi",
+  "uiWorkforceIdleBadgeHint": "Boşta eleman ve elemansız araç var",
+  "uiLevelProgressTitle": "Seviye {from} → {to}",
+  "@uiLevelProgressTitle": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "uiLevelMaxTitle": "Seviye {level} — en üst seviye",
+  "@uiLevelMaxTitle": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "uiProgressValue": "{current} / {target}",
+  "@uiProgressValue": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "uiRegionsTitle": "Bölgeler",
+  "uiRegionUnlockRank": "Sıra {rank}",
+  "@uiRegionUnlockRank": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "uiRegionLocked": "Kilitli",
+  "uiCompanySites": "Şantiye",
+  "uiSitesOf": "{open}/{max}",
+  "@uiSitesOf": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  }
 }

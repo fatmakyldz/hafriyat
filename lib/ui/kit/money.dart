@@ -57,7 +57,8 @@ String formatMoney(BuildContext context, int amount) {
 }
 
 /// Para metni. Tutar değişince eski değerden yenisine rakam sayarak geçer
-/// (örtük animasyon); artış sırasında kısa süre yeşil yanar. İlk çizimde sayma yok.
+/// (örtük animasyon); artış sırasında kısa süre yeşil yanar, [countDownColor]
+/// verilirse düşüşte (satın alma) o renge döner. İlk çizimde sayma yok.
 class MoneyText extends ImplicitlyAnimatedWidget {
   const MoneyText(
     this.amount, {
@@ -65,6 +66,7 @@ class MoneyText extends ImplicitlyAnimatedWidget {
     this.size,
     this.color,
     this.countUpColor = AppColors.profit,
+    this.countDownColor,
     super.duration = AppDurations.moneyCountUp,
     super.curve = Curves.easeOutCubic,
   });
@@ -75,6 +77,11 @@ class MoneyText extends ImplicitlyAnimatedWidget {
 
   /// Para girerken (sayaç artarken) kullanılan renk. null ise renk değişmez.
   final Color? countUpColor;
+
+  /// Para çıkarken (sayaç azalırken) kullanılan renk. null (varsayılan) ise renk
+  /// değişmez; kasa göstergeleri [AppColors.loss] verir (eksiltmede düşen teklif
+  /// kırmızı yanmasın diye varsayılan kapalı).
+  final Color? countDownColor;
 
   @override
   AnimatedWidgetBaseState<MoneyText> createState() => _MoneyTextState();
@@ -96,17 +103,23 @@ class _MoneyTextState extends AnimatedWidgetBaseState<MoneyText> {
   Widget build(BuildContext context) {
     final tween = _amount!;
     final shown = tween.evaluate(animation).round();
-    final counting =
-        controller.isAnimating && (tween.end ?? 0) > (tween.begin ?? 0);
+    final animating = controller.isAnimating;
+    final end = tween.end ?? 0;
+    final begin = tween.begin ?? 0;
     final style = DefaultTextStyle.of(context).style;
     final base = widget.color ?? style.color ?? AppColors.text;
+    final color = !animating || end == begin
+        ? base
+        : end > begin
+        ? (widget.countUpColor ?? base)
+        : (widget.countDownColor ?? base);
     return Text(
       formatMoney(context, shown),
       maxLines: 1,
       softWrap: false,
       style: displayStyle(
         widget.size ?? style.fontSize ?? AppSizes.bodyText,
-        color: counting ? (widget.countUpColor ?? base) : base,
+        color: color,
       ),
     );
   }

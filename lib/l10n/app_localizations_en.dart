@@ -181,6 +181,356 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coreAppTitle => 'Excavation Boss';
 
   @override
+  String get fleetTitle => 'Fleet';
+
+  @override
+  String get fleetWorkforceTitle => 'Workforce';
+
+  @override
+  String get fleetOwnedTitle => 'My fleet';
+
+  @override
+  String get fleetOwnedEmpty => 'You have no vehicles yet.';
+
+  @override
+  String get fleetShopTitle => 'Buy';
+
+  @override
+  String get fleetRoleHaul => 'Hauler';
+
+  @override
+  String get fleetRoleDig => 'Digger';
+
+  @override
+  String get fleetRoleLoad => 'Loader';
+
+  @override
+  String get fleetRolePush => 'Pusher';
+
+  @override
+  String get fleetRoleLabel => 'Role';
+
+  @override
+  String get fleetStatLabel => 'Output';
+
+  @override
+  String fleetRateValue(String value) {
+    return '$value m³/s';
+  }
+
+  @override
+  String fleetStatHaul(String rate) {
+    return 'Haul $rate';
+  }
+
+  @override
+  String fleetStatDig(String rate) {
+    return 'Dig $rate';
+  }
+
+  @override
+  String fleetStatHaulBoost(String pct) {
+    return 'Truck wait −$pct%';
+  }
+
+  @override
+  String fleetStatSiteBoost(String pct) {
+    return 'Site speed +$pct%';
+  }
+
+  @override
+  String fleetStatLevelBonus(String pct) {
+    return 'Level bonus +$pct%';
+  }
+
+  @override
+  String get fleetLevelLabel => 'Level';
+
+  @override
+  String fleetLevelValue(int level, int max) {
+    return '$level/$max';
+  }
+
+  @override
+  String get fleetNextLevelLabel => 'Next level';
+
+  @override
+  String get fleetCrewLabel => 'Crew';
+
+  @override
+  String fleetCrewValue(String role, int stars) {
+    return '$role $stars★';
+  }
+
+  @override
+  String get fleetNoCrew => 'No crew';
+
+  @override
+  String get fleetJobLabel => 'Job';
+
+  @override
+  String get fleetIdle => 'Idle';
+
+  @override
+  String fleetOnJob(String job) {
+    return 'On job: $job';
+  }
+
+  @override
+  String get fleetOwnershipLabel => 'Ownership';
+
+  @override
+  String get fleetOwnedValue => 'Owned';
+
+  @override
+  String get fleetRentedBadge => 'Rented';
+
+  @override
+  String get fleetLeaseBadge => 'Lease';
+
+  @override
+  String fleetRentedHint(String amount) {
+    return 'A rented vehicle costs $amount rent per working second. Buy it to stop paying rent.';
+  }
+
+  @override
+  String get fleetLeaseRemainingLabel => 'Lease remaining';
+
+  @override
+  String fleetLeaseDeductionHint(String pct) {
+    return 'The rest is paid by deducting $pct% from each payment. No interest.';
+  }
+
+  @override
+  String fleetCrewNeededHint(String role) {
+    return 'This vehicle does not work without a $role.';
+  }
+
+  @override
+  String get fleetGoWorkforceButton => 'Crew needed → Workforce';
+
+  @override
+  String get fleetGoFleetButton => 'Buy a vehicle → Fleet';
+
+  @override
+  String fleetBuyOutButton(String price) {
+    return 'Buy out · $price';
+  }
+
+  @override
+  String fleetUpgradeButton(String price) {
+    return 'Upgrade · $price';
+  }
+
+  @override
+  String get fleetMaxLevelButton => 'Max level';
+
+  @override
+  String get fleetMaxLevelReason => 'Already at max level.';
+
+  @override
+  String fleetBuyButton(String price) {
+    return 'Buy · $price';
+  }
+
+  @override
+  String fleetLeaseButton(String price) {
+    return 'Lease · $price down';
+  }
+
+  @override
+  String get fleetPriceLabel => 'Price';
+
+  @override
+  String get fleetLeaseDownLabel => 'Lease down payment';
+
+  @override
+  String get fleetLeaseRestLabel => 'Deducted from payments';
+
+  @override
+  String fleetLeaseHint(String down, String cut) {
+    return 'Lease: $down% down, the rest is deducted at $cut% from later payments. No interest, no late fees, no repossession.';
+  }
+
+  @override
+  String fleetBuyCrewHint(String role) {
+    return 'Needs a $role to work; an idle one is assigned automatically.';
+  }
+
+  @override
+  String get fleetLeaseOnlyHint =>
+      'Not enough cash to buy outright, but you can lease it.';
+
+  @override
+  String fleetNotEnoughCash(String amount) {
+    return 'Not enough cash: $amount short.';
+  }
+
+  @override
+  String get fleetActionFailed => 'Could not complete that.';
+
+  @override
+  String fleetSummarySites(int active, int max) {
+    return 'Sites: $active/$max';
+  }
+
+  @override
+  String fleetSummaryIdle(int haul, int dig) {
+    return 'Idle with crew: $haul haulers · $dig diggers';
+  }
+
+  @override
+  String fleetSummaryCrewless(int count) {
+    return 'Vehicles without crew: $count';
+  }
+
+  @override
+  String fleetSummaryIdleStaff(int drivers, int operators) {
+    return 'Idle crew: $drivers drivers · $operators operators';
+  }
+
+  @override
+  String fleetSummaryNextSite(int haul, int dig) {
+    return 'Missing for a new site (idle): $haul haulers · $dig diggers';
+  }
+
+  @override
+  String fleetSummaryTarget(
+    String tier,
+    int haul,
+    int dig,
+    int missHaul,
+    int missDig,
+  ) {
+    return '$tier needs $haul haulers + $dig diggers (missing: $missHaul + $missDig)';
+  }
+
+  @override
+  String get fleetCandidatesTitle => 'Today\'s candidates';
+
+  @override
+  String get fleetCandidatesEmpty =>
+      'No candidates left today. New ones arrive tomorrow.';
+
+  @override
+  String get fleetCandidatesDailyHint =>
+      'New candidates arrive every day. Stars = speed.';
+
+  @override
+  String get fleetStaffTitle => 'My crew';
+
+  @override
+  String get fleetStaffEmpty => 'You have no crew yet.';
+
+  @override
+  String get fleetStaffIdle => 'Idle';
+
+  @override
+  String get fleetStaffIdleHint =>
+      'This crew member is assigned automatically when you get a matching vehicle.';
+
+  @override
+  String fleetStarsLabel(int stars) {
+    return '$stars stars';
+  }
+
+  @override
+  String get fleetStarsLabelShort => 'Stars';
+
+  @override
+  String get fleetSpeedLabel => 'Speed';
+
+  @override
+  String fleetSpeedValue(String mult) {
+    return '×$mult';
+  }
+
+  @override
+  String get fleetWageLabel => 'Wage (while working)';
+
+  @override
+  String fleetPerSecValue(String amount) {
+    return '$amount/s';
+  }
+
+  @override
+  String get fleetHireCostLabel => 'Hiring cost';
+
+  @override
+  String fleetHireButton(String price) {
+    return 'Hire · $price';
+  }
+
+  @override
+  String get fleetHireAutoAssign =>
+      'Assigned automatically to a matching idle vehicle when hired.';
+
+  @override
+  String fleetHireNoSeat(String role) {
+    return 'No vehicle is waiting for a $role; they stay idle until you get one.';
+  }
+
+  @override
+  String get fleetVehicleLabel => 'Vehicle';
+
+  @override
+  String get fleetManagersTitle => 'Manager cards';
+
+  @override
+  String get fleetManagerLocked => 'Not owned';
+
+  @override
+  String get fleetManagerNowLabel => 'Current effect';
+
+  @override
+  String get fleetManagerOnBuyLabel => 'When bought';
+
+  @override
+  String fleetManagerBuyButton(String price) {
+    return 'Buy · $price';
+  }
+
+  @override
+  String fleetManagerEffectSiteChief(int hours) {
+    return 'Sites run at full speed without tapping; jobs keep progressing for up to $hours hours while the game is closed.';
+  }
+
+  @override
+  String fleetManagerEffectAccountant(String pct) {
+    return 'Payments are collected automatically, expenses drop by $pct%.';
+  }
+
+  @override
+  String get fleetManagerEffectTenderExpert =>
+      'Bids on tenders automatically down to the minimum margin you set.';
+
+  @override
+  String fleetManagerEffectLogistics(String pct) {
+    return 'Shorter truck rounds: haul +$pct%.';
+  }
+
+  @override
+  String get fleetDumpSiteTitle => 'Dump site';
+
+  @override
+  String fleetDumpSiteDescription(String cost) {
+    return 'Dumping cost ($cost/m³) drops to zero on every job, and other firms pay you to dump: passive income.';
+  }
+
+  @override
+  String get fleetQuarryTitle => 'Quarry';
+
+  @override
+  String get fleetQuarryDescription =>
+      'Sells gravel and sand: passive income grows with every level.';
+
+  @override
+  String get fleetPassiveIncomeLabel => 'Passive income';
+
+  @override
+  String get fleetTotalPassiveLabel => 'Total passive income';
+
+  @override
   String get siteEmptyTitle => 'No active sites';
 
   @override
@@ -588,8 +938,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiTutorialPurchase =>
-      'Grow your fleet with your earnings: buying vehicles is coming soon on the Fleet tab.';
+      'Grow your fleet with the payment: go to the Fleet tab and buy a new vehicle.';
 
   @override
   String get uiSiteBadgeHint => 'Payment ready';
+
+  @override
+  String get uiTutorialPurchaseFleet =>
+      'Pick a vehicle and buy it with the button at the bottom right. More vehicles, bigger tenders!';
+
+  @override
+  String get uiFleetBadgeHint => 'A vehicle has no crew';
+
+  @override
+  String get uiWorkforceBadgeHint => 'Today\'s candidates are here';
+
+  @override
+  String get uiWorkforceIdleBadgeHint => 'Idle crew and a crewless vehicle';
+
+  @override
+  String uiLevelProgressTitle(int from, int to) {
+    return 'Level $from → $to';
+  }
+
+  @override
+  String uiLevelMaxTitle(int level) {
+    return 'Level $level — top level';
+  }
+
+  @override
+  String uiProgressValue(String current, String target) {
+    return '$current / $target';
+  }
+
+  @override
+  String get uiRegionsTitle => 'Districts';
+
+  @override
+  String uiRegionUnlockRank(int rank) {
+    return 'Rank $rank';
+  }
+
+  @override
+  String get uiRegionLocked => 'Locked';
+
+  @override
+  String get uiCompanySites => 'Sites';
+
+  @override
+  String uiSitesOf(int open, int max) {
+    return '$open/$max';
+  }
 }

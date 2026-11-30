@@ -428,6 +428,546 @@ abstract class AppLocalizations {
   /// **'Hafriyat Patronu'**
   String get coreAppTitle;
 
+  /// No description provided for @fleetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Filo'**
+  String get fleetTitle;
+
+  /// No description provided for @fleetWorkforceTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İş Gücü'**
+  String get fleetWorkforceTitle;
+
+  /// No description provided for @fleetOwnedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Filom'**
+  String get fleetOwnedTitle;
+
+  /// No description provided for @fleetOwnedEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz aracın yok.'**
+  String get fleetOwnedEmpty;
+
+  /// No description provided for @fleetShopTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın al'**
+  String get fleetShopTitle;
+
+  /// No description provided for @fleetRoleHaul.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taşıyıcı'**
+  String get fleetRoleHaul;
+
+  /// No description provided for @fleetRoleDig.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazıcı'**
+  String get fleetRoleDig;
+
+  /// No description provided for @fleetRoleLoad.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yükleyici'**
+  String get fleetRoleLoad;
+
+  /// No description provided for @fleetRolePush.
+  ///
+  /// In tr, this message translates to:
+  /// **'İtici'**
+  String get fleetRolePush;
+
+  /// No description provided for @fleetRoleLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rolü'**
+  String get fleetRoleLabel;
+
+  /// No description provided for @fleetStatLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Katkı'**
+  String get fleetStatLabel;
+
+  /// No description provided for @fleetRateValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{value} m³/sn'**
+  String fleetRateValue(String value);
+
+  /// No description provided for @fleetStatHaul.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taşıma {rate}'**
+  String fleetStatHaul(String rate);
+
+  /// No description provided for @fleetStatDig.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazma {rate}'**
+  String fleetStatDig(String rate);
+
+  /// No description provided for @fleetStatHaulBoost.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamyon beklemesi −%{pct}'**
+  String fleetStatHaulBoost(String pct);
+
+  /// No description provided for @fleetStatSiteBoost.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saha hızı +%{pct}'**
+  String fleetStatSiteBoost(String pct);
+
+  /// No description provided for @fleetStatLevelBonus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviye katkısı +%{pct}'**
+  String fleetStatLevelBonus(String pct);
+
+  /// No description provided for @fleetLevelLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviye'**
+  String get fleetLevelLabel;
+
+  /// No description provided for @fleetLevelValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{level}/{max}'**
+  String fleetLevelValue(int level, int max);
+
+  /// No description provided for @fleetNextLevelLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki seviye'**
+  String get fleetNextLevelLabel;
+
+  /// No description provided for @fleetCrewLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eleman'**
+  String get fleetCrewLabel;
+
+  /// No description provided for @fleetCrewValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{role} {stars}★'**
+  String fleetCrewValue(String role, int stars);
+
+  /// No description provided for @fleetNoCrew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eleman yok'**
+  String get fleetNoCrew;
+
+  /// No description provided for @fleetJobLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'İş'**
+  String get fleetJobLabel;
+
+  /// No description provided for @fleetIdle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boşta'**
+  String get fleetIdle;
+
+  /// No description provided for @fleetOnJob.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşte: {job}'**
+  String fleetOnJob(String job);
+
+  /// No description provided for @fleetOwnershipLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mülkiyet'**
+  String get fleetOwnershipLabel;
+
+  /// No description provided for @fleetOwnedValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sahipsin'**
+  String get fleetOwnedValue;
+
+  /// No description provided for @fleetRentedBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kiralık'**
+  String get fleetRentedBadge;
+
+  /// No description provided for @fleetLeaseBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Leasing'**
+  String get fleetLeaseBadge;
+
+  /// No description provided for @fleetRentedHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kiralık araç çalıştığı her saniye {amount} kira yazar. Satın alırsan kira biter.'**
+  String fleetRentedHint(String amount);
+
+  /// No description provided for @fleetLeaseRemainingLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan leasing'**
+  String get fleetLeaseRemainingLabel;
+
+  /// No description provided for @fleetLeaseDeductionHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan tutar her hakedişten %{pct} kesilerek ödenir. Faiz yok.'**
+  String fleetLeaseDeductionHint(String pct);
+
+  /// No description provided for @fleetCrewNeededHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu araç başında {role} olmadan çalışmaz.'**
+  String fleetCrewNeededHint(String role);
+
+  /// No description provided for @fleetGoWorkforceButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eleman gerekli → İş Gücü'**
+  String get fleetGoWorkforceButton;
+
+  /// No description provided for @fleetGoFleetButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araç al → Filo'**
+  String get fleetGoFleetButton;
+
+  /// No description provided for @fleetBuyOutButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın al · {price}'**
+  String fleetBuyOutButton(String price);
+
+  /// No description provided for @fleetUpgradeButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yükselt · {price}'**
+  String fleetUpgradeButton(String price);
+
+  /// No description provided for @fleetMaxLevelButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'En üst seviye'**
+  String get fleetMaxLevelButton;
+
+  /// No description provided for @fleetMaxLevelReason.
+  ///
+  /// In tr, this message translates to:
+  /// **'En üst seviyede.'**
+  String get fleetMaxLevelReason;
+
+  /// No description provided for @fleetBuyButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Peşin al · {price}'**
+  String fleetBuyButton(String price);
+
+  /// No description provided for @fleetLeaseButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Leasing · {price} peşinat'**
+  String fleetLeaseButton(String price);
+
+  /// No description provided for @fleetPriceLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fiyat'**
+  String get fleetPriceLabel;
+
+  /// No description provided for @fleetLeaseDownLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Leasing peşinatı'**
+  String get fleetLeaseDownLabel;
+
+  /// No description provided for @fleetLeaseRestLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hakedişlerden kesilecek'**
+  String get fleetLeaseRestLabel;
+
+  /// No description provided for @fleetLeaseHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Leasing: %{down} peşinat, kalanı sonraki hakedişlerden %{cut} kesilerek ödenir. Faiz, gecikme, haciz yok.'**
+  String fleetLeaseHint(String down, String cut);
+
+  /// No description provided for @fleetBuyCrewHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışması için bir {role} gerekir; boşta varsa otomatik atanır.'**
+  String fleetBuyCrewHint(String role);
+
+  /// No description provided for @fleetLeaseOnlyHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Peşine kasa yetmiyor, leasing ile alabilirsin.'**
+  String get fleetLeaseOnlyHint;
+
+  /// No description provided for @fleetNotEnoughCash.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kasa yetmiyor: {amount} eksik.'**
+  String fleetNotEnoughCash(String amount);
+
+  /// No description provided for @fleetActionFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem yapılamadı.'**
+  String get fleetActionFailed;
+
+  /// No description provided for @fleetSummarySites.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şantiye: {active}/{max}'**
+  String fleetSummarySites(int active, int max);
+
+  /// No description provided for @fleetSummaryIdle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boşta, elemanlı: {haul} taşıyıcı · {dig} kazıcı'**
+  String fleetSummaryIdle(int haul, int dig);
+
+  /// No description provided for @fleetSummaryCrewless.
+  ///
+  /// In tr, this message translates to:
+  /// **'Elemansız araç: {count}'**
+  String fleetSummaryCrewless(int count);
+
+  /// No description provided for @fleetSummaryIdleStaff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boşta eleman: {drivers} şoför · {operators} operatör'**
+  String fleetSummaryIdleStaff(int drivers, int operators);
+
+  /// No description provided for @fleetSummaryNextSite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni şantiye için boşta eksik: {haul} taşıyıcı · {dig} kazıcı'**
+  String fleetSummaryNextSite(int haul, int dig);
+
+  /// No description provided for @fleetSummaryTarget.
+  ///
+  /// In tr, this message translates to:
+  /// **'{tier} için {haul} taşıyıcı + {dig} kazıcı gerekir (eksik: {missHaul} + {missDig})'**
+  String fleetSummaryTarget(
+    String tier,
+    int haul,
+    int dig,
+    int missHaul,
+    int missDig,
+  );
+
+  /// No description provided for @fleetCandidatesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün adayları'**
+  String get fleetCandidatesTitle;
+
+  /// No description provided for @fleetCandidatesEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünlük aday kalmadı. Yarın yenileri gelir.'**
+  String get fleetCandidatesEmpty;
+
+  /// No description provided for @fleetCandidatesDailyHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her gün yeni adaylar gelir. Yıldız = hız.'**
+  String get fleetCandidatesDailyHint;
+
+  /// No description provided for @fleetStaffTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Elemanlarım'**
+  String get fleetStaffTitle;
+
+  /// No description provided for @fleetStaffEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz elemanın yok.'**
+  String get fleetStaffEmpty;
+
+  /// No description provided for @fleetStaffIdle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boşta'**
+  String get fleetStaffIdle;
+
+  /// No description provided for @fleetStaffIdleHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygun bir araç alınca bu eleman otomatik atanır.'**
+  String get fleetStaffIdleHint;
+
+  /// No description provided for @fleetStarsLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'{stars} yıldız'**
+  String fleetStarsLabel(int stars);
+
+  /// No description provided for @fleetStarsLabelShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıldız'**
+  String get fleetStarsLabelShort;
+
+  /// No description provided for @fleetSpeedLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hız'**
+  String get fleetSpeedLabel;
+
+  /// No description provided for @fleetSpeedValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'×{mult}'**
+  String fleetSpeedValue(String mult);
+
+  /// No description provided for @fleetWageLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Maaş (çalışırken)'**
+  String get fleetWageLabel;
+
+  /// No description provided for @fleetPerSecValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{amount}/sn'**
+  String fleetPerSecValue(String amount);
+
+  /// No description provided for @fleetHireCostLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşe alma bedeli'**
+  String get fleetHireCostLabel;
+
+  /// No description provided for @fleetHireButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşe al · {price}'**
+  String fleetHireButton(String price);
+
+  /// No description provided for @fleetHireAutoAssign.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşe alınca boştaki uygun araca otomatik atanır.'**
+  String get fleetHireAutoAssign;
+
+  /// No description provided for @fleetHireNoSeat.
+  ///
+  /// In tr, this message translates to:
+  /// **'{role} bekleyen boş araç yok; eleman araç alınana kadar boşta bekler.'**
+  String fleetHireNoSeat(String role);
+
+  /// No description provided for @fleetVehicleLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araç'**
+  String get fleetVehicleLabel;
+
+  /// No description provided for @fleetManagersTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yönetici kartları'**
+  String get fleetManagersTitle;
+
+  /// No description provided for @fleetManagerLocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yok'**
+  String get fleetManagerLocked;
+
+  /// No description provided for @fleetManagerNowLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdiki etki'**
+  String get fleetManagerNowLabel;
+
+  /// No description provided for @fleetManagerOnBuyLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alınca'**
+  String get fleetManagerOnBuyLabel;
+
+  /// No description provided for @fleetManagerBuyButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Al · {price}'**
+  String fleetManagerBuyButton(String price);
+
+  /// No description provided for @fleetManagerEffectSiteChief.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saha dokunmadan da tam hızda çalışır; oyun kapalıyken işler {hours} saate kadar ilerler.'**
+  String fleetManagerEffectSiteChief(int hours);
+
+  /// No description provided for @fleetManagerEffectAccountant.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hakediş kendiliğinden kasaya girer, giderler %{pct} düşer.'**
+  String fleetManagerEffectAccountant(String pct);
+
+  /// No description provided for @fleetManagerEffectTenderExpert.
+  ///
+  /// In tr, this message translates to:
+  /// **'Belirlediğin asgari kâr marjıyla ihalelere otomatik girer.'**
+  String get fleetManagerEffectTenderExpert;
+
+  /// No description provided for @fleetManagerEffectLogistics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamyon tur süresi kısalır: taşıma +%{pct}.'**
+  String fleetManagerEffectLogistics(String pct);
+
+  /// No description provided for @fleetDumpSiteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Döküm sahası'**
+  String get fleetDumpSiteTitle;
+
+  /// No description provided for @fleetDumpSiteDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her işte döküm gideri ({cost}/m³) sıfırlanır, başka firmaların dökümünden pasif gelir gelir.'**
+  String fleetDumpSiteDescription(String cost);
+
+  /// No description provided for @fleetQuarryTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taş ocağı'**
+  String get fleetQuarryTitle;
+
+  /// No description provided for @fleetQuarryDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mıcır ve kum satar: her seviyede pasif gelir artar.'**
+  String get fleetQuarryDescription;
+
+  /// No description provided for @fleetPassiveIncomeLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pasif gelir'**
+  String get fleetPassiveIncomeLabel;
+
+  /// No description provided for @fleetTotalPassiveLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam pasif gelir'**
+  String get fleetTotalPassiveLabel;
+
   /// No description provided for @siteEmptyTitle.
   ///
   /// In tr, this message translates to:
@@ -1115,7 +1655,7 @@ abstract class AppLocalizations {
   /// No description provided for @uiTutorialPurchase.
   ///
   /// In tr, this message translates to:
-  /// **'Hakedişle filonu büyüt: araç alımı Filo sekmesinde yakında.'**
+  /// **'Hakedişle filonu büyüt: Filo sekmesine geç, yeni bir araç al.'**
   String get uiTutorialPurchase;
 
   /// No description provided for @uiSiteBadgeHint.
@@ -1123,6 +1663,78 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Hakediş hazır'**
   String get uiSiteBadgeHint;
+
+  /// No description provided for @uiTutorialPurchaseFleet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir araç seç ve sağ alttaki düğmeyle satın al. Daha çok araç, daha büyük ihale!'**
+  String get uiTutorialPurchaseFleet;
+
+  /// No description provided for @uiFleetBadgeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başında eleman olmayan araç var'**
+  String get uiFleetBadgeHint;
+
+  /// No description provided for @uiWorkforceBadgeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün adayları geldi'**
+  String get uiWorkforceBadgeHint;
+
+  /// No description provided for @uiWorkforceIdleBadgeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boşta eleman ve elemansız araç var'**
+  String get uiWorkforceIdleBadgeHint;
+
+  /// No description provided for @uiLevelProgressTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviye {from} → {to}'**
+  String uiLevelProgressTitle(int from, int to);
+
+  /// No description provided for @uiLevelMaxTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviye {level} — en üst seviye'**
+  String uiLevelMaxTitle(int level);
+
+  /// No description provided for @uiProgressValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{current} / {target}'**
+  String uiProgressValue(String current, String target);
+
+  /// No description provided for @uiRegionsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bölgeler'**
+  String get uiRegionsTitle;
+
+  /// No description provided for @uiRegionUnlockRank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra {rank}'**
+  String uiRegionUnlockRank(int rank);
+
+  /// No description provided for @uiRegionLocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilitli'**
+  String get uiRegionLocked;
+
+  /// No description provided for @uiCompanySites.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şantiye'**
+  String get uiCompanySites;
+
+  /// No description provided for @uiSitesOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{open}/{max}'**
+  String uiSitesOf(int open, int max);
 }
 
 class _AppLocalizationsDelegate

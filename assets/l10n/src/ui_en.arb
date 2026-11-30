@@ -112,6 +112,62 @@
   "uiTutorialDig": "Tap the site: every tap digs a bucket! Keep a rhythm to build a combo.",
   "uiTutorialGoSites": "Your job has started! Go to the Sites tab.",
   "uiTutorialPayment": "When digging is done, collect your payment and watch the cash count up.",
-  "uiTutorialPurchase": "Grow your fleet with your earnings: buying vehicles is coming soon on the Fleet tab.",
-  "uiSiteBadgeHint": "Payment ready"
+  "uiTutorialPurchase": "Grow your fleet with the payment: go to the Fleet tab and buy a new vehicle.",
+  "uiSiteBadgeHint": "Payment ready",
+  "uiTutorialPurchaseFleet": "Pick a vehicle and buy it with the button at the bottom right. More vehicles, bigger tenders!",
+  "uiFleetBadgeHint": "A vehicle has no crew",
+  "uiWorkforceBadgeHint": "Today's candidates are here",
+  "uiWorkforceIdleBadgeHint": "Idle crew and a crewless vehicle",
+  "uiLevelProgressTitle": "Level {from} → {to}",
+  "@uiLevelProgressTitle": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "uiLevelMaxTitle": "Level {level} — top level",
+  "@uiLevelMaxTitle": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "uiProgressValue": "{current} / {target}",
+  "@uiProgressValue": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "uiRegionsTitle": "Districts",
+  "uiRegionUnlockRank": "Rank {rank}",
+  "@uiRegionUnlockRank": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "uiRegionLocked": "Locked",
+  "uiCompanySites": "Sites",
+  "uiSitesOf": "{open}/{max}",
+  "@uiSitesOf": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  }
 }

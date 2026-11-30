@@ -18,13 +18,14 @@
     "tickMs": 100,
     "autosaveSec": 5,
     "offlineCapSec": 14400,
-    "rivalUpdateSec": 1
+    "rivalUpdateSec": 1,
+    "passiveIncomeSec": 1
   },
 
   "vehicles": {
-    "truck":       { "role": "haul", "crew": "driver",   "price": 2400000, "haulM3PerSec": 7.0,  "digM3PerSec": 0.0,  "fuelPerSec": 120, "rentPerSec": 200 },
+    "truck":       { "role": "haul", "crew": "driver",   "price": 2000000, "haulM3PerSec": 7.0,  "digM3PerSec": 0.0,  "fuelPerSec": 120, "rentPerSec": 200 },
     "tir":         { "role": "haul", "crew": "driver",   "price": 4500000, "haulM3PerSec": 14.0, "digM3PerSec": 0.0,  "fuelPerSec": 200, "rentPerSec": 380 },
-    "excavator20": { "role": "dig",  "crew": "operator", "price": 3200000, "haulM3PerSec": 0.0,  "digM3PerSec": 6.5,  "fuelPerSec": 150, "rentPerSec": 250 },
+    "excavator20": { "role": "dig",  "crew": "operator", "price": 2800000, "haulM3PerSec": 0.0,  "digM3PerSec": 6.5,  "fuelPerSec": 150, "rentPerSec": 250 },
     "excavator30": { "role": "dig",  "crew": "operator", "price": 5500000, "haulM3PerSec": 0.0,  "digM3PerSec": 10.0, "fuelPerSec": 220, "rentPerSec": 420 },
     "excavator50": { "role": "dig",  "crew": "operator", "price": 9000000, "haulM3PerSec": 0.0,  "digM3PerSec": 16.0, "fuelPerSec": 340, "rentPerSec": 700 },
     "loader":      { "role": "load", "crew": "operator", "price": 2800000, "haulM3PerSec": 0.0,  "digM3PerSec": 0.0,  "fuelPerSec": 110, "rentPerSec": 220, "haulBoost": 0.15 },
@@ -64,10 +65,10 @@
 
   "regions": [
     { "id": "kartal",  "priceMult": 1.0,  "unlockRank": 20 },
-    { "id": "pendik",  "priceMult": 1.15, "unlockRank": 16 },
-    { "id": "maltepe", "priceMult": 1.3,  "unlockRank": 12 },
-    { "id": "kadikoy", "priceMult": 1.5,  "unlockRank": 8 },
-    { "id": "sisli",   "priceMult": 1.8,  "unlockRank": 4 }
+    { "id": "pendik",  "priceMult": 1.15, "unlockRank": 12 },
+    { "id": "maltepe", "priceMult": 1.3,  "unlockRank": 9 },
+    { "id": "kadikoy", "priceMult": 1.5,  "unlockRank": 6 },
+    { "id": "sisli",   "priceMult": 1.8,  "unlockRank": 3 }
   ],
 
   "payment": {
@@ -84,7 +85,7 @@
   },
 
   "company": {
-    "levelThresholdsM3": [0, 2000, 10000, 40000, 150000],
+    "levelThresholdsM3": [0, 1500, 10000, 60000, 250000],
     "maxSitesByLevel": [1, 2, 3, 4, 5],
     "keepPaidJobs": 5
   },

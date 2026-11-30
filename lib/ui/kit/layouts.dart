@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'hazard_stripe.dart';
+import 'panel_actions.dart';
 import 'theme.dart';
 import 'tokens.dart';
 
@@ -59,7 +60,7 @@ class PanelLayout extends StatelessWidget {
                     ),
                   ),
                 ),
-                child: ClipRect(child: panel),
+                child: ClipRect(child: PanelSideScope(child: panel)),
               ),
             ),
           ],

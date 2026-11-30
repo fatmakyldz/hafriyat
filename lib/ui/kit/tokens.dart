@@ -114,6 +114,11 @@ abstract final class AppSizes {
   // Şirket sekmesi
   static const rankRowHeight = 36.0;
   static const rankNumberWidth = 32.0;
+
+  /// Sıralama kutusunda aynı anda görünen satır sayısı (kutu yüksekliği).
+  static const rankVisibleRows = 5.0;
+  static const progressHeight = 8.0;
+  static const regionChipHeight = 32.0;
   static const settingsRowHeight = 48.0;
 
   // Yer tutucu sekme
@@ -127,6 +132,9 @@ abstract final class AppSizes {
   static const tutorialStepText = 11.0;
   static const tutorialElevation = 6.0;
   static const tutorialSkipHeight = 32.0;
+
+  /// Sağa bakan okun balonun alt kenarından yüksekliği.
+  static const tutorialArrowLift = 12.0;
 
   // Diyalog
   static const dialogMaxWidth = 420.0;
@@ -143,4 +151,5 @@ abstract final class AppDurations {
   static const tabSwitch = Duration(milliseconds: 180);
   static const entryFade = Duration(milliseconds: 350);
   static const tutorialFade = Duration(milliseconds: 250);
+  static const rankScroll = Duration(milliseconds: 400);
 }
