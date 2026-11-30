@@ -1,11 +1,31 @@
-// Ajan 5 — yatay yerleşim (Bölüm 6.1). Ajan 0 tohumu; imzalar sabit.
+// Ajan 5 — yatay yerleşim (Bölüm 6.1). PanelLayout / FullScreenLayout imzaları sabit.
 import 'package:material_ui/material_ui.dart';
 
+import 'hazard_stripe.dart';
+import 'theme.dart';
 import 'tokens.dart';
 
+/// Cihaz tablet mi (kısa kenar ≥ [AppSizes.tabletShortestSide]).
+bool isTablet(BuildContext context) =>
+    MediaQuery.sizeOf(context).shortestSide >= AppSizes.tabletShortestSide;
+
+/// [width] genişliğindeki bir PanelLayout'ta ana alanın genişliği.
+/// Telefonda ~%65, tablette ~%58 (sağ panel genişler); sağ panel hiçbir zaman
+/// [AppSizes.panelMinWidth]'ın altına inmez ki ana düğme hep sığsın.
+double panelLayoutMainWidth(double width, {required bool tablet}) {
+  final fraction = tablet
+      ? AppSizes.mainAreaFractionTablet
+      : AppSizes.mainAreaFraction;
+  final main = width * fraction;
+  final maxMain = width - AppSizes.panelMinWidth;
+  if (maxMain <= 0) return width / 2;
+  return main > maxMain ? maxMain : main;
+}
+
 /// Kabuk içindeki her sekme sayfası bunu döndürür: solda ANA ALAN (~%65),
-/// sağda SAĞ PANEL (~%35). Ana eylem düğmesi panelin sağ altına konur.
-/// Üst şerit ve alt menü kabuğundur; burada çizilmez.
+/// sağda SAĞ PANEL (~%35). Ana eylem düğmesi panelin sağ altına konur
+/// (bkz. [SidePanel]). Üst şerit, alt menü ve güvenli alan kabuğundur;
+/// burada çizilmez.
 class PanelLayout extends StatelessWidget {
   const PanelLayout({super.key, required this.main, required this.panel});
 
@@ -13,20 +33,44 @@ class PanelLayout extends StatelessWidget {
   final Widget panel;
 
   @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Expanded(flex: (AppSizes.mainAreaFraction * 100).round(), child: main),
-      Expanded(
-        flex: ((1 - AppSizes.mainAreaFraction) * 100).round(),
-        child: ColoredBox(color: AppColors.card, child: panel),
-      ),
-    ],
-  );
+  Widget build(BuildContext context) {
+    final tablet = isTablet(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final mainWidth = panelLayoutMainWidth(
+          constraints.maxWidth,
+          tablet: tablet,
+        );
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              width: mainWidth,
+              child: ClipRect(child: main),
+            ),
+            Expanded(
+              child: DecoratedBox(
+                decoration: const BoxDecoration(
+                  color: AppColors.card,
+                  border: Border(
+                    left: BorderSide(
+                      color: AppColors.divider,
+                      width: AppSizes.cardBorder,
+                    ),
+                  ),
+                ),
+                child: ClipRect(child: panel),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
 }
 
-/// Tam ekran sayfa (eksiltme, hakediş): alt menü yok, güvenli alan uygulanır.
-/// Navigator.push ile kabuğun üstüne açılır.
+/// Tam ekran sayfa (eksiltme, hakediş): alt menü yok, güvenli alan her iki
+/// yanda uygulanır. Navigator.push ile kabuğun üstüne açılır.
 class FullScreenLayout extends StatelessWidget {
   const FullScreenLayout({super.key, required this.main, required this.panel});
 
@@ -35,8 +79,141 @@ class FullScreenLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
+    backgroundColor: AppColors.asphalt,
     body: SafeArea(
       child: PanelLayout(main: main, panel: panel),
     ),
+  );
+}
+
+/// Sağ panel iskeleti: üstte isteğe bağlı başlık, ortada kayan içerik,
+/// en altta SABİT ana eylem düğmesi (sağ başparmağın altı). İçerik ne kadar
+/// uzun olursa olsun [action] hep görünür kalır (Aşama 1 kabul maddesi).
+class SidePanel extends StatelessWidget {
+  const SidePanel({
+    super.key,
+    this.title,
+    required this.child,
+    this.action,
+    this.scrollable = true,
+  });
+
+  final String? title;
+  final Widget child;
+
+  /// Genelde bir [PrimaryButton] (expand: true).
+  final Widget? action;
+
+  /// false ise içerik kaydırılmaz (sabit göstergeler için); taşma kırpılır.
+  final bool scrollable;
+
+  @override
+  Widget build(BuildContext context) {
+    const pad = EdgeInsets.fromLTRB(
+      AppSizes.gapLarge,
+      AppSizes.gapMedium,
+      AppSizes.gapLarge,
+      0,
+    );
+    final body = scrollable
+        ? SingleChildScrollView(padding: pad, child: child)
+        : Padding(padding: pad, child: child);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (title != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSizes.gapLarge,
+              AppSizes.gapMedium,
+              AppSizes.gapLarge,
+              0,
+            ),
+            child: Text(
+              title!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: displayStyle(AppSizes.titleText),
+            ),
+          ),
+        Expanded(child: body),
+        if (action != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSizes.gapLarge,
+              AppSizes.gap,
+              AppSizes.gapLarge,
+              AppSizes.gapMedium,
+            ),
+            child: action,
+          ),
+      ],
+    );
+  }
+}
+
+/// Ekran başlığı + altında ikaz şeridi (imza öğenin izinli iki yerinden biri).
+class ScreenHeader extends StatelessWidget {
+  const ScreenHeader({super.key, required this.title, this.trailing});
+
+  final String title;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSizes.gapLarge,
+          AppSizes.gapMedium,
+          AppSizes.gapLarge,
+          AppSizes.gap,
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: displayStyle(AppSizes.titleText),
+              ),
+            ),
+            ?trailing,
+          ],
+        ),
+      ),
+      const HazardStripe(),
+    ],
+  );
+}
+
+/// Küçük etiket + büyük rakam (kasa, seviye, sıra gibi göstergeler).
+class StatTile extends StatelessWidget {
+  const StatTile({super.key, required this.label, required this.value});
+
+  final String label;
+
+  /// Genelde Text(displayStyle) ya da MoneyText.
+  final Widget value;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: bodyStyle(AppSizes.statLabel, color: AppColors.steel),
+      ),
+      DefaultTextStyle.merge(
+        style: displayStyle(AppSizes.statValue),
+        child: value,
+      ),
+    ],
   );
 }

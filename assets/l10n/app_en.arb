@@ -54,5 +54,283 @@
   "coreRivalName17": "Yokuşbaşı Hafriyat",
   "coreRivalName18": "Tozduman Kazı",
   "coreRivalName19": "Ufuk Damper",
-  "coreAppTitle": "Excavation Boss"
+  "coreAppTitle": "Excavation Boss",
+  "siteEmptyTitle": "No active sites",
+  "siteEmptyBody": "Win a tender and digging starts right away.",
+  "siteGoToTenders": "Go to tenders",
+  "siteBackToTenders": "Back to tenders",
+  "siteOpenPayment": "Collect payment",
+  "siteProgressLabel": "Dug",
+  "siteProgressValue": "{dug} / {total}",
+  "@siteProgressValue": {
+    "placeholders": {
+      "dug": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "siteTimeLeftLabel": "Time left",
+  "siteLateLabel": "Overdue",
+  "siteLateValue": "+{time}",
+  "@siteLateValue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "siteAutoRateLabel": "Idle speed",
+  "siteRateValue": "{value} m³/s",
+  "@siteRateValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "siteExpenseLabel": "Running cost",
+  "siteExpenseValue": "{value}/s",
+  "@siteExpenseValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "siteContractLabel": "Contract value",
+  "siteTapHint": "Tap to dig!",
+  "siteFinishedBanner": "Dig complete!",
+  "sitePaymentTitle": "PAYMENT",
+  "sitePaymentGross": "Contract value",
+  "sitePaymentEarlyBonus": "Early finish bonus",
+  "sitePaymentLateCut": "Late deduction",
+  "sitePaymentFuel": "Fuel",
+  "sitePaymentWage": "Wages",
+  "sitePaymentRent": "Rent",
+  "sitePaymentDump": "Dumping",
+  "sitePaymentLease": "Lease deduction",
+  "sitePaymentBonusCash": "Collected during the job",
+  "sitePaymentNet": "NET",
+  "sitePaymentCollect": "Collect",
+  "sitePaymentWatchAd": "Watch an ad, get {mult}x",
+  "@sitePaymentWatchAd": {
+    "placeholders": {
+      "mult": {
+        "type": "int"
+      }
+    }
+  },
+  "sitePaymentAdFailed": "The ad did not finish",
+  "sitePaymentMultiplied": "{mult}x!",
+  "@sitePaymentMultiplied": {
+    "placeholders": {
+      "mult": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderBoardTitle": "Open tenders",
+  "tenderBoardLoading": "New tenders on the way…",
+  "tenderInvitedBadge": "Invited job",
+  "tenderInvitedHint": "Taken without bidding, lower profit.",
+  "tenderRegionLabel": "Region",
+  "tenderVolumeLabel": "Volume",
+  "tenderDurationLabel": "Duration",
+  "tenderEstimatedValueLabel": "Estimated value",
+  "tenderInvitedPriceLabel": "Invited price",
+  "tenderMinFleetLabel": "Minimum fleet",
+  "tenderMinFleetValue": "{haul} haulers · {dig} diggers",
+  "@tenderMinFleetValue": {
+    "placeholders": {
+      "haul": {
+        "type": "int"
+      },
+      "dig": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderBidButton": "Place bid",
+  "tenderAcceptButton": "Accept",
+  "tenderBlockedFleet": "Fleet too small: not enough idle vehicles or crew.",
+  "tenderBlockedSites": "Site limit reached: finish a job first.",
+  "tenderNoVehicles": "No idle vehicles, the job could not start.",
+  "tenderAuctionTitle": "Live auction",
+  "tenderWithdraw": "Withdraw",
+  "tenderStartPrice": "Opening price: {amount}",
+  "@tenderStartPrice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderRivalCount": "{count} companies bidding",
+  "@tenderRivalCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderFeedEmpty": "Companies are crunching numbers…",
+  "tenderCutPercent": "-{percent}%",
+  "@tenderCutPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderExtended": "+{sec}s",
+  "@tenderExtended": {
+    "placeholders": {
+      "sec": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderLowestBid": "Lowest bid",
+  "tenderYourBid": "Your bid",
+  "tenderNoBidYet": "You have not bid yet",
+  "tenderNextCut": "Next cut",
+  "tenderLeading": "You lead!",
+  "tenderProfitProfit": "Profitable",
+  "tenderProfitBreakEven": "Break-even",
+  "tenderProfitLoss": "Loss",
+  "tenderExpectedProfit": "Expected profit: {amount}",
+  "@tenderExpectedProfit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderCutButton": "CUT {percent}%",
+  "@tenderCutButton": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderWon": "You won the tender!",
+  "tenderLost": "You lost. A new tender is on the board.",
+  "uiStart": "Start",
+  "uiEntryTagline": "Bid, win, dig, get paid, grow your fleet.",
+  "uiTabTenders": "Tenders",
+  "uiTabSites": "Sites",
+  "uiTabFleet": "Fleet",
+  "uiTabWorkforce": "Workforce",
+  "uiTabCompany": "Company",
+  "uiNewBadge": "New",
+  "uiTopLevel": "Level {level}",
+  "@uiTopLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "uiTopRank": "Rank {rank}/{total}",
+  "@uiTopRank": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiCompanyCash": "Cash",
+  "uiCompanyLevel": "Level",
+  "uiCompanyRank": "Rank",
+  "uiCompanyTotalDug": "Total dug",
+  "uiCompanyJobsDone": "Jobs done",
+  "uiRankOf": "{rank}/{total}",
+  "@uiRankOf": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiRankingTitle": "Istanbul's top {count} excavators",
+  "@uiRankingTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiSettingsTitle": "Settings",
+  "uiSettingsLanguage": "Language",
+  "uiLanguageSystem": "System",
+  "uiLanguageTurkish": "Türkçe",
+  "uiLanguageEnglish": "English",
+  "uiSettingsSound": "Sound",
+  "uiSettingsHaptics": "Vibration",
+  "uiResetGame": "Reset game",
+  "uiResetConfirmTitle": "Reset the game?",
+  "uiResetConfirmBody": "Your cash, fleet and all progress will be deleted. This cannot be undone.",
+  "uiResetConfirm": "Reset",
+  "uiCancel": "Cancel",
+  "uiComingSoon": "Coming soon",
+  "uiFleetSummary": "{count, plural, =0{No vehicles in your fleet} =1{1 vehicle in your fleet} other{{count} vehicles in your fleet}}",
+  "@uiFleetSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiWorkforceSummary": "{count, plural, =0{Nobody on your crew} =1{1 person on your crew} other{{count} people on your crew}}",
+  "@uiWorkforceSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiFleetComingSoonBody": "Buying, leasing and upgrading vehicles arrives on this tab in the next update.",
+  "uiWorkforceComingSoonBody": "Hiring drivers and operators and manager cards arrive on this tab in the next update.",
+  "uiRented": "Rented",
+  "uiOnJob": "On a job",
+  "uiIdle": "Idle",
+  "uiNoCrew": "No crew",
+  "uiStars": "{stars} stars",
+  "@uiStars": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "uiTutorialStepOf": "Step {step}/{total}",
+  "@uiTutorialStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiTutorialSkip": "Skip",
+  "uiTutorialGotIt": "Got it",
+  "uiTutorialTender": "Pick a tender and bid with the button at the bottom right. If the profit meter is green, cut away!",
+  "uiTutorialGoTenders": "Go to the Tenders tab and grab your first job.",
+  "uiTutorialDig": "Tap the site: every tap digs a bucket! Keep a rhythm to build a combo.",
+  "uiTutorialGoSites": "Your job has started! Go to the Sites tab.",
+  "uiTutorialPayment": "When digging is done, collect your payment and watch the cash count up.",
+  "uiTutorialPurchase": "Grow your fleet with your earnings: buying vehicles is coming soon on the Fleet tab.",
+  "uiSiteBadgeHint": "Payment ready"
 }

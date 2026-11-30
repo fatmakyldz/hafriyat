@@ -427,6 +427,702 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Hafriyat Patronu'**
   String get coreAppTitle;
+
+  /// No description provided for @siteEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aktif şantiye yok'**
+  String get siteEmptyTitle;
+
+  /// No description provided for @siteEmptyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhale kazan, kazı hemen başlasın.'**
+  String get siteEmptyBody;
+
+  /// No description provided for @siteGoToTenders.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhalelere git'**
+  String get siteGoToTenders;
+
+  /// No description provided for @siteBackToTenders.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhalelere dön'**
+  String get siteBackToTenders;
+
+  /// No description provided for @siteOpenPayment.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hakedişi al'**
+  String get siteOpenPayment;
+
+  /// No description provided for @siteProgressLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazılan'**
+  String get siteProgressLabel;
+
+  /// No description provided for @siteProgressValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{dug} / {total}'**
+  String siteProgressValue(String dug, String total);
+
+  /// No description provided for @siteTimeLeftLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan süre'**
+  String get siteTimeLeftLabel;
+
+  /// No description provided for @siteLateLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gecikme'**
+  String get siteLateLabel;
+
+  /// No description provided for @siteLateValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{time}'**
+  String siteLateValue(String time);
+
+  /// No description provided for @siteAutoRateLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dokunmadan hız'**
+  String get siteAutoRateLabel;
+
+  /// No description provided for @siteRateValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{value} m³/sn'**
+  String siteRateValue(String value);
+
+  /// No description provided for @siteExpenseLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anlık gider'**
+  String get siteExpenseLabel;
+
+  /// No description provided for @siteExpenseValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{value}/sn'**
+  String siteExpenseValue(String value);
+
+  /// No description provided for @siteContractLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sözleşme bedeli'**
+  String get siteContractLabel;
+
+  /// No description provided for @siteTapHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dokun, kaz!'**
+  String get siteTapHint;
+
+  /// No description provided for @siteFinishedBanner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazı bitti!'**
+  String get siteFinishedBanner;
+
+  /// No description provided for @sitePaymentTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'HAKEDİŞ'**
+  String get sitePaymentTitle;
+
+  /// No description provided for @sitePaymentGross.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sözleşme bedeli'**
+  String get sitePaymentGross;
+
+  /// No description provided for @sitePaymentEarlyBonus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Erken bitirme primi'**
+  String get sitePaymentEarlyBonus;
+
+  /// No description provided for @sitePaymentLateCut.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gecikme kesintisi'**
+  String get sitePaymentLateCut;
+
+  /// No description provided for @sitePaymentFuel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakıt'**
+  String get sitePaymentFuel;
+
+  /// No description provided for @sitePaymentWage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Maaş'**
+  String get sitePaymentWage;
+
+  /// No description provided for @sitePaymentRent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kira'**
+  String get sitePaymentRent;
+
+  /// No description provided for @sitePaymentDump.
+  ///
+  /// In tr, this message translates to:
+  /// **'Döküm'**
+  String get sitePaymentDump;
+
+  /// No description provided for @sitePaymentLease.
+  ///
+  /// In tr, this message translates to:
+  /// **'Leasing kesintisi'**
+  String get sitePaymentLease;
+
+  /// No description provided for @sitePaymentBonusCash.
+  ///
+  /// In tr, this message translates to:
+  /// **'İş sırasında kasaya giren'**
+  String get sitePaymentBonusCash;
+
+  /// No description provided for @sitePaymentNet.
+  ///
+  /// In tr, this message translates to:
+  /// **'NET'**
+  String get sitePaymentNet;
+
+  /// No description provided for @sitePaymentCollect.
+  ///
+  /// In tr, this message translates to:
+  /// **'Topla'**
+  String get sitePaymentCollect;
+
+  /// No description provided for @sitePaymentWatchAd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklam izle, {mult} katını al'**
+  String sitePaymentWatchAd(int mult);
+
+  /// No description provided for @sitePaymentAdFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklam tamamlanmadı'**
+  String get sitePaymentAdFailed;
+
+  /// No description provided for @sitePaymentMultiplied.
+  ///
+  /// In tr, this message translates to:
+  /// **'{mult} KAT!'**
+  String sitePaymentMultiplied(int mult);
+
+  /// No description provided for @tenderBoardTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık ihaleler'**
+  String get tenderBoardTitle;
+
+  /// No description provided for @tenderBoardLoading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni ihaleler geliyor…'**
+  String get tenderBoardLoading;
+
+  /// No description provided for @tenderInvitedBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davetli iş'**
+  String get tenderInvitedBadge;
+
+  /// No description provided for @tenderInvitedHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eksiltmesiz alınır, kârı düşüktür.'**
+  String get tenderInvitedHint;
+
+  /// No description provided for @tenderRegionLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bölge'**
+  String get tenderRegionLabel;
+
+  /// No description provided for @tenderVolumeLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hacim'**
+  String get tenderVolumeLabel;
+
+  /// No description provided for @tenderDurationLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre'**
+  String get tenderDurationLabel;
+
+  /// No description provided for @tenderEstimatedValueLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmini bedel'**
+  String get tenderEstimatedValueLabel;
+
+  /// No description provided for @tenderInvitedPriceLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davetli bedel'**
+  String get tenderInvitedPriceLabel;
+
+  /// No description provided for @tenderMinFleetLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Asgari filo'**
+  String get tenderMinFleetLabel;
+
+  /// No description provided for @tenderMinFleetValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{haul} taşıyıcı · {dig} kazıcı'**
+  String tenderMinFleetValue(int haul, int dig);
+
+  /// No description provided for @tenderBidButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teklif ver'**
+  String get tenderBidButton;
+
+  /// No description provided for @tenderAcceptButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kabul et'**
+  String get tenderAcceptButton;
+
+  /// No description provided for @tenderBlockedFleet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Filo yetmiyor: boşta yeterli araç ya da eleman yok.'**
+  String get tenderBlockedFleet;
+
+  /// No description provided for @tenderBlockedSites.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şantiye sınırı dolu: önce bir işi bitir.'**
+  String get tenderBlockedSites;
+
+  /// No description provided for @tenderNoVehicles.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boşta araç yok, iş başlatılamadı.'**
+  String get tenderNoVehicles;
+
+  /// No description provided for @tenderAuctionTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Canlı eksiltme'**
+  String get tenderAuctionTitle;
+
+  /// No description provided for @tenderWithdraw.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get tenderWithdraw;
+
+  /// No description provided for @tenderStartPrice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açılış bedeli: {amount}'**
+  String tenderStartPrice(String amount);
+
+  /// No description provided for @tenderRivalCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} firma yarışıyor'**
+  String tenderRivalCount(int count);
+
+  /// No description provided for @tenderFeedEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Firmalar hesap yapıyor…'**
+  String get tenderFeedEmpty;
+
+  /// No description provided for @tenderCutPercent.
+  ///
+  /// In tr, this message translates to:
+  /// **'-%{percent}'**
+  String tenderCutPercent(String percent);
+
+  /// No description provided for @tenderExtended.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{sec} sn'**
+  String tenderExtended(int sec);
+
+  /// No description provided for @tenderLowestBid.
+  ///
+  /// In tr, this message translates to:
+  /// **'En düşük teklif'**
+  String get tenderLowestBid;
+
+  /// No description provided for @tenderYourBid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin teklifin'**
+  String get tenderYourBid;
+
+  /// No description provided for @tenderNoBidYet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz teklif vermedin'**
+  String get tenderNoBidYet;
+
+  /// No description provided for @tenderNextCut.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir sonraki kırış'**
+  String get tenderNextCut;
+
+  /// No description provided for @tenderLeading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öndesin!'**
+  String get tenderLeading;
+
+  /// No description provided for @tenderProfitProfit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kârlı'**
+  String get tenderProfitProfit;
+
+  /// No description provided for @tenderProfitBreakEven.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başa baş'**
+  String get tenderProfitBreakEven;
+
+  /// No description provided for @tenderProfitLoss.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zarar'**
+  String get tenderProfitLoss;
+
+  /// No description provided for @tenderExpectedProfit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmini kâr: {amount}'**
+  String tenderExpectedProfit(String amount);
+
+  /// No description provided for @tenderCutButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'%{percent} KIR'**
+  String tenderCutButton(String percent);
+
+  /// No description provided for @tenderWon.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhaleyi kazandın!'**
+  String get tenderWon;
+
+  /// No description provided for @tenderLost.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaybettin. Panoya yeni ihale geldi.'**
+  String get tenderLost;
+
+  /// No description provided for @uiStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başla'**
+  String get uiStart;
+
+  /// No description provided for @uiEntryTagline.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhaleye gir, işi kap, kaz, hakedişi al, filonu büyüt.'**
+  String get uiEntryTagline;
+
+  /// No description provided for @uiTabTenders.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhaleler'**
+  String get uiTabTenders;
+
+  /// No description provided for @uiTabSites.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şantiyeler'**
+  String get uiTabSites;
+
+  /// No description provided for @uiTabFleet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Filo'**
+  String get uiTabFleet;
+
+  /// No description provided for @uiTabWorkforce.
+  ///
+  /// In tr, this message translates to:
+  /// **'İş Gücü'**
+  String get uiTabWorkforce;
+
+  /// No description provided for @uiTabCompany.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şirket'**
+  String get uiTabCompany;
+
+  /// No description provided for @uiNewBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni'**
+  String get uiNewBadge;
+
+  /// No description provided for @uiTopLevel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviye {level}'**
+  String uiTopLevel(int level);
+
+  /// No description provided for @uiTopRank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra {rank}/{total}'**
+  String uiTopRank(int rank, int total);
+
+  /// No description provided for @uiCompanyCash.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kasa'**
+  String get uiCompanyCash;
+
+  /// No description provided for @uiCompanyLevel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviye'**
+  String get uiCompanyLevel;
+
+  /// No description provided for @uiCompanyRank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra'**
+  String get uiCompanyRank;
+
+  /// No description provided for @uiCompanyTotalDug.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam kazı'**
+  String get uiCompanyTotalDug;
+
+  /// No description provided for @uiCompanyJobsDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biten iş'**
+  String get uiCompanyJobsDone;
+
+  /// No description provided for @uiRankOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{rank}/{total}'**
+  String uiRankOf(int rank, int total);
+
+  /// No description provided for @uiRankingTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstanbul\'un {count} hafriyatçısı'**
+  String uiRankingTitle(int count);
+
+  /// No description provided for @uiSettingsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar'**
+  String get uiSettingsTitle;
+
+  /// No description provided for @uiSettingsLanguage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dil'**
+  String get uiSettingsLanguage;
+
+  /// No description provided for @uiLanguageSystem.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sistem'**
+  String get uiLanguageSystem;
+
+  /// No description provided for @uiLanguageTurkish.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkçe'**
+  String get uiLanguageTurkish;
+
+  /// No description provided for @uiLanguageEnglish.
+  ///
+  /// In tr, this message translates to:
+  /// **'English'**
+  String get uiLanguageEnglish;
+
+  /// No description provided for @uiSettingsSound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses'**
+  String get uiSettingsSound;
+
+  /// No description provided for @uiSettingsHaptics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Titreşim'**
+  String get uiSettingsHaptics;
+
+  /// No description provided for @uiResetGame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunu sıfırla'**
+  String get uiResetGame;
+
+  /// No description provided for @uiResetConfirmTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyun sıfırlansın mı?'**
+  String get uiResetConfirmTitle;
+
+  /// No description provided for @uiResetConfirmBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kasan, filon ve tüm ilerlemen silinir. Bu işlem geri alınamaz.'**
+  String get uiResetConfirmBody;
+
+  /// No description provided for @uiResetConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıfırla'**
+  String get uiResetConfirm;
+
+  /// No description provided for @uiCancel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get uiCancel;
+
+  /// No description provided for @uiComingSoon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakında'**
+  String get uiComingSoon;
+
+  /// No description provided for @uiFleetSummary.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Filonda araç yok} other{Filonda {count} araç var}}'**
+  String uiFleetSummary(int count);
+
+  /// No description provided for @uiWorkforceSummary.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Kadronda kimse yok} other{Kadronda {count} kişi var}}'**
+  String uiWorkforceSummary(int count);
+
+  /// No description provided for @uiFleetComingSoonBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araç satın alma, leasing ve yükseltme bir sonraki güncellemeyle bu sekmede.'**
+  String get uiFleetComingSoonBody;
+
+  /// No description provided for @uiWorkforceComingSoonBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şoför ve operatör alma, yönetici kartları bir sonraki güncellemeyle bu sekmede.'**
+  String get uiWorkforceComingSoonBody;
+
+  /// No description provided for @uiRented.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kiralık'**
+  String get uiRented;
+
+  /// No description provided for @uiOnJob.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşte'**
+  String get uiOnJob;
+
+  /// No description provided for @uiIdle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boşta'**
+  String get uiIdle;
+
+  /// No description provided for @uiNoCrew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Elemansız'**
+  String get uiNoCrew;
+
+  /// No description provided for @uiStars.
+  ///
+  /// In tr, this message translates to:
+  /// **'{stars} yıldız'**
+  String uiStars(int stars);
+
+  /// No description provided for @uiTutorialStepOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım {step}/{total}'**
+  String uiTutorialStepOf(int step, int total);
+
+  /// No description provided for @uiTutorialSkip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atla'**
+  String get uiTutorialSkip;
+
+  /// No description provided for @uiTutorialGotIt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anladım'**
+  String get uiTutorialGotIt;
+
+  /// No description provided for @uiTutorialTender.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir ihale seç, sağ alttaki düğmeyle teklife gir. Kâr göstergesi yeşilse gönül rahatlığıyla kır!'**
+  String get uiTutorialTender;
+
+  /// No description provided for @uiTutorialGoTenders.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhaleler sekmesine geç, ilk işini kap.'**
+  String get uiTutorialGoTenders;
+
+  /// No description provided for @uiTutorialDig.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şantiyeye dokun: her dokunuş bir kova! Ritimle dokunursan kombo dolar.'**
+  String get uiTutorialDig;
+
+  /// No description provided for @uiTutorialGoSites.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşin başladı! Şantiyeler sekmesine geç.'**
+  String get uiTutorialGoSites;
+
+  /// No description provided for @uiTutorialPayment.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazı bitince hakedişini al; para kasaya sayarak girer.'**
+  String get uiTutorialPayment;
+
+  /// No description provided for @uiTutorialPurchase.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hakedişle filonu büyüt: araç alımı Filo sekmesinde yakında.'**
+  String get uiTutorialPurchase;
+
+  /// No description provided for @uiSiteBadgeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hakediş hazır'**
+  String get uiSiteBadgeHint;
 }
 
 class _AppLocalizationsDelegate

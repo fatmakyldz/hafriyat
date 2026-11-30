@@ -1,4 +1,6 @@
-// Ajan 5 — ses ve titreşim. Ajan 0 tohumu (yalnızca titreşim).
+// Ajan 5 — ses ve titreşim (GameFeedback). Giriş noktası sabit: AppFeedback(Ref).
+// Aşama 1: ses dosyası/paket yok; sayaç tiki ve düğme sesi sistem tıkıyla verilir.
+// Gerçek ses dosyaları Aşama 4'te bu sınıfın içinde bağlanır, çağıranlar değişmez.
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,28 +11,40 @@ class AppFeedback implements GameFeedback {
 
   final Ref ref;
 
-  bool get _haptics => ref.read(gameStateProvider).settings.hapticsOn;
+  GameSettings get _settings => ref.read(gameStateProvider).settings;
 
-  @override
-  void dig() {
-    if (_haptics) HapticFeedback.selectionClick();
+  void _haptic(Future<void> Function() effect) {
+    if (_settings.hapticsOn) effect();
+  }
+
+  void _click() {
+    if (_settings.soundOn) SystemSound.play(SystemSoundType.click);
   }
 
   @override
+  void dig() => _haptic(HapticFeedback.selectionClick);
+
+  @override
   void coin() {
-    if (_haptics) HapticFeedback.lightImpact();
+    _haptic(HapticFeedback.lightImpact);
+    _click();
   }
 
   @override
   void tenderWon() {
-    if (_haptics) HapticFeedback.heavyImpact();
+    _haptic(HapticFeedback.heavyImpact);
+    _click();
   }
 
   @override
-  void countdownTick() {}
+  void countdownTick() {
+    _click();
+    _haptic(HapticFeedback.selectionClick);
+  }
 
   @override
   void buttonTap() {
-    if (_haptics) HapticFeedback.selectionClick();
+    _click();
+    _haptic(HapticFeedback.lightImpact);
   }
 }

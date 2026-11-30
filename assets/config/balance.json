@@ -17,7 +17,8 @@
   "clock": {
     "tickMs": 100,
     "autosaveSec": 5,
-    "offlineCapSec": 14400
+    "offlineCapSec": 14400,
+    "rivalUpdateSec": 1
   },
 
   "vehicles": {
@@ -84,7 +85,8 @@
 
   "company": {
     "levelThresholdsM3": [0, 2000, 10000, 40000, 150000],
-    "maxSitesByLevel": [1, 2, 3, 4, 5]
+    "maxSitesByLevel": [1, 2, 3, 4, 5],
+    "keepPaidJobs": 5
   },
 
   "rivals": {
@@ -118,7 +120,7 @@
   },
 
   "site": {
-    "tapBucketM3": 2.0,
+    "tapBucketM3": 2.5,
     "comboMax": 5,
     "comboTapsPerStep": 6,
     "comboTapWindowSec": 0.6,

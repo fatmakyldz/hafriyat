@@ -1,0 +1,90 @@
+{
+  "@@locale": "en",
+  "tenderBoardTitle": "Open tenders",
+  "tenderBoardLoading": "New tenders on the way…",
+  "tenderInvitedBadge": "Invited job",
+  "tenderInvitedHint": "Taken without bidding, lower profit.",
+  "tenderRegionLabel": "Region",
+  "tenderVolumeLabel": "Volume",
+  "tenderDurationLabel": "Duration",
+  "tenderEstimatedValueLabel": "Estimated value",
+  "tenderInvitedPriceLabel": "Invited price",
+  "tenderMinFleetLabel": "Minimum fleet",
+  "tenderMinFleetValue": "{haul} haulers · {dig} diggers",
+  "@tenderMinFleetValue": {
+    "placeholders": {
+      "haul": {
+        "type": "int"
+      },
+      "dig": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderBidButton": "Place bid",
+  "tenderAcceptButton": "Accept",
+  "tenderBlockedFleet": "Fleet too small: not enough idle vehicles or crew.",
+  "tenderBlockedSites": "Site limit reached: finish a job first.",
+  "tenderNoVehicles": "No idle vehicles, the job could not start.",
+  "tenderAuctionTitle": "Live auction",
+  "tenderWithdraw": "Withdraw",
+  "tenderStartPrice": "Opening price: {amount}",
+  "@tenderStartPrice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderRivalCount": "{count} companies bidding",
+  "@tenderRivalCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderFeedEmpty": "Companies are crunching numbers…",
+  "tenderCutPercent": "-{percent}%",
+  "@tenderCutPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderExtended": "+{sec}s",
+  "@tenderExtended": {
+    "placeholders": {
+      "sec": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderLowestBid": "Lowest bid",
+  "tenderYourBid": "Your bid",
+  "tenderNoBidYet": "You have not bid yet",
+  "tenderNextCut": "Next cut",
+  "tenderLeading": "You lead!",
+  "tenderProfitProfit": "Profitable",
+  "tenderProfitBreakEven": "Break-even",
+  "tenderProfitLoss": "Loss",
+  "tenderExpectedProfit": "Expected profit: {amount}",
+  "@tenderExpectedProfit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderCutButton": "CUT {percent}%",
+  "@tenderCutButton": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderWon": "You won the tender!",
+  "tenderLost": "You lost. A new tender is on the board."
+}

@@ -1,4 +1,4 @@
-// Ajan 5 — para gösterimi. Ajan 0 tohumu; imzalar sabit.
+// Ajan 5 — para gösterimi. İmzalar sabit (CONTRACTS §3.7).
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,44 +6,107 @@ import '../../l10n/app_localizations.dart';
 import 'theme.dart';
 import 'tokens.dart';
 
-/// Kısaltmalı para: "1,2 Mn ₺", "3,4 Mr ₺", "850 Bin ₺".
+const _thousand = 1000; // num-ok
+const _units = [
+  _thousand,
+  _thousand * _thousand,
+  _thousand * _thousand * _thousand,
+];
+
+/// Kısaltmalı para: "1,2 Mn ₺", "3,4 Mr ₺", "850 Bin ₺", "950 ₺".
+/// 100'ün altındaki kısaltılmış değerler tek ondalıkla, üstü tam sayı yazılır
+/// ("12,5 Mn ₺", "250 Mn ₺"). Yuvarlama bir üst birime taşarsa birim büyür
+/// (999.960 → "1 Mn ₺", "1.000 Bin ₺" değil).
 String formatMoney(BuildContext context, int amount) {
   final l = AppLocalizations.of(context);
   final locale = Localizations.localeOf(context).toString();
+  final suffixes = [
+    l.coreMoneyThousand,
+    l.coreMoneyMillion,
+    l.coreMoneyBillion,
+  ];
   final abs = amount.abs();
-  const billion = 1e9, million = 1e6, thousand = 1e3; // num-ok
-  final (double value, String suffix) = abs >= billion
-      ? (abs / billion, l.coreMoneyBillion)
-      : abs >= million
-      ? (abs / million, l.coreMoneyMillion)
-      : abs >= thousand
-      ? (abs / thousand, l.coreMoneyThousand)
-      : (abs.toDouble(), '');
-  final number = NumberFormat('#,##0.#', locale).format(value);
+
+  var unit = -1;
+  for (var i = _units.length - 1; i >= 0; i--) {
+    if (abs >= _units[i]) {
+      unit = i;
+      break;
+    }
+  }
+  String number;
+  while (true) {
+    final value = unit < 0 ? abs.toDouble() : abs / _units[unit];
+    final pattern = unit >= 0 && value < 100 ? '#,##0.#' : '#,##0';
+    final rounded = NumberFormat(pattern, locale);
+    number = rounded.format(value);
+    // Yuvarlama 1000'e taştıysa bir üst birime geç.
+    final back = rounded.parse(number).toDouble();
+    if (back >= _thousand && unit < _units.length - 1) {
+      unit++;
+      continue;
+    }
+    break;
+  }
   final sign = amount < 0 ? '-' : '';
   return [
     '$sign$number',
-    if (suffix.isNotEmpty) suffix,
+    if (unit >= 0) suffixes[unit],
     l.coreCurrency,
   ].join(' ');
 }
 
-/// Kasaya para girerken rakam sayarak artar.
-class MoneyText extends StatelessWidget {
-  const MoneyText(this.amount, {super.key, this.size, this.color});
+/// Para metni. Tutar değişince eski değerden yenisine rakam sayarak geçer
+/// (örtük animasyon); artış sırasında kısa süre yeşil yanar. İlk çizimde sayma yok.
+class MoneyText extends ImplicitlyAnimatedWidget {
+  const MoneyText(
+    this.amount, {
+    super.key,
+    this.size,
+    this.color,
+    this.countUpColor = AppColors.profit,
+    super.duration = AppDurations.moneyCountUp,
+    super.curve = Curves.easeOutCubic,
+  });
 
   final int amount;
   final double? size;
   final Color? color;
 
+  /// Para girerken (sayaç artarken) kullanılan renk. null ise renk değişmez.
+  final Color? countUpColor;
+
+  @override
+  AnimatedWidgetBaseState<MoneyText> createState() => _MoneyTextState();
+}
+
+class _MoneyTextState extends AnimatedWidgetBaseState<MoneyText> {
+  Tween<double>? _amount;
+
+  @override
+  void forEachTween(TweenVisitor<dynamic> visitor) {
+    _amount = visitor(
+      _amount,
+      widget.amount.toDouble(),
+      (dynamic v) => Tween<double>(begin: v as double),
+    ) as Tween<double>?;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final tween = _amount!;
+    final shown = tween.evaluate(animation).round();
+    final counting =
+        controller.isAnimating && (tween.end ?? 0) > (tween.begin ?? 0);
     final style = DefaultTextStyle.of(context).style;
+    final base = widget.color ?? style.color ?? AppColors.text;
     return Text(
-      formatMoney(context, amount),
+      formatMoney(context, shown),
+      maxLines: 1,
+      softWrap: false,
       style: displayStyle(
-        size ?? style.fontSize ?? AppSizes.bodyText,
-        color: color ?? style.color ?? Colors.white,
+        widget.size ?? style.fontSize ?? AppSizes.bodyText,
+        color: counting ? (widget.countUpColor ?? base) : base,
       ),
     );
   }

@@ -78,5 +78,283 @@
   "coreRivalName17": "Yokuşbaşı Hafriyat",
   "coreRivalName18": "Tozduman Kazı",
   "coreRivalName19": "Ufuk Damper",
-  "coreAppTitle": "Hafriyat Patronu"
+  "coreAppTitle": "Hafriyat Patronu",
+  "siteEmptyTitle": "Aktif şantiye yok",
+  "siteEmptyBody": "İhale kazan, kazı hemen başlasın.",
+  "siteGoToTenders": "İhalelere git",
+  "siteBackToTenders": "İhalelere dön",
+  "siteOpenPayment": "Hakedişi al",
+  "siteProgressLabel": "Kazılan",
+  "siteProgressValue": "{dug} / {total}",
+  "@siteProgressValue": {
+    "placeholders": {
+      "dug": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "siteTimeLeftLabel": "Kalan süre",
+  "siteLateLabel": "Gecikme",
+  "siteLateValue": "+{time}",
+  "@siteLateValue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "siteAutoRateLabel": "Dokunmadan hız",
+  "siteRateValue": "{value} m³/sn",
+  "@siteRateValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "siteExpenseLabel": "Anlık gider",
+  "siteExpenseValue": "{value}/sn",
+  "@siteExpenseValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "siteContractLabel": "Sözleşme bedeli",
+  "siteTapHint": "Dokun, kaz!",
+  "siteFinishedBanner": "Kazı bitti!",
+  "sitePaymentTitle": "HAKEDİŞ",
+  "sitePaymentGross": "Sözleşme bedeli",
+  "sitePaymentEarlyBonus": "Erken bitirme primi",
+  "sitePaymentLateCut": "Gecikme kesintisi",
+  "sitePaymentFuel": "Yakıt",
+  "sitePaymentWage": "Maaş",
+  "sitePaymentRent": "Kira",
+  "sitePaymentDump": "Döküm",
+  "sitePaymentLease": "Leasing kesintisi",
+  "sitePaymentBonusCash": "İş sırasında kasaya giren",
+  "sitePaymentNet": "NET",
+  "sitePaymentCollect": "Topla",
+  "sitePaymentWatchAd": "Reklam izle, {mult} katını al",
+  "@sitePaymentWatchAd": {
+    "placeholders": {
+      "mult": {
+        "type": "int"
+      }
+    }
+  },
+  "sitePaymentAdFailed": "Reklam tamamlanmadı",
+  "sitePaymentMultiplied": "{mult} KAT!",
+  "@sitePaymentMultiplied": {
+    "placeholders": {
+      "mult": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderBoardTitle": "Açık ihaleler",
+  "tenderBoardLoading": "Yeni ihaleler geliyor…",
+  "tenderInvitedBadge": "Davetli iş",
+  "tenderInvitedHint": "Eksiltmesiz alınır, kârı düşüktür.",
+  "tenderRegionLabel": "Bölge",
+  "tenderVolumeLabel": "Hacim",
+  "tenderDurationLabel": "Süre",
+  "tenderEstimatedValueLabel": "Tahmini bedel",
+  "tenderInvitedPriceLabel": "Davetli bedel",
+  "tenderMinFleetLabel": "Asgari filo",
+  "tenderMinFleetValue": "{haul} taşıyıcı · {dig} kazıcı",
+  "@tenderMinFleetValue": {
+    "placeholders": {
+      "haul": {
+        "type": "int"
+      },
+      "dig": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderBidButton": "Teklif ver",
+  "tenderAcceptButton": "Kabul et",
+  "tenderBlockedFleet": "Filo yetmiyor: boşta yeterli araç ya da eleman yok.",
+  "tenderBlockedSites": "Şantiye sınırı dolu: önce bir işi bitir.",
+  "tenderNoVehicles": "Boşta araç yok, iş başlatılamadı.",
+  "tenderAuctionTitle": "Canlı eksiltme",
+  "tenderWithdraw": "Vazgeç",
+  "tenderStartPrice": "Açılış bedeli: {amount}",
+  "@tenderStartPrice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderRivalCount": "{count} firma yarışıyor",
+  "@tenderRivalCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderFeedEmpty": "Firmalar hesap yapıyor…",
+  "tenderCutPercent": "-%{percent}",
+  "@tenderCutPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderExtended": "+{sec} sn",
+  "@tenderExtended": {
+    "placeholders": {
+      "sec": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderLowestBid": "En düşük teklif",
+  "tenderYourBid": "Senin teklifin",
+  "tenderNoBidYet": "Henüz teklif vermedin",
+  "tenderNextCut": "Bir sonraki kırış",
+  "tenderLeading": "Öndesin!",
+  "tenderProfitProfit": "Kârlı",
+  "tenderProfitBreakEven": "Başa baş",
+  "tenderProfitLoss": "Zarar",
+  "tenderExpectedProfit": "Tahmini kâr: {amount}",
+  "@tenderExpectedProfit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderCutButton": "%{percent} KIR",
+  "@tenderCutButton": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderWon": "İhaleyi kazandın!",
+  "tenderLost": "Kaybettin. Panoya yeni ihale geldi.",
+  "uiStart": "Başla",
+  "uiEntryTagline": "İhaleye gir, işi kap, kaz, hakedişi al, filonu büyüt.",
+  "uiTabTenders": "İhaleler",
+  "uiTabSites": "Şantiyeler",
+  "uiTabFleet": "Filo",
+  "uiTabWorkforce": "İş Gücü",
+  "uiTabCompany": "Şirket",
+  "uiNewBadge": "Yeni",
+  "uiTopLevel": "Seviye {level}",
+  "@uiTopLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "uiTopRank": "Sıra {rank}/{total}",
+  "@uiTopRank": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiCompanyCash": "Kasa",
+  "uiCompanyLevel": "Seviye",
+  "uiCompanyRank": "Sıra",
+  "uiCompanyTotalDug": "Toplam kazı",
+  "uiCompanyJobsDone": "Biten iş",
+  "uiRankOf": "{rank}/{total}",
+  "@uiRankOf": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiRankingTitle": "İstanbul'un {count} hafriyatçısı",
+  "@uiRankingTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiSettingsTitle": "Ayarlar",
+  "uiSettingsLanguage": "Dil",
+  "uiLanguageSystem": "Sistem",
+  "uiLanguageTurkish": "Türkçe",
+  "uiLanguageEnglish": "English",
+  "uiSettingsSound": "Ses",
+  "uiSettingsHaptics": "Titreşim",
+  "uiResetGame": "Oyunu sıfırla",
+  "uiResetConfirmTitle": "Oyun sıfırlansın mı?",
+  "uiResetConfirmBody": "Kasan, filon ve tüm ilerlemen silinir. Bu işlem geri alınamaz.",
+  "uiResetConfirm": "Sıfırla",
+  "uiCancel": "Vazgeç",
+  "uiComingSoon": "Yakında",
+  "uiFleetSummary": "{count, plural, =0{Filonda araç yok} other{Filonda {count} araç var}}",
+  "@uiFleetSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiWorkforceSummary": "{count, plural, =0{Kadronda kimse yok} other{Kadronda {count} kişi var}}",
+  "@uiWorkforceSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiFleetComingSoonBody": "Araç satın alma, leasing ve yükseltme bir sonraki güncellemeyle bu sekmede.",
+  "uiWorkforceComingSoonBody": "Şoför ve operatör alma, yönetici kartları bir sonraki güncellemeyle bu sekmede.",
+  "uiRented": "Kiralık",
+  "uiOnJob": "İşte",
+  "uiIdle": "Boşta",
+  "uiNoCrew": "Elemansız",
+  "uiStars": "{stars} yıldız",
+  "@uiStars": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "uiTutorialStepOf": "Adım {step}/{total}",
+  "@uiTutorialStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiTutorialSkip": "Atla",
+  "uiTutorialGotIt": "Anladım",
+  "uiTutorialTender": "Bir ihale seç, sağ alttaki düğmeyle teklife gir. Kâr göstergesi yeşilse gönül rahatlığıyla kır!",
+  "uiTutorialGoTenders": "İhaleler sekmesine geç, ilk işini kap.",
+  "uiTutorialDig": "Şantiyeye dokun: her dokunuş bir kova! Ritimle dokunursan kombo dolar.",
+  "uiTutorialGoSites": "İşin başladı! Şantiyeler sekmesine geç.",
+  "uiTutorialPayment": "Kazı bitince hakedişini al; para kasaya sayarak girer.",
+  "uiTutorialPurchase": "Hakedişle filonu büyüt: araç alımı Filo sekmesinde yakında.",
+  "uiSiteBadgeHint": "Hakediş hazır"
 }

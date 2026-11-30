@@ -1,0 +1,90 @@
+{
+  "@@locale": "tr",
+  "tenderBoardTitle": "Açık ihaleler",
+  "tenderBoardLoading": "Yeni ihaleler geliyor…",
+  "tenderInvitedBadge": "Davetli iş",
+  "tenderInvitedHint": "Eksiltmesiz alınır, kârı düşüktür.",
+  "tenderRegionLabel": "Bölge",
+  "tenderVolumeLabel": "Hacim",
+  "tenderDurationLabel": "Süre",
+  "tenderEstimatedValueLabel": "Tahmini bedel",
+  "tenderInvitedPriceLabel": "Davetli bedel",
+  "tenderMinFleetLabel": "Asgari filo",
+  "tenderMinFleetValue": "{haul} taşıyıcı · {dig} kazıcı",
+  "@tenderMinFleetValue": {
+    "placeholders": {
+      "haul": {
+        "type": "int"
+      },
+      "dig": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderBidButton": "Teklif ver",
+  "tenderAcceptButton": "Kabul et",
+  "tenderBlockedFleet": "Filo yetmiyor: boşta yeterli araç ya da eleman yok.",
+  "tenderBlockedSites": "Şantiye sınırı dolu: önce bir işi bitir.",
+  "tenderNoVehicles": "Boşta araç yok, iş başlatılamadı.",
+  "tenderAuctionTitle": "Canlı eksiltme",
+  "tenderWithdraw": "Vazgeç",
+  "tenderStartPrice": "Açılış bedeli: {amount}",
+  "@tenderStartPrice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderRivalCount": "{count} firma yarışıyor",
+  "@tenderRivalCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderFeedEmpty": "Firmalar hesap yapıyor…",
+  "tenderCutPercent": "-%{percent}",
+  "@tenderCutPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderExtended": "+{sec} sn",
+  "@tenderExtended": {
+    "placeholders": {
+      "sec": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderLowestBid": "En düşük teklif",
+  "tenderYourBid": "Senin teklifin",
+  "tenderNoBidYet": "Henüz teklif vermedin",
+  "tenderNextCut": "Bir sonraki kırış",
+  "tenderLeading": "Öndesin!",
+  "tenderProfitProfit": "Kârlı",
+  "tenderProfitBreakEven": "Başa baş",
+  "tenderProfitLoss": "Zarar",
+  "tenderExpectedProfit": "Tahmini kâr: {amount}",
+  "@tenderExpectedProfit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderCutButton": "%{percent} KIR",
+  "@tenderCutButton": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderWon": "İhaleyi kazandın!",
+  "tenderLost": "Kaybettin. Panoya yeni ihale geldi."
+}

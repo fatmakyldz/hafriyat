@@ -1,0 +1,66 @@
+// Ajan 2 — testler için küçük sahte Economy ve durum. Gerçek motor (Ajan 1) paralel yazılıyor.
+import 'dart:io';
+
+import 'package:hafriyat_patronu/core/core.dart';
+
+BalanceConfig loadBalance() => BalanceConfig.fromJsonString(
+  File('assets/config/balance.json').readAsStringSync(),
+);
+
+/// profitMargin / profitLevel sözleşmedeki tanımla (economy.dart) aynı;
+/// eşikler balance.tender.profitGreenMinMargin / profitYellowMinMargin.
+class FakeEconomy implements Economy {
+  FakeEconomy(this.balance, {this.cost = 0});
+
+  final BalanceConfig balance;
+  int cost;
+
+  @override
+  int estimateCost(Tender tender, GameState state) => cost;
+
+  @override
+  double profitMargin(int bid, int estimatedCost) =>
+      bid == 0 ? -1 : (bid - estimatedCost) / bid;
+
+  @override
+  ProfitLevel profitLevel(int bid, int estimatedCost) {
+    final m = profitMargin(bid, estimatedCost);
+    if (m >= balance.tender.d('profitGreenMinMargin'))
+      return ProfitLevel.profit;
+    if (m >= balance.tender.d('profitYellowMinMargin')) {
+      return ProfitLevel.breakEven;
+    }
+    return ProfitLevel.loss;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
+}
+
+GameState stateWith({
+  int level = 1,
+  List<String> regions = const ['kartal'],
+  List<Tender> board = const [],
+  CompanyStats stats = const CompanyStats(),
+}) => GameState(
+  company: Company(
+    cash: 0,
+    level: level,
+    unlockedRegionIds: regions,
+    stats: stats,
+  ),
+  vehicles: const [],
+  staff: const [],
+  managers: const [],
+  tenderBoard: board,
+  jobs: const [],
+  rivals: [
+    for (var i = 1; i <= 19; i++)
+      Rival(id: 'r$i', nameIndex: i, totalDugM3: 0, growthPerSec: 0),
+  ],
+);
+
+class IdCounter {
+  int n = 0;
+  String call(String prefix) => '${prefix}_${++n}';
+}

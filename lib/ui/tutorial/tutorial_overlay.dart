@@ -1,0 +1,387 @@
+// Ajan 5 — ilk kullanım: 4 adımlı, atlanabilir, elle tutan yönlendirme.
+// ilk ihale → ilk kazı → ilk hakediş → ilk satın alma.
+// Akışı ASLA engellemez: balon dokunuşları yutmaz (yalnızca "Atla"/"Anladım"
+// düğmesi dokunulabilir), ekranın geri kalanı her zamanki gibi çalışır.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/core.dart';
+import '../../l10n/app_localizations.dart';
+import '../kit/kit.dart';
+
+/// Adım kimlikleri (GameState.tutorialStep). [done] = bitti.
+abstract final class TutorialSteps {
+  static const tender = 0;
+  static const dig = 1;
+  static const payment = 2;
+  static const purchase = 3; // num-ok
+  static const done = 4; // num-ok
+}
+
+/// Gösterilen adım sayısı ("Adım 1/4").
+const tutorialStepCount = TutorialSteps.done;
+
+/// Kayıtlı adımdan başlayıp istatistiklere göre ulaşılan adım.
+/// Dokunmak zorunlu olmadığı için kazı adımı iş bitince de geçilmiş sayılır.
+int tutorialEarnedStep(GameState s) {
+  final st = s.company.stats;
+  var step = s.tutorialStep;
+  if (step == TutorialSteps.tender &&
+      (st.tendersWon > 0 || s.jobs.isNotEmpty)) {
+    step = TutorialSteps.dig;
+  }
+  if (step == TutorialSteps.dig &&
+      (st.tapDigs > 0 || st.jobsCompleted > 0 || s.finishedJobs.isNotEmpty)) {
+    step = TutorialSteps.payment;
+  }
+  if (step == TutorialSteps.payment && st.jobsCompleted > 0) {
+    step = TutorialSteps.purchase;
+  }
+  if (step == TutorialSteps.purchase && st.purchases > 0) {
+    step = TutorialSteps.done;
+  }
+  return step;
+}
+
+enum _Target { navTab, panelAction, mainTop }
+
+class TutorialOverlay extends ConsumerStatefulWidget {
+  const TutorialOverlay({super.key});
+
+  @override
+  ConsumerState<TutorialOverlay> createState() => _TutorialOverlayState();
+}
+
+class _TutorialOverlayState extends ConsumerState<TutorialOverlay> {
+  int? _saving;
+
+  /// Kazanılan adımı kaydeder (build dışında, kare sonunda).
+  void _sync(GameState s) {
+    final earned = tutorialEarnedStep(s);
+    if (earned <= s.tutorialStep || _saving == earned) return;
+    _saving = earned;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref
+          .read(gameActionsProvider)
+          .setTutorialStep(earned, done: earned >= TutorialSteps.done);
+    });
+  }
+
+  void _finish(int step) {
+    ref.read(feedbackProvider).buttonTap();
+    ref.read(gameActionsProvider).setTutorialStep(step, done: true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = ref.watch(gameStateProvider);
+    final tab = ref.watch(currentTabProvider);
+    if (s.tutorialDone) return const SizedBox.shrink();
+    _sync(s);
+    final step = tutorialEarnedStep(s);
+    if (step >= TutorialSteps.done) return const SizedBox.shrink();
+
+    final l = AppLocalizations.of(context);
+    final (target, targetTab, text) = switch (step) {
+      TutorialSteps.tender when tab == ShellTab.tenders => (
+        _Target.panelAction,
+        ShellTab.tenders,
+        l.uiTutorialTender,
+      ),
+      TutorialSteps.tender => (
+        _Target.navTab,
+        ShellTab.tenders,
+        l.uiTutorialGoTenders,
+      ),
+      TutorialSteps.dig when tab == ShellTab.sites => (
+        _Target.mainTop,
+        ShellTab.sites,
+        l.uiTutorialDig,
+      ),
+      TutorialSteps.dig => (
+        _Target.navTab,
+        ShellTab.sites,
+        l.uiTutorialGoSites,
+      ),
+      TutorialSteps.payment when tab == ShellTab.sites => (
+        _Target.mainTop,
+        ShellTab.sites,
+        l.uiTutorialPayment,
+      ),
+      TutorialSteps.payment => (
+        _Target.navTab,
+        ShellTab.sites,
+        l.uiTutorialPayment,
+      ),
+      _ => (_Target.navTab, ShellTab.fleet, l.uiTutorialPurchase),
+    };
+    final last = step == TutorialSteps.purchase;
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final pad = MediaQuery.paddingOf(context);
+        final width = constraints.maxWidth;
+        final height = constraints.maxHeight;
+        final left = pad.left;
+        final right = width - pad.right;
+        final contentWidth = right - left;
+        final navTop = height - pad.bottom - AppSizes.bottomNavHeight;
+        final contentTop = pad.top + AppSizes.topBarHeight;
+        final mainWidth = panelLayoutMainWidth(
+          contentWidth,
+          tablet: isTablet(context),
+        );
+
+        final bubble = _Bubble(
+          step: step,
+          text: text,
+          actionLabel: last ? l.uiTutorialGotIt : l.uiTutorialSkip,
+          onAction: () => _finish(last ? TutorialSteps.done : step),
+          arrow: switch (target) {
+            _Target.navTab => AxisDirection.down,
+            _Target.panelAction => AxisDirection.right,
+            _Target.mainTop => null,
+          },
+        );
+
+        final Widget placed;
+        switch (target) {
+          case _Target.navTab:
+            final navWidth = contentWidth < AppSizes.bottomNavMaxWidth
+                ? contentWidth
+                : AppSizes.bottomNavMaxWidth;
+            final navLeft = left + (contentWidth - navWidth) / 2;
+            final itemWidth = navWidth / ShellTab.values.length;
+            final cx = navLeft + itemWidth * (targetTab.index + 0.5);
+            final w = _bubbleWidth(contentWidth);
+            final bx = (cx - w / 2).clamp(
+              left + AppSizes.gap,
+              right - AppSizes.gap - w,
+            );
+            placed = Positioned(
+              left: bx,
+              width: w,
+              bottom: height - navTop,
+              child: _ArrowAnchor(offset: cx - bx, child: bubble),
+            );
+          case _Target.panelAction:
+            final w = _bubbleWidth(mainWidth - AppSizes.gapLarge);
+            placed = Positioned(
+              right: width - (left + mainWidth),
+              width: w,
+              bottom: height - navTop + AppSizes.gapMedium,
+              child: _ArrowAnchor(
+                // Ok, paneldeki ana düğmenin ortasına bakar.
+                offset:
+                    (AppSizes.minTouch + AppSizes.buttonShadow) / 2 -
+                    AppSizes.tutorialArrow,
+                child: bubble,
+              ),
+            );
+          case _Target.mainTop:
+            final w = _bubbleWidth(mainWidth - AppSizes.gapLarge * 2);
+            placed = Positioned(
+              left: left + (mainWidth - w) / 2,
+              width: w,
+              top: contentTop + AppSizes.gapLarge,
+              child: bubble,
+            );
+        }
+
+        return AnimatedSwitcher(
+          duration: AppDurations.tutorialFade,
+          layoutBuilder: (current, previous) =>
+              Stack(children: [...previous, ?current]),
+          child: Stack(
+            key: ValueKey((step, target, targetTab)),
+            children: [placed],
+          ),
+        );
+      },
+    );
+  }
+
+  double _bubbleWidth(double available) {
+    final max = available - AppSizes.gap * 2;
+    return max < AppSizes.tutorialMaxWidth ? max : AppSizes.tutorialMaxWidth;
+  }
+}
+
+/// Oku balonun hangi noktasından çıkacağını taşır ([_Bubble] okur).
+class _ArrowAnchor extends InheritedWidget {
+  const _ArrowAnchor({required this.offset, required super.child});
+
+  /// Aşağı okta: balonun solundan uzaklık. Sağa okta: balonun altından uzaklık.
+  final double offset;
+
+  static double? of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_ArrowAnchor>()?.offset;
+
+  @override
+  bool updateShouldNotify(_ArrowAnchor old) => old.offset != offset;
+}
+
+class _Bubble extends StatelessWidget {
+  const _Bubble({
+    required this.step,
+    required this.text,
+    required this.actionLabel,
+    required this.onAction,
+    required this.arrow,
+  });
+
+  final int step;
+  final String text;
+  final String actionLabel;
+  final VoidCallback onAction;
+  final AxisDirection? arrow;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final anchor = _ArrowAnchor.of(context);
+
+    // Balon gövdesi dokunuş yutmaz; yalnızca sağ üstteki düğme dokunulabilir.
+    final body = Stack(
+      children: [
+        IgnorePointer(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: AppColors.tutorialBubble,
+              borderRadius: BorderRadius.circular(AppSizes.tutorialRadius),
+              boxShadow: const [
+                BoxShadow(
+                  color: AppColors.scrim,
+                  blurRadius: AppSizes.tutorialElevation,
+                ),
+              ],
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSizes.gapMedium,
+                0,
+                AppSizes.gapMedium,
+                AppSizes.gapMedium,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    height: AppSizes.minTouch,
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        l.uiTutorialStepOf(step + 1, tutorialStepCount),
+                        style: displayStyle(
+                          AppSizes.tutorialStepText,
+                          color: AppColors.asphalt,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Text(
+                    text,
+                    style: bodyStyle(
+                      AppSizes.tutorialText,
+                      color: AppColors.asphalt,
+                      weight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        Positioned(
+          top: 0,
+          right: 0,
+          child: TextButton(
+            onPressed: onAction,
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.asphalt,
+              minimumSize: const Size(AppSizes.minTouch, AppSizes.minTouch),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSizes.gapMedium,
+              ),
+              textStyle: displayStyle(AppSizes.bodyText),
+            ),
+            child: Text(actionLabel),
+          ),
+        ),
+      ],
+    );
+
+    final arrowSize = AppSizes.tutorialArrow;
+    switch (arrow) {
+      case AxisDirection.down:
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            body,
+            IgnorePointer(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: ((anchor ?? arrowSize) - arrowSize).clamp(
+                    AppSizes.tutorialRadius,
+                    double.infinity,
+                  ),
+                ),
+                child: CustomPaint(
+                  size: Size(arrowSize * 2, arrowSize),
+                  painter: const _ArrowPainter(AxisDirection.down),
+                ),
+              ),
+            ),
+          ],
+        );
+      case AxisDirection.right:
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(child: body),
+            IgnorePointer(
+              child: Padding(
+                padding: EdgeInsets.only(bottom: anchor ?? AppSizes.gapLarge),
+                child: CustomPaint(
+                  size: Size(arrowSize, arrowSize * 2),
+                  painter: const _ArrowPainter(AxisDirection.right),
+                ),
+              ),
+            ),
+          ],
+        );
+      default:
+        return body;
+    }
+  }
+}
+
+class _ArrowPainter extends CustomPainter {
+  const _ArrowPainter(this.direction);
+
+  final AxisDirection direction;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path();
+    if (direction == AxisDirection.down) {
+      path
+        ..moveTo(0, 0)
+        ..lineTo(size.width, 0)
+        ..lineTo(size.width / 2, size.height);
+    } else {
+      path
+        ..moveTo(0, 0)
+        ..lineTo(size.width, size.height / 2)
+        ..lineTo(0, size.height);
+    }
+    path.close();
+    canvas.drawPath(path, Paint()..color = AppColors.tutorialBubble);
+  }
+
+  @override
+  bool shouldRepaint(_ArrowPainter old) => old.direction != direction;
+}
