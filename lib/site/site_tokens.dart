@@ -24,15 +24,109 @@ abstract final class SiteSceneTokens {
   // ── Zemin ──────────────────────────────────────────────────────────
   static const groundYFrac = 0.42; // u (telefonda h); toprak = (1 − bu) × u
   static const groundTopThickFrac = 0.035; // u
-  static const soilLightShareOfDepth =
-      0.45; // zeminden alta kadar olan derinliğin
-  static const pitLeftFrac = 0.04; // w
-  static const pitRightFrac = 0.40; // w
-  static const pitSlopeFrac = 0.06; // w, taban kenar içe çekilme
+
+  /// Çukur: sol duvar dik (iksalı), sağ yan rampa. İş başında dar; kazı ilerledikçe
+  /// (derinlik oranı d = 0..1) sol duvar sola, üst sağ kenar sağa açılır.
+  static const pitLeftStartFrac = 0.17; // w, d = 0
+  static const pitLeftFrac = 0.05; // w, d = 1
+  static const pitRightStartFrac = 0.30; // w, d = 0
+  static const pitRightFrac = 0.41; // w, d = 1
+  static const pitRampRunPerDepth = 0.55; // rampa yatay / düşey
+  static const pitMinFloorFrac = 0.10; // w, taban en az bu kadar geniş
   static const pitMinVisibleDepthFrac = 0.015; // u, iş başında hafif çukur
   static const pitDepthLerpPerSec = 3.0;
   static const pitRimStroke = 2.0;
+  static const pitShadeAlpha = 0.42; // çukurun arka duvarı (strata) karartması
+  static const pitFloorThick = 0.022; // u, gevşek toprak tabanı
   static const roadLeftFrac = 0.55; // w
+  static const roadDepth = 0.05; // u, asfaltın zeminden aşağı kalınlığı
+  static const roadDashW = 0.05; // u
+  static const roadDashGap = 0.05; // u
+  static const roadDashH = 0.006; // u
+
+  /// Toprak kesiti (scene_strata.png) bant sınırları, toprak derinliğinin oranı —
+  /// tool/art/site_scene/make_scene.py BANDS ile aynı. Kod bunları ayrıntı yerleşimi için okur.
+  static const strataClayAt = 0.12;
+  static const strataGravelAt = 0.32;
+  static const strataRockAt = 0.50;
+
+  // ── İksa (çukurun arka duvarı ve sol duvarı) ─────────────────────
+  static const pileSpacing = 0.075; // u
+  static const pileW = 0.012; // u (arka duvar)
+  static const frontPileW = 0.022; // u (sol duvar, kesitte)
+  static const pileCapH = 0.018; // u, zeminin üstünde kalan baş
+  static const walerEvery = 0.11; // u, kuşak aralığı (zeminden)
+  static const walerH = 0.014; // u
+  static const rakerMinDepth = 0.16; // u, bu derinlikten sonra eğik destek
+  static const rakerRun = 0.09; // u
+  static const pileStroke = 1.2;
+  static const guardPostEvery = 0.05; // u
+  static const guardH = 0.04; // u
+  static const guardLen = 0.12; // u, sol duvarın solunda
+
+  // ── Toprak ayrıntıları (x: w oranı, y: toprak derinliği oranı, boy: u) ─
+  static const rockX = 0.27, rockY = 0.62, rockH = 0.07;
+  static const rock2X = 0.50, rock2Y = 0.78, rock2H = 0.09;
+  static const rootX = 0.47, rootY = 0.0, rootH = 0.07;
+  static const root2X = 0.10, root2Y = 0.0, root2H = 0.06;
+  static const pipeY = 0.20; // eski boru (sol duvardan çukura uzanır)
+  static const pipeH = 0.035;
+  static const pipeLen = 0.16; // u
+  static const pipeStick = 0.035; // u, açığa çıkınca duvardan taşan kısım
+
+  // ── Arka plan (alt kenar zemin çizgisi; boy u oranı) ─────────────
+  static const craneTowerXFrac = 0.70; // w, kule ekseni
+  static const craneTowerInImage = 0.70; // resim genişliğinin oranı
+  static const craneH = 0.46;
+  static const craneOpacity = 0.55;
+  static const buildingAX = -0.02; // w, sol kenar
+  static const buildingAH = 0.36;
+  static const buildingBX = 0.86; // w
+  static const buildingBH = 0.40;
+  static const buildingBOpacity = 0.85;
+  static const scaffoldH = 0.25;
+  static const scaffoldOverlap = 0.04; // u, binanın önüne biner
+  static const fenceH = 0.065;
+  static const signX = 0.21; // w, sol kenar
+  static const signH = 0.15;
+  static const backdropSink = 0.5; // zemin şeridinin bu payı kadar aşağıdan başlar
+
+  /// scene_sign.png yazı alanı (resmin oranı) — make_scene.py SIGN_FACE ile aynı.
+  static const signFaceL = 0.07, signFaceT = 0.08, signFaceR = 0.93, signFaceB = 0.66;
+  static const signTitleShare = 0.50; // yazı alanı yüksekliğinin
+  static const signSubShare = 0.30;
+  static const signPad = 0.06; // yazı alanı genişliğinin
+
+  // ── İşçiler ───────────────────────────────────────────────────────
+  static const maxWorkers = 3;
+  static const workerH = 0.11; // u
+  static const workerAspect = 120 / 180;
+  static const workerSwingSec = 0.45; // kürek pozu değişimi
+  static const workerFloorX = 0.30; // taban genişliğinin oranı (soldan)
+  static const worker2XFrac = 0.60; // w, yol kenarı
+  static const worker3OnScaffold = 0.55; // iskele yüksekliğinin oranı (alttan)
+  static const workerCheerJump = 0.02; // u
+  static const workerCheerHz = 3.0;
+
+  // ── Kamyon kuyruğu (arka şerit) ───────────────────────────────────
+  static const queueMax = 3;
+  static const queueScale = 0.72;
+  static const queueFirstOffset = 0.17; // u, yükleme noktasından sağa
+  static const queueSpacing = 0.30; // u
+  static const queueLaneLift = 0.025; // u
+  static const queueDim = 0.78; // renk çarpanı (uzak)
+  static const queueIdleAmp = 0.003; // u, motor titremesi
+  static const queueIdleHz = 9.0;
+  static const queueNudgeSec = 0.6;
+  static const queueNudge = 0.08; // u, kamyon değişiminde ileri kayma
+
+  // ── Bitiş anı ─────────────────────────────────────────────────────
+  static const finishStampSize = 0.22; // u
+  static const finishStampSec = 0.6;
+  static const finishStampYFrac = 0.45; // çukur derinliğinin
+  static const finishConcreteH = 0.025; // u, grobeton tabanı
+  static const finishCheckStroke = 0.035; // u
+  static const confettiPerBurst = 40;
 
   // ── Ekskavatör (u oranı) ──────────────────────────────────────────
   static const excCenterXFrac = 0.47; // w
@@ -100,8 +194,8 @@ abstract final class SiteSceneTokens {
   static const truckMinCycleSec = 1.4;
 
   // ── Toprak parçacıkları ───────────────────────────────────────────
-  static const dirtPoolSize = 32;
-  static const dirtPerTap = 6;
+  static const dirtPoolSize = 96;
+  static const dirtPerTap = 7;
   static const dirtLifeSec = 0.6;
   static const dirtSpeedMin = 0.35; // u/sn
   static const dirtSpeedMax = 0.75; // u/sn
@@ -109,6 +203,32 @@ abstract final class SiteSceneTokens {
   static const dirtSizeMin = 0.012; // u
   static const dirtSizeMax = 0.028; // u
   static const dirtSpreadRad = math.pi / 3;
+
+  /// Kova boşaltırken toprak akışı (kovadan kamyon kasasına).
+  static const streamFromPhase = 0.58;
+  static const streamPerSec = 70.0;
+  static const streamSpread = 0.05; // u/sn yatay
+  static const streamSizeMin = 0.010;
+  static const streamSizeMax = 0.022;
+  static const streamLifeSec = 1.2;
+
+  /// Kazarken toz bulutu (kovanın ucunda).
+  static const dustPoolSize = 28;
+  static const dustUntilPhase = 0.22;
+  static const dustPerSec = 14.0;
+  static const dustPerTap = 3;
+  static const dustLifeSec = 0.9;
+  static const dustR0 = 0.012; // u
+  static const dustR1 = 0.05; // u
+  static const dustRise = 0.06; // u/sn
+  static const dustDrift = 0.04; // u/sn
+  static const dustAlpha = 0.55;
+
+  static const confettiPoolSize = 80;
+  static const confettiSpeedMin = 0.5;
+  static const confettiSpeedMax = 1.1;
+  static const confettiLifeSec = 1.6;
+  static const confettiGravity = 0.9;
 
   // ── Altın kova ────────────────────────────────────────────────────
   static const goldenSize = 0.14; // u
@@ -140,6 +260,44 @@ abstract final class SiteSceneColors {
   static final pit = Color.lerp(AppColors.soilDark, AppColors.asphalt, 0.55)!;
   static const pitRim = AppColors.soilDark;
   static const road = AppColors.asphalt;
+  static final roadDash = AppColors.text.withValues(alpha: 0.7);
+  static final pitShade = AppColors.asphalt.withValues(
+    alpha: SiteSceneTokens.pitShadeAlpha,
+  );
+  static final pitFloor = Color.lerp(AppColors.soilDark, AppColors.soilLight, 0.35)!;
+  static final strataTop = Color.lerp(AppColors.soilDark, AppColors.asphalt, 0.28)!;
+  static final strataClay = Color.lerp(AppColors.soilLight, AppColors.warning, 0.1)!;
+  static final strataGravel = Color.lerp(AppColors.soilDark, AppColors.steel, 0.22)!;
+  static final strataRock = Color.lerp(AppColors.card, AppColors.soilDark, 0.45)!;
+  static const pile = AppColors.steel;
+  static final pileBack = Color.lerp(AppColors.steel, AppColors.asphalt, 0.35)!;
+  static const waler = AppColors.yellowDark;
+  static const ink = Color(0xFF141518);
+  static const guardPost = AppColors.warning;
+  static const guardRail = AppColors.text;
+  static const signTitle = AppColors.asphalt;
+  static const signSub = AppColors.soilDark;
+  static final concrete = Color.lerp(AppColors.steel, AppColors.text, 0.55)!;
+  static const stamp = AppColors.profit;
+  static const stampCheck = AppColors.text;
+  static final dust = Color.lerp(AppColors.soilLight, AppColors.text, 0.45)!;
+  static final queueTint = Color.lerp(
+    AppColors.asphalt,
+    AppColors.text,
+    SiteSceneTokens.queueDim,
+  )!;
+  static const confetti = [
+    AppColors.yellow,
+    AppColors.warning,
+    AppColors.profit,
+    AppColors.text,
+  ];
+  static final craneTint = AppColors.text.withValues(
+    alpha: SiteSceneTokens.craneOpacity,
+  );
+  static final buildingBTint = AppColors.text.withValues(
+    alpha: SiteSceneTokens.buildingBOpacity,
+  );
   static const excBody = AppColors.yellow;
   static const excTrack = AppColors.asphalt;
   static const excBoom = AppColors.yellowDark;

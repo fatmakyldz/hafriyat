@@ -17,7 +17,18 @@ const _units = [
 /// 100'ün altındaki kısaltılmış değerler tek ondalıkla, üstü tam sayı yazılır
 /// ("12,5 Mn ₺", "250 Mn ₺"). Yuvarlama bir üst birime taşarsa birim büyür
 /// (999.960 → "1 Mn ₺", "1.000 Bin ₺" değil).
-String formatMoney(BuildContext context, int amount) {
+String formatMoney(BuildContext context, int amount) => [
+  formatShortNumber(context, amount),
+  AppLocalizations.of(context).coreCurrency,
+].join(' ');
+
+/// Kısaltmalı sayı ("1,2 Mn", "850 Bin", "950"); [abbreviateFrom] altı tam yazılır
+/// (binlik ayraçla). Para ve hacim gösterimleri bunu paylaşır.
+String formatShortNumber(
+  BuildContext context,
+  int amount, {
+  int abbreviateFrom = _thousand,
+}) {
   final l = AppLocalizations.of(context);
   final locale = Localizations.localeOf(context).toString();
   final suffixes = [
@@ -28,10 +39,12 @@ String formatMoney(BuildContext context, int amount) {
   final abs = amount.abs();
 
   var unit = -1;
-  for (var i = _units.length - 1; i >= 0; i--) {
-    if (abs >= _units[i]) {
-      unit = i;
-      break;
+  if (abs >= abbreviateFrom) {
+    for (var i = _units.length - 1; i >= 0; i--) {
+      if (abs >= _units[i]) {
+        unit = i;
+        break;
+      }
     }
   }
   String number;
@@ -42,19 +55,27 @@ String formatMoney(BuildContext context, int amount) {
     number = rounded.format(value);
     // Yuvarlama 1000'e taştıysa bir üst birime geç.
     final back = rounded.parse(number).toDouble();
-    if (back >= _thousand && unit < _units.length - 1) {
+    if (unit >= 0 && back >= _thousand && unit < _units.length - 1) {
       unit++;
       continue;
     }
     break;
   }
   final sign = amount < 0 ? '-' : '';
-  return [
-    '$sign$number',
-    if (unit >= 0) suffixes[unit],
-    l.coreCurrency,
-  ].join(' ');
+  return ['$sign$number', if (unit >= 0) suffixes[unit]].join(' ');
 }
+
+/// Kısaltmalı hacim: "4.200 m³", "18 Bin m³" (10 binden itibaren kısaltılır).
+String formatVolumeShort(BuildContext context, double m3) =>
+    AppLocalizations.of(context).coreVolumeM3(
+      formatShortNumber(
+        context,
+        m3.ceil(),
+        abbreviateFrom: _thousand * _volumeAbbrevThousands,
+      ),
+    );
+
+const _volumeAbbrevThousands = 10; // num-ok
 
 /// Para metni. Tutar değişince eski değerden yenisine rakam sayarak geçer
 /// (örtük animasyon); artış sırasında kısa süre yeşil yanar, [countDownColor]

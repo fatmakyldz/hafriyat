@@ -188,7 +188,7 @@ class _WheelPageState extends ConsumerState<WheelPage>
             const SizedBox(height: AppSizes.gapLarge),
             Text(
               l.metaWheelWon,
-              style: displayStyle(AppSizes.titleText, color: AppColors.yellow),
+              style: displayStyle(MetaTokens.pageTitle, color: AppColors.yellow),
             ),
             MoneyText(
               _wonAmount!,
@@ -200,7 +200,7 @@ class _WheelPageState extends ConsumerState<WheelPage>
       ),
     );
 
-    return FullScreenLayout(main: main, panel: panel);
+    return FullScreenLayout(main: metaDense(main), panel: metaDense(panel));
   }
 }
 

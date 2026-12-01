@@ -12,6 +12,7 @@ import '../contracts/game_clock.dart';
 import '../contracts/providers.dart';
 import '../contracts/save_repository.dart';
 import '../models/models.dart';
+import 'candidates_gen.dart';
 import 'missions_progress.dart';
 import 'new_game.dart';
 import 'offline.dart';
@@ -26,6 +27,9 @@ final gameControllerProvider = NotifierProvider<GameController, GameState>(
 /// Oyun saati (Timer) ve yaşam döngüsü dinleyicisi açık mı. Testler false verir
 /// ve zamanı [GameController.advance] ile kendisi ilerletir.
 final gameEngineRuntimeProvider = Provider<bool>((ref) => true);
+
+/// Motorun rastgelelik kaynağı (aday üretimi). Testler tohumlu verebilir.
+final engineRandomProvider = Provider<math.Random>((ref) => math.Random());
 
 class GameController extends Notifier<GameState> implements GameActions {
   Timer? _timer;
@@ -50,21 +54,30 @@ class GameController extends Notifier<GameState> implements GameActions {
   Economy get _economy => ref.read(economyProvider);
   GameClock get _clock => ref.read(clockProvider);
   SaveRepository get _repo => ref.read(saveRepositoryProvider);
+  late final math.Random _random = ref.read(engineRandomProvider);
 
   @override
   GameState build() {
     final saved = ref.read(initialGameStateProvider);
     final now = _clock.nowMs();
-    final GameState initial;
+    GameState initial;
+    var dirty = false;
     if (saved == null) {
       initial = newGameState(_balance, _economy, now);
-      _persist(initial);
+      dirty = true;
     } else {
-      lastOfflineSec = _offlineSince(saved.lastActiveAtMs, now);
-      final applied = _applyOffline(saved, lastOfflineSec);
+      final migrated = _migrateHolding(saved);
+      lastOfflineSec = _offlineSince(migrated, now);
+      final applied = _applyOffline(migrated, lastOfflineSec);
       initial = applied.copyWith(lastActiveAtMs: now);
-      if (!identical(applied, saved)) _persist(initial);
+      dirty = !identical(applied, saved);
     }
+    // Yeni oyunda (ya da süresi dolmuşsa) adaylar hemen gelir.
+    if (now >= initial.candidatesRefreshAtMs) {
+      initial = _withNewCandidates(initial, now);
+      dirty = true;
+    }
+    if (dirty) _persist(initial);
 
     if (ref.read(gameEngineRuntimeProvider)) {
       final tick = Duration(milliseconds: _balance.clock.i('tickMs'));
@@ -173,9 +186,45 @@ class GameController extends Notifier<GameState> implements GameActions {
     }
 
     if (state.jobs.any((j) => j.status == JobStatus.finished)) _settleAuto();
-    if (anyFinished || _sinceSaveSec >= clock.d('autosaveSec')) {
+    final refreshed = _refreshCandidatesIfDue();
+    if (anyFinished || refreshed || _sinceSaveSec >= clock.d('autosaveSec')) {
       unawaited(_save());
     }
+  }
+
+  // ── Adaylar ve holding yardımcıları ────────────────────────────
+
+  GameState _withNewCandidates(GameState s, int nowMs) =>
+      refreshCandidatesState(
+        balance: _balance,
+        state: s,
+        count: _economy.candidateCount(s),
+        random: _random,
+        nowMs: nowMs,
+      );
+
+  /// candidatesRefreshAtMs geldiyse adayları yeniler. Dönüş: yenilendi mi.
+  bool _refreshCandidatesIfDue() {
+    final now = _clock.nowMs();
+    if (now < state.candidatesRefreshAtMs) return false;
+    state = _withNewCandidates(state, now);
+    return true;
+  }
+
+  /// Eski kayıt (holding yokken oynanmış): bu dönemin hacmi şirket toplamıdır.
+  GameState _migrateHolding(GameState s) {
+    final h = s.holding;
+    if (h.resets > 0 || h.runDugM3 > 0 || s.company.totalDugM3 <= 0) return s;
+    return s.copyWith(holding: h.copyWith(runDugM3: s.company.totalDugM3));
+  }
+
+  void _resetAccumulators() {
+    _pendingPlaySec = 0;
+    _pendingRivalSec = 0;
+    _sinceSaveSec = 0;
+    _pendingPassiveSec = 0;
+    _passiveRemainder = 0;
+    _paidBreakdowns.clear();
   }
 
   /// Hakediş ekranı açılmayan biten işler: inşaat temel kazısı her zaman motorca
@@ -201,10 +250,13 @@ class GameController extends Notifier<GameState> implements GameActions {
 
   // ── Kayıt ve yaşam döngüsü ─────────────────────────────────────
 
-  double _offlineSince(int lastActiveAtMs, int nowMs) => offlineElapsedSec(
-    lastActiveAtMs: lastActiveAtMs,
+  /// Çevrimdışı süre; tavan holding offlineCap yatırımıyla genişler.
+  double _offlineSince(GameState s, int nowMs) => offlineElapsedSec(
+    lastActiveAtMs: s.lastActiveAtMs,
     nowMs: nowMs,
-    capSec: _balance.clock.d('offlineCapSec'),
+    capSec:
+        _balance.clock.d('offlineCapSec') *
+        (1 + _economy.perkEffect(HoldingPerk.offlineCap, s)),
   );
 
   Future<void> _persist(GameState snapshot) {
@@ -243,10 +295,11 @@ class GameController extends Notifier<GameState> implements GameActions {
   /// Yaşam döngüsü dinleyicisi çağırır; testler doğrudan çağırabilir.
   void onResume() {
     final now = _clock.nowMs();
-    lastOfflineSec = _offlineSince(state.lastActiveAtMs, now);
+    lastOfflineSec = _offlineSince(state, now);
     final before = state;
     state = _applyOffline(before, lastOfflineSec).copyWith(lastActiveAtMs: now);
-    if (!identical(before.pendingOffline, state.pendingOffline)) {
+    final refreshed = _refreshCandidatesIfDue();
+    if (refreshed || !identical(before.pendingOffline, state.pendingOffline)) {
       unawaited(_save());
     }
   }
@@ -507,14 +560,10 @@ class GameController extends Notifier<GameState> implements GameActions {
   Future<void> resetGame() async {
     await _saveChain;
     await _repo.clear();
-    _pendingPlaySec = 0;
-    _pendingRivalSec = 0;
-    _sinceSaveSec = 0;
-    _pendingPassiveSec = 0;
-    _passiveRemainder = 0;
-    _paidBreakdowns.clear();
+    _resetAccumulators();
     lastOfflineSec = 0;
-    state = newGameState(_balance, _economy, _clock.nowMs());
+    final now = _clock.nowMs();
+    state = _withNewCandidates(newGameState(_balance, _economy, now), now);
     await _persist(state);
   }
 
@@ -847,20 +896,113 @@ class GameController extends Notifier<GameState> implements GameActions {
     return true;
   }
 
-  // ── Aşama 5 eki — TODO(Ajan1) ───────────────────────────────────
+  // ── Aşama 5 eki (v1.1) ──────────────────────────────────────────
 
   @override
-  void setIdentity(CompanyIdentity identity) => throw UnimplementedError();
+  void setIdentity(CompanyIdentity identity) {
+    state = state.copyWith(identity: identity);
+    unawaited(_save());
+  }
 
   @override
-  void refreshCandidates() => throw UnimplementedError();
+  void refreshCandidates() {
+    state = _withNewCandidates(state, _clock.nowMs());
+    unawaited(_save());
+  }
 
   @override
-  bool prestige() => throw UnimplementedError();
+  bool prestige() {
+    final s = state;
+    final eco = _economy;
+    if (!eco.canPrestige(s)) return false;
+    final rep = eco.reputationFor(s);
+    final h = s.holding;
+    final resets = h.resets + 1;
+    final holding = h.copyWith(
+      resets: resets,
+      reputation: h.reputation + rep,
+      reputationEarned: h.reputationEarned + rep,
+      runDugM3: 0,
+    );
+    final now = _clock.nowMs();
+    final fresh = newGameState(
+      _balance,
+      eco,
+      now,
+      cashMult: 1 + eco.perkEffect(HoldingPerk.startCash, s),
+      rivalScale: math
+          .pow(_balance.prestige.d('rivalScalePerReset'), resets)
+          .toDouble(),
+      firstId: s.nextId,
+    );
+    // Günlük görevlerin ilerlemesi korunur: sayaçlar sıfırlandığı için taban kaydırılır.
+    final daily = s.daily.copyWith(
+      missions: [
+        for (final m in s.daily.missions)
+          Mission(
+            id: m.id,
+            type: m.type,
+            target: m.target,
+            baseline:
+                m.baseline -
+                missionCounter(m.type, s) +
+                missionCounter(m.type, fresh),
+            reward: m.reward,
+            claimed: m.claimed,
+          ),
+      ],
+    );
+    final kept = fresh.copyWith(
+      company: fresh.company.copyWith(removeAds: s.company.removeAds),
+      tutorialStep: s.tutorialStep,
+      tutorialDone: s.tutorialDone,
+      settings: s.settings,
+      playTimeSec: s.playTimeSec + _pendingPlaySec,
+      jobsSinceInterstitial: s.jobsSinceInterstitial,
+      daily: daily,
+      identity: s.identity,
+      holding: holding,
+      achievements: s.achievements,
+    );
+    _resetAccumulators();
+    state = _withNewCandidates(kept, now);
+    unawaited(_save());
+    return true;
+  }
 
   @override
-  bool buyPerk(HoldingPerk perk) => throw UnimplementedError();
+  bool buyPerk(HoldingPerk perk) {
+    final s = state;
+    final level = s.holding.perk(perk);
+    final cost = _economy.perkCost(perk, level);
+    if (cost == null || cost < 0 || s.holding.reputation < cost) return false;
+    state = s.copyWith(
+      holding: s.holding.copyWith(
+        reputation: s.holding.reputation - cost,
+        perks: {...s.holding.perks, perk: level + 1},
+      ),
+    );
+    unawaited(_save());
+    return true;
+  }
 
   @override
-  bool unlockAchievement(String id) => throw UnimplementedError();
+  bool unlockAchievement(String id) {
+    final s = state;
+    if (s.achievements.contains(id)) return false;
+    final def = _balance.achievements
+        .subList('list')
+        .where((a) => a.s('id') == id)
+        .firstOrNull;
+    if (def == null) return false;
+    final reward = def.has('reward') ? def.i('reward') : 0;
+    state = s.copyWith(
+      achievements: List.unmodifiable([...s.achievements, id]),
+      company: s.company.copyWith(
+        cash: math.max<int>(0, s.company.cash + reward),
+      ),
+    );
+    unawaited(_save());
+    return true;
+  }
 }

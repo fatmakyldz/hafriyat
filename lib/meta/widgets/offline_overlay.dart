@@ -85,7 +85,7 @@ class _OfflineReportOverlayState extends ConsumerState<OfflineReportOverlay> {
                           Expanded(
                             child: Text(
                               l.metaOfflineTitle,
-                              style: displayStyle(AppSizes.headlineText),
+                              style: displayStyle(MetaTokens.pageTitle),
                             ),
                           ),
                         ],
@@ -145,7 +145,7 @@ class _OfflineReportOverlayState extends ConsumerState<OfflineReportOverlay> {
                         alignment: Alignment.centerRight,
                         child: MoneyText(
                           offlinePayout(report, mult),
-                          size: AppSizes.bodyText,
+                          size: MetaTokens.bodyText,
                           color: AppColors.steel,
                         ),
                       ),

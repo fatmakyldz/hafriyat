@@ -97,7 +97,7 @@ class _ShopPageState extends ConsumerState<ShopPage> {
                           children: [
                             Text(
                               l.metaRemoveAdsTitle,
-                              style: displayStyle(AppSizes.titleText),
+                              style: displayStyle(MetaTokens.pageTitle),
                             ),
                             const SizedBox(height: AppSizes.gapTiny),
                             Text(l.metaRemoveAdsBody),
@@ -106,7 +106,7 @@ class _ShopPageState extends ConsumerState<ShopPage> {
                               Text(
                                 l.metaRemoveAdsOwned,
                                 style: displayStyle(
-                                  AppSizes.bodyText,
+                                  MetaTokens.bodyText,
                                   color: AppColors.profit,
                                 ),
                               ),
@@ -160,6 +160,6 @@ class _ShopPageState extends ConsumerState<ShopPage> {
       ),
     );
 
-    return FullScreenLayout(main: main, panel: panel);
+    return FullScreenLayout(main: metaDense(main), panel: metaDense(panel));
   }
 }

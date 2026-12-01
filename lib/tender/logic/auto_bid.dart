@@ -95,6 +95,7 @@ class AutoBidder {
       estimatedCost: cost,
       firstTender: stats.tendersWon == 0 && stats.tendersLost == 0,
       rivalNameIndexes: [for (final r in state.rivals) r.nameIndex],
+      tenderEdge: economy.perkEffect(HoldingPerk.tenderEdge, state),
       random: random,
     );
     final chance = reactChance(level);

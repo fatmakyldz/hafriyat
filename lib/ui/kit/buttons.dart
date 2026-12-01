@@ -7,8 +7,8 @@ import 'panel_actions.dart';
 import 'theme.dart';
 import 'tokens.dart';
 
-/// Kalın, 12 px köşeli, altında 4 px koyu gölge; basınca gölgenin içine çöker.
-/// Asgari dokunma alanı 48 px. [onPressed] null ise pasif (gri).
+/// Kalın, yuvarlak köşeli, altında koyu gölge; basınca gölgenin içine çöker.
+/// Asgari dokunma alanı 44 pt (iOS HIG). [onPressed] null ise pasif (gri).
 /// [feedback] true ise basınca düğme sesi + titreşim (`feedbackProvider.buttonTap`)
 /// verir; varsayılan false, çünkü modüller buttonTap'i kendileri çağırıyor.
 class PrimaryButton extends ConsumerStatefulWidget {

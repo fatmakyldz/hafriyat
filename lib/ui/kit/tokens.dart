@@ -35,22 +35,37 @@ abstract final class AppColors {
   /// İpucu balonu zemini ve diyalog örtüsü.
   static const tutorialBubble = Color(0xFFFFC20E);
   static const scrim = Color(0xB3000000);
+
+  /// Firma logosu zemin paleti (Bölüm 14.2; CompanyIdentity.colorIndex bu listenin sırasıdır).
+  static const logoPalette = <Color>[
+    Color(0xFFFFC20E), // iş makinesi sarısı
+    Color(0xFFFF6A00), // ikaz turuncusu
+    Color(0xFFE5483F), // kırmızı
+    Color(0xFF3DBE5A), // yeşil
+    Color(0xFF2E6BD9), // mavi
+    Color(0xFF7B4FD6), // mor
+    Color(0xFFA9744F), // toprak
+    Color(0xFF45484F), // grafit
+  ];
+
+  /// Sonraki hedef rozeti zemini (üst şerit).
+  static const goalChip = Color(0xFF26282C);
 }
 
 abstract final class AppSizes {
   // Kabuk
-  static const topBarHeight = 36.0;
-  static const bottomNavHeight = 56.0;
+  static const topBarHeight = 32.0;
+  static const bottomNavHeight = 52.0;
   static const bottomNavMaxWidth = 720.0;
-  static const bottomNavIcon = 26.0;
-  static const bottomNavLabel = 11.0;
-  static const bottomNavIndicatorWidth = 28.0;
+  static const bottomNavIcon = 22.0;
+  static const bottomNavLabel = 10.5;
+  static const bottomNavIndicatorWidth = 24.0;
   static const bottomNavIndicatorHeight = 3.0;
-  static const badgeDot = 9.0;
+  static const badgeDot = 8.0;
   static const badgeOffset = -3.0;
-  static const topBarIcon = 16.0;
-  static const topBarMoney = 22.0;
-  static const topBarText = 15.0;
+  static const topBarIcon = 14.0;
+  static const topBarMoney = 16.0;
+  static const topBarText = 13.0;
 
   // Yerleşim
   /// Telefonda ana alan payı (~%65).
@@ -63,18 +78,18 @@ abstract final class AppSizes {
   static const tabletShortestSide = 600.0;
 
   /// Sağ panelin altına inmeyeceği genişlik (dar 16:9 telefonlarda ana düğme sığsın).
-  static const panelMinWidth = 240.0;
+  static const panelMinWidth = 230.0;
 
   // Düğme
-  static const buttonRadius = 12.0;
-  static const buttonShadow = 4.0;
-  static const minTouch = 48.0;
-  static const buttonLargeHeight = 60.0;
-  static const buttonPaddingH = 20.0;
-  static const buttonText = 20.0;
-  static const buttonTextLarge = 26.0;
-  static const buttonIcon = 22.0;
-  static const buttonLetterSpacing = 0.6;
+  static const buttonRadius = 10.0;
+  static const buttonShadow = 3.0;
+  static const minTouch = 44.0;
+  static const buttonLargeHeight = 50.0;
+  static const buttonPaddingH = 14.0;
+  static const buttonText = 15.0;
+  static const buttonTextLarge = 18.0;
+  static const buttonIcon = 17.0;
+  static const buttonLetterSpacing = 0.4;
 
   // Kart
   static const cardBorderSelected = 2.0;
@@ -83,55 +98,55 @@ abstract final class AppSizes {
   // Boşluklar
   static const gapTiny = 4.0;
   static const gap = 8.0;
-  static const gapMedium = 12.0;
-  static const gapLarge = 16.0;
-  static const gapXLarge = 24.0;
+  static const gapMedium = 10.0;
+  static const gapLarge = 14.0;
+  static const gapXLarge = 20.0;
 
   // İkaz şeridi
-  static const hazardStripeHeight = 6.0;
+  static const hazardStripeHeight = 5.0;
 
   /// Şerit içindeki tek çizgi genişliği (sarı + siyah bir çift = 2 ×).
-  static const hazardStripeBand = 10.0;
+  static const hazardStripeBand = 8.0;
 
   // Yazı
-  static const bodyText = 16.0;
+  static const bodyText = 13.0;
   static const displayLineHeight = 1.1;
-  static const smallText = 13.0;
+  static const smallText = 12.0;
   static const captionText = 11.0;
-  static const titleText = 24.0;
-  static const headlineText = 32.0;
-  static const statValue = 26.0;
-  static const statLabel = 12.0;
+  static const titleText = 18.0;
+  static const headlineText = 22.0;
+  static const statValue = 16.0;
+  static const statLabel = 11.0;
 
   // Açılış ekranı
-  static const entryTitle = 64.0;
-  static const entryTagline = 18.0;
-  static const entryStripeHeight = 14.0;
+  static const entryTitle = 44.0;
+  static const entryTagline = 14.0;
+  static const entryStripeHeight = 10.0;
   static const entryStripeWidth = 360.0;
-  static const entryButtonWidth = 240.0;
-  static const entryIcon = 72.0;
+  static const entryButtonWidth = 200.0;
+  static const entryIcon = 52.0;
 
   // Şirket sekmesi
-  static const rankRowHeight = 36.0;
-  static const rankNumberWidth = 32.0;
+  static const rankRowHeight = 28.0;
+  static const rankNumberWidth = 28.0;
 
   /// Sıralama kutusunda aynı anda görünen satır sayısı (kutu yüksekliği).
   static const rankVisibleRows = 5.0;
-  static const progressHeight = 8.0;
-  static const regionChipHeight = 32.0;
-  static const settingsRowHeight = 48.0;
+  static const progressHeight = 6.0;
+  static const regionChipHeight = 28.0;
+  static const settingsRowHeight = 44.0;
 
   // Yer tutucu sekme
-  static const comingSoonIcon = 64.0;
+  static const comingSoonIcon = 48.0;
 
   // İlk kullanım balonu
-  static const tutorialMaxWidth = 300.0;
+  static const tutorialMaxWidth = 280.0;
   static const tutorialArrow = 10.0;
   static const tutorialRadius = 10.0;
-  static const tutorialText = 14.0;
-  static const tutorialStepText = 11.0;
+  static const tutorialText = 13.0;
+  static const tutorialStepText = 10.5;
   static const tutorialElevation = 6.0;
-  static const tutorialSkipHeight = 32.0;
+  static const tutorialSkipHeight = 30.0;
 
   /// Sağa bakan okun balonun alt kenarından yüksekliği.
   static const tutorialArrowLift = 12.0;
@@ -142,10 +157,39 @@ abstract final class AppSizes {
   static const tutorialSceneLeftShare =
       0.44; // ana alan genişliğinin; çukur ~%40'ta biter
   static const tutorialSceneMaxWidth = 340.0;
-  static const tutorialCompactText = 13.0;
+  static const tutorialCompactText = 12.0;
 
   // Diyalog
-  static const dialogMaxWidth = 420.0;
+  static const dialogMaxWidth = 400.0;
+
+  // Tablet ölçeği: kısa kenar / taban, [1, azami] aralığında; tüm arayüz orantılı büyür.
+  static const tabletUiScaleBase = 600.0;
+  static const tabletUiScaleMax = 1.35;
+
+  // Firma kimliği
+  static const logoTopBar = 22.0;
+  static const logoRank = 20.0;
+  static const logoCard = 44.0;
+  static const logoPreview = 88.0;
+  static const logoGridCell = 52.0;
+  static const logoRadiusFraction = 0.22;
+  static const logoInsetFraction = 0.1;
+  static const colorSwatch = 30.0;
+  static const companyNameMaxLength = 24;
+  static const topBarNameMaxWidth = 120.0;
+
+  // Sonraki hedef rozeti (üst şerit)
+  static const goalChipHeight = 22.0;
+  static const goalChipMaxWidth = 230.0;
+  static const goalText = 11.5;
+
+  // Kimlik daveti (kabuk üstü)
+  static const inviteMaxWidth = 380.0;
+
+  // Holding
+  static const perkCardWidth = 168.0;
+  static const perkPipSize = 7.0;
+  static const holdingStatWidth = 112.0;
 }
 
 abstract final class AppFonts {

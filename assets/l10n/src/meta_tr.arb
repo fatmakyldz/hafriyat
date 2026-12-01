@@ -152,5 +152,145 @@
   "metaNotifJobDoneTitle": "İş bitti!",
   "metaNotifJobDoneBody": "Şantiyede hakedişin seni bekliyor.",
   "metaNotifWheelTitle": "Çarkın hazır",
-  "metaNotifWheelBody": "Bugünün bedava çevirmesi seni bekliyor."
+  "metaNotifWheelBody": "Bugünün bedava çevirmesi seni bekliyor.",
+  "metaAchievementsTitle": "Başarımlar",
+  "metaAchievementsTooltip": "Başarımlar",
+  "metaAchievementUnlocked": "Başarım açıldı",
+  "metaAchievementsCount": "{open} / {total} açık",
+  "@metaAchievementsCount": {
+    "placeholders": {
+      "open": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAchievementsHint": "Her başarım bir kez açılır ve ödülü kasana yatar. Holding devri açılmış başarımları silmez.",
+  "metaAchievementsGameCenter": "Game Center'da gör",
+  "metaAchievementsLeaderboard": "Liderlik tablosu",
+  "metaAchievementsPlayer": "Game Center: {alias}",
+  "@metaAchievementsPlayer": {
+    "placeholders": {
+      "alias": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAchievementsOffline": "Game Center'a giriş yapılmadı; başarımlar yine oyunda açılır.",
+  "metaAchievementDone": "Açık",
+  "metaAchTendersWon": "{count} ihale kazan",
+  "@metaAchTendersWon": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAchTotalDugM3": "{volume} kaz",
+  "@metaAchTotalDugM3": {
+    "placeholders": {
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAchJobsCompleted": "{count} iş tamamla",
+  "@metaAchJobsCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAchBestCombo": "x{count} komboya ulaş",
+  "@metaAchBestCombo": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAchGoldenBuckets": "{count} altın kova yakala",
+  "@metaAchGoldenBuckets": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAchPurchases": "{count} alım yap",
+  "@metaAchPurchases": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAchVehicles": "Filoda {count} araç",
+  "@metaAchVehicles": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAchCompanyLevel": "Şirket seviyesi {count}",
+  "@metaAchCompanyLevel": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAchRank": "Sıralamada ilk {count}",
+  "@metaAchRank": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAchRankFirst": "Sıralamada birinci ol",
+  "metaAchPrestigeResets": "{count} kez holdinge devret",
+  "@metaAchPrestigeResets": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAchReputationEarned": "{count} İtibar kazan",
+  "@metaAchReputationEarned": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAchCash": "Kasada {money}",
+  "@metaAchCash": {
+    "placeholders": {
+      "money": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAchManagersOwned": "{count} yönetici kartı",
+  "@metaAchManagersOwned": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "metaAchConstructionsSold": "{count} bina sat",
+  "@metaAchConstructionsSold": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }

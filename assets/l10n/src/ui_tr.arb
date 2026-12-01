@@ -170,5 +170,184 @@
         "type": "int"
       }
     }
-  }
+  },
+  "uiGoalLevel": "Seviye {level}: {volume} kaldı",
+  "@uiGoalLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "uiGoalRank": "Sıra {rank}: {volume} kaldı",
+  "@uiGoalRank": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "uiGoalPrestigeReady": "Holding devrine hazır",
+  "uiGoalHint": "Sonraki hedef",
+  "uiClose": "Kapat",
+  "uiLater": "Sonra",
+  "uiIdentityTitle": "Firma kimliği",
+  "uiIdentityName": "Firma adı",
+  "uiIdentityNameHint": "Boş bırakırsan: {name}",
+  "@uiIdentityNameHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "uiIdentityLogo": "Logo",
+  "uiIdentityColor": "Renk",
+  "uiIdentityPreview": "Önizleme",
+  "uiIdentitySave": "Kaydet",
+  "uiIdentityEdit": "Düzenle",
+  "uiIdentitySection": "Firma",
+  "uiIdentityInviteTitle": "Firmana isim ver",
+  "uiIdentityInviteBody": "İlk hakedişin hayırlı olsun! Adını ve logonu seç, rakipler seni tanısın.",
+  "uiIdentityLogoOption": "Logo {index}",
+  "@uiIdentityLogoOption": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "uiIdentityColorOption": "Renk {index}",
+  "@uiIdentityColorOption": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "uiHoldingTitle": "Holding",
+  "uiHoldingOpen": "Holding",
+  "uiHoldingReputation": "İtibar",
+  "uiHoldingResets": "Devir",
+  "uiHoldingEarnNow": "Şimdi devredersen +{reputation} İtibar",
+  "@uiHoldingEarnNow": {
+    "placeholders": {
+      "reputation": {
+        "type": "int"
+      }
+    }
+  },
+  "uiHoldingRepHint": "İtibar, bu dönemde kazdığın hacimle artar ve kalıcı yatırımlara harcanır.",
+  "uiHoldingRequirement": "Şart: seviye {level} ve sıralamada ilk {rank}",
+  "@uiHoldingRequirement": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "uiHoldingReqLevel": "Seviye {level}",
+  "@uiHoldingReqLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "uiHoldingReqRank": "İlk {rank}",
+  "@uiHoldingReqRank": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "uiHoldingTransfer": "Holdinge devret",
+  "uiHoldingConfirmTitle": "Şirket holdinge devredilsin mi?",
+  "uiHoldingResetList": "Sıfırlanır: kasa, filo, elemanlar, şantiyeler, şirket seviyesi ve sıralama.",
+  "uiHoldingKeepList": "Korunur: İtibar, holding yatırımları, firma adı ve logo, başarımlar, ayarlar, reklamsız paket.",
+  "uiHoldingRivalsNote": "Rakipler her devirde biraz daha güçlü başlar.",
+  "uiHoldingDone": "Holdinge devredildi!",
+  "uiHoldingDoneBody": "+{reputation} İtibar kazandın. Yeni dönemde yatırımlarınla daha hızlı büyürsün.",
+  "@uiHoldingDoneBody": {
+    "placeholders": {
+      "reputation": {
+        "type": "int"
+      }
+    }
+  },
+  "uiHoldingInvestments": "Holding yatırımları",
+  "uiPerkLevel": "Seviye {level}/{max}",
+  "@uiPerkLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "uiPerkCost": "{cost} İtibar",
+  "@uiPerkCost": {
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "uiPerkMax": "En üst seviye",
+  "uiPerkBuy": "Yatır",
+  "uiPerkEffectPlus": "+%{percent}",
+  "@uiPerkEffectPlus": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "uiPerkEffectMinus": "-%{percent}",
+  "@uiPerkEffectMinus": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "uiPerkEffectNext": "{current} → {next}",
+  "@uiPerkEffectNext": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "uiPerkDigSpeed": "Kazı Hızı",
+  "uiPerkDigSpeedDesc": "Kazıcılar daha hızlı kazar.",
+  "uiPerkHaulSpeed": "Taşıma Hızı",
+  "uiPerkHaulSpeedDesc": "Kamyonlar daha hızlı taşır.",
+  "uiPerkTenderEdge": "İhale Avantajı",
+  "uiPerkTenderEdgeDesc": "Rakipler eksiltmede daha erken pes eder.",
+  "uiPerkStartCash": "Başlangıç Kasası",
+  "uiPerkStartCashDesc": "Her devirde daha dolu kasayla başlarsın.",
+  "uiPerkOfflineCap": "Çevrimdışı Tavanı",
+  "uiPerkOfflineCapDesc": "Sen yokken daha uzun süre kazanırsın.",
+  "uiPerkPassiveIncome": "Pasif Gelir",
+  "uiPerkPassiveIncomeDesc": "Döküm sahası ve taş ocağı daha çok kazandırır.",
+  "uiPerkManagerDiscount": "Yönetici İndirimi",
+  "uiPerkManagerDiscountDesc": "Yönetici kartları daha ucuza gelir.",
+  "uiPerkGoldenChance": "Altın Kova Şansı",
+  "uiPerkGoldenChanceDesc": "Altın kova daha sık çıkar."
 }

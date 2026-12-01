@@ -38,12 +38,21 @@ class FakeEconomy implements Economy {
   int? perkCost(HoldingPerk perk, int currentLevel) =>
       throw UnimplementedError();
   @override
-  double perkEffect(HoldingPerk perk, GameState state) =>
-      throw UnimplementedError();
-  @override
   int candidateCount(GameState state) => throw UnimplementedError();
 
-  FakeEconomy(this.balance, {this.cost = 0, this.takeable = true});
+  FakeEconomy(
+    this.balance, {
+    this.cost = 0,
+    this.takeable = true,
+    this.tenderEdge = 0,
+  });
+
+  /// perkEffect(HoldingPerk.tenderEdge) sonucu (diğer yatırımlar 0).
+  double tenderEdge;
+
+  @override
+  double perkEffect(HoldingPerk perk, GameState state) =>
+      perk == HoldingPerk.tenderEdge ? tenderEdge : 0;
 
   final BalanceConfig balance;
   int cost;

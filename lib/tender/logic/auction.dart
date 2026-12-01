@@ -93,12 +93,15 @@ class AuctionBot {
     required this.estimatedCost,
     required this.stopMargin,
     required this.nextActAt,
-  }) : floor = floorPrice(estimatedCost, stopMargin);
+    this.tenderEdge = 0,
+  }) : floor = floorPrice(estimatedCost, stopMargin, tenderEdge: tenderEdge);
 
   /// Bot, kendi maliyet tahmininde [stopMargin] marjının altına düşmeyecek en düşük teklif.
   /// (teklif - maliyet) / teklif ≥ stopMargin  ⇔  teklif ≥ maliyet / (1 - stopMargin).
-  static int floorPrice(int cost, double stopMargin) =>
-      (cost / (1 - stopMargin)).ceil();
+  /// Holding yatırımı "ihale avantajı" ([tenderEdge], CONTRACTS §14.2) bu alt sınırı
+  /// o oran kadar yükseltir: botlar daha erken bırakır.
+  static int floorPrice(int cost, double stopMargin, {double tenderEdge = 0}) =>
+      (cost / (1 - stopMargin) * (1 + tenderEdge)).ceil();
 
   final int nameIndex;
   final BotProfile profile;
@@ -106,6 +109,9 @@ class AuctionBot {
   /// Botun kendi (gürültülü) gider tahmini.
   final int estimatedCost;
   final double stopMargin;
+
+  /// economy.perkEffect(HoldingPerk.tenderEdge, state) — eksiltme başında okunur.
+  final double tenderEdge;
   final int floor;
   double nextActAt;
   bool out = false;
@@ -148,12 +154,15 @@ class Auction {
 
   /// Eksiltmeyi kurar: bot sayısı ve kişilikleri, gürültülü maliyet tahminleri, adlar.
   /// [firstTender] true ise balance.tender.firstTender kullanılır (Bölüm 7: 30 sn hedefi).
+  /// [tenderEdge]: economy.perkEffect(HoldingPerk.tenderEdge, state); bot alt sınırlarını
+  /// bu oran kadar yükseltir.
   factory Auction.setup({
     required BalanceConfig balance,
     required Tender tender,
     required int estimatedCost,
     required bool firstTender,
     required List<int> rivalNameIndexes,
+    double tenderEdge = 0,
     Random? random,
   }) {
     final rnd = random ?? Random();
@@ -194,6 +203,7 @@ class Auction {
             profile.stopMarginMax,
           ),
           nextActAt: _between(rnd, profile.thinkSecMin, profile.thinkSecMax),
+          tenderEdge: tenderEdge,
         ),
       );
     }

@@ -10,6 +10,7 @@ import '../l10n/app_localizations.dart';
 import '../ui/kit/kit.dart';
 import 'logic/auction.dart';
 import 'logic/profit_gauge.dart';
+import 'logic/tender_quote.dart';
 import 'tender_runtime.dart';
 import 'tender_tokens.dart';
 import 'widgets/tender_format.dart';
@@ -57,6 +58,7 @@ class _TenderAuctionPageState extends ConsumerState<TenderAuctionPage> {
       estimatedCost: cost,
       firstTender: stats.tendersWon == 0 && stats.tendersLost == 0,
       rivalNameIndexes: [for (final r in state.rivals) r.nameIndex],
+      tenderEdge: economy.perkEffect(HoldingPerk.tenderEdge, state),
     );
     _clock = ref.read(clockProvider);
     _runtime = ref.read(tenderRuntimeProvider)
@@ -219,9 +221,11 @@ class _TenderAuctionPageState extends ConsumerState<TenderAuctionPage> {
               ),
               onPressed: _result == null ? _withdraw : null,
               icon: const Icon(Icons.close),
-              label: Text(l.tenderWithdraw),
+              label: Text(
+                l.tenderWithdraw,
+                style: bodyStyle(TenderTokens.bodyText),
+              ),
             ),
-            const SizedBox(width: AppSizes.gap),
             Expanded(
               child: Text(
                 '${l.tenderAuctionTitle} · ${l.jobTierName(widget.tender.tier)}'
@@ -234,7 +238,7 @@ class _TenderAuctionPageState extends ConsumerState<TenderAuctionPage> {
               padding: const EdgeInsets.symmetric(horizontal: AppSizes.gap),
               child: Text(
                 l.tenderRivalCount(_auction.bots.length),
-                style: const TextStyle(color: AppColors.steel),
+                style: bodyStyle(TenderTokens.bodyText, color: AppColors.steel),
               ),
             ),
           ],
@@ -302,7 +306,7 @@ class _TenderAuctionPageState extends ConsumerState<TenderAuctionPage> {
           children: [
             Text(
               l.tenderFeedEmpty,
-              style: const TextStyle(color: AppColors.steel),
+              style: bodyStyle(TenderTokens.bodyText, color: AppColors.steel),
             ),
             const SizedBox(height: AppSizes.gap),
             Text(
@@ -325,10 +329,10 @@ class _TenderAuctionPageState extends ConsumerState<TenderAuctionPage> {
         final leader = i == 0;
         final nameColor = bid.isPlayer ? AppColors.yellow : AppColors.text;
         return Container(
-          margin: const EdgeInsets.only(bottom: AppSizes.gap),
+          margin: const EdgeInsets.only(bottom: AppSizes.gapTiny),
           padding: const EdgeInsets.symmetric(
             horizontal: AppSizes.gap,
-            vertical: AppSizes.gap,
+            vertical: TenderTokens.feedRowPadV,
           ),
           decoration: BoxDecoration(
             color: AppColors.card,
@@ -365,7 +369,10 @@ class _TenderAuctionPageState extends ConsumerState<TenderAuctionPage> {
                           l.tenderCutPercent(
                             formatPercent(context, bid.cutFraction),
                           ),
-                          style: const TextStyle(color: AppColors.steel),
+                          style: bodyStyle(
+                            TenderTokens.smallText,
+                            color: AppColors.steel,
+                          ),
                         ),
                         if (bid.extended) ...[
                           const SizedBox(width: AppSizes.gap),
@@ -393,14 +400,22 @@ class _TenderAuctionPageState extends ConsumerState<TenderAuctionPage> {
     );
   }
 
+  TenderQuote _quote(ProfitReading r) => TenderQuote(
+    price: r.bid,
+    cost: r.cost,
+    volumeM3: widget.tender.volumeM3,
+    level: r.level,
+  );
+
   Widget _buildPanel(BuildContext context, AppLocalizations l) {
     final playerBid = _auction.playerBid;
     final current = playerBid == null ? null : _gauge.read(playerBid);
     final next = _gauge.read(_auction.nextPlayerBid);
     final active = _result == null && !_auction.finished;
     final percent = formatPercent(context, _auction.rules.playerCutFraction);
+    final volume = widget.tender.volumeM3;
     return Padding(
-      padding: const EdgeInsets.all(AppSizes.gapLarge),
+      padding: const EdgeInsets.all(AppSizes.gapMedium),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -409,21 +424,52 @@ class _TenderAuctionPageState extends ConsumerState<TenderAuctionPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    l.tenderLowestBid,
-                    style: const TextStyle(color: AppColors.steel),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l.tenderLowestBid,
+                          overflow: TextOverflow.ellipsis,
+                          style: bodyStyle(
+                            TenderTokens.smallText,
+                            color: AppColors.steel,
+                          ),
+                        ),
+                      ),
+                      MoneyText(
+                        _auction.lowest,
+                        size: TenderTokens.gaugeBidText,
+                      ),
+                    ],
                   ),
-                  MoneyText(_auction.lowest, size: TenderTokens.gaugeBidText),
-                  const SizedBox(height: AppSizes.gap),
+                  Text(
+                    [
+                      formatUnitPrice(
+                        context,
+                        TenderQuote.unitPriceOf(_auction.lowest, volume),
+                      ),
+                      l.tenderCardCost(
+                        formatMoney(context, _gauge.estimatedCost),
+                      ),
+                    ].join(' · '),
+                    overflow: TextOverflow.ellipsis,
+                    style: bodyStyle(
+                      TenderTokens.smallText,
+                      color: AppColors.steel,
+                    ),
+                  ),
+                  const SizedBox(height: AppSizes.gapTiny),
                   _GaugeBox(
                     title: _auction.playerLeading
                         ? l.tenderLeading
                         : l.tenderYourBid,
-                    reading: current,
+                    quote: current == null ? null : _quote(current),
                     emptyText: l.tenderNoBidYet,
                   ),
-                  const SizedBox(height: AppSizes.gap),
-                  _NextGauge(label: l.tenderNextCut, reading: next),
+                  const SizedBox(height: AppSizes.gapTiny),
+                  _NextGauge(label: l.tenderNextCut, quote: _quote(next)),
                 ],
               ),
             ),
@@ -463,21 +509,26 @@ class _TenderAuctionPageState extends ConsumerState<TenderAuctionPage> {
 class _GaugeBox extends StatelessWidget {
   const _GaugeBox({
     required this.title,
-    required this.reading,
+    required this.quote,
     required this.emptyText,
   });
 
   final String title;
-  final ProfitReading? reading;
+  final TenderQuote? quote;
   final String emptyText;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final r = reading;
-    final color = r == null ? AppColors.steel : profitColor(r.level);
+    final q = quote;
+    final color = q == null ? AppColors.steel : profitColor(q.level);
+    TextStyle small() =>
+        bodyStyle(TenderTokens.smallText, color: AppColors.asphalt);
     return Container(
-      padding: const EdgeInsets.all(AppSizes.gap),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSizes.gap,
+        vertical: AppSizes.gapTiny,
+      ),
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(AppSizes.buttonRadius),
@@ -485,14 +536,29 @@ class _GaugeBox extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            title,
-            style: displayStyle(
-              TenderTokens.smallText,
-              color: AppColors.asphalt,
-            ),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  overflow: TextOverflow.ellipsis,
+                  style: displayStyle(
+                    TenderTokens.smallText,
+                    color: AppColors.asphalt,
+                  ),
+                ),
+              ),
+              if (q != null)
+                Text(
+                  profitLabel(l, q.level),
+                  style: displayStyle(
+                    TenderTokens.gaugeLabelText,
+                    color: AppColors.asphalt,
+                  ),
+                ),
+            ],
           ),
-          if (r == null)
+          if (q == null)
             Text(
               emptyText,
               style: displayStyle(
@@ -501,22 +567,32 @@ class _GaugeBox extends StatelessWidget {
               ),
             )
           else ...[
-            Text(
-              profitLabel(l, r.level),
-              style: displayStyle(
-                TenderTokens.gaugeLabelText,
-                color: AppColors.asphalt,
-              ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                MoneyText(
+                  q.price,
+                  size: TenderTokens.gaugeBidText,
+                  color: AppColors.asphalt,
+                ),
+                const SizedBox(width: AppSizes.gap),
+                Expanded(
+                  child: Text(
+                    formatUnitPrice(context, q.unitPrice),
+                    textAlign: TextAlign.end,
+                    overflow: TextOverflow.ellipsis,
+                    style: small(),
+                  ),
+                ),
+              ],
             ),
-            MoneyText(
-              r.bid,
-              size: TenderTokens.gaugeBidText,
-              color: AppColors.asphalt,
-            ),
+            // Açık rakam: "Kâr: %14 · 26 Bin ₺".
             Text(
-              l.tenderExpectedProfit(formatMoney(context, r.profit)),
+              profitLine(context, q),
+              overflow: TextOverflow.ellipsis,
               style: displayStyle(
-                TenderTokens.smallText,
+                TenderTokens.valueText,
                 color: AppColors.asphalt,
               ),
             ),
@@ -528,15 +604,14 @@ class _GaugeBox extends StatelessWidget {
 }
 
 class _NextGauge extends StatelessWidget {
-  const _NextGauge({required this.label, required this.reading});
+  const _NextGauge({required this.label, required this.quote});
 
   final String label;
-  final ProfitReading reading;
+  final TenderQuote quote;
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final color = profitColor(reading.level);
+    final color = profitColor(quote.level);
     return Container(
       constraints: const BoxConstraints(
         minHeight: TenderTokens.nextGaugeHeight,
@@ -550,12 +625,12 @@ class _NextGauge extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              '$label · ${profitLabel(l, reading.level)}',
+              '$label · ${marginShort(context, quote)}',
               overflow: TextOverflow.ellipsis,
               style: displayStyle(TenderTokens.smallText, color: color),
             ),
           ),
-          MoneyText(reading.bid, size: TenderTokens.smallText, color: color),
+          MoneyText(quote.price, size: TenderTokens.smallText, color: color),
         ],
       ),
     );
@@ -636,7 +711,7 @@ class _Celebration extends StatelessWidget {
             const SizedBox(height: AppSizes.gap),
             Text(
               l.tenderWonContract,
-              style: const TextStyle(color: AppColors.steel),
+              style: bodyStyle(TenderTokens.bodyText, color: AppColors.steel),
             ),
             MoneyText(
               price!,

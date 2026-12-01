@@ -5,9 +5,19 @@ import '../models/models.dart';
 
 /// Yeni oyun: kasa, başlangıç araçları, araçlara otomatik atanmış elemanlar,
 /// 4 yönetici kartı (level 0), 19 bot firma, başlangıç bölgesi. Pano boş (Ajan 2 doldurur).
-GameState newGameState(BalanceConfig balance, Economy economy, int nowMs) {
+/// Holding devri (prestige) aynı kurulumu kullanır: [cashMult] başlangıç kasası çarpanı
+/// (1 + startCash yatırımı), [rivalScale] botların başlangıç hacmi çarpanı
+/// (prestige.rivalScalePerReset ^ devir sayısı), [firstId] kimlik sayacının başlangıcı.
+GameState newGameState(
+  BalanceConfig balance,
+  Economy economy,
+  int nowMs, {
+  double cashMult = 1,
+  double rivalScale = 1,
+  int firstId = 1,
+}) {
   final start = balance.start;
-  var nextId = 1;
+  var nextId = firstId;
   String id(String prefix) => '${prefix}_${nextId++}';
 
   var vehicles = [
@@ -48,14 +58,14 @@ GameState newGameState(BalanceConfig balance, Economy economy, int nowMs) {
       Rival(
         id: 'rival_${i + 1}',
         nameIndex: i + 1,
-        totalDugM3: initial[i],
+        totalDugM3: initial[i] * rivalScale,
         growthPerSec: growth[i],
       ),
   ];
 
   final draft = GameState(
     company: Company(
-      cash: start.i('cash'),
+      cash: (start.i('cash') * cashMult).round(),
       level: economy.companyLevelFor(0),
       unlockedRegionIds: [start.s('regionId')],
     ),

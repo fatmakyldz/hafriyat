@@ -125,5 +125,62 @@
         "type": "String"
       }
     }
+  },
+  "tenderEstCostLabel": "Tahmini gider (filonla)",
+  "tenderMarginLabel": "Tahmini kâr",
+  "tenderUnitPriceLabel": "Birim fiyat",
+  "tenderUnitPriceValue": "{amount} ₺/m³",
+  "@tenderUnitPriceValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderCardCost": "Gider {amount}",
+  "@tenderCardCost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderMarginShort": "Kâr %{percent}",
+  "@tenderMarginShort": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderLossShort": "Zarar %{percent}",
+  "@tenderLossShort": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderProfitLine": "Kâr: %{percent} · {amount}",
+  "@tenderProfitLine": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderLossLine": "Zarar: %{percent} · {amount}",
+  "@tenderLossLine": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

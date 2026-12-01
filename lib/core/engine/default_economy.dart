@@ -97,6 +97,9 @@ class DefaultEconomy implements Economy {
       siteBoost += spec.siteBoost;
     }
     haul *= 1 + haulBoost + _logisticsBoost(state);
+    // Holding yatırımları (kalıcı): kazı ve taşıma hızı.
+    dig *= 1 + perkEffect(HoldingPerk.digSpeed, state);
+    haul *= 1 + perkEffect(HoldingPerk.haulSpeed, state);
     return math.min(dig, haul) * (1 + siteBoost);
   }
 
@@ -341,7 +344,8 @@ class DefaultEconomy implements Economy {
     final costs = balance.managers.sub(type.name).iList('costByLevel');
     final maxLevel = balance.managers.i('maxLevel');
     if (level < 0 || level >= maxLevel || level >= costs.length) return null;
-    return costs[level];
+    final discount = perkEffect(HoldingPerk.managerDiscount, state);
+    return (costs[level] * (1 - discount.clamp(0.0, 1.0))).round();
   }
 
   @override
@@ -362,29 +366,57 @@ class DefaultEconomy implements Economy {
       final byLevel = _quarry.dList('incomePerSecByLevel');
       income += byLevel[(state.quarryLevel - 1).clamp(0, byLevel.length - 1)];
     }
-    return income;
+    return income * (1 + perkEffect(HoldingPerk.passiveIncome, state));
   }
 
   @override
   bool contractorLicensed(GameState state) =>
       playerRank(state) <= balance.construction.i('licenseRank');
 
-  // ── Aşama 5 eki — TODO(Ajan1) ───────────────────────────────────
+  // ── Aşama 5 eki (holding, adaylar) ─────────────────────────────
+
+  BalanceSection get _prestige => balance.prestige;
 
   @override
-  bool canPrestige(GameState state) => throw UnimplementedError();
+  bool canPrestige(GameState state) =>
+      state.company.level >= _prestige.i('minLevel') &&
+      playerRank(state) <= _prestige.i('maxRank');
+
+  /// İtibar = floor(prestige.reputationPerSqrtM3 × √(bu dönem kazılan m³)).
+  /// Karekök: devir başına İtibar, rakipler her devirde güçlendikçe (dolayısıyla
+  /// gereken hacim katlanarak büyüdükçe) yumuşak artar; yatırımlar hızla tükenmez.
+  @override
+  int reputationFor(GameState state) {
+    final m3 = state.holding.runDugM3;
+    if (m3 <= 0) return 0;
+    return (_prestige.d('reputationPerSqrtM3') * math.sqrt(m3)).floor();
+  }
 
   @override
-  int reputationFor(GameState state) => throw UnimplementedError();
+  int? perkCost(HoldingPerk perk, int currentLevel) {
+    final costs = balance.perks.sub(perk.name).iList('costByLevel');
+    final maxLevel = balance.perks.i('maxLevel');
+    if (currentLevel < 0 ||
+        currentLevel >= maxLevel ||
+        currentLevel >= costs.length) {
+      return null;
+    }
+    return costs[currentLevel];
+  }
 
   @override
-  int? perkCost(HoldingPerk perk, int currentLevel) =>
-      throw UnimplementedError();
+  double perkEffect(HoldingPerk perk, GameState state) {
+    final level = state.holding.perk(perk);
+    if (level <= 0) return 0;
+    final effects = balance.perks.sub(perk.name).dList('effectByLevel');
+    if (effects.isEmpty) return 0;
+    return effects[(level - 1).clamp(0, effects.length - 1)];
+  }
 
   @override
-  double perkEffect(HoldingPerk perk, GameState state) =>
-      throw UnimplementedError();
-
-  @override
-  int candidateCount(GameState state) => throw UnimplementedError();
+  int candidateCount(GameState state) {
+    final counts = balance.staff.iList('candidateCountByLevel');
+    if (counts.isEmpty) return 0;
+    return counts[(state.company.level - 1).clamp(0, counts.length - 1)];
+  }
 }

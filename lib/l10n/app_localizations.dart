@@ -773,20 +773,44 @@ abstract class AppLocalizations {
   /// No description provided for @fleetCandidatesTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünün adayları'**
+  /// **'Adaylar'**
   String get fleetCandidatesTitle;
 
   /// No description provided for @fleetCandidatesEmpty.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünlük aday kalmadı. Yarın yenileri gelir.'**
+  /// **'Aday kalmadı. Yenileri yolda.'**
   String get fleetCandidatesEmpty;
 
-  /// No description provided for @fleetCandidatesDailyHint.
+  /// No description provided for @fleetCandidatesHint.
   ///
   /// In tr, this message translates to:
-  /// **'Her gün yeni adaylar gelir. Yıldız = hız.'**
-  String get fleetCandidatesDailyHint;
+  /// **'Her yenilemede {count} aday gelir. Yıldız = hız.'**
+  String fleetCandidatesHint(int count);
+
+  /// No description provided for @fleetCandidatesNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni adaylar: {time} sonra'**
+  String fleetCandidatesNext(String time);
+
+  /// No description provided for @fleetCandidatesSoon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni adaylar geliyor…'**
+  String get fleetCandidatesSoon;
+
+  /// No description provided for @fleetCandidatesAdButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklam izle, hemen yenile'**
+  String get fleetCandidatesAdButton;
+
+  /// No description provided for @fleetCandidatesAdFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklam hazır değil, biraz sonra tekrar dene.'**
+  String get fleetCandidatesAdFailed;
 
   /// No description provided for @fleetStaffTitle.
   ///
@@ -1399,6 +1423,156 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bugünün bedava çevirmesi seni bekliyor.'**
   String get metaNotifWheelBody;
+
+  /// No description provided for @metaAchievementsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başarımlar'**
+  String get metaAchievementsTitle;
+
+  /// No description provided for @metaAchievementsTooltip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başarımlar'**
+  String get metaAchievementsTooltip;
+
+  /// No description provided for @metaAchievementUnlocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başarım açıldı'**
+  String get metaAchievementUnlocked;
+
+  /// No description provided for @metaAchievementsCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{open} / {total} açık'**
+  String metaAchievementsCount(String open, String total);
+
+  /// No description provided for @metaAchievementsHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her başarım bir kez açılır ve ödülü kasana yatar. Holding devri açılmış başarımları silmez.'**
+  String get metaAchievementsHint;
+
+  /// No description provided for @metaAchievementsGameCenter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Game Center\'da gör'**
+  String get metaAchievementsGameCenter;
+
+  /// No description provided for @metaAchievementsLeaderboard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Liderlik tablosu'**
+  String get metaAchievementsLeaderboard;
+
+  /// No description provided for @metaAchievementsPlayer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Game Center: {alias}'**
+  String metaAchievementsPlayer(String alias);
+
+  /// No description provided for @metaAchievementsOffline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Game Center\'a giriş yapılmadı; başarımlar yine oyunda açılır.'**
+  String get metaAchievementsOffline;
+
+  /// No description provided for @metaAchievementDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık'**
+  String get metaAchievementDone;
+
+  /// No description provided for @metaAchTendersWon.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} ihale kazan'**
+  String metaAchTendersWon(String count);
+
+  /// No description provided for @metaAchTotalDugM3.
+  ///
+  /// In tr, this message translates to:
+  /// **'{volume} kaz'**
+  String metaAchTotalDugM3(String volume);
+
+  /// No description provided for @metaAchJobsCompleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} iş tamamla'**
+  String metaAchJobsCompleted(String count);
+
+  /// No description provided for @metaAchBestCombo.
+  ///
+  /// In tr, this message translates to:
+  /// **'x{count} komboya ulaş'**
+  String metaAchBestCombo(String count);
+
+  /// No description provided for @metaAchGoldenBuckets.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} altın kova yakala'**
+  String metaAchGoldenBuckets(String count);
+
+  /// No description provided for @metaAchPurchases.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} alım yap'**
+  String metaAchPurchases(String count);
+
+  /// No description provided for @metaAchVehicles.
+  ///
+  /// In tr, this message translates to:
+  /// **'Filoda {count} araç'**
+  String metaAchVehicles(String count);
+
+  /// No description provided for @metaAchCompanyLevel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şirket seviyesi {count}'**
+  String metaAchCompanyLevel(String count);
+
+  /// No description provided for @metaAchRank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıralamada ilk {count}'**
+  String metaAchRank(String count);
+
+  /// No description provided for @metaAchRankFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıralamada birinci ol'**
+  String get metaAchRankFirst;
+
+  /// No description provided for @metaAchPrestigeResets.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} kez holdinge devret'**
+  String metaAchPrestigeResets(String count);
+
+  /// No description provided for @metaAchReputationEarned.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} İtibar kazan'**
+  String metaAchReputationEarned(String count);
+
+  /// No description provided for @metaAchCash.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kasada {money}'**
+  String metaAchCash(String money);
+
+  /// No description provided for @metaAchManagersOwned.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} yönetici kartı'**
+  String metaAchManagersOwned(String count);
+
+  /// No description provided for @metaAchConstructionsSold.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} bina sat'**
+  String metaAchConstructionsSold(String count);
 
   /// No description provided for @siteEmptyTitle.
   ///
@@ -2030,6 +2204,60 @@ abstract class AppLocalizations {
   /// **'Uzman kaybetti: {tender}'**
   String tenderAutoBidLost(String tender);
 
+  /// No description provided for @tenderEstCostLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmini gider (filonla)'**
+  String get tenderEstCostLabel;
+
+  /// No description provided for @tenderMarginLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmini kâr'**
+  String get tenderMarginLabel;
+
+  /// No description provided for @tenderUnitPriceLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birim fiyat'**
+  String get tenderUnitPriceLabel;
+
+  /// No description provided for @tenderUnitPriceValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{amount} ₺/m³'**
+  String tenderUnitPriceValue(String amount);
+
+  /// No description provided for @tenderCardCost.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gider {amount}'**
+  String tenderCardCost(String amount);
+
+  /// No description provided for @tenderMarginShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kâr %{percent}'**
+  String tenderMarginShort(String percent);
+
+  /// No description provided for @tenderLossShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zarar %{percent}'**
+  String tenderLossShort(String percent);
+
+  /// No description provided for @tenderProfitLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kâr: %{percent} · {amount}'**
+  String tenderProfitLine(String percent, String amount);
+
+  /// No description provided for @tenderLossLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zarar: %{percent} · {amount}'**
+  String tenderLossLine(String percent, String amount);
+
   /// No description provided for @uiStart.
   ///
   /// In tr, this message translates to:
@@ -2401,6 +2629,360 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{open}/{max}'**
   String uiSitesOf(int open, int max);
+
+  /// No description provided for @uiGoalLevel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviye {level}: {volume} kaldı'**
+  String uiGoalLevel(int level, String volume);
+
+  /// No description provided for @uiGoalRank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra {rank}: {volume} kaldı'**
+  String uiGoalRank(int rank, String volume);
+
+  /// No description provided for @uiGoalPrestigeReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Holding devrine hazır'**
+  String get uiGoalPrestigeReady;
+
+  /// No description provided for @uiGoalHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki hedef'**
+  String get uiGoalHint;
+
+  /// No description provided for @uiClose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapat'**
+  String get uiClose;
+
+  /// No description provided for @uiLater.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra'**
+  String get uiLater;
+
+  /// No description provided for @uiIdentityTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Firma kimliği'**
+  String get uiIdentityTitle;
+
+  /// No description provided for @uiIdentityName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Firma adı'**
+  String get uiIdentityName;
+
+  /// No description provided for @uiIdentityNameHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boş bırakırsan: {name}'**
+  String uiIdentityNameHint(String name);
+
+  /// No description provided for @uiIdentityLogo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Logo'**
+  String get uiIdentityLogo;
+
+  /// No description provided for @uiIdentityColor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Renk'**
+  String get uiIdentityColor;
+
+  /// No description provided for @uiIdentityPreview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önizleme'**
+  String get uiIdentityPreview;
+
+  /// No description provided for @uiIdentitySave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get uiIdentitySave;
+
+  /// No description provided for @uiIdentityEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenle'**
+  String get uiIdentityEdit;
+
+  /// No description provided for @uiIdentitySection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Firma'**
+  String get uiIdentitySection;
+
+  /// No description provided for @uiIdentityInviteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Firmana isim ver'**
+  String get uiIdentityInviteTitle;
+
+  /// No description provided for @uiIdentityInviteBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk hakedişin hayırlı olsun! Adını ve logonu seç, rakipler seni tanısın.'**
+  String get uiIdentityInviteBody;
+
+  /// No description provided for @uiIdentityLogoOption.
+  ///
+  /// In tr, this message translates to:
+  /// **'Logo {index}'**
+  String uiIdentityLogoOption(int index);
+
+  /// No description provided for @uiIdentityColorOption.
+  ///
+  /// In tr, this message translates to:
+  /// **'Renk {index}'**
+  String uiIdentityColorOption(int index);
+
+  /// No description provided for @uiHoldingTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Holding'**
+  String get uiHoldingTitle;
+
+  /// No description provided for @uiHoldingOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Holding'**
+  String get uiHoldingOpen;
+
+  /// No description provided for @uiHoldingReputation.
+  ///
+  /// In tr, this message translates to:
+  /// **'İtibar'**
+  String get uiHoldingReputation;
+
+  /// No description provided for @uiHoldingResets.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devir'**
+  String get uiHoldingResets;
+
+  /// No description provided for @uiHoldingEarnNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi devredersen +{reputation} İtibar'**
+  String uiHoldingEarnNow(int reputation);
+
+  /// No description provided for @uiHoldingRepHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İtibar, bu dönemde kazdığın hacimle artar ve kalıcı yatırımlara harcanır.'**
+  String get uiHoldingRepHint;
+
+  /// No description provided for @uiHoldingRequirement.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şart: seviye {level} ve sıralamada ilk {rank}'**
+  String uiHoldingRequirement(int level, int rank);
+
+  /// No description provided for @uiHoldingReqLevel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviye {level}'**
+  String uiHoldingReqLevel(int level);
+
+  /// No description provided for @uiHoldingReqRank.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk {rank}'**
+  String uiHoldingReqRank(int rank);
+
+  /// No description provided for @uiHoldingTransfer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Holdinge devret'**
+  String get uiHoldingTransfer;
+
+  /// No description provided for @uiHoldingConfirmTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şirket holdinge devredilsin mi?'**
+  String get uiHoldingConfirmTitle;
+
+  /// No description provided for @uiHoldingResetList.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıfırlanır: kasa, filo, elemanlar, şantiyeler, şirket seviyesi ve sıralama.'**
+  String get uiHoldingResetList;
+
+  /// No description provided for @uiHoldingKeepList.
+  ///
+  /// In tr, this message translates to:
+  /// **'Korunur: İtibar, holding yatırımları, firma adı ve logo, başarımlar, ayarlar, reklamsız paket.'**
+  String get uiHoldingKeepList;
+
+  /// No description provided for @uiHoldingRivalsNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rakipler her devirde biraz daha güçlü başlar.'**
+  String get uiHoldingRivalsNote;
+
+  /// No description provided for @uiHoldingDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Holdinge devredildi!'**
+  String get uiHoldingDone;
+
+  /// No description provided for @uiHoldingDoneBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{reputation} İtibar kazandın. Yeni dönemde yatırımlarınla daha hızlı büyürsün.'**
+  String uiHoldingDoneBody(int reputation);
+
+  /// No description provided for @uiHoldingInvestments.
+  ///
+  /// In tr, this message translates to:
+  /// **'Holding yatırımları'**
+  String get uiHoldingInvestments;
+
+  /// No description provided for @uiPerkLevel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviye {level}/{max}'**
+  String uiPerkLevel(int level, int max);
+
+  /// No description provided for @uiPerkCost.
+  ///
+  /// In tr, this message translates to:
+  /// **'{cost} İtibar'**
+  String uiPerkCost(int cost);
+
+  /// No description provided for @uiPerkMax.
+  ///
+  /// In tr, this message translates to:
+  /// **'En üst seviye'**
+  String get uiPerkMax;
+
+  /// No description provided for @uiPerkBuy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yatır'**
+  String get uiPerkBuy;
+
+  /// No description provided for @uiPerkEffectPlus.
+  ///
+  /// In tr, this message translates to:
+  /// **'+%{percent}'**
+  String uiPerkEffectPlus(String percent);
+
+  /// No description provided for @uiPerkEffectMinus.
+  ///
+  /// In tr, this message translates to:
+  /// **'-%{percent}'**
+  String uiPerkEffectMinus(String percent);
+
+  /// No description provided for @uiPerkEffectNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'{current} → {next}'**
+  String uiPerkEffectNext(String current, String next);
+
+  /// No description provided for @uiPerkDigSpeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazı Hızı'**
+  String get uiPerkDigSpeed;
+
+  /// No description provided for @uiPerkDigSpeedDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazıcılar daha hızlı kazar.'**
+  String get uiPerkDigSpeedDesc;
+
+  /// No description provided for @uiPerkHaulSpeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taşıma Hızı'**
+  String get uiPerkHaulSpeed;
+
+  /// No description provided for @uiPerkHaulSpeedDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamyonlar daha hızlı taşır.'**
+  String get uiPerkHaulSpeedDesc;
+
+  /// No description provided for @uiPerkTenderEdge.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhale Avantajı'**
+  String get uiPerkTenderEdge;
+
+  /// No description provided for @uiPerkTenderEdgeDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rakipler eksiltmede daha erken pes eder.'**
+  String get uiPerkTenderEdgeDesc;
+
+  /// No description provided for @uiPerkStartCash.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç Kasası'**
+  String get uiPerkStartCash;
+
+  /// No description provided for @uiPerkStartCashDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her devirde daha dolu kasayla başlarsın.'**
+  String get uiPerkStartCashDesc;
+
+  /// No description provided for @uiPerkOfflineCap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çevrimdışı Tavanı'**
+  String get uiPerkOfflineCap;
+
+  /// No description provided for @uiPerkOfflineCapDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen yokken daha uzun süre kazanırsın.'**
+  String get uiPerkOfflineCapDesc;
+
+  /// No description provided for @uiPerkPassiveIncome.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pasif Gelir'**
+  String get uiPerkPassiveIncome;
+
+  /// No description provided for @uiPerkPassiveIncomeDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Döküm sahası ve taş ocağı daha çok kazandırır.'**
+  String get uiPerkPassiveIncomeDesc;
+
+  /// No description provided for @uiPerkManagerDiscount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yönetici İndirimi'**
+  String get uiPerkManagerDiscount;
+
+  /// No description provided for @uiPerkManagerDiscountDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yönetici kartları daha ucuza gelir.'**
+  String get uiPerkManagerDiscountDesc;
+
+  /// No description provided for @uiPerkGoldenChance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Altın Kova Şansı'**
+  String get uiPerkGoldenChance;
+
+  /// No description provided for @uiPerkGoldenChanceDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Altın kova daha sık çıkar.'**
+  String get uiPerkGoldenChanceDesc;
 }
 
 class _AppLocalizationsDelegate

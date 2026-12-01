@@ -61,14 +61,14 @@ class MetaPageHeader extends StatelessWidget {
         children: [
           const MetaCloseButton(),
           const SizedBox(width: AppSizes.gap),
-          Icon(icon, color: AppColors.yellow, size: AppSizes.titleText),
+          Icon(icon, color: AppColors.yellow, size: MetaTokens.pageTitle),
           const SizedBox(width: AppSizes.gap),
           Expanded(
             child: Text(
               title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: displayStyle(AppSizes.titleText),
+              style: displayStyle(MetaTokens.pageTitle),
             ),
           ),
         ],
@@ -86,3 +86,9 @@ void requestNotificationPermissionOnce(WidgetRef ref) {
   _notificationAsked = true;
   ref.read(notificationServiceProvider).requestPermission();
 }
+
+/// Telefon için yoğun gövde yazısı (v1.1 Bölüm 14.5): meta sayfalarında 13 pt.
+Widget metaDense(Widget child) => DefaultTextStyle.merge(
+  style: const TextStyle(fontSize: MetaTokens.bodyText),
+  child: child,
+);

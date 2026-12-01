@@ -7,6 +7,7 @@ import '../l10n/app_localizations.dart';
 import '../ui/kit/kit.dart';
 import 'auction_page.dart';
 import 'logic/auto_bid.dart';
+import 'logic/tender_quote.dart';
 import 'logic/tender_board.dart';
 import 'tender_runtime.dart';
 import 'tender_tokens.dart';
@@ -49,6 +50,7 @@ class _TenderTabPageState extends ConsumerState<TenderTabPage> {
   Widget build(BuildContext context) {
     final balance = ref.watch(balanceProvider);
     final state = ref.watch(gameStateProvider);
+    final economy = ref.watch(economyProvider);
     final board = state.tenderBoard;
     if (TenderBoardGenerator(balance).needsFill(board)) _scheduleFill();
 
@@ -64,6 +66,7 @@ class _TenderTabPageState extends ConsumerState<TenderTabPage> {
         board: board,
         selectedId: selected?.id,
         isMega: _runtime.generator.isMega,
+        quoteOf: (t) => TenderQuote.forTender(economy, t, state),
         header: expert > 0
             ? _AutoBidBar(
                 level: expert,
@@ -90,6 +93,7 @@ class _BoardList extends StatelessWidget {
     required this.board,
     required this.selectedId,
     required this.isMega,
+    required this.quoteOf,
     required this.header,
     required this.onSelect,
   });
@@ -97,6 +101,7 @@ class _BoardList extends StatelessWidget {
   final List<Tender> board;
   final String? selectedId;
   final bool Function(int tier) isMega;
+  final TenderQuote Function(Tender t) quoteOf;
   final Widget? header;
   final ValueChanged<Tender> onSelect;
 
@@ -109,9 +114,9 @@ class _BoardList extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(
             AppSizes.gapLarge,
-            AppSizes.gap,
+            AppSizes.gapTiny,
             AppSizes.gapLarge,
-            AppSizes.gap,
+            AppSizes.gapTiny,
           ),
           child: Text(
             l.tenderBoardTitle,
@@ -122,14 +127,20 @@ class _BoardList extends StatelessWidget {
         ?header,
         Expanded(
           child: board.isEmpty
-              ? Center(child: Text(l.tenderBoardLoading))
+              ? Center(
+                  child: Text(
+                    l.tenderBoardLoading,
+                    style: bodyStyle(TenderTokens.bodyText),
+                  ),
+                )
               : ListView.separated(
                   padding: const EdgeInsets.all(AppSizes.gap),
                   itemCount: board.length,
                   separatorBuilder: (_, _) =>
-                      const SizedBox(height: AppSizes.gap),
+                      const SizedBox(height: AppSizes.gapTiny),
                   itemBuilder: (context, i) => _TenderCard(
                     tender: board[i],
+                    quote: quoteOf(board[i]),
                     mega: isMega(board[i].tier),
                     selected: board[i].id == selectedId,
                     onTap: () => onSelect(board[i]),
@@ -144,12 +155,14 @@ class _BoardList extends StatelessWidget {
 class _TenderCard extends StatelessWidget {
   const _TenderCard({
     required this.tender,
+    required this.quote,
     required this.mega,
     required this.selected,
     required this.onTap,
   });
 
   final Tender tender;
+  final TenderQuote quote;
   final bool mega;
   final bool selected;
   final VoidCallback onTap;
@@ -157,11 +170,7 @@ class _TenderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final muted = Theme.of(context).textTheme.bodySmall
-        ?.copyWith(color: AppColors.steel);
-    final price = tender.invited
-        ? tender.invitedPrice ?? tender.estimatedValue
-        : tender.estimatedValue;
+    final muted = bodyStyle(TenderTokens.smallText, color: AppColors.steel);
     final card = GameCard(
       selected: selected,
       onTap: onTap,
@@ -183,11 +192,11 @@ class _TenderCard extends StatelessWidget {
                         ),
                       ),
                       if (tender.invited) ...[
-                        const SizedBox(width: AppSizes.gap),
+                        const SizedBox(width: AppSizes.gapTiny),
                         TenderBadge(l.tenderInvitedBadge),
                       ],
                       if (mega) ...[
-                        const SizedBox(width: AppSizes.gap),
+                        const SizedBox(width: AppSizes.gapTiny),
                         TenderBadge(
                           l.tenderMegaBadge,
                           color: AppColors.warning,
@@ -203,6 +212,32 @@ class _TenderCard extends StatelessWidget {
                       l.tenderMinFleetValue(tender.minHaul, tender.minDig),
                     ].join(' · '),
                     style: muted,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  // Piyasa dili: birim fiyat, filonla gider ve tahmini kâr marjı.
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: [
+                            formatUnitPrice(context, quote.unitPrice),
+                            l.tenderCardCost(formatMoney(context, quote.cost)),
+                            '',
+                          ].join(' · '),
+                        ),
+                        TextSpan(
+                          text: marginShort(context, quote),
+                          style: bodyStyle(
+                            TenderTokens.smallText,
+                            color: profitColor(quote.level),
+                            weight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                    style: muted,
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],
@@ -210,8 +245,10 @@ class _TenderCard extends StatelessWidget {
             ),
             const SizedBox(width: AppSizes.gap),
             MoneyText(
-              price,
-              size: mega ? TenderTokens.titleText : TenderTokens.valueText,
+              quote.price,
+              size: mega
+                  ? TenderTokens.megaMoneyText
+                  : TenderTokens.cardMoneyText,
               color: mega ? AppColors.yellow : AppColors.profit,
             ),
           ],
@@ -271,7 +308,7 @@ class _AutoBidBarState extends ConsumerState<_AutoBidBar> {
     final l = AppLocalizations.of(context);
     final last = ref.watch(autoBidLastProvider);
     final margin = _clamp(_dragging ?? widget.minMargin);
-    final small = Theme.of(context).textTheme.bodySmall;
+    final small = bodyStyle(TenderTokens.smallText);
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSizes.gapLarge,
@@ -335,7 +372,7 @@ class _AutoBidBarState extends ConsumerState<_AutoBidBar> {
                     )
                   : l.tenderAutoBidLost(l.jobTierName(last.tender.tier)),
               overflow: TextOverflow.ellipsis,
-              style: small?.copyWith(
+              style: small.copyWith(
                 color: last.won ? AppColors.profit : AppColors.steel,
               ),
             ),
@@ -357,22 +394,30 @@ class _TenderPanel extends ConsumerWidget {
     final state = ref.watch(gameStateProvider);
     final economy = ref.watch(economyProvider);
     final reason = blockedReason(l, economy, tender, state);
+    final quote = TenderQuote.forTender(economy, tender, state);
+    final hint = bodyStyle(TenderTokens.smallText, color: AppColors.steel);
+    final profit = profitColor(quote.level);
 
     Widget row(String label, Widget value) => Padding(
-      padding: const EdgeInsets.only(bottom: AppSizes.gap),
+      padding: const EdgeInsets.only(bottom: TenderTokens.panelRowGap),
       child: Row(
         children: [
           Expanded(
-            child: Text(label, style: const TextStyle(color: AppColors.steel)),
+            child: Text(
+              label,
+              overflow: TextOverflow.ellipsis,
+              style: bodyStyle(TenderTokens.bodyText, color: AppColors.steel),
+            ),
           ),
           value,
         ],
       ),
     );
-    Text val(String s) => Text(s, style: displayStyle(TenderTokens.valueText));
+    Text val(String s, {Color color = AppColors.text}) =>
+        Text(s, style: displayStyle(TenderTokens.valueText, color: color));
 
     return Padding(
-      padding: const EdgeInsets.all(AppSizes.gapLarge),
+      padding: const EdgeInsets.all(AppSizes.gapMedium),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -381,30 +426,27 @@ class _TenderPanel extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    l.jobTierName(tender.tier),
-                    style: displayStyle(TenderTokens.titleText),
-                  ),
-                  if (mega) ...[
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: TenderBadge(
-                        l.tenderMegaBadge,
-                        color: AppColors.warning,
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          l.jobTierName(tender.tier),
+                          overflow: TextOverflow.ellipsis,
+                          style: displayStyle(TenderTokens.titleText),
+                        ),
                       ),
-                    ),
-                    Text(
-                      l.tenderMegaHint,
-                      style: const TextStyle(color: AppColors.steel),
-                    ),
-                  ],
-                  if (tender.invited) ...[
-                    Text(
-                      l.tenderInvitedHint,
-                      style: const TextStyle(color: AppColors.steel),
-                    ),
-                  ],
-                  const SizedBox(height: AppSizes.gap),
+                      if (mega) ...[
+                        const SizedBox(width: AppSizes.gapTiny),
+                        TenderBadge(
+                          l.tenderMegaBadge,
+                          color: AppColors.warning,
+                        ),
+                      ],
+                    ],
+                  ),
+                  if (mega) Text(l.tenderMegaHint, style: hint),
+                  if (tender.invited) Text(l.tenderInvitedHint, style: hint),
+                  const SizedBox(height: AppSizes.gapTiny),
                   row(l.tenderRegionLabel, val(l.regionName(tender.regionId))),
                   row(
                     l.tenderVolumeLabel,
@@ -429,16 +471,66 @@ class _TenderPanel extends ConsumerWidget {
                     row(
                       l.tenderInvitedPriceLabel,
                       MoneyText(
-                        tender.invitedPrice ?? tender.estimatedValue,
+                        quote.price,
                         size: TenderTokens.valueText,
                         color: AppColors.profit,
                       ),
                     ),
-                  if (reason != null)
+                  row(
+                    l.tenderUnitPriceLabel,
+                    val(formatUnitPrice(context, quote.unitPrice)),
+                  ),
+                  row(
+                    l.tenderEstCostLabel,
+                    MoneyText(quote.cost, size: TenderTokens.valueText),
+                  ),
+                  // Tahmini kâr: renkli çerçeve + açık rakam ("Kâr: %14 · 26 Bin ₺").
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSizes.gap,
+                      vertical: AppSizes.gapTiny,
+                    ),
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: profit,
+                        width: TenderTokens.borderWidth,
+                      ),
+                      borderRadius: BorderRadius.circular(
+                        AppSizes.buttonRadius,
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            profitLine(context, quote),
+                            overflow: TextOverflow.ellipsis,
+                            style: displayStyle(
+                              TenderTokens.valueText,
+                              color: profit,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          profitLabel(l, quote.level),
+                          style: displayStyle(
+                            TenderTokens.smallText,
+                            color: profit,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (reason != null) ...[
+                    const SizedBox(height: AppSizes.gapTiny),
                     Text(
                       reason,
-                      style: const TextStyle(color: AppColors.warning),
+                      style: bodyStyle(
+                        TenderTokens.smallText,
+                        color: AppColors.warning,
+                      ),
                     ),
+                  ],
                 ],
               ),
             ),

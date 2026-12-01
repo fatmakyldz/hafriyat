@@ -33,6 +33,21 @@ abstract final class SiteSprites {
 
   static const goldenBucket = 'golden_bucket.png'; // Aşama 3
 
+  /// Zengin sahne katmanları (Aşama 5) — tool/art/site_scene/make_scene.py üretir.
+  static const sceneStrata = 'scene_strata.png';
+  static const sceneBuildingA = 'scene_building_a.png';
+  static const sceneBuildingB = 'scene_building_b.png';
+  static const sceneCrane = 'scene_crane.png';
+  static const sceneScaffold = 'scene_scaffold.png';
+  static const sceneFence = 'scene_fence.png';
+  static const sceneSign = 'scene_sign.png';
+  static const sceneWorkerDigDown = 'scene_worker_a.png';
+  static const sceneWorkerDigUp = 'scene_worker_b.png';
+  static const sceneWorkerCheer = 'scene_worker_c.png';
+  static const sceneRock = 'scene_rock.png';
+  static const sceneRoot = 'scene_root.png';
+  static const scenePipe = 'scene_pipe.png';
+
   /// Şans kartı simgeleri (Bölüm 12: "6 şans kartı simgesi", 192×192). Dosya yoksa
   /// kart, chance_card_view.dart'taki Material simgesini yer tutucu olarak çizer.
   static const chanceExtraWork = 'card_extra_work.png';

@@ -125,5 +125,14 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tenderEstCostLabel": "Est. cost (your fleet)",
+  "tenderMarginLabel": "Est. profit",
+  "tenderUnitPriceLabel": "Unit price",
+  "tenderUnitPriceValue": "₺{amount}/m³",
+  "tenderCardCost": "Cost {amount}",
+  "tenderMarginShort": "Profit {percent}%",
+  "tenderLossShort": "Loss {percent}%",
+  "tenderProfitLine": "Profit: {percent}% · {amount}",
+  "tenderLossLine": "Loss: {percent}% · {amount}"
 }

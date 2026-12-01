@@ -7,6 +7,7 @@ import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 
 import '../contracts/save_repository.dart';
 import '../models/game_state.dart';
+import '../models/holding.dart';
 
 class HiveSaveRepository implements SaveRepository {
   HiveSaveRepository._(this._box);
@@ -45,7 +46,7 @@ class HiveSaveRepository implements SaveRepository {
       if (raw == null) return null;
       final json = (jsonDecode(raw) as Map).cast<String, dynamic>();
       if (json['schemaVersion'] != GameState.currentSchemaVersion) return null;
-      return GameState.fromJson(json);
+      return restoreV11Fields(GameState.fromJson(json), json);
     } catch (e) {
       debugPrint('save unreadable, starting new game: $e');
       return null;
@@ -60,4 +61,24 @@ class HiveSaveRepository implements SaveRepository {
 
   @override
   Future<void> clear() => _box.delete(stateKey);
+}
+
+/// Aşama 5 (v1.1) alanları: kimlik, holding, başarımlar, aday yenileme anı.
+/// GameState.fromJson bunları okumazsa buradan geri yüklenir; eski kayıtta yoksa
+/// varsayılanlar kalır (boş kimlik, sıfır holding, başarım yok, aday hemen yenilenir).
+GameState restoreV11Fields(GameState state, Map<String, dynamic> json) {
+  Map<String, dynamic>? map(String k) =>
+      (json[k] as Map?)?.cast<String, dynamic>();
+  final identity = map('identity');
+  final holding = map('holding');
+  final achievements = json['achievements'] as List?;
+  final refreshAt = json['candidatesRefreshAtMs'] as num?;
+  return state.copyWith(
+    identity: identity == null ? null : CompanyIdentity.fromJson(identity),
+    holding: holding == null ? null : HoldingState.fromJson(holding),
+    achievements: achievements == null
+        ? null
+        : List<String>.unmodifiable(achievements.cast<String>()),
+    candidatesRefreshAtMs: refreshAt?.toInt(),
+  );
 }

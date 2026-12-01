@@ -1,6 +1,7 @@
 // Ajan 5 — yatay yerleşim (Bölüm 6.1). PanelLayout / FullScreenLayout imzaları sabit.
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
 import 'hazard_stripe.dart';
 import 'panel_actions.dart';
 import 'theme.dart';
@@ -9,6 +10,57 @@ import 'tokens.dart';
 /// Cihaz tablet mi (kısa kenar ≥ [AppSizes.tabletShortestSide]).
 bool isTablet(BuildContext context) =>
     MediaQuery.sizeOf(context).shortestSide >= AppSizes.tabletShortestSide;
+
+/// Tablette arayüzün tamamı (yazı, simge, boşluk) bu katla büyütülür; telefonda 1.
+/// Ölçüler telefona (844×390) göre yoğun tutulduğu için iPad'de orantı korunur.
+double uiScaleFor(Size size) {
+  final s = size.shortestSide / AppSizes.tabletUiScaleBase;
+  if (size.shortestSide < AppSizes.tabletShortestSide || s <= 1) return 1;
+  return s > AppSizes.tabletUiScaleMax ? AppSizes.tabletUiScaleMax : s;
+}
+
+/// Altındaki ağacı [uiScaleFor] katıyla orantılı büyütür: içerik küçük bir mantıksal
+/// tuvale çizilir ve ekrana sığdırılır (dokunma koordinatları dönüşümle doğru kalır).
+/// İç içe kullanılırsa yalnızca en dıştaki ölçekler.
+class UiScale extends StatelessWidget {
+  const UiScale({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (context.getInheritedWidgetOfExactType<_UiScaled>() != null) return child;
+    final mq = MediaQuery.of(context);
+    final scale = uiScaleFor(mq.size);
+    if (scale == 1) return _UiScaled(child: child);
+    return LayoutBuilder(
+      builder: (context, c) => FittedBox(
+        fit: BoxFit.fill,
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: c.maxWidth / scale,
+          height: c.maxHeight / scale,
+          child: MediaQuery(
+            data: mq.copyWith(
+              size: mq.size / scale,
+              padding: mq.padding / scale,
+              viewPadding: mq.viewPadding / scale,
+              viewInsets: mq.viewInsets / scale,
+            ),
+            child: _UiScaled(child: child),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _UiScaled extends InheritedWidget {
+  const _UiScaled({required super.child});
+
+  @override
+  bool updateShouldNotify(_UiScaled oldWidget) => false;
+}
 
 /// [width] genişliğindeki bir PanelLayout'ta ana alanın genişliği.
 /// Telefonda ~%65, tablette ~%58 (sağ panel genişler); sağ panel hiçbir zaman
@@ -79,10 +131,12 @@ class FullScreenLayout extends StatelessWidget {
   final Widget panel;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppColors.asphalt,
-    body: SafeArea(
-      child: PanelLayout(main: main, panel: panel),
+  Widget build(BuildContext context) => UiScale(
+    child: Scaffold(
+      backgroundColor: AppColors.asphalt,
+      body: SafeArea(
+        child: PanelLayout(main: main, panel: panel),
+      ),
     ),
   );
 }
@@ -111,9 +165,9 @@ class SidePanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const pad = EdgeInsets.fromLTRB(
-      AppSizes.gapLarge,
       AppSizes.gapMedium,
-      AppSizes.gapLarge,
+      AppSizes.gap,
+      AppSizes.gapMedium,
       0,
     );
     final body = scrollable
@@ -125,9 +179,9 @@ class SidePanel extends StatelessWidget {
         if (title != null)
           Padding(
             padding: const EdgeInsets.fromLTRB(
-              AppSizes.gapLarge,
               AppSizes.gapMedium,
-              AppSizes.gapLarge,
+              AppSizes.gap,
+              AppSizes.gapMedium,
               0,
             ),
             child: Text(
@@ -141,10 +195,10 @@ class SidePanel extends StatelessWidget {
         if (action != null)
           Padding(
             padding: const EdgeInsets.fromLTRB(
-              AppSizes.gapLarge,
-              AppSizes.gap,
-              AppSizes.gapLarge,
               AppSizes.gapMedium,
+              AppSizes.gapTiny,
+              AppSizes.gapMedium,
+              AppSizes.gap,
             ),
             child: action,
           ),
@@ -168,9 +222,9 @@ class ScreenHeader extends StatelessWidget {
       Padding(
         padding: const EdgeInsets.fromLTRB(
           AppSizes.gapLarge,
-          AppSizes.gapMedium,
-          AppSizes.gapLarge,
           AppSizes.gap,
+          AppSizes.gapLarge,
+          AppSizes.gapTiny + AppSizes.cardBorder,
         ),
         child: Row(
           children: [
@@ -221,5 +275,44 @@ class StatTile extends StatelessWidget {
         ),
       ),
     ],
+  );
+}
+
+/// Liste içi küçük bölüm başlığı (çelik gri, kalın).
+class SectionLabel extends StatelessWidget {
+  const SectionLabel(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(
+      top: AppSizes.gapMedium,
+      bottom: AppSizes.gapTiny,
+    ),
+    child: Text(
+      text,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: displayStyle(AppSizes.bodyText, color: AppColors.steel),
+    ),
+  );
+}
+
+/// Tam ekran sayfaların başlığındaki kapat düğmesi (ScreenHeader.trailing).
+class CloseIconButton extends StatelessWidget {
+  const CloseIconButton({super.key});
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    tooltip: AppLocalizations.of(context).uiClose,
+    constraints: const BoxConstraints(
+      minWidth: AppSizes.minTouch,
+      minHeight: AppSizes.minTouch,
+    ),
+    padding: EdgeInsets.zero,
+    visualDensity: VisualDensity.compact,
+    icon: const Icon(Icons.close_rounded, color: AppColors.steel),
+    onPressed: () => Navigator.of(context).maybePop(),
   );
 }

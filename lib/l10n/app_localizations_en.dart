@@ -406,15 +406,30 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get fleetCandidatesTitle => 'Today\'s candidates';
+  String get fleetCandidatesTitle => 'Candidates';
 
   @override
-  String get fleetCandidatesEmpty =>
-      'That\'s everyone for today. New faces tomorrow.';
+  String get fleetCandidatesEmpty => 'No one left. New faces are on the way.';
 
   @override
-  String get fleetCandidatesDailyHint =>
-      'New candidates every day. More stars = faster.';
+  String fleetCandidatesHint(int count) {
+    return '$count candidates per refresh. More stars = faster.';
+  }
+
+  @override
+  String fleetCandidatesNext(String time) {
+    return 'New candidates in $time';
+  }
+
+  @override
+  String get fleetCandidatesSoon => 'New candidates arriving…';
+
+  @override
+  String get fleetCandidatesAdButton => 'Watch ad, refresh now';
+
+  @override
+  String get fleetCandidatesAdFailed =>
+      'Ad isn\'t ready yet. Try again in a moment.';
 
   @override
   String get fleetStaffTitle => 'My crew';
@@ -797,6 +812,115 @@ class AppLocalizationsEn extends AppLocalizations {
   String get metaNotifWheelBody => 'Today\'s free spin is ready.';
 
   @override
+  String get metaAchievementsTitle => 'Achievements';
+
+  @override
+  String get metaAchievementsTooltip => 'Achievements';
+
+  @override
+  String get metaAchievementUnlocked => 'Achievement unlocked';
+
+  @override
+  String metaAchievementsCount(String open, String total) {
+    return '$open / $total unlocked';
+  }
+
+  @override
+  String get metaAchievementsHint =>
+      'Each achievement unlocks once and pays its reward to your cash. Handing over to the holding keeps unlocked achievements.';
+
+  @override
+  String get metaAchievementsGameCenter => 'View in Game Center';
+
+  @override
+  String get metaAchievementsLeaderboard => 'Leaderboards';
+
+  @override
+  String metaAchievementsPlayer(String alias) {
+    return 'Game Center: $alias';
+  }
+
+  @override
+  String get metaAchievementsOffline =>
+      'Not signed in to Game Center; achievements still unlock in the game.';
+
+  @override
+  String get metaAchievementDone => 'Unlocked';
+
+  @override
+  String metaAchTendersWon(String count) {
+    return 'Win $count tenders';
+  }
+
+  @override
+  String metaAchTotalDugM3(String volume) {
+    return 'Dig $volume';
+  }
+
+  @override
+  String metaAchJobsCompleted(String count) {
+    return 'Complete $count jobs';
+  }
+
+  @override
+  String metaAchBestCombo(String count) {
+    return 'Reach an x$count combo';
+  }
+
+  @override
+  String metaAchGoldenBuckets(String count) {
+    return 'Catch $count golden buckets';
+  }
+
+  @override
+  String metaAchPurchases(String count) {
+    return 'Make $count purchases';
+  }
+
+  @override
+  String metaAchVehicles(String count) {
+    return '$count vehicles in the fleet';
+  }
+
+  @override
+  String metaAchCompanyLevel(String count) {
+    return 'Company level $count';
+  }
+
+  @override
+  String metaAchRank(String count) {
+    return 'Top $count in the ranking';
+  }
+
+  @override
+  String get metaAchRankFirst => 'Reach first place';
+
+  @override
+  String metaAchPrestigeResets(String count) {
+    return 'Hand over to the holding $count times';
+  }
+
+  @override
+  String metaAchReputationEarned(String count) {
+    return 'Earn $count Reputation';
+  }
+
+  @override
+  String metaAchCash(String money) {
+    return '$money in cash';
+  }
+
+  @override
+  String metaAchManagersOwned(String count) {
+    return '$count manager cards';
+  }
+
+  @override
+  String metaAchConstructionsSold(String count) {
+    return 'Sell $count buildings';
+  }
+
+  @override
   String get siteEmptyTitle => 'No active sites';
 
   @override
@@ -1172,6 +1296,45 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tenderEstCostLabel => 'Est. cost (your fleet)';
+
+  @override
+  String get tenderMarginLabel => 'Est. profit';
+
+  @override
+  String get tenderUnitPriceLabel => 'Unit price';
+
+  @override
+  String tenderUnitPriceValue(String amount) {
+    return '₺$amount/m³';
+  }
+
+  @override
+  String tenderCardCost(String amount) {
+    return 'Cost $amount';
+  }
+
+  @override
+  String tenderMarginShort(String percent) {
+    return 'Profit $percent%';
+  }
+
+  @override
+  String tenderLossShort(String percent) {
+    return 'Loss $percent%';
+  }
+
+  @override
+  String tenderProfitLine(String percent, String amount) {
+    return 'Profit: $percent% · $amount';
+  }
+
+  @override
+  String tenderLossLine(String percent, String amount) {
+    return 'Loss: $percent% · $amount';
+  }
+
+  @override
   String get uiStart => 'Start';
 
   @override
@@ -1412,4 +1575,216 @@ class AppLocalizationsEn extends AppLocalizations {
   String uiSitesOf(int open, int max) {
     return '$open/$max';
   }
+
+  @override
+  String uiGoalLevel(int level, String volume) {
+    return 'Level $level: $volume to go';
+  }
+
+  @override
+  String uiGoalRank(int rank, String volume) {
+    return 'Rank $rank: $volume to go';
+  }
+
+  @override
+  String get uiGoalPrestigeReady => 'Ready for holding transfer';
+
+  @override
+  String get uiGoalHint => 'Next goal';
+
+  @override
+  String get uiClose => 'Close';
+
+  @override
+  String get uiLater => 'Later';
+
+  @override
+  String get uiIdentityTitle => 'Company identity';
+
+  @override
+  String get uiIdentityName => 'Company name';
+
+  @override
+  String uiIdentityNameHint(String name) {
+    return 'Leave empty for: $name';
+  }
+
+  @override
+  String get uiIdentityLogo => 'Logo';
+
+  @override
+  String get uiIdentityColor => 'Color';
+
+  @override
+  String get uiIdentityPreview => 'Preview';
+
+  @override
+  String get uiIdentitySave => 'Save';
+
+  @override
+  String get uiIdentityEdit => 'Edit';
+
+  @override
+  String get uiIdentitySection => 'Company';
+
+  @override
+  String get uiIdentityInviteTitle => 'Name your company';
+
+  @override
+  String get uiIdentityInviteBody =>
+      'Congrats on your first payment! Pick a name and logo so rivals know you.';
+
+  @override
+  String uiIdentityLogoOption(int index) {
+    return 'Logo $index';
+  }
+
+  @override
+  String uiIdentityColorOption(int index) {
+    return 'Color $index';
+  }
+
+  @override
+  String get uiHoldingTitle => 'Holding';
+
+  @override
+  String get uiHoldingOpen => 'Holding';
+
+  @override
+  String get uiHoldingReputation => 'Reputation';
+
+  @override
+  String get uiHoldingResets => 'Transfers';
+
+  @override
+  String uiHoldingEarnNow(int reputation) {
+    return 'Transfer now for +$reputation Reputation';
+  }
+
+  @override
+  String get uiHoldingRepHint =>
+      'Reputation grows with the volume you dig this run and buys permanent investments.';
+
+  @override
+  String uiHoldingRequirement(int level, int rank) {
+    return 'Requires level $level and top $rank in the ranking';
+  }
+
+  @override
+  String uiHoldingReqLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String uiHoldingReqRank(int rank) {
+    return 'Top $rank';
+  }
+
+  @override
+  String get uiHoldingTransfer => 'Transfer to holding';
+
+  @override
+  String get uiHoldingConfirmTitle => 'Transfer the company to your holding?';
+
+  @override
+  String get uiHoldingResetList =>
+      'Reset: cash, fleet, staff, sites, company level and ranking.';
+
+  @override
+  String get uiHoldingKeepList =>
+      'Kept: Reputation, holding investments, company name and logo, achievements, settings, ad-free pack.';
+
+  @override
+  String get uiHoldingRivalsNote =>
+      'Rivals start a little stronger after each transfer.';
+
+  @override
+  String get uiHoldingDone => 'Transferred to holding!';
+
+  @override
+  String uiHoldingDoneBody(int reputation) {
+    return 'You earned +$reputation Reputation. Your investments help you grow faster this run.';
+  }
+
+  @override
+  String get uiHoldingInvestments => 'Holding investments';
+
+  @override
+  String uiPerkLevel(int level, int max) {
+    return 'Level $level/$max';
+  }
+
+  @override
+  String uiPerkCost(int cost) {
+    return '$cost Reputation';
+  }
+
+  @override
+  String get uiPerkMax => 'Max level';
+
+  @override
+  String get uiPerkBuy => 'Invest';
+
+  @override
+  String uiPerkEffectPlus(String percent) {
+    return '+$percent%';
+  }
+
+  @override
+  String uiPerkEffectMinus(String percent) {
+    return '-$percent%';
+  }
+
+  @override
+  String uiPerkEffectNext(String current, String next) {
+    return '$current → $next';
+  }
+
+  @override
+  String get uiPerkDigSpeed => 'Dig Speed';
+
+  @override
+  String get uiPerkDigSpeedDesc => 'Diggers dig faster.';
+
+  @override
+  String get uiPerkHaulSpeed => 'Haul Speed';
+
+  @override
+  String get uiPerkHaulSpeedDesc => 'Trucks haul faster.';
+
+  @override
+  String get uiPerkTenderEdge => 'Tender Edge';
+
+  @override
+  String get uiPerkTenderEdgeDesc => 'Rivals give up earlier in auctions.';
+
+  @override
+  String get uiPerkStartCash => 'Starting Cash';
+
+  @override
+  String get uiPerkStartCashDesc => 'Start every run with more cash.';
+
+  @override
+  String get uiPerkOfflineCap => 'Offline Cap';
+
+  @override
+  String get uiPerkOfflineCapDesc => 'Earn for longer while you are away.';
+
+  @override
+  String get uiPerkPassiveIncome => 'Passive Income';
+
+  @override
+  String get uiPerkPassiveIncomeDesc => 'Dump site and quarry earn more.';
+
+  @override
+  String get uiPerkManagerDiscount => 'Manager Discount';
+
+  @override
+  String get uiPerkManagerDiscountDesc => 'Manager cards cost less.';
+
+  @override
+  String get uiPerkGoldenChance => 'Golden Bucket Chance';
+
+  @override
+  String get uiPerkGoldenChanceDesc => 'Golden buckets appear more often.';
 }

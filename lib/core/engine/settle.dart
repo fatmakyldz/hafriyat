@@ -7,7 +7,8 @@ import '../contracts/economy.dart';
 import '../models/models.dart';
 import 'new_game.dart';
 
-/// Kazılan hacmi şirkete ekler; seviye ve bölge kilidini günceller.
+/// Kazılan hacmi şirkete ve holding dönem hacmine (holding.runDugM3) ekler;
+/// seviye ve bölge kilidini günceller.
 GameState progressCompany(
   BalanceConfig balance,
   Economy economy,
@@ -19,6 +20,9 @@ GameState progressCompany(
   final level = math.max(c.level, economy.companyLevelFor(total));
   final withTotal = s.copyWith(
     company: c.copyWith(totalDugM3: total, level: level),
+    holding: dug > 0
+        ? s.holding.copyWith(runDugM3: s.holding.runDugM3 + dug)
+        : null,
   );
   final regions = mergeUnlockedRegions(
     balance,

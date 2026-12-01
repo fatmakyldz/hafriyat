@@ -406,15 +406,30 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get fleetCandidatesTitle => 'Bugünün adayları';
+  String get fleetCandidatesTitle => 'Adaylar';
 
   @override
-  String get fleetCandidatesEmpty =>
-      'Bugünlük aday kalmadı. Yarın yenileri gelir.';
+  String get fleetCandidatesEmpty => 'Aday kalmadı. Yenileri yolda.';
 
   @override
-  String get fleetCandidatesDailyHint =>
-      'Her gün yeni adaylar gelir. Yıldız = hız.';
+  String fleetCandidatesHint(int count) {
+    return 'Her yenilemede $count aday gelir. Yıldız = hız.';
+  }
+
+  @override
+  String fleetCandidatesNext(String time) {
+    return 'Yeni adaylar: $time sonra';
+  }
+
+  @override
+  String get fleetCandidatesSoon => 'Yeni adaylar geliyor…';
+
+  @override
+  String get fleetCandidatesAdButton => 'Reklam izle, hemen yenile';
+
+  @override
+  String get fleetCandidatesAdFailed =>
+      'Reklam hazır değil, biraz sonra tekrar dene.';
 
   @override
   String get fleetStaffTitle => 'Elemanlarım';
@@ -796,6 +811,115 @@ class AppLocalizationsTr extends AppLocalizations {
   String get metaNotifWheelBody => 'Bugünün bedava çevirmesi seni bekliyor.';
 
   @override
+  String get metaAchievementsTitle => 'Başarımlar';
+
+  @override
+  String get metaAchievementsTooltip => 'Başarımlar';
+
+  @override
+  String get metaAchievementUnlocked => 'Başarım açıldı';
+
+  @override
+  String metaAchievementsCount(String open, String total) {
+    return '$open / $total açık';
+  }
+
+  @override
+  String get metaAchievementsHint =>
+      'Her başarım bir kez açılır ve ödülü kasana yatar. Holding devri açılmış başarımları silmez.';
+
+  @override
+  String get metaAchievementsGameCenter => 'Game Center\'da gör';
+
+  @override
+  String get metaAchievementsLeaderboard => 'Liderlik tablosu';
+
+  @override
+  String metaAchievementsPlayer(String alias) {
+    return 'Game Center: $alias';
+  }
+
+  @override
+  String get metaAchievementsOffline =>
+      'Game Center\'a giriş yapılmadı; başarımlar yine oyunda açılır.';
+
+  @override
+  String get metaAchievementDone => 'Açık';
+
+  @override
+  String metaAchTendersWon(String count) {
+    return '$count ihale kazan';
+  }
+
+  @override
+  String metaAchTotalDugM3(String volume) {
+    return '$volume kaz';
+  }
+
+  @override
+  String metaAchJobsCompleted(String count) {
+    return '$count iş tamamla';
+  }
+
+  @override
+  String metaAchBestCombo(String count) {
+    return 'x$count komboya ulaş';
+  }
+
+  @override
+  String metaAchGoldenBuckets(String count) {
+    return '$count altın kova yakala';
+  }
+
+  @override
+  String metaAchPurchases(String count) {
+    return '$count alım yap';
+  }
+
+  @override
+  String metaAchVehicles(String count) {
+    return 'Filoda $count araç';
+  }
+
+  @override
+  String metaAchCompanyLevel(String count) {
+    return 'Şirket seviyesi $count';
+  }
+
+  @override
+  String metaAchRank(String count) {
+    return 'Sıralamada ilk $count';
+  }
+
+  @override
+  String get metaAchRankFirst => 'Sıralamada birinci ol';
+
+  @override
+  String metaAchPrestigeResets(String count) {
+    return '$count kez holdinge devret';
+  }
+
+  @override
+  String metaAchReputationEarned(String count) {
+    return '$count İtibar kazan';
+  }
+
+  @override
+  String metaAchCash(String money) {
+    return 'Kasada $money';
+  }
+
+  @override
+  String metaAchManagersOwned(String count) {
+    return '$count yönetici kartı';
+  }
+
+  @override
+  String metaAchConstructionsSold(String count) {
+    return '$count bina sat';
+  }
+
+  @override
   String get siteEmptyTitle => 'Aktif şantiye yok';
 
   @override
@@ -1171,6 +1295,45 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get tenderEstCostLabel => 'Tahmini gider (filonla)';
+
+  @override
+  String get tenderMarginLabel => 'Tahmini kâr';
+
+  @override
+  String get tenderUnitPriceLabel => 'Birim fiyat';
+
+  @override
+  String tenderUnitPriceValue(String amount) {
+    return '$amount ₺/m³';
+  }
+
+  @override
+  String tenderCardCost(String amount) {
+    return 'Gider $amount';
+  }
+
+  @override
+  String tenderMarginShort(String percent) {
+    return 'Kâr %$percent';
+  }
+
+  @override
+  String tenderLossShort(String percent) {
+    return 'Zarar %$percent';
+  }
+
+  @override
+  String tenderProfitLine(String percent, String amount) {
+    return 'Kâr: %$percent · $amount';
+  }
+
+  @override
+  String tenderLossLine(String percent, String amount) {
+    return 'Zarar: %$percent · $amount';
+  }
+
+  @override
   String get uiStart => 'Başla';
 
   @override
@@ -1403,4 +1566,217 @@ class AppLocalizationsTr extends AppLocalizations {
   String uiSitesOf(int open, int max) {
     return '$open/$max';
   }
+
+  @override
+  String uiGoalLevel(int level, String volume) {
+    return 'Seviye $level: $volume kaldı';
+  }
+
+  @override
+  String uiGoalRank(int rank, String volume) {
+    return 'Sıra $rank: $volume kaldı';
+  }
+
+  @override
+  String get uiGoalPrestigeReady => 'Holding devrine hazır';
+
+  @override
+  String get uiGoalHint => 'Sonraki hedef';
+
+  @override
+  String get uiClose => 'Kapat';
+
+  @override
+  String get uiLater => 'Sonra';
+
+  @override
+  String get uiIdentityTitle => 'Firma kimliği';
+
+  @override
+  String get uiIdentityName => 'Firma adı';
+
+  @override
+  String uiIdentityNameHint(String name) {
+    return 'Boş bırakırsan: $name';
+  }
+
+  @override
+  String get uiIdentityLogo => 'Logo';
+
+  @override
+  String get uiIdentityColor => 'Renk';
+
+  @override
+  String get uiIdentityPreview => 'Önizleme';
+
+  @override
+  String get uiIdentitySave => 'Kaydet';
+
+  @override
+  String get uiIdentityEdit => 'Düzenle';
+
+  @override
+  String get uiIdentitySection => 'Firma';
+
+  @override
+  String get uiIdentityInviteTitle => 'Firmana isim ver';
+
+  @override
+  String get uiIdentityInviteBody =>
+      'İlk hakedişin hayırlı olsun! Adını ve logonu seç, rakipler seni tanısın.';
+
+  @override
+  String uiIdentityLogoOption(int index) {
+    return 'Logo $index';
+  }
+
+  @override
+  String uiIdentityColorOption(int index) {
+    return 'Renk $index';
+  }
+
+  @override
+  String get uiHoldingTitle => 'Holding';
+
+  @override
+  String get uiHoldingOpen => 'Holding';
+
+  @override
+  String get uiHoldingReputation => 'İtibar';
+
+  @override
+  String get uiHoldingResets => 'Devir';
+
+  @override
+  String uiHoldingEarnNow(int reputation) {
+    return 'Şimdi devredersen +$reputation İtibar';
+  }
+
+  @override
+  String get uiHoldingRepHint =>
+      'İtibar, bu dönemde kazdığın hacimle artar ve kalıcı yatırımlara harcanır.';
+
+  @override
+  String uiHoldingRequirement(int level, int rank) {
+    return 'Şart: seviye $level ve sıralamada ilk $rank';
+  }
+
+  @override
+  String uiHoldingReqLevel(int level) {
+    return 'Seviye $level';
+  }
+
+  @override
+  String uiHoldingReqRank(int rank) {
+    return 'İlk $rank';
+  }
+
+  @override
+  String get uiHoldingTransfer => 'Holdinge devret';
+
+  @override
+  String get uiHoldingConfirmTitle => 'Şirket holdinge devredilsin mi?';
+
+  @override
+  String get uiHoldingResetList =>
+      'Sıfırlanır: kasa, filo, elemanlar, şantiyeler, şirket seviyesi ve sıralama.';
+
+  @override
+  String get uiHoldingKeepList =>
+      'Korunur: İtibar, holding yatırımları, firma adı ve logo, başarımlar, ayarlar, reklamsız paket.';
+
+  @override
+  String get uiHoldingRivalsNote =>
+      'Rakipler her devirde biraz daha güçlü başlar.';
+
+  @override
+  String get uiHoldingDone => 'Holdinge devredildi!';
+
+  @override
+  String uiHoldingDoneBody(int reputation) {
+    return '+$reputation İtibar kazandın. Yeni dönemde yatırımlarınla daha hızlı büyürsün.';
+  }
+
+  @override
+  String get uiHoldingInvestments => 'Holding yatırımları';
+
+  @override
+  String uiPerkLevel(int level, int max) {
+    return 'Seviye $level/$max';
+  }
+
+  @override
+  String uiPerkCost(int cost) {
+    return '$cost İtibar';
+  }
+
+  @override
+  String get uiPerkMax => 'En üst seviye';
+
+  @override
+  String get uiPerkBuy => 'Yatır';
+
+  @override
+  String uiPerkEffectPlus(String percent) {
+    return '+%$percent';
+  }
+
+  @override
+  String uiPerkEffectMinus(String percent) {
+    return '-%$percent';
+  }
+
+  @override
+  String uiPerkEffectNext(String current, String next) {
+    return '$current → $next';
+  }
+
+  @override
+  String get uiPerkDigSpeed => 'Kazı Hızı';
+
+  @override
+  String get uiPerkDigSpeedDesc => 'Kazıcılar daha hızlı kazar.';
+
+  @override
+  String get uiPerkHaulSpeed => 'Taşıma Hızı';
+
+  @override
+  String get uiPerkHaulSpeedDesc => 'Kamyonlar daha hızlı taşır.';
+
+  @override
+  String get uiPerkTenderEdge => 'İhale Avantajı';
+
+  @override
+  String get uiPerkTenderEdgeDesc => 'Rakipler eksiltmede daha erken pes eder.';
+
+  @override
+  String get uiPerkStartCash => 'Başlangıç Kasası';
+
+  @override
+  String get uiPerkStartCashDesc => 'Her devirde daha dolu kasayla başlarsın.';
+
+  @override
+  String get uiPerkOfflineCap => 'Çevrimdışı Tavanı';
+
+  @override
+  String get uiPerkOfflineCapDesc => 'Sen yokken daha uzun süre kazanırsın.';
+
+  @override
+  String get uiPerkPassiveIncome => 'Pasif Gelir';
+
+  @override
+  String get uiPerkPassiveIncomeDesc =>
+      'Döküm sahası ve taş ocağı daha çok kazandırır.';
+
+  @override
+  String get uiPerkManagerDiscount => 'Yönetici İndirimi';
+
+  @override
+  String get uiPerkManagerDiscountDesc => 'Yönetici kartları daha ucuza gelir.';
+
+  @override
+  String get uiPerkGoldenChance => 'Altın Kova Şansı';
+
+  @override
+  String get uiPerkGoldenChanceDesc => 'Altın kova daha sık çıkar.';
 }

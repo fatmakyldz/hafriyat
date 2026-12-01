@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/core.dart';
 import '../../l10n/app_localizations.dart';
 import '../../ui/kit/kit.dart';
+import '../logic/tender_quote.dart';
 import '../tender_tokens.dart';
 
 const int _secPerMin = 60; // num-ok
@@ -24,6 +25,38 @@ String formatDuration(BuildContext context, int sec) {
 String formatPercent(BuildContext context, double fraction) {
   final locale = Localizations.localeOf(context).toString();
   return NumberFormat('#,##0.#', locale).format(fraction * 100);
+}
+
+/// Kâr marjı yüzdesi tam sayı olarak, işaretsiz ("14"). Zarar metinleri ayrı anahtardır.
+String formatMarginPercent(BuildContext context, double margin) {
+  final locale = Localizations.localeOf(context).toString();
+  return NumberFormat('#,##0', locale).format((margin * 100).abs());
+}
+
+/// Piyasa dili birim fiyat: "412 ₺/m³".
+String formatUnitPrice(BuildContext context, double perM3) {
+  final locale = Localizations.localeOf(context).toString();
+  return AppLocalizations.of(context)
+      .tenderUnitPriceValue(NumberFormat('#,##0', locale).format(perM3));
+}
+
+/// Kâr satırı: "Kâr: %14 · 26 Bin ₺" ya da "Zarar: %5 · 3 Bin ₺".
+String profitLine(BuildContext context, TenderQuote q) {
+  final l = AppLocalizations.of(context);
+  final percent = formatMarginPercent(context, q.margin);
+  final amount = formatMoney(context, q.profit.abs());
+  return q.profit < 0
+      ? l.tenderLossLine(percent, amount)
+      : l.tenderProfitLine(percent, amount);
+}
+
+/// Kısa marj: "Kâr %14" / "Zarar %5".
+String marginShort(BuildContext context, TenderQuote q) {
+  final l = AppLocalizations.of(context);
+  final percent = formatMarginPercent(context, q.margin);
+  return q.profit < 0
+      ? l.tenderLossShort(percent)
+      : l.tenderMarginShort(percent);
 }
 
 String profitLabel(AppLocalizations l, ProfitLevel level) => switch (level) {
@@ -72,7 +105,7 @@ class TenderBadge extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: displayStyle(TenderTokens.smallText, color: AppColors.asphalt),
+        style: displayStyle(TenderTokens.badgeText, color: AppColors.asphalt),
       ),
     ),
   );

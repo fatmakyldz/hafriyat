@@ -1,4 +1,4 @@
-// Ajan 6 — üst şerit simgeleri: çark, görevler, dükkân (shellTopActionsProvider).
+// Ajan 6 — üst şerit simgeleri: çark, görevler, başarımlar, dükkân (shellTopActionsProvider).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +7,7 @@ import '../../l10n/app_localizations.dart';
 import '../../ui/kit/kit.dart';
 import '../logic/rewards.dart';
 import '../meta_tokens.dart';
+import 'achievements_page.dart';
 import 'missions_page.dart';
 import 'shop_page.dart';
 import 'wheel_page.dart';
@@ -105,5 +106,17 @@ class ShopTopAction extends StatelessWidget {
     tooltip: AppLocalizations.of(context).metaShopTooltip,
     dot: false,
     page: (_) => const ShopPage(),
+  );
+}
+
+class AchievementsTopAction extends StatelessWidget {
+  const AchievementsTopAction({super.key});
+
+  @override
+  Widget build(BuildContext context) => _TopIcon(
+    icon: Icons.emoji_events_rounded,
+    tooltip: AppLocalizations.of(context).metaAchievementsTooltip,
+    dot: false,
+    page: (_) => const AchievementsPage(),
   );
 }

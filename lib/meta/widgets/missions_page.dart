@@ -62,7 +62,7 @@ class MissionsPage extends ConsumerWidget {
       ),
     );
 
-    return FullScreenLayout(main: main, panel: panel);
+    return FullScreenLayout(main: metaDense(main), panel: metaDense(panel));
   }
 }
 
@@ -106,7 +106,7 @@ class _MissionCard extends ConsumerWidget {
       trailing = Text(
         l.metaMissionClaimed,
         textAlign: TextAlign.center,
-        style: displayStyle(AppSizes.bodyText, color: AppColors.steel),
+        style: displayStyle(MetaTokens.bodyText, color: AppColors.steel),
       );
     } else {
       trailing = PrimaryButton(
@@ -136,7 +136,7 @@ class _MissionCard extends ConsumerWidget {
                   _title(context, l),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: displayStyle(AppSizes.bodyText),
+                  style: displayStyle(MetaTokens.bodyText),
                 ),
                 const SizedBox(height: AppSizes.gapTiny),
                 ClipRRect(
@@ -160,7 +160,7 @@ class _MissionCard extends ConsumerWidget {
                       ),
                       style: const TextStyle(
                         color: AppColors.steel,
-                        fontSize: AppSizes.smallText,
+                        fontSize: MetaTokens.smallText,
                       ),
                     ),
                     const Spacer(),
@@ -168,13 +168,13 @@ class _MissionCard extends ConsumerWidget {
                       l.metaMissionReward,
                       style: const TextStyle(
                         color: AppColors.steel,
-                        fontSize: AppSizes.smallText,
+                        fontSize: MetaTokens.smallText,
                       ),
                     ),
                     const SizedBox(width: AppSizes.gapTiny),
                     MoneyText(
                       mission.reward,
-                      size: AppSizes.bodyText,
+                      size: MetaTokens.bodyText,
                       color: AppColors.profit,
                     ),
                   ],
