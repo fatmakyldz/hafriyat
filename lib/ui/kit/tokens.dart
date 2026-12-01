@@ -136,6 +136,14 @@ abstract final class AppSizes {
   /// Sağa bakan okun balonun alt kenarından yüksekliği.
   static const tutorialArrowLift = 12.0;
 
+  /// Şantiye sahnesindeki küçük balon: sahnenin sağ altında, yer altındaki boş toprakta
+  /// (çukur solda, ekskavatör/kamyon zeminin üstünde kalır), "Dokun, kaz!" ipucunun üstünde.
+  static const tutorialSceneBottomClear = 54.0;
+  static const tutorialSceneLeftShare =
+      0.44; // ana alan genişliğinin; çukur ~%40'ta biter
+  static const tutorialSceneMaxWidth = 340.0;
+  static const tutorialCompactText = 13.0;
+
   // Diyalog
   static const dialogMaxWidth = 420.0;
 }

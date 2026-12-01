@@ -44,7 +44,7 @@ int tutorialEarnedStep(GameState s) {
   return step;
 }
 
-enum _Target { navTab, panelAction, mainTop }
+enum _Target { navTab, panelAction, mainTop, sceneBottom }
 
 class TutorialOverlay extends ConsumerStatefulWidget {
   const TutorialOverlay({super.key});
@@ -122,7 +122,7 @@ class _TutorialOverlayState extends ConsumerState<TutorialOverlay> {
         l.uiTutorialGoTenders,
       ),
       TutorialSteps.dig when tab == ShellTab.sites => (
-        _Target.mainTop,
+        _Target.sceneBottom,
         ShellTab.sites,
         l.uiTutorialDig,
       ),
@@ -139,7 +139,7 @@ class _TutorialOverlayState extends ConsumerState<TutorialOverlay> {
         l.uiTutorialPaymentReady,
       ),
       TutorialSteps.payment when tab == ShellTab.sites => (
-        _Target.mainTop,
+        _Target.sceneBottom,
         ShellTab.sites,
         l.uiTutorialPayment,
       ),
@@ -179,11 +179,12 @@ class _TutorialOverlayState extends ConsumerState<TutorialOverlay> {
           text: text,
           actionLabel: l.uiTutorialSkip,
           onAction: () => _finish(step),
+          compact: target == _Target.sceneBottom,
           arrow: switch (target) {
             _Target.navTab => AxisDirection.down,
             _Target.panelAction when actionRect == null => null,
             _Target.panelAction => AxisDirection.right,
-            _Target.mainTop => null,
+            _Target.mainTop || _Target.sceneBottom => null,
           },
         );
 
@@ -219,6 +220,20 @@ class _TutorialOverlayState extends ConsumerState<TutorialOverlay> {
                   height -
                   (actionRect.center.dy + AppSizes.tutorialArrow + lift),
               child: _ArrowAnchor(offset: lift, child: bubble),
+            );
+          case _Target.sceneBottom:
+            // Öğretilen şeyi (çukur, ekskavatör, kamyon) örtmesin: sahnenin sağ altı.
+            final sceneLeft =
+                left + mainWidth * AppSizes.tutorialSceneLeftShare;
+            final avail = left + mainWidth - AppSizes.gap - sceneLeft;
+            final w = avail < AppSizes.tutorialSceneMaxWidth
+                ? avail
+                : AppSizes.tutorialSceneMaxWidth;
+            placed = Positioned(
+              left: left + mainWidth - AppSizes.gap - w,
+              width: w,
+              bottom: height - navTop + AppSizes.tutorialSceneBottomClear,
+              child: bubble,
             );
           case _Target.panelAction:
           case _Target.mainTop:
@@ -272,8 +287,11 @@ class _Bubble extends StatelessWidget {
     required this.actionLabel,
     required this.onAction,
     required this.arrow,
+    this.compact = false,
   });
 
+  /// Tek satır başlıksız küçük balon: "Adım 2/4 · metin" + sağda Atla.
+  final bool compact;
   final int step;
   final String text;
   final String actionLabel;
@@ -284,6 +302,7 @@ class _Bubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final anchor = _ArrowAnchor.of(context);
+    if (compact) return _compactBody(l);
 
     // Balon gövdesi dokunuş yutmaz; yalnızca sağ üstteki düğme dokunulabilir.
     final body = Stack(
@@ -400,6 +419,78 @@ class _Bubble extends StatelessWidget {
         return body;
     }
   }
+}
+
+extension on _Bubble {
+  // Zemin dokunuş yutmaz (alttaki sahne kazmaya devam eder); yalnızca Atla dokunulur.
+  Widget _compactBody(AppLocalizations l) => Stack(
+    children: [
+      Positioned.fill(
+        child: IgnorePointer(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: AppColors.tutorialBubble,
+              borderRadius: BorderRadius.circular(AppSizes.tutorialRadius),
+              boxShadow: const [
+                BoxShadow(
+                  color: AppColors.scrim,
+                  blurRadius: AppSizes.tutorialElevation,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      _compactRow(l),
+    ],
+  );
+
+  Widget _compactRow(AppLocalizations l) => Row(
+    children: [
+      Expanded(
+        child: IgnorePointer(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSizes.gapMedium,
+              AppSizes.gap,
+              0,
+              AppSizes.gap,
+            ),
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: l.uiTutorialStepOf(step + 1, tutorialStepCount),
+                    style: displayStyle(
+                      AppSizes.tutorialCompactText,
+                      color: AppColors.asphalt,
+                    ),
+                  ),
+                  const TextSpan(text: '  '),
+                  TextSpan(text: text),
+                ],
+              ),
+              style: bodyStyle(
+                AppSizes.tutorialCompactText,
+                color: AppColors.asphalt,
+                weight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ),
+      ),
+      TextButton(
+        onPressed: onAction,
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.asphalt,
+          minimumSize: const Size(AppSizes.minTouch, AppSizes.minTouch),
+          padding: const EdgeInsets.symmetric(horizontal: AppSizes.gapMedium),
+          textStyle: displayStyle(AppSizes.bodyText),
+        ),
+        child: Text(actionLabel),
+      ),
+    ],
+  );
 }
 
 class _ArrowPainter extends CustomPainter {
