@@ -382,7 +382,7 @@ class DistrictTile extends ConsumerWidget {
                 );
                 return Stack(
                   children: [
-                    Center(
+                    Positioned.fill(
                       child: FittedBox(
                         fit: BoxFit.contain,
                         child: SizedBox(
