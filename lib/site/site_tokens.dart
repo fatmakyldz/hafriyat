@@ -7,22 +7,34 @@ import 'package:material_ui/material_ui.dart';
 
 import '../ui/kit/kit.dart';
 
-/// Sahne yerleşimi: ölçüler sahne genişliği (w) ya da yüksekliği (h) oranıdır.
+/// Sahne yerleşimi: yatay konumlar sahne genişliği (w) oranı; boylar u oranıdır,
+/// u = min(h, w / [sceneRefAspect]) (SiteGame.unit). Telefonda u = h.
 abstract final class SiteSceneTokens {
+  /// Yerleşimin tasarlandığı en dar en/boy oranı: daha dar (tablet) sahnede boylar
+  /// genişliğe göre küçülür, ekskavatör ile kamyon arasında boşluk kalır.
+  static const sceneRefAspect = 1.55;
+
+  /// Uzun sahnede (h > u) artan yüksekliğin toprağa düşen payı (kalanı gökyüzü).
+  static const tallExtraSoilShare = 0.35;
+
+  // ── Bölge silüeti (region_<id>.png, yatay döşenir) ────────────────
+  static const regionHeight = 0.30; // u
+  static const regionOpacity = 0.55;
+
   // ── Zemin ──────────────────────────────────────────────────────────
-  static const groundYFrac = 0.42; // h
-  static const groundTopThickFrac = 0.035; // h
+  static const groundYFrac = 0.42; // u (telefonda h); toprak = (1 − bu) × u
+  static const groundTopThickFrac = 0.035; // u
   static const soilLightShareOfDepth =
       0.45; // zeminden alta kadar olan derinliğin
   static const pitLeftFrac = 0.04; // w
   static const pitRightFrac = 0.40; // w
   static const pitSlopeFrac = 0.06; // w, taban kenar içe çekilme
-  static const pitMinVisibleDepthFrac = 0.015; // h, iş başında hafif çukur
+  static const pitMinVisibleDepthFrac = 0.015; // u, iş başında hafif çukur
   static const pitDepthLerpPerSec = 3.0;
   static const pitRimStroke = 2.0;
   static const roadLeftFrac = 0.55; // w
 
-  // ── Ekskavatör (h oranı) ──────────────────────────────────────────
+  // ── Ekskavatör (u oranı) ──────────────────────────────────────────
   static const excCenterXFrac = 0.47; // w
   static const excBodyW = 0.30;
   static const excBodyH = 0.20;
@@ -75,7 +87,7 @@ abstract final class SiteSceneTokens {
   static const tapKickDecayPerSec = 6.0;
   static const tapPhaseBoost = 0.08;
 
-  // ── Kamyon (h oranı) ──────────────────────────────────────────────
+  // ── Kamyon (u oranı) ──────────────────────────────────────────────
   static const truckW = 0.46;
   static const truckH = 0.17;
   static const truckCabFrac = 0.28; // genişliğin
@@ -91,21 +103,21 @@ abstract final class SiteSceneTokens {
   static const dirtPoolSize = 32;
   static const dirtPerTap = 6;
   static const dirtLifeSec = 0.6;
-  static const dirtSpeedMin = 0.35; // h/sn
-  static const dirtSpeedMax = 0.75; // h/sn
-  static const dirtGravity = 1.8; // h/sn²
-  static const dirtSizeMin = 0.012; // h
-  static const dirtSizeMax = 0.028; // h
+  static const dirtSpeedMin = 0.35; // u/sn
+  static const dirtSpeedMax = 0.75; // u/sn
+  static const dirtGravity = 1.8; // u/sn²
+  static const dirtSizeMin = 0.012; // u
+  static const dirtSizeMax = 0.028; // u
   static const dirtSpreadRad = math.pi / 3;
 
   // ── Altın kova ────────────────────────────────────────────────────
-  static const goldenSize = 0.14; // h
+  static const goldenSize = 0.14; // u
   static const goldenXMinFrac = 0.10; // w
   static const goldenXMaxFrac = 0.42; // w
   static const goldenYMinFrac = 0.10; // h (gökyüzü)
   static const goldenYMaxFrac = 0.26; // h
-  static const goldenHitPad = 0.10; // h, parmak için cömert isabet payı
-  static const goldenBobAmp = 0.015; // h
+  static const goldenHitPad = 0.10; // u, parmak için cömert isabet payı
+  static const goldenBobAmp = 0.015; // u
   static const goldenBobRadPerSec = 6.0;
   static const goldenGlowRadius = 0.85; // boyun
   static const goldenBlinkShare = 0.3; // son bu oranda yanıp söner
@@ -146,6 +158,11 @@ abstract final class SiteSceneColors {
   static final goldenGlow = AppColors.yellow.withValues(alpha: 0.35);
   static const goldenHandle = AppColors.yellowDark;
   static const sparks = AppColors.yellow;
+
+  /// Bölge silüetine uygulanan saydamlık (uzak görünsün).
+  static final regionTint = AppColors.text.withValues(
+    alpha: SiteSceneTokens.regionOpacity,
+  );
 }
 
 /// Şantiyeler sekmesi ve hakediş ekranı arayüz ölçüleri.

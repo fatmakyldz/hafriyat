@@ -1,6 +1,7 @@
 // Ajan 3 — şantiye sahnesi (Flame). Yalnızca GÖRSELLEŞTİRİR: hacim, süre ve para
 // motordadır (GameState). Sahne her durum değişiminde [sync] ile yeni anlık görüntüyü
 // alır; component'ler bir kez kurulur, durum değişiminde yeniden yaratılmaz.
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
 
@@ -21,9 +22,13 @@ class SiteSceneSnapshot {
     required this.dugM3,
     required this.finished,
     required this.autoDigRate,
+    this.regionId,
   });
 
   final String jobId;
+
+  /// İşin bölgesi (balance.json regions[].id): arka plan silüeti için.
+  final String? regionId;
 
   /// 0..1 (job.progress).
   final double progress;
@@ -63,6 +68,7 @@ class SiteGame extends FlameGame {
   double truckFill = 0;
 
   late final _Backdrop _backdrop;
+  _RegionSkyline get _skyline => _backdrop.skyline;
   late final _Excavator _excavator;
   late final List<_Truck> _trucks;
   late final _DirtParticles _dirt;
@@ -107,6 +113,21 @@ class SiteGame extends FlameGame {
       for (final t in _trucks) load(t.body, SiteSprites.truck),
       load(_golden.bucket, SiteSprites.goldenBucket),
     ]);
+    unawaited(_loadRegion(_snap?.regionId));
+  }
+
+  /// Bölge silüeti: işin bölgesi değişince yüklenir; dosya yoksa çizilmez.
+  Future<void> _loadRegion(String? regionId) async {
+    if (regionId == _skyline.regionId) return;
+    _skyline
+      ..regionId = regionId
+      ..sprite = null;
+    if (regionId == null) return;
+    final sprite = await tryLoadSprite(
+      spriteImages,
+      SiteSprites.region(regionId),
+    );
+    if (_skyline.regionId == regionId) _skyline.sprite = sprite;
   }
 
   // ── Motor → sahne ────────────────────────────────────────────────
@@ -143,6 +164,7 @@ class SiteGame extends FlameGame {
     _trucks[1].hide();
     _excavator.resetCycle();
     _golden.hide();
+    unawaited(_loadRegion(snap.regionId));
   }
 
   /// Görsel kamyon yükü: hızlı işlerde kamyonlar ekrandan uçmasın diye büyütülür.
@@ -203,7 +225,7 @@ class SiteGame extends FlameGame {
 
   /// [at] altın kovaya isabet ettiyse toplar (kıvılcım) ve true döner.
   bool tryCollectGolden(Vector2 at) {
-    if (!isLoaded || !_golden.hits(at, size.y)) return false;
+    if (!isLoaded || !_golden.hits(at, unit)) return false;
     final c = _golden.center;
     _golden.hide();
     _sparks.burst(c.x, c.y);
@@ -212,10 +234,21 @@ class SiteGame extends FlameGame {
 
   // ── Ortak ölçüler ───────────────────────────────────────────────
 
-  double get groundY => size.y * _T.groundYFrac;
-  double get soilDepthPx => size.y - groundY;
+  /// Ölçü birimi: araç ve zemin boyları bunun oranıdır. Yalnızca yüksekliğe bağlı
+  /// olsaydı dar (tablet, ~1:1) sahnede ekskavatör ile kamyon üst üste binerdi;
+  /// genişlik sınırı yerleşimi en dar halde [SiteSceneTokens.sceneRefAspect] oranındaki
+  /// gibi tutar (yatay konumlar w oranı olduğu için oran korunur).
+  double get unit => math.min(size.y, size.x / _T.sceneRefAspect);
+
+  /// Kazılabilir toprak derinliği (çukurun en derin hali bunun oranı).
+  double get soilDepthPx => unit * (1 - _T.groundYFrac);
+
+  /// Zemin çizgisi. Uzun (tablet) sahnede artan yükseklik gökyüzü ile toprak
+  /// arasında paylaşılır.
+  double get groundY =>
+      size.y - soilDepthPx - (size.y - unit) * _T.tallExtraSoilShare;
   double get pitDepthPx =>
-      math.max(size.y * _T.pitMinVisibleDepthFrac, pitDepthFrac * soilDepthPx);
+      math.max(unit * _T.pitMinVisibleDepthFrac, pitDepthFrac * soilDepthPx);
 
   @override
   void update(double dt) {
@@ -232,6 +265,7 @@ class _Backdrop extends Component with HasGameReference<SiteGame> {
   final sky = PlaceholderSprite(SiteSceneColors.sky);
   final groundTop = PlaceholderSprite(SiteSceneColors.groundTop);
   final soil = PlaceholderSprite(SiteSceneColors.soilLight);
+  final skyline = _RegionSkyline();
   final _skyLow = Paint()..color = SiteSceneColors.skyLow;
   final _soilDark = Paint()..color = SiteSceneColors.soilDark;
   final _pit = Paint()..color = SiteSceneColors.pit;
@@ -246,13 +280,14 @@ class _Backdrop extends Component with HasGameReference<SiteGame> {
   void render(Canvas canvas) {
     final w = game.size.x, h = game.size.y;
     final g = game.groundY;
-    final top = h * _T.groundTopThickFrac;
-    final lightBottom = g + game.soilDepthPx * _T.soilLightShareOfDepth;
+    final top = game.unit * _T.groundTopThickFrac;
+    final lightBottom = g + (h - g) * _T.soilLightShareOfDepth;
 
     sky.render(canvas, Rect.fromLTWH(0, 0, w, g));
     if (sky.sprite == null) {
       canvas.drawRect(Rect.fromLTWH(0, g * 0.5, w, g * 0.5), _skyLow);
     }
+    skyline.render(canvas, game);
     soil.render(canvas, Rect.fromLTWH(0, g, w, lightBottom - g));
     canvas.drawRect(
       Rect.fromLTWH(0, lightBottom, w, h - lightBottom),
@@ -278,6 +313,31 @@ class _Backdrop extends Component with HasGameReference<SiteGame> {
     final roadX = w * _T.roadLeftFrac;
     groundTop.render(canvas, Rect.fromLTWH(pr, g - top, roadX - pr, top));
     canvas.drawRect(Rect.fromLTWH(roadX, g - top, w - roadX, top), _road);
+  }
+}
+
+// ── Bölge silüeti: gökyüzü ile zemin arasında, yatay döşenir ─────────
+
+class _RegionSkyline {
+  String? regionId;
+  Sprite? sprite;
+  final _paint = Paint()..color = SiteSceneColors.regionTint;
+  final Vector2 _pos = Vector2.zero();
+  final Vector2 _size = Vector2.zero();
+
+  void render(Canvas canvas, SiteGame game) {
+    final s = sprite;
+    if (s == null || s.srcSize.y <= 0) return;
+    final th = game.unit * _T.regionHeight;
+    final tw = th * s.srcSize.x / s.srcSize.y;
+    if (tw <= 0) return;
+    // Alt kenar zemin üst şeridinin arkasında kalır (şerit sonra çizilir).
+    final top = game.groundY - th;
+    _size.setValues(tw, th);
+    for (var x = 0.0; x < game.size.x; x += tw) {
+      _pos.setValues(x, top);
+      s.render(canvas, position: _pos, size: _size, overridePaint: _paint);
+    }
   }
 }
 
@@ -359,7 +419,7 @@ class _Excavator extends Component with HasGameReference<SiteGame> {
 
   @override
   void render(Canvas canvas) {
-    final h = game.size.y;
+    final h = game.unit;
     final g = game.groundY;
     final bw = h * _T.excBodyW, bh = h * _T.excBodyH;
     final left = game.size.x * _T.excCenterXFrac - bw / 2;
@@ -458,7 +518,7 @@ class _Truck extends Component with HasGameReference<SiteGame> {
   @override
   void render(Canvas canvas) {
     if (_state == _TruckState.hidden) return;
-    final w = game.size.x, h = game.size.y;
+    final w = game.size.x, h = game.unit;
     final tw = h * _T.truckW, th = h * _T.truckH;
     final park = w * _T.truckParkXFrac;
     final off = w + tw / 2;
@@ -509,7 +569,7 @@ class _DirtParticles extends Component with HasGameReference<SiteGame> {
   int _next = 0;
 
   void burst(double x, double y) {
-    final h = game.size.y;
+    final h = game.unit;
     for (var k = 0; k < _T.dirtPerTap; k++) {
       final i = _next;
       _next = (_next + 1) % _T.dirtPoolSize;
@@ -528,7 +588,7 @@ class _DirtParticles extends Component with HasGameReference<SiteGame> {
 
   @override
   void update(double dt) {
-    final gravity = game.size.y * _T.dirtGravity;
+    final gravity = game.unit * _T.dirtGravity;
     for (var i = 0; i < _T.dirtPoolSize; i++) {
       if (_life[i] <= 0) continue;
       _life[i] -= dt;
@@ -570,7 +630,7 @@ class _GoldenBucket extends Component with HasGameReference<SiteGame> {
   Vector2 get center => Vector2(_pos.x, _pos.y + _bob);
 
   double get _bob =>
-      game.size.y * _T.goldenBobAmp * math.sin(_t * _T.goldenBobRadPerSec);
+      game.unit * _T.goldenBobAmp * math.sin(_t * _T.goldenBobRadPerSec);
 
   void show(Vector2 at, double sec) {
     _pos.setFrom(at);
@@ -599,7 +659,7 @@ class _GoldenBucket extends Component with HasGameReference<SiteGame> {
     if (!visible) return;
     final blinking = _total > 0 && _left / _total < _T.goldenBlinkShare;
     if (blinking && (_t * _T.goldenBlinkHz).floor().isOdd) return;
-    final s = game.size.y * _T.goldenSize;
+    final s = game.unit * _T.goldenSize;
     final c = center;
     canvas.drawCircle(Offset(c.x, c.y), s * _T.goldenGlowRadius, _glow);
     _handle.strokeWidth = s * _T.goldenHandleStroke;

@@ -42,6 +42,9 @@ abstract final class SiteSprites {
   static const chanceRain = 'card_rain.png';
   static const chanceScrap = 'card_scrap.png';
 
+  /// Bölge silüeti (balance.json regions[].id; 1536×384, yatay döşenebilir).
+  static String region(String regionId) => 'region_$regionId.png';
+
   /// Araç tipi → tam araç sprite'ı.
   static const vehicles = {
     VehicleType.truck: truck,

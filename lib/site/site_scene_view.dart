@@ -94,6 +94,7 @@ class _SiteSceneViewState extends ConsumerState<SiteSceneView> {
         dugM3: job.dugM3,
         finished: finished,
         autoDigRate: widget.autoDigRate,
+        regionId: job.regionId,
       ),
     );
     final l = AppLocalizations.of(context);
