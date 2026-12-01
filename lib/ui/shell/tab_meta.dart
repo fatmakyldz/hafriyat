@@ -4,14 +4,28 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/core.dart';
 import '../../l10n/app_localizations.dart';
 
-/// Sekme simgeleri (Bölüm 12'deki 5 sekme simgesi gelene kadar Material simgeleri).
-IconData shellTabIcon(ShellTab tab) => switch (tab) {
-  ShellTab.tenders => Icons.gavel_rounded,
-  ShellTab.sites => Icons.construction_rounded,
-  ShellTab.fleet => Icons.local_shipping_rounded,
-  ShellTab.workforce => Icons.engineering_rounded,
-  ShellTab.company => Icons.apartment_rounded,
+/// Sekme simgeleri (Bölüm 12): beyaz silüet PNG'ler (tool/art/make_sprites.py),
+/// ImageIcon ile seçili/pasif renge boyanır.
+String shellTabImage(ShellTab tab) => switch (tab) {
+  ShellTab.tenders => 'assets/sprites/tab_tenders.png',
+  ShellTab.sites => 'assets/sprites/tab_sites.png',
+  ShellTab.fleet => 'assets/sprites/tab_fleet.png',
+  ShellTab.workforce => 'assets/sprites/tab_workforce.png',
+  ShellTab.company => 'assets/sprites/tab_company.png',
 };
+
+/// Sekme simgesi, verilen renge boyanmış.
+class ShellTabIcon extends StatelessWidget {
+  const ShellTabIcon(this.tab, {super.key, required this.size, this.color});
+
+  final ShellTab tab;
+  final double size;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) =>
+      ImageIcon(AssetImage(shellTabImage(tab)), size: size, color: color);
+}
 
 String shellTabLabel(AppLocalizations l, ShellTab tab) => switch (tab) {
   ShellTab.tenders => l.uiTabTenders,

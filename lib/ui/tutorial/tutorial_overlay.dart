@@ -109,6 +109,7 @@ class _TutorialOverlayState extends ConsumerState<TutorialOverlay> {
     if (step >= TutorialSteps.done) return const SizedBox.shrink();
 
     final l = AppLocalizations.of(context);
+    final paymentReady = s.finishedJobs.isNotEmpty;
     final (target, targetTab, text) = switch (step) {
       TutorialSteps.tender when tab == ShellTab.tenders => (
         _Target.panelAction,
@@ -130,6 +131,13 @@ class _TutorialOverlayState extends ConsumerState<TutorialOverlay> {
         ShellTab.sites,
         l.uiTutorialGoSites,
       ),
+      // Kazı sürerken sağ alttaki düğme "Reklamla bitir" olabilir: ona değil, ilerleme
+      // çubuğuna yönlendir. Ok yalnızca iş bitince (düğme "Hakedişi al") düğmeyi gösterir.
+      TutorialSteps.payment when tab == ShellTab.sites && paymentReady => (
+        _Target.panelAction,
+        ShellTab.sites,
+        l.uiTutorialPaymentReady,
+      ),
       TutorialSteps.payment when tab == ShellTab.sites => (
         _Target.mainTop,
         ShellTab.sites,
@@ -138,7 +146,7 @@ class _TutorialOverlayState extends ConsumerState<TutorialOverlay> {
       TutorialSteps.payment => (
         _Target.navTab,
         ShellTab.sites,
-        l.uiTutorialPayment,
+        paymentReady ? l.uiTutorialPaymentReady : l.uiTutorialGoSites,
       ),
       // Filo/İş Gücü gerçek: 4. adım ilk satın almayla (stats.purchases) biter.
       _ when tab == ShellTab.fleet => (

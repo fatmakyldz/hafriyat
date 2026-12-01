@@ -80,8 +80,8 @@ class ComingSoonTabPage extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
-              shellTabIcon(tab),
+            ShellTabIcon(
+              tab,
               size: AppSizes.comingSoonIcon,
               color: AppColors.steel,
             ),

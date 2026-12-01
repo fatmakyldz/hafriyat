@@ -1026,7 +1026,7 @@
   "uiCompanyCash": "Cash",
   "uiCompanyLevel": "Level",
   "uiCompanyRank": "Rank",
-  "uiCompanyTotalDug": "Total dug",
+  "uiCompanyTotalDug": "Total excavated",
   "uiCompanyJobsDone": "Jobs done",
   "uiRankOf": "{rank}/{total}",
   "@uiRankOf": {
@@ -1039,7 +1039,7 @@
       }
     }
   },
-  "uiRankingTitle": "Istanbul's top {count} excavators",
+  "uiRankingTitle": "Istanbul's top {count} excavation firms",
   "@uiRankingTitle": {
     "placeholders": {
       "count": {
@@ -1082,7 +1082,7 @@
   "uiOnJob": "On a job",
   "uiIdle": "Idle",
   "uiNoCrew": "No crew",
-  "uiStars": "{stars} stars",
+  "uiStars": "{stars, plural, =1{1 star} other{{stars} stars}}",
   "@uiStars": {
     "placeholders": {
       "stars": {
@@ -1103,17 +1103,18 @@
   },
   "uiTutorialSkip": "Skip",
   "uiTutorialGotIt": "Got it",
-  "uiTutorialTender": "Pick a tender and bid with the button at the bottom right. If the profit meter is green, cut away!",
+  "uiTutorialTender": "Pick a tender and bid with the button at the bottom right. While the profit meter is green, keep cutting!",
   "uiTutorialGoTenders": "Go to the Tenders tab and grab your first job.",
-  "uiTutorialDig": "Tap the site: every tap digs a bucket! Keep a rhythm to build a combo.",
+  "uiTutorialDig": "Tap the site: every tap digs a bucket! Keep a steady rhythm to build your combo.",
   "uiTutorialGoSites": "Your job has started! Go to the Sites tab.",
-  "uiTutorialPayment": "When digging is done, collect your payment and watch the cash count up.",
-  "uiTutorialPurchase": "Grow your fleet with the payment: go to the Fleet tab and buy a new vehicle.",
+  "uiTutorialPayment": "When the progress bar on the right fills up, the job is done and you get paid. Tap to speed it up!",
+  "uiTutorialPaymentReady": "Digging's done! Collect your payment and watch the cash roll in.",
+  "uiTutorialPurchase": "Use your payment to grow the fleet: go to the Fleet tab and buy a new vehicle.",
   "uiSiteBadgeHint": "Payment ready",
   "uiTutorialPurchaseFleet": "Pick a vehicle and buy it with the button at the bottom right. More vehicles, bigger tenders!",
   "uiFleetBadgeHint": "A vehicle has no crew",
   "uiWorkforceBadgeHint": "Today's candidates are here",
-  "uiWorkforceIdleBadgeHint": "Idle crew and a crewless vehicle",
+  "uiWorkforceIdleBadgeHint": "Idle crew and a vehicle with no crew",
   "uiLevelProgressTitle": "Level {from} → {to}",
   "@uiLevelProgressTitle": {
     "placeholders": {
@@ -1125,7 +1126,7 @@
       }
     }
   },
-  "uiLevelMaxTitle": "Level {level} — top level",
+  "uiLevelMaxTitle": "Level {level} — max level",
   "@uiLevelMaxTitle": {
     "placeholders": {
       "level": {

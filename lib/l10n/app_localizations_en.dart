@@ -1215,7 +1215,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiCompanyRank => 'Rank';
 
   @override
-  String get uiCompanyTotalDug => 'Total dug';
+  String get uiCompanyTotalDug => 'Total excavated';
 
   @override
   String get uiCompanyJobsDone => 'Jobs done';
@@ -1227,7 +1227,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String uiRankingTitle(int count) {
-    return 'Istanbul\'s top $count excavators';
+    return 'Istanbul\'s top $count excavation firms';
   }
 
   @override
@@ -1316,7 +1316,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String uiStars(int stars) {
-    return '$stars stars';
+    String _temp0 = intl.Intl.pluralLogic(
+      stars,
+      locale: localeName,
+      other: '$stars stars',
+      one: '1 star',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1332,7 +1338,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiTutorialTender =>
-      'Pick a tender and bid with the button at the bottom right. If the profit meter is green, cut away!';
+      'Pick a tender and bid with the button at the bottom right. While the profit meter is green, keep cutting!';
 
   @override
   String get uiTutorialGoTenders =>
@@ -1340,18 +1346,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiTutorialDig =>
-      'Tap the site: every tap digs a bucket! Keep a rhythm to build a combo.';
+      'Tap the site: every tap digs a bucket! Keep a steady rhythm to build your combo.';
 
   @override
   String get uiTutorialGoSites => 'Your job has started! Go to the Sites tab.';
 
   @override
   String get uiTutorialPayment =>
-      'When digging is done, collect your payment and watch the cash count up.';
+      'When the progress bar on the right fills up, the job is done and you get paid. Tap to speed it up!';
+
+  @override
+  String get uiTutorialPaymentReady =>
+      'Digging\'s done! Collect your payment and watch the cash roll in.';
 
   @override
   String get uiTutorialPurchase =>
-      'Grow your fleet with the payment: go to the Fleet tab and buy a new vehicle.';
+      'Use your payment to grow the fleet: go to the Fleet tab and buy a new vehicle.';
 
   @override
   String get uiSiteBadgeHint => 'Payment ready';
@@ -1367,7 +1377,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiWorkforceBadgeHint => 'Today\'s candidates are here';
 
   @override
-  String get uiWorkforceIdleBadgeHint => 'Idle crew and a crewless vehicle';
+  String get uiWorkforceIdleBadgeHint => 'Idle crew and a vehicle with no crew';
 
   @override
   String uiLevelProgressTitle(int from, int to) {
@@ -1376,7 +1386,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String uiLevelMaxTitle(int level) {
-    return 'Level $level — top level';
+    return 'Level $level — max level';
   }
 
   @override

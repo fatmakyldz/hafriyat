@@ -329,8 +329,8 @@ class _NavItem extends ConsumerWidget {
               children: [
                 AnimatedSwitcher(
                   duration: AppDurations.tabSwitch,
-                  child: Icon(
-                    shellTabIcon(tab),
+                  child: ShellTabIcon(
+                    tab,
                     key: ValueKey(selected),
                     size: AppSizes.bottomNavIcon,
                     color: color,

@@ -1344,7 +1344,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get uiTutorialPayment =>
-      'Kazı bitince hakedişini al; para kasaya sayarak girer.';
+      'Sağdaki ilerleme çubuğu dolunca kazı biter, hakediş gelir. Dokunarak hızlandır!';
+
+  @override
+  String get uiTutorialPaymentReady =>
+      'Kazı bitti! Hakedişini al, para kasaya sayarak girsin.';
 
   @override
   String get uiTutorialPurchase =>

@@ -2309,8 +2309,14 @@ abstract class AppLocalizations {
   /// No description provided for @uiTutorialPayment.
   ///
   /// In tr, this message translates to:
-  /// **'Kazı bitince hakedişini al; para kasaya sayarak girer.'**
+  /// **'Sağdaki ilerleme çubuğu dolunca kazı biter, hakediş gelir. Dokunarak hızlandır!'**
   String get uiTutorialPayment;
+
+  /// No description provided for @uiTutorialPaymentReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazı bitti! Hakedişini al, para kasaya sayarak girsin.'**
+  String get uiTutorialPaymentReady;
 
   /// No description provided for @uiTutorialPurchase.
   ///
