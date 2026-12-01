@@ -18,6 +18,7 @@ Future<void> bootstrap() async {
 
   final balance = await BalanceConfig.load();
   final city = await CityConfig.load();
+  final cityMap = await CityMap.load();
   final clientNames = await ClientNames.load();
   final repository = await HiveSaveRepository.open();
   final saved = await repository.load();
@@ -29,6 +30,7 @@ Future<void> bootstrap() async {
         saveRepository: repository,
         savedState: saved,
         city: city,
+        cityMap: cityMap,
         clientNames: clientNames,
       ),
       child: const HafriyatApp(),

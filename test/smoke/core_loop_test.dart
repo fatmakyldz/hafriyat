@@ -46,6 +46,9 @@ void main() {
             city: CityConfig.fromJsonString(
               File(CityConfig.assetPath).readAsStringSync(),
             ),
+            cityMap: CityMap.fromJsonString(
+              File(CityMap.assetPath).readAsStringSync(),
+            ),
             clientNames: ClientNames.fromJsonString(
               File(ClientNames.assetPath).readAsStringSync(),
             ),
@@ -300,6 +303,9 @@ void main() {
               savedState: null,
               city: CityConfig.fromJsonString(
                 File(CityConfig.assetPath).readAsStringSync(),
+              ),
+              cityMap: CityMap.fromJsonString(
+                File(CityMap.assetPath).readAsStringSync(),
               ),
               clientNames: ClientNames.fromJsonString(
                 File(ClientNames.assetPath).readAsStringSync(),

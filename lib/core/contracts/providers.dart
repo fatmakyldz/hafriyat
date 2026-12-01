@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/balance.dart';
 import '../config/city.dart';
+import '../config/city_map.dart';
 import '../models/models.dart';
 import 'ad_service.dart';
 import 'economy.dart';
@@ -28,6 +29,9 @@ final balanceProvider = Provider<BalanceConfig>(
 
 /// İstanbul ilçe/mahalle verisi (Aşama 6).
 final cityProvider = Provider<CityConfig>((ref) => _missing('cityProvider'));
+
+/// İstanbul ilçe sınırları haritası (Aşama 7 eki; ODbL).
+final cityMapProvider = Provider<CityMap>((ref) => _missing('cityMapProvider'));
 
 /// Uydurma işveren adları (assets/config/clients.json; Aşama 6). Ham liste.
 final clientNamesProvider = Provider<List<({String name, ClientType type})>>(

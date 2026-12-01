@@ -760,6 +760,26 @@
     "Acıbadem",
     "Beylerbeyi"
    ]
+  },
+  {
+   "id": "adalar",
+   "name": "Adalar",
+   "side": "anadolu",
+   "priceMult": 1.5,
+   "soil": {
+    "soft": 0.2,
+    "clay": 0.3,
+    "rock": 0.5
+   },
+   "dumpKm": 35,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Burgazada",
+    "Heybeliada",
+    "Kınalıada",
+    "Maden",
+    "Nizam"
+   ]
   }
  ]
 }

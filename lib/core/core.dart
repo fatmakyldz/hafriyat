@@ -2,6 +2,7 @@
 //   import 'package:hafriyat_patronu/core/core.dart';
 export 'config/balance.dart';
 export 'config/city.dart';
+export 'config/city_map.dart';
 export 'config/client_names.dart';
 export 'contracts/ad_service.dart';
 export 'contracts/economy.dart';
