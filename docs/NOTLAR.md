@@ -107,3 +107,17 @@ Simülasyon (20 sa, rahat oyuncu): ilk ihale 0:25 · ilk hakediş 1:09 · Kademe
 - [Ajan 1] prestige()/canPrestige/reputationFor ölü kod (Bölüm 14); temizlenebilir.
 - [Ajan 5] Tablet (4:3) şantiye sahnesinin üstünde geniş boş gökyüzü kalıyor (Ajan 3 notu).
 - [Yayın] App Store Connect'te Game Center liderlik tabloları (hafriyat.total_dug, hafriyat.reputation) ve 44 başarım (hafriyat.<id>) tanımlanmalı; Xcode'da Game Center capability görünmeli (Runner.entitlements bağlı).
+
+## Aşama 7 sonu (2026-12-01) — uzun döngü
+
+Bölüm 16: Merkez (dashboard), oyun takvimi, firma sınıfı H→A, ofis/garaj, konut projeleri
+(arsa → hafriyat → temel → kaba → ince → satış). check.sh --quick YEŞİL (318 test). Web önizleme
+güncellendi; Merkez, Projeler, Şirket ekranları 19.5:9'da göz kontrolünden geçti.
+
+Simülasyon (20 sa, rahat oyuncu): ofis 0:05 · Kademe 2 25:50 · sınıf F ~2,8 sa · ilk konut projesi
+~12,5 sa · sınıf D ~14 sa · 2 şube · en uzun durgunluk 49 dk.
+
+- [Ajan 7] Bildirim (SnackBar) alt menüyü ve sağ paneldeki ana düğmeyi örtüyordu; tema ile yüzer ve sola daraltıldı (Ajan 0).
+- [Denge] Simülasyon oyuncusu leasinge çok yükleniyor; konut projeleri geç başlıyor. Cihazda villa projesinin ne zaman alınabildiğine bakılmalı (projects.types).
+- [Ajan 5] Yeni oyunda ilk kullanım sürerken açılış İhaleler'de, sonra Merkez'de (bilinçli).
+- [Ajan 4] Konut proje kartlarında simgeler testte kare çıktı (font yüklenmemesi); cihazda kontrol.
