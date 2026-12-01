@@ -184,7 +184,7 @@ void main() {
     expect(s.company.stats.jobsCompleted, keep + 3);
   });
 
-  test('botlar büyür, seviye ve bölge kilidi güncellenir', () {
+  test('botlar büyür, seviye güncellenir; sıralama ilçe açmaz (Aşama 6)', () {
     final base = freshState(b);
     final initialM3 = b.rivals.dList('initialM3');
     // Oyuncuyu bölge açılacak sıraya yakın koy.
@@ -204,7 +204,7 @@ void main() {
     ctl.advance(b.clock.d('rivalUpdateSec'));
     final s = c.read(gameStateProvider);
     expect(s.rivals.first.totalDugM3, greaterThan(rival0));
-    expect(s.company.unlockedRegionIds, contains('pendik'));
+    expect(s.company.unlockedRegionIds, isNot(contains('pendik')));
     expect(s.company.level, eco.companyLevelFor(target));
   });
 

@@ -233,6 +233,7 @@
   },
 
   "branches": {
+    "homeDistricts": 3,
     "cashCostBase": 15000000,
     "cashCostGrowth": 1.8,
     "reputationCostBase": 15,
@@ -251,13 +252,14 @@
     "loyalOfferShare": 0.5,
     "counterMaxOver": 0.25,
     "patienceMin": 0.2,
-    "patienceMax": 0.8
+    "patienceMax": 0.8,
+    "firstDelaySec": 30,
+    "counterLoyaltyBonusPerJob": 0.05,
+    "counterLoyaltyBonusMax": 0.25
   },
 
   "tender": {
-    "boardSize": 3,
-    "arrival": { "intervalSecMin": 120, "intervalSecMax": 300, "intervalLevelFactor": 0.85, "maxOpen": 3, "deadlineSecMin": 90, "deadlineSecMax": 240 },
-    "invitedCount": 1,
+    "arrival": { "intervalSecMin": 120, "intervalSecMax": 300, "intervalLevelFactor": 0.85, "maxOpen": 3, "deadlineSecMin": 90, "deadlineSecMax": 240, "firstDelaySec": 5, "tierWeightDecay": 0.6 },
     "auctionSec": 20,
     "extendWindowSec": 5,
     "extendBySec": 3,
@@ -272,7 +274,6 @@
     "profitGreenMinMargin": 0.10,
     "profitYellowMinMargin": 0.0,
     "firstTender": { "botCount": 2, "personality": "cautious" },
-    "boardRefreshSec": 120,
     "runtimeTickSec": 1,
     "megaTier": 6,
     "megaUnlockRank": 5,

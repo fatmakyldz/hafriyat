@@ -5,10 +5,10 @@ import 'dart:math' as math;
 import '../config/balance.dart';
 import '../contracts/economy.dart';
 import '../models/models.dart';
-import 'new_game.dart';
 
 /// Kazılan hacmi şirkete ve holding dönem hacmine (holding.runDugM3) ekler;
-/// seviye ve bölge kilidini günceller.
+/// seviyeyi günceller. Aşama 6: sıralamaya bağlı ilçe açılması yok (Bölüm 15.1);
+/// ilçeler yalnızca chooseHomeDistricts / openBranch ile eklenir.
 GameState progressCompany(
   BalanceConfig balance,
   Economy economy,
@@ -18,19 +18,36 @@ GameState progressCompany(
   final c = s.company;
   final total = c.totalDugM3 + dug;
   final level = math.max(c.level, economy.companyLevelFor(total));
-  final withTotal = s.copyWith(
+  return s.copyWith(
     company: c.copyWith(totalDugM3: total, level: level),
     holding: dug > 0
         ? s.holding.copyWith(runDugM3: s.holding.runDugM3 + dug)
         : null,
   );
-  final regions = mergeUnlockedRegions(
-    balance,
-    c.unlockedRegionIds,
-    economy.playerRank(withTotal),
-  );
-  return withTotal.copyWith(
-    company: withTotal.company.copyWith(unlockedRegionIds: regions),
+}
+
+/// Hakedişi alınan (inşaat dışı) bitmiş iş için İtibar (Economy.reputationForJob)
+/// holding.reputation ve reputationEarned'e eklenir; job.clientId kayıtlı bir
+/// işverense müdavimliği (loyalty) bir artar. collectPayment ve çevrimdışı tahsil kullanır.
+GameState rewardFinishedJob(Economy economy, GameState s, Job job) {
+  if (job.constructionId != null) return s;
+  final rep = economy.reputationForJob(job, s);
+  final h = s.holding;
+  final clientId = job.clientId;
+  final hasClient = clientId != null && s.clientById(clientId) != null;
+  return s.copyWith(
+    holding: rep > 0
+        ? h.copyWith(
+            reputation: h.reputation + rep,
+            reputationEarned: h.reputationEarned + rep,
+          )
+        : null,
+    clients: hasClient
+        ? [
+            for (final c in s.clients)
+              c.id == clientId ? c.copyWith(loyalty: c.loyalty + 1) : c,
+          ]
+        : null,
   );
 }
 

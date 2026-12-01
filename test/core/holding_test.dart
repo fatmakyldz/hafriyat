@@ -212,18 +212,20 @@ void main() {
       expect(s.nextId, greaterThan(start.nextId));
     });
 
-    test('startCash yatırımı başlangıç kasasını çarpar', () {
-      var start = prestigeReady();
-      start = start.copyWith(
-        holding: start.holding.copyWith(
-          perks: const {HoldingPerk.startCash: 2},
-        ),
-      );
-      final eff = b.perks.sub('startCash').dList('effectByLevel')[1];
-      final t = setup(initial: start);
-      expect(act(t.c).prestige(), isTrue);
-      expect(read(t.c).company.cash, (b.start.i('cash') * (1 + eff)).round());
-    });
+    test(
+      'startCash yatırımının etkisi yok (Aşama 6: sıfırlama kaldırıldı)',
+      () {
+        var start = prestigeReady();
+        start = start.copyWith(
+          holding: start.holding.copyWith(
+            perks: const {HoldingPerk.startCash: 2},
+          ),
+        );
+        final t = setup(initial: start);
+        expect(act(t.c).prestige(), isTrue);
+        expect(read(t.c).company.cash, b.start.i('cash'));
+      },
+    );
 
     test('runDugM3 tick ve tapDig ile artar', () {
       final t = setup(initial: freshState(b));

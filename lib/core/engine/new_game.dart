@@ -4,9 +4,11 @@ import '../contracts/economy.dart';
 import '../models/models.dart';
 
 /// Yeni oyun: kasa, başlangıç araçları, araçlara otomatik atanmış elemanlar,
-/// 4 yönetici kartı (level 0), 19 bot firma, başlangıç bölgesi. Pano boş (Ajan 2 doldurur).
-/// Holding devri (prestige) aynı kurulumu kullanır: [cashMult] başlangıç kasası çarpanı
-/// (1 + startCash yatırımı), [rivalScale] botların başlangıç hacmi çarpanı
+/// 4 yönetici kartı (level 0), 19 bot firma. Pano boş (Ajan 2 doldurur).
+/// Aşama 6: çalışılan ilçeler (company.unlockedRegionIds) BOŞ başlar; oyuncu ilçe seçim
+/// ekranında chooseHomeDistricts ile seçer. Eski balance.start.regionId kullanılmaz.
+/// Holding devri (prestige, artık çağrılmaz) aynı kurulumu kullanır: [cashMult] başlangıç
+/// kasası çarpanı, [rivalScale] botların başlangıç hacmi çarpanı
 /// (prestige.rivalScalePerReset ^ devir sayısı), [firstId] kimlik sayacının başlangıcı.
 GameState newGameState(
   BalanceConfig balance,
@@ -63,11 +65,10 @@ GameState newGameState(
       ),
   ];
 
-  final draft = GameState(
+  return GameState(
     company: Company(
       cash: (start.i('cash') * cashMult).round(),
       level: economy.companyLevelFor(0),
-      unlockedRegionIds: [start.s('regionId')],
     ),
     vehicles: vehicles,
     staff: staff,
@@ -78,29 +79,4 @@ GameState newGameState(
     lastActiveAtMs: nowMs,
     nextId: nextId,
   );
-  return draft.copyWith(
-    company: draft.company.copyWith(
-      unlockedRegionIds: mergeUnlockedRegions(
-        balance,
-        draft.company.unlockedRegionIds,
-        economy.playerRank(draft),
-      ),
-    ),
-  );
-}
-
-/// Açık bölgeler + sıralamayla yeni açılanlar (unlockRank ≥ rank). Kilit geri kapanmaz.
-/// Değişiklik yoksa aynı liste nesnesini döndürür.
-List<String> mergeUnlockedRegions(
-  BalanceConfig balance,
-  List<String> current,
-  int rank,
-) {
-  List<String>? out;
-  for (final region in balance.regions) {
-    if (region.unlockRank >= rank && !current.contains(region.id)) {
-      (out ??= [...current]).add(region.id);
-    }
-  }
-  return out ?? current;
 }

@@ -17,7 +17,7 @@ void main() {
       s.copyWith(vehicles: vs, staff: st);
 
   group('yeni oyun', () {
-    test('başlangıç: kasa, araçlar elemanlı, 4 yönetici, 19 bot, bölge', () {
+    test('başlangıç: kasa, araçlar elemanlı, 4 yönetici, 19 bot, ilçe yok', () {
       final s = freshState(b);
       expect(s.company.cash, b.start.i('cash'));
       expect(s.vehicles.length, b.start.subList('vehicles').length);
@@ -28,7 +28,8 @@ void main() {
       expect(s.rivals.length, b.rivals.i('count'));
       expect(s.rivals.first.nameIndex, 1);
       expect(s.rivals.last.nameIndex, b.rivals.i('count'));
-      expect(s.company.unlockedRegionIds, contains(b.start.s('regionId')));
+      // Aşama 6: ilçeler boş başlar (oyuncu ilçe seçim ekranında seçer).
+      expect(s.company.unlockedRegionIds, isEmpty);
       expect(s.tenderBoard, isEmpty);
       expect(eco.playerRank(s), b.rivals.i('count') + 1);
     });

@@ -7,6 +7,9 @@ import 'package:hafriyat_patronu/core/engine/default_economy.dart';
 import 'package:hafriyat_patronu/core/engine/game_controller.dart';
 import 'package:hafriyat_patronu/core/engine/new_game.dart';
 
+CityConfig loadCity() =>
+    CityConfig.fromJsonString(File(CityConfig.assetPath).readAsStringSync());
+
 BalanceConfig loadBalance() => BalanceConfig.fromJsonString(
   File(BalanceConfig.assetPath).readAsStringSync(),
 );
@@ -68,12 +71,14 @@ ProviderContainer makeContainer({
   required SaveRepository repo,
   GameState? initial,
   FakeClock? clock,
+  CityConfig? city,
 }) => ProviderContainer(
   overrides: [
     balanceProvider.overrideWithValue(balance),
+    if (city != null) cityProvider.overrideWithValue(city),
     initialGameStateProvider.overrideWithValue(initial),
     saveRepositoryProvider.overrideWithValue(repo),
-    economyProvider.overrideWith((ref) => DefaultEconomy(balance)),
+    economyProvider.overrideWith((ref) => DefaultEconomy(balance, city: city)),
     clockProvider.overrideWithValue(clock ?? FakeClock(1000)),
     gameEngineRuntimeProvider.overrideWithValue(false),
     gameStateProvider.overrideWith((ref) => ref.watch(gameControllerProvider)),

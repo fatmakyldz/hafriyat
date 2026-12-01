@@ -33,7 +33,7 @@ List<Override> appOverrides({
   if (city != null) cityProvider.overrideWithValue(city),
   if (clientNames != null) clientNamesProvider.overrideWithValue(clientNames),
   economyProvider.overrideWith(
-    (ref) => DefaultEconomy(ref.watch(balanceProvider)),
+    (ref) => DefaultEconomy(ref.watch(balanceProvider), city: city),
   ),
   gameStateProvider.overrideWith((ref) => ref.watch(gameControllerProvider)),
   gameActionsProvider.overrideWith(

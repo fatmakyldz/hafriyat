@@ -93,6 +93,7 @@ OfflineOutcome applyOfflineProgress({
       final p = economy.computePayment(done, s);
       reportCash += p.net;
       s = closeJob(balance, s, done.id, p, cashDelta: 0);
+      s = rewardFinishedJob(economy, s, done);
     }
   }
 

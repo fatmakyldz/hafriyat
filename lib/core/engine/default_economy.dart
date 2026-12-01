@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 
 import '../config/balance.dart';
+import '../config/city.dart';
 import '../contracts/economy.dart';
 import '../models/models.dart';
 
@@ -26,9 +27,11 @@ class CostItems {
 }
 
 class DefaultEconomy implements Economy {
-  DefaultEconomy(this.balance);
+  /// [city] null ise (testler) ilçe çarpanı 1, döküm uzaklığı 0, dar sokak yok.
+  DefaultEconomy(this.balance, {this.city});
 
   final BalanceConfig balance;
+  final CityConfig? city;
 
   static const _roleHaul = 'haul';
   static const _roleDig = 'dig';
@@ -121,20 +124,38 @@ class DefaultEconomy implements Economy {
     return (fuel: fuel, wage: wage, rent: rent);
   }
 
+  District? _district(String districtId) => city?.byId(districtId);
+
+  /// İlçenin döküm sahasına uzaklığı (km); bilinmeyen ilçe / şehir verisi yoksa 0.
+  double dumpKmOf(String districtId) => _district(districtId)?.dumpKm ?? 0;
+
+  /// Dar sokaklı ilçe mi (tır giremez).
+  bool narrowStreets(String districtId) =>
+      _district(districtId)?.narrowStreets ?? false;
+
+  /// m³ başına döküm bedeli: dumpCostPerM3 + dumpCostPerKmPerM3 × ilçe döküm km.
+  /// Döküm sahası sahibinin döküm gideri yoktur.
+  double dumpCostPerM3For(String districtId, GameState state) {
+    if (state.dumpSiteOwned) return 0;
+    final pay = balance.payment;
+    return pay.d('dumpCostPerM3') +
+        pay.d('dumpCostPerKmPerM3') * dumpKmOf(districtId);
+  }
+
   /// Ortak gider formülü: (yakıt + maaş + kira)/sn × süre + döküm × m³,
-  /// her kalem muhasebeci indirimiyle.
+  /// her kalem muhasebeci indirimiyle. Döküm bedeli ilçenin döküm uzaklığını içerir.
   CostItems costsFor(
     List<Vehicle> vehicles,
     double durationSec,
     double volumeM3,
-    GameState state,
-  ) {
+    GameState state, {
+    String? districtId,
+  }) {
     final keep = 1 - _expenseCut(state);
     final p = _perSec(vehicles, state);
-    // Döküm sahası sahibinin döküm gideri yoktur.
-    final dumpPerM3 = state.dumpSiteOwned
-        ? 0.0
-        : balance.payment.d('dumpCostPerM3');
+    final dumpPerM3 = districtId == null
+        ? (state.dumpSiteOwned ? 0.0 : balance.payment.d('dumpCostPerM3'))
+        : dumpCostPerM3For(districtId, state);
     return CostItems(
       fuel: (p.fuel * durationSec * keep).round(),
       wage: (p.wage * durationSec * keep).round(),
@@ -151,7 +172,8 @@ class DefaultEconomy implements Economy {
 
   @override
   double autoDigRate(Job job, GameState state) {
-    final rate = fleetRate(_jobVehicles(job, state), state);
+    final rate =
+        fleetRate(_jobVehicles(job, state), state) * soilSpeedMult(job.soil);
     final slowUntil = job.slowUntilSec;
     if (slowUntil != null && job.elapsedSec < slowUntil) {
       return rate * job.slowMult;
@@ -175,10 +197,17 @@ class DefaultEconomy implements Economy {
     if (vehicles.isEmpty) {
       vehicles = _pick(tender, state, requireIdle: false);
     }
-    final rate = fleetRate(vehicles, state);
+    // autoDigRate ile aynı hız (zemin dahil); süre = hacim / hız (dokunmadan).
+    final rate = fleetRate(vehicles, state) * soilSpeedMult(tender.soil);
     if (vehicles.isEmpty || rate <= 0) return tender.estimatedValue;
     final duration = tender.volumeM3 / rate;
-    return costsFor(vehicles, duration, tender.volumeM3, state).total;
+    return costsFor(
+      vehicles,
+      duration,
+      tender.volumeM3,
+      state,
+      districtId: tender.regionId,
+    ).total;
   }
 
   @override
@@ -224,6 +253,7 @@ class DefaultEconomy implements Economy {
       job.elapsedSec,
       job.volumeM3,
       state,
+      districtId: job.regionId,
     );
 
     // Leasing: brütün sabit oranı, toplam kalan borçla ve eksiye düşürmeyecek kadarla sınırlı.
@@ -257,9 +287,14 @@ class DefaultEconomy implements Economy {
     GameState state, {
     required bool requireIdle,
   }) {
+    // Dar sokaklı ilçeye tır giremez.
+    final noTir = narrowStreets(tender.regionId);
     final usable = [
       for (final v in state.vehicles)
-        if ((!requireIdle || v.isIdle) && _crewOf(v, state) != null) v,
+        if ((!requireIdle || v.isIdle) &&
+            _crewOf(v, state) != null &&
+            !(noTir && v.type == VehicleType.tir))
+          v,
     ];
     List<Vehicle> best(String role, double Function(Vehicle) rate) {
       final list = [
@@ -420,23 +455,58 @@ class DefaultEconomy implements Economy {
     return counts[(state.company.level - 1).clamp(0, counts.length - 1)];
   }
 
-  // ── Aşama 6 eki — TODO(Ajan1) ───────────────────────────────────
+  // ── Aşama 6 eki (semtler, zemin, İtibar) ───────────────────────
 
   @override
-  double districtPriceMult(String districtId) => throw UnimplementedError();
+  double districtPriceMult(String districtId) =>
+      _district(districtId)?.priceMult ?? 1.0;
 
   @override
-  double soilSpeedMult(SoilType soil) => throw UnimplementedError();
+  double soilSpeedMult(SoilType soil) =>
+      balance.soil.sub(soil.name).d('speedMult');
 
   @override
-  double soilPriceMult(SoilType soil) => throw UnimplementedError();
+  double soilPriceMult(SoilType soil) =>
+      balance.soil.sub(soil.name).d('priceMult');
+
+  /// İtibar = kademe tabanı × ilçe fiyat çarpanı ^ districtPriceExponent;
+  /// süresinde (elapsed ≤ süre) biterse × (1 + earlyFinishBonus), geç biterse
+  /// × lateFinishMult. En az 1. İnşaat temel kazısı İtibar vermez (0).
+  @override
+  int reputationForJob(Job job, GameState state) {
+    if (job.constructionId != null) return 0;
+    final r = balance.reputation;
+    final byTier = r.dList('perJobByTier');
+    if (byTier.isEmpty) return 0;
+    var rep =
+        byTier[(job.tier - 1).clamp(0, byTier.length - 1)] *
+        math
+            .pow(districtPriceMult(job.regionId), r.d('districtPriceExponent'))
+            .toDouble();
+    if (job.elapsedSec <= job.durationSec) {
+      rep *= 1 + r.d('earlyFinishBonus');
+    } else {
+      rep *= r.d('lateFinishMult');
+    }
+    return math.max(1, rep.round());
+  }
+
+  /// Başlangıç ilçeleri (branches.homeDistricts) bedava; sonrası
+  /// base × growth ^ (açık ilçe − homeDistricts).
+  int _branchCost(GameState state, String base, String growth) {
+    final b = balance.branches;
+    final extra = math.max(
+      0,
+      state.company.unlockedRegionIds.length - b.i('homeDistricts'),
+    );
+    return (b.d(base) * math.pow(b.d(growth), extra)).round();
+  }
 
   @override
-  int reputationForJob(Job job, GameState state) => throw UnimplementedError();
+  int branchCashCost(GameState state) =>
+      _branchCost(state, 'cashCostBase', 'cashCostGrowth');
 
   @override
-  int branchCashCost(GameState state) => throw UnimplementedError();
-
-  @override
-  int branchReputationCost(GameState state) => throw UnimplementedError();
+  int branchReputationCost(GameState state) =>
+      _branchCost(state, 'reputationCostBase', 'reputationCostGrowth');
 }

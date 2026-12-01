@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/balance.dart';
+import '../config/city.dart';
 import '../contracts/economy.dart';
 import '../contracts/game_actions.dart';
 import '../contracts/game_clock.dart';
@@ -55,6 +56,20 @@ class GameController extends Notifier<GameState> implements GameActions {
   GameClock get _clock => ref.read(clockProvider);
   SaveRepository get _repo => ref.read(saveRepositoryProvider);
   late final math.Random _random = ref.read(engineRandomProvider);
+
+  /// İlçe verisi; verilmemişse (testler) null — ilçe kimlikleri doğrulanmaz.
+  CityConfig? get _city {
+    try {
+      return ref.read(cityProvider);
+    } on Object {
+      return null;
+    }
+  }
+
+  bool _validDistrict(String id) {
+    final city = _city;
+    return city == null ? id.isNotEmpty : city.byId(id) != null;
+  }
 
   @override
   GameState build() {
@@ -345,6 +360,9 @@ class GameController extends Notifier<GameState> implements GameActions {
       durationSec: tender.durationSec,
       vehicleIds: ids.toList(),
       invited: tender.invited,
+      neighborhood: tender.neighborhood,
+      soil: tender.soil,
+      clientId: tender.clientId,
     );
     final stats = s.company.stats;
     state = s.copyWith(
@@ -358,11 +376,11 @@ class GameController extends Notifier<GameState> implements GameActions {
         for (final t in s.tenderBoard)
           if (t.id != tender.id) t,
       ],
-      company: tender.invited
-          ? null
-          : s.company.copyWith(
-              stats: stats.copyWith(tendersWon: stats.tendersWon + 1),
-            ),
+      company: s.company.copyWith(
+        stats: tender.invited
+            ? stats.copyWith(directJobsTaken: stats.directJobsTaken + 1)
+            : stats.copyWith(tendersWon: stats.tendersWon + 1),
+      ),
     );
     unawaited(_save());
     return jobId;
@@ -501,7 +519,7 @@ class GameController extends Notifier<GameState> implements GameActions {
 
     final p = _economy.computePayment(job, s);
     final credited = p.net > 0 ? p.net * math.max<int>(1, multiplier) : p.net;
-    state = closeJob(
+    final closed = closeJob(
       _balance,
       s,
       jobId,
@@ -509,6 +527,7 @@ class GameController extends Notifier<GameState> implements GameActions {
       cashDelta: credited,
       interstitial: true,
     );
+    state = rewardFinishedJob(_economy, closed, job);
     _paidBreakdowns[jobId] = p;
     unawaited(flush());
     return p;
@@ -889,7 +908,10 @@ class GameController extends Notifier<GameState> implements GameActions {
       ],
       company: s.company.copyWith(
         cash: s.company.cash + sale,
-        stats: stats.copyWith(totalEarned: stats.totalEarned + sale),
+        stats: stats.copyWith(
+          totalEarned: stats.totalEarned + sale,
+          constructionsSold: stats.constructionsSold + 1,
+        ),
       ),
     );
     unawaited(_save());
@@ -929,7 +951,7 @@ class GameController extends Notifier<GameState> implements GameActions {
       _balance,
       eco,
       now,
-      cashMult: 1 + eco.perkEffect(HoldingPerk.startCash, s),
+      // Aşama 6: startCash yatırımının etkisi yok (sıfırlama kaldırıldı, Bölüm 14).
       rivalScale: math
           .pow(_balance.prestige.d('rivalScalePerReset'), resets)
           .toDouble(),
@@ -1006,15 +1028,58 @@ class GameController extends Notifier<GameState> implements GameActions {
     return true;
   }
 
-  // ── Aşama 6 eki — TODO(Ajan1) ───────────────────────────────────
+  // ── Aşama 6 eki (semtler, işverenler) ──────────────────────────
 
   @override
-  bool chooseHomeDistricts(List<String> districtIds) =>
-      throw UnimplementedError();
+  bool chooseHomeDistricts(List<String> districtIds) {
+    final s = state;
+    if (s.company.unlockedRegionIds.isNotEmpty) return false;
+    final ids = districtIds.toSet().toList();
+    if (ids.isEmpty ||
+        ids.length != districtIds.length ||
+        ids.length > _balance.branches.i('homeDistricts') ||
+        !ids.every(_validDistrict)) {
+      return false;
+    }
+    state = s.copyWith(
+      company: s.company.copyWith(unlockedRegionIds: List.unmodifiable(ids)),
+    );
+    unawaited(_save());
+    return true;
+  }
 
   @override
-  bool openBranch(String districtId) => throw UnimplementedError();
+  bool openBranch(String districtId) {
+    final s = state;
+    final c = s.company;
+    if (c.unlockedRegionIds.isEmpty ||
+        c.unlockedRegionIds.contains(districtId) ||
+        !_validDistrict(districtId)) {
+      return false;
+    }
+    final eco = _economy;
+    final cash = eco.branchCashCost(s);
+    final rep = eco.branchReputationCost(s);
+    if (c.cash < cash || s.holding.reputation < rep) return false;
+    state = s.copyWith(
+      company: c.copyWith(
+        cash: c.cash - cash,
+        unlockedRegionIds: List.unmodifiable([
+          ...c.unlockedRegionIds,
+          districtId,
+        ]),
+      ),
+      holding: s.holding.copyWith(reputation: s.holding.reputation - rep),
+    );
+    unawaited(_save());
+    return true;
+  }
 
   @override
-  void addClient(Client client) => throw UnimplementedError();
+  void addClient(Client client) {
+    final s = state;
+    if (s.clientById(client.id) != null) return;
+    state = s.copyWith(clients: List.unmodifiable([...s.clients, client]));
+    unawaited(_save());
+  }
 }
