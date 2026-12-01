@@ -51,3 +51,6 @@ Bölüm 12'de adı verilmeyenler için seçilen adlar (kodda sabitlemek isteyen 
   paleti de sprite'tan çizmek istenirse ayrı `exc_track.png` üretilebilir (istek yeterli).
 - Tablet oranında (sahne ~1.1:1) ölçüler h'ye bağlı olduğu için ekskavatör ile kamyon üst üste
   biniyor ve bom sahnenin solundan taşıyor (yer tutucuda da aynı; sprite kaynaklı değil).
+
+**Ajan 0 kararı (Aşama 4 sonu):** LaunchScreen zemini asfalt yapıldı. Sprite bağlama önerileri
+Ajan 3 ve Ajan 4'e cila turunda iletildi.
