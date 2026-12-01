@@ -46,3 +46,18 @@ sözleşmeye eklenecek; şimdi değişiklik yok. `gameEngineRuntimeProvider` bil
   başladığı eşik. Şube bedeli = base × growth^(açık ilçe − homeDistricts).
 - **Bilgi:** İtibar çevrimdışı tahsil edilen işlerden de kazanılır (`settle.dart → rewardFinishedJob`).
   `soilPriceMult` motor tarafından uygulanmaz; ihale/teklif bedeline Ajan 2 uygular.
+
+## Aşama 7 (Ajan 1)
+
+- **Bilgi (ledger tanımı):** income − expenses = o gün kasaya giren net. Hakedişte income = kasaya giren
+  + iş giderleri + leasing, expenses = iş giderleri + leasing. Bonus, ödül, pasif gelir, çevrimdışı rapor,
+  proje satışı → income; tüm alımlar, şube, arsa, proje aşaması, inşaat hafriyatı gideri → expenses.
+  Ledger'ın son elemanı her zaman bugünün (gameDay) kaydıdır. Çevrimdışı süre şef olmasa da günü ilerletir.
+- **Bilgi:** Eski arsa akışı (buyPlot) artık excavation → structure (phaseStarted) → sales; sellConstruction
+  eski projeyi sales'te (ya da ready) satar. Yüklenen kayıtta building/ready çevrilir.
+  **Ajan 6:** `meta/logic/achievements.dart → soldBetween` yalnızca `ready` sayıyor; `sales` (eski proje)
+  ve `done`'a geçen konut projelerini de saymalı (stats.constructionsSold da artık proje bitince artar).
+- **Bilgi:** Konut projesinde `plotIndex` anlamsızdır (0); `buildingType != null` ile ayırt edin.
+  Satış aşamasında `buildElapsedSec` satışta geçen süredir. İtibar ödülü: `reputation.projectDoneByType`.
+- **Ajan 7:** garaj sınırı (seviye 1'de 4 araç) sim politikasında yükseltilmiyor; sim 4 araçta takılıyor.
+  Kademe 4 unlockLevel 5 (D sınıfı) yapıldı.
