@@ -64,3 +64,24 @@ Denge simülasyonu iki profil (8 sa): [rahat 0,5 dokunuş/sn, x2] ikinci şantiy
 - [Ajan 2] İhalenin panoya geliş anı kayda yazılmıyor; yeniden açılışta yenilenme süresi baştan başlıyor.
 - [Ajan 2] İhale Uzmanı otomatik teklifi uygulama içinde uçtan uca denenmedi (yalnızca saf mantık testleri).
 - [Yayın] Gerçek AdMob uygulama kimliği (Info.plist), ADMOB_REWARDED_ID, ADMOB_INTERSTITIAL_ID, IAP_REMOVE_ADS_ID ve App Store Connect non-consumable ürün kullanıcı tarafından verilecek.
+
+## Aşama 4 sonu — Yayın (2026-12-01)
+
+Durduran madde yok. check.sh --quick iki kez üst üste YEŞİL (198 test). Ekranlar iPhone 19.5:9,
+16:9 ve iPad'de geçici görüntü testleriyle göz kontrolünden geçti.
+
+Kapanan notlar: "Reklamla bitir" artık ikincil düğme; kaya damarı / hurda sözleşme bedeliyle
+ölçekli; çark bildirimi sabah 10:00; bildirim günlük sınırı kapalıyken de korunuyor; kiralık araç
+yükseltmesi; ağırlıklı adaylar; iPad sahne ölçeği; ilk kullanım balonu sahneyi örtmüyor;
+ATT metni ve görünen ad TR/EN (InfoPlist.strings); açılış ekranı asfalt.
+
+Denge (son): [rahat] ikinci şantiye 9:34 · Kademe 2 11:32 · 5 basamak 22:39 · Kademe 3 33:35 ·
+ikinci bölge 1:44. [aktif] taşlar ~2 kat erken.
+
+- [Ajan 7] Duman testi A eksiltmeyi gerçek zamanla sürüyor; makine çok yüklüyken (paralel test koşuları) bir kez kırıldı, tek başına ve iki tam koşuda yeşil. Kararsızlık sürerse eksiltme saati testte sahte saate bağlanmalı.
+- [Ajan 4] İki sekme (Filo / İş Gücü) hiç açılmadıysa günün adayları üretilmiyor.
+- [Denge] İlk yönetici kartı simülasyonda geç (rahat profilde ~4 sa); cihazda bakılmalı.
+- [Ajan 5] Ekskavatör paleti sprite değil, düz dikdörtgen (istenirse exc_track.png).
+- [Yayın] Xcode proje dosyası (InfoPlist.strings variant group) elle düzenlendi; Mac'te ilk açılışta Runner → Info.plist / InfoPlist.strings görünümü kontrol edilmeli.
+- [Yayın] App Privacy tablosu (docs/store) Google'ın güncel AdMob veri açıklamasıyla karşılaştırılmalı; gizlilik politikasındaki yer tutucular doldurulmalı.
+- [Yayın] iOS derlemesi bu ortamda hiç yapılmadı; ilk `pod install` ve `flutter build ios` Mac'te.
