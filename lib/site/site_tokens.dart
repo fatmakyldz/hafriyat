@@ -5,6 +5,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../core/core.dart' show SoilType;
 import '../ui/kit/kit.dart';
 
 /// Sahne yerleşimi: yatay konumlar sahne genişliği (w) oranı; boylar u oranıdır,
@@ -109,6 +110,8 @@ abstract final class SiteSceneTokens {
       signFaceB = 0.66;
   static const signTitleShare = 0.40; // yazı alanı yüksekliğinin
   static const signSubShare = 0.26;
+  static const signSubMinScale =
+      0.6; // adres sığmazsa en fazla bu kadar küçülür
   static const signPad = 0.04; // yazı alanı genişliğinin
 
   // ── İşçiler ───────────────────────────────────────────────────────
@@ -266,6 +269,35 @@ abstract final class SiteSceneTokens {
   static const goldenBlinkHz = 8.0;
   static const goldenHandleStroke = 0.12; // boyun
   static const goldenAspect = 0.75; // yükseklik / genişlik
+
+  // ── Zemin çeşidi (Aşama 6, job.soil) ──────────────────────────────
+  /// Kayalık: çukurun arka duvarındaki kaya katmanları (toprak derinliği oranı).
+  static const rockWallStart = 0.07; // ilk katmanın üstü
+  static const rockWallBand = 0.085; // katman kalınlığı
+  static const rockWallStep = 0.035; // u, kırık kenar nokta aralığı
+  static const rockWallJag = 0.010; // u, kenar kırıklığı
+  static const rockWallJointEvery = 0.11; // u, düşey derz aralığı
+  static const rockWallStroke = 2.0;
+  static const rockWallHighlight = 1.5;
+  static const rockWallJagSeed = 7;
+  static const rockWallJagCount = 23;
+  static const rockWallLayerShift = 5; // katmanlar arası kırık deseni kayması
+
+  /// Kırıcı uç (scene_breaker.png, 384×160): kol ekseninde, kova boyunun katı.
+  static const breakerLen = 1.15;
+  static const breakerThick = 0.48;
+  static const breakerEmbed =
+      0.5; // pitFloorThick oranı: keski tabana bu kadar gömülür
+  static const breakerTipAt = 0.97; // boyun oranı, keski ucu
+  static const breakerHz = 18.0; // vuruş titreşimi
+  static const breakerAmp = 0.006; // u
+  static const breakerSparksPerSec = 26.0;
+  static const breakerSparkCount = 3;
+  static const breakerChipCount = 2;
+  static const breakerSparkSpeedMin = 0.25; // u/sn
+  static const breakerSparkSpeedMax = 0.75;
+  static const breakerSparkLifeSec = 0.32;
+  static const sparksPerTapRock = 9;
 }
 
 /// Yer tutucu renkleri (sprite gelene kadar). Hepsi AppColors'tan türetilir.
@@ -365,6 +397,55 @@ abstract final class SiteSceneColors {
   static const goldenHandle = AppColors.yellowDark;
   static const sparks = AppColors.yellow;
 
+  /// Kıvılcım havuzu (kırıcı ve altın kova): sarı, turuncu, beyaz.
+  static const sparkColors = [
+    AppColors.yellow,
+    AppColors.warning,
+    AppColors.text,
+  ];
+
+  /// Zemine göre toprak tonu: [açık, koyu] — parçacık, kasa yükü ve çukur tabanı.
+  /// Yumuşak açık/gevşek, killi koyu/plastik, kayalık gri kırma taş.
+  static final soilDirt = <SoilType, List<Color>>{
+    SoilType.soft: [
+      Color.lerp(AppColors.soilLight, AppColors.text, 0.32)!,
+      Color.lerp(AppColors.soilLight, AppColors.text, 0.15)!,
+    ],
+    SoilType.clay: [
+      Color.lerp(AppColors.soilDark, AppColors.loss, 0.22)!,
+      Color.lerp(AppColors.soilDark, AppColors.asphalt, 0.25)!,
+    ],
+    SoilType.rock: [
+      AppColors.steel,
+      Color.lerp(AppColors.steel, AppColors.asphalt, 0.4)!,
+    ],
+  };
+  static final soilPitFloor = <SoilType, Color>{
+    SoilType.soft: Color.lerp(AppColors.soilLight, AppColors.text, 0.22)!,
+    SoilType.clay: Color.lerp(AppColors.soilDark, AppColors.loss, 0.15)!,
+    SoilType.rock: Color.lerp(AppColors.steel, AppColors.soilDark, 0.45)!,
+  };
+
+  /// Kayalık çukur duvarı katmanları (gölgede: koyulaştırılmış) ve kontur.
+  static final rockWall = [
+    Color.lerp(AppColors.steel, AppColors.asphalt, 0.38)!,
+    Color.lerp(AppColors.steel, AppColors.soilDark, 0.5)!,
+    Color.lerp(AppColors.steel, AppColors.asphalt, 0.55)!,
+  ];
+  static final rockWallLight = Color.lerp(
+    AppColors.steel,
+    AppColors.text,
+    0.35,
+  )!;
+  static const breakerFallback = AppColors.yellowDark;
+
+  /// Sağ paneldeki zemin rozetinin rengi.
+  static final soilBadge = <SoilType, Color>{
+    SoilType.soft: Color.lerp(AppColors.soilLight, AppColors.text, 0.35)!,
+    SoilType.clay: Color.lerp(AppColors.soilLight, AppColors.loss, 0.35)!,
+    SoilType.rock: Color.lerp(AppColors.steel, AppColors.text, 0.25)!,
+  };
+
   /// Bölge silüetine uygulanan saydamlık (uzak görünsün).
   static final regionTint = AppColors.text.withValues(
     alpha: SiteSceneTokens.regionOpacity,
@@ -390,6 +471,13 @@ abstract final class SiteUiTokens {
   static const detailGap = 3.0;
   static const valueSize = 18.0;
   static const titleSize = 16.0;
+  static const subtitleSize = 12.0; // panel başlığı altındaki iş türü satırı
+  static const soilBadgeSize = 11.0;
+  static const soilBadgeIcon = 13.0;
+  static const soilBadgePadH = 6.0;
+  static const soilBadgePadV = 2.0;
+  static const soilBadgeRadius = 8.0;
+  static const soilBadgeBorder = 1.5;
   static const emptyIconSize = 48.0;
   static const emptyTitleSize = 18.0;
   static const tapHintSize = 13.0;
@@ -403,6 +491,9 @@ abstract final class SiteUiTokens {
 
   // Hakediş
   static const paymentTitleSize = 18.0;
+  static const paymentAddressSize = 13.0;
+  static const paymentBadgeLogo = 36.0;
+  static const paymentBadgeText = 16.0;
   static const paymentRowLabelSize = 13.0;
   static const paymentRowValueSize = 16.0;
   static const paymentRowGap = 4.0;

@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/core.dart';
 import '../../l10n/app_localizations.dart';
 import '../../ui/kit/kit.dart';
+import '../site_address.dart';
 import '../site_providers.dart';
 import '../site_tokens.dart';
 
@@ -69,7 +70,7 @@ class _AutoPaidBannerState extends ConsumerState<AutoPaidBanner> {
     final body = jobs.length == 1
         ? l.siteAutoPaidBody(
             '${l.jobTierName(jobs.first.tier)} · '
-            '${l.regionName(jobs.first.regionId)}',
+            '${siteAddress(l, ref.watch(cityProvider), jobs.first)}',
           )
         : l.siteAutoPaidCount(jobs.length);
     return Container(

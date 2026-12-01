@@ -48,6 +48,13 @@ abstract final class SiteSprites {
   static const sceneRoot = 'scene_root.png';
   static const scenePipe = 'scene_pipe.png';
 
+  /// Zemine göre kesit (Aşama 6, job.soil); yoksa [sceneStrata].
+  static String sceneStrataFor(SoilType soil) =>
+      'scene_strata_${soil.name}.png';
+
+  /// Kayalık zeminde kovanın yerine takılan hidrolik kırıcı.
+  static const sceneBreaker = 'scene_breaker.png';
+
   /// Şans kartı simgeleri (Bölüm 12: "6 şans kartı simgesi", 192×192). Dosya yoksa
   /// kart, chance_card_view.dart'taki Material simgesini yer tutucu olarak çizer.
   static const chanceExtraWork = 'card_extra_work.png';

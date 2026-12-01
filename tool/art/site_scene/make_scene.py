@@ -17,6 +17,11 @@ Sahnede nasıl çizildikleri (lib/site/scene/site_game.dart, ölçüler site_tok
   scene_sign        şantiye levhası; yazı alanı (SIGN_FACE) boş, metni kod ARB'den yazar.
   scene_worker_*    baretli işçi: a = kürek aşağı, b = kürek yukarı, c = sevinç (bitiş).
   scene_rock / scene_root / scene_pipe  toprak içi ayrıntılar.
+  scene_strata_<zemin>  işin zeminine göre kesit (Aşama 6, job.soil): soft = açık, gevşek
+                    kum-toprak; clay = koyu, plastik kil; rock = sığdan başlayan belirgin kaya
+                    katmanları. Ölçü ve döşeme scene_strata ile aynı.
+  scene_breaker     kayalık zeminde kovanın yerine takılan hidrolik kırıcı (kol ekseninde,
+                    bağlantı solda, keski ucu sağda).
 """
 import math
 import pathlib
@@ -96,6 +101,162 @@ def strata():
     # bant sınır konturları
     for i in range(3):
         s.line(_wavy(BANDS[i], 7 + 3 * i, 2 + i, i * 1.7), INK, 3, cap=False)
+    return s
+
+
+# ── Zemine göre kesit (Aşama 6) ──────────────────────────────────────────
+
+SAND = mix(SOIL_L, OFFWHITE, 0.30)
+SAND_D = mix(SOIL_L, OFFWHITE, 0.12)
+CLAY_D = mix(SOIL_D, RED, 0.18)
+CLAY_P = mix(dark(SOIL_D, 0.15), RED, 0.12)
+SLATE = mix(STEEL_D, ANTHRACITE, 0.35)
+SLATE_L = mix(STEEL, SOIL_D, 0.25)
+
+
+def _fill_band(s, top_edge, bottom_edge, color):
+    s.poly([*top_edge, *reversed(bottom_edge)], color)
+
+
+def _edge(y_frac, amp, waves, phase):
+    return _wavy(y_frac, amp, waves, phase)
+
+
+def strata_soft():
+    # Yumuşak: açık renkli gevşek dolgu/kum, iri taneler; kaya derinde.
+    w, h = STRATA_W, STRATA_H
+    s = Sprite(w, h)
+    rng = random.Random(41)
+    s.rect(0, 0, w, h, ROCK)
+    bands = [0.10, 0.42, 0.68]
+    colors = [mix(TOPSOIL, SOIL_L, 0.45), SAND, mix(SAND_D, STEEL, 0.15)]
+    for i in reversed(range(3)):
+        s.poly([(0, 0), *_edge(bands[i], 6 + 3 * i, 2 + i, i * 1.3), (w, 0)], colors[i])
+    # gevşek kum: tanecikler ve çapraz serpinti çizgileri
+    for _ in range(900):
+        x = rng.uniform(0, w)
+        y = rng.uniform(h * bands[0] + 6, h * bands[1] - 4)
+        r = rng.uniform(1.2, 3.2)
+        c = rng.choice([SAND_D, light(SAND, 0.2), mix(SAND, SOIL_D, 0.3)])
+        s.circle(x, y, r, c)
+    for k in range(9):
+        y0 = h * (bands[0] + (bands[1] - bands[0]) * (k + 0.5) / 9)
+        x0 = rng.uniform(0, w)
+        s.line([(x0, y0), (x0 + 120, y0 + 8)], mix(SAND, SOIL_D, 0.2), 2, cap=False)
+    for _ in range(160):
+        x = rng.uniform(0, w)
+        y = rng.uniform(h * bands[1] + 8, h * bands[2] - 6)
+        r = rng.uniform(3, 7)
+        c = rng.choice([STEEL_L, STEEL, mix(STEEL, SOIL_L, 0.4)])
+        s.ellipse(x, y, r * 1.2, r, c, INK, 1.4)
+    for _ in range(18):
+        x, y = rng.uniform(0, w), rng.uniform(h * bands[2] + 24, h - 14)
+        pts = regular(x, y, rng.uniform(12, 24), rng.randint(5, 7), rng.uniform(0, 360))
+        s.poly(pts, mix(STEEL_D, SOIL_D, 0.3), INK, 2.5)
+    for _ in range(40):
+        x, y = rng.uniform(0, w), rng.uniform(6, h * bands[0] - 6)
+        s.line([(x, y), (x + rng.uniform(-6, 6), y + rng.uniform(5, 12))],
+               mix(TOPSOIL, SOIL_L, 0.8), 2, cap=False)
+    for i in range(3):
+        s.line(_edge(bands[i], 6 + 3 * i, 2 + i, i * 1.3), INK, 3, cap=False)
+    return s
+
+
+def strata_clay():
+    # Killi: koyu, yoğun, plastik kil; parlak sıvanmış izler, yapışkan topaklar.
+    w, h = STRATA_W, STRATA_H
+    s = Sprite(w, h)
+    rng = random.Random(43)
+    s.rect(0, 0, w, h, ROCK)
+    bands = [0.09, 0.40, 0.74]
+    colors = [dark(TOPSOIL, 0.1), CLAY_D, CLAY_P]
+    for i in reversed(range(3)):
+        s.poly([(0, 0), *_edge(bands[i], 5 + 2 * i, 1 + i, i * 2.1), (w, 0)], colors[i])
+    # plastik kil: kalın, yumuşak kıvrımlı damarlar ve parlak sıvama çizgileri
+    for k in range(8):
+        yf = bands[0] + (bands[2] - bands[0]) * (k + 0.5) / 8
+        base = CLAY_D if yf < bands[1] else CLAY_P
+        s.line(_edge(yf, 5, 1.5 + (k % 3) * 0.5, k * 0.9), dark(base, 0.22), 6, cap=False)
+        s.line(_edge(yf - 0.012, 4, 1.5 + (k % 3) * 0.5, k * 0.9), light(base, 0.18), 2,
+               cap=False)
+    for _ in range(26):
+        x = rng.uniform(0, w)
+        y = rng.uniform(h * bands[0] + 16, h * bands[2] - 16)
+        rx, ry = rng.uniform(14, 34), rng.uniform(6, 12)
+        base = CLAY_D if y < h * bands[1] else CLAY_P
+        for dx in (-w, 0, w):
+            s.ellipse(x + dx, y, rx, ry, dark(base, 0.12), INK, 1.6)
+            s.ellipse(x + dx - rx * 0.3, y - ry * 0.35, rx * 0.35, ry * 0.25, light(base, 0.3))
+    for _ in range(16):
+        x, y = rng.uniform(0, w), rng.uniform(h * bands[2] + 22, h - 14)
+        pts = regular(x, y, rng.uniform(12, 22), rng.randint(5, 7), rng.uniform(0, 360))
+        s.poly(pts, mix(STEEL_D, SOIL_D, 0.3), INK, 2.5)
+    for i in range(3):
+        s.line(_edge(bands[i], 5 + 2 * i, 1 + i, i * 2.1), INK, 3, cap=False)
+    return s
+
+
+def strata_rock():
+    # Kayalık: ince toprak örtüsünün hemen altında tabakalı kaya — belirgin katmanlar,
+    # çatlaklar ve derz çizgileri.
+    w, h = STRATA_W, STRATA_H
+    s = Sprite(w, h)
+    rng = random.Random(47)
+    s.rect(0, 0, w, h, SLATE)
+    top = 0.08
+    layers = [top, 0.16, 0.29, 0.40, 0.55, 0.68, 0.84, 1.02]
+    tones = [SLATE_L, SLATE, mix(SLATE_L, SOIL_D, 0.3), dark(SLATE, 0.1), SLATE_L,
+             mix(SLATE, SOIL_D, 0.2), dark(SLATE_L, 0.12)]
+    edges = [_edge(f, 4 + (i % 3) * 3, 1 + (i % 2), i * 1.9) for i, f in enumerate(layers)]
+    for i in range(len(layers) - 1):
+        _fill_band(s, edges[i], edges[i + 1], tones[i])
+    s.poly([(0, 0), *edges[0], (w, 0)], dark(TOPSOIL, 0.05))
+    # her katmanda düşey derzler ve üst kenarda açık ışık çizgisi
+    for i in range(len(layers) - 1):
+        y0, y1 = h * layers[i], h * min(layers[i + 1], 1.0)
+        x = rng.uniform(0, 80)
+        while x < w:
+            jx = x + rng.uniform(-10, 10)
+            s.line([(x, y0 + 4), (jx, (y0 + y1) / 2), (x + rng.uniform(-6, 6), y1 - 3)],
+                   INK, 2.5, cap=False)
+            x += rng.uniform(90, 190)
+        s.line(_edge(layers[i] + 0.012, 4 + (i % 3) * 3, 1 + (i % 2), i * 1.9),
+               light(tones[i], 0.22), 3, cap=False)
+    # ince çatlaklar
+    for _ in range(40):
+        x, y = rng.uniform(0, w), rng.uniform(h * 0.2, h - 10)
+        pts = [(x, y)]
+        for _k in range(3):
+            x += rng.uniform(8, 22)
+            y += rng.uniform(-8, 8)
+            pts.append((x, y))
+        s.line(pts, dark(SLATE, 0.35), 1.8, cap=False)
+    # üst örtüde çakıl
+    for _ in range(50):
+        x, y = rng.uniform(0, w), rng.uniform(8, h * top - 4)
+        s.ellipse(x, y, rng.uniform(3, 6), rng.uniform(2, 4), STEEL, INK, 1.2)
+    for e in edges[:-1]:
+        s.line(e, INK, 3, cap=False)
+    return s
+
+
+def breaker():
+    # Hidrolik kırıcı: solda kol bağlantısı (pim), ortada gövde, sağda keski.
+    W, H = 384, 160
+    s = Sprite(W, H)
+    cy = H / 2
+    s.rect(18, cy - 46, 86, cy + 46, mix(YELLOW_DARK, ASPHALT, 0.15), INK, 4, r=8)
+    s.circle(44, cy, 14, STEEL_L, INK, 4)
+    s.circle(44, cy, 5, ASPHALT)
+    s.rect(80, cy - 40, 262, cy + 40, YELLOW, INK, 4, r=10)
+    s.rect(92, cy - 30, 250, cy - 18, light(YELLOW, 0.3))
+    for x in (120, 200):
+        s.rect(x, cy - 44, x + 14, cy + 44, STEEL_D, INK, 3)
+    s.rect(256, cy - 22, 296, cy + 22, STEEL_D, INK, 4)
+    s.poly([(294, cy - 13), (350, cy - 10), (372, cy), (350, cy + 10), (294, cy + 13)],
+           STEEL_L, INK, 4)
+    s.line([(300, cy - 6), (352, cy - 4)], WHITE, 2.5)
+    s.outline(3)
     return s
 
 
@@ -335,6 +496,10 @@ def pipe():
 def all_sprites():
     return {
         "scene_strata.png": strata(),
+        "scene_strata_soft.png": strata_soft(),
+        "scene_strata_clay.png": strata_clay(),
+        "scene_strata_rock.png": strata_rock(),
+        "scene_breaker.png": breaker(),
         "scene_building_a.png": building_a(),
         "scene_building_b.png": building_b(),
         "scene_crane.png": crane(),

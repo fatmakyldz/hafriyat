@@ -10,6 +10,7 @@ import '../core/core.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/kit/kit.dart';
 import 'dig/combo_meter.dart';
+import 'site_address.dart';
 import 'site_tokens.dart';
 
 class SitePanel extends ConsumerWidget {
@@ -59,13 +60,31 @@ class SitePanel extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            '${l.jobTierName(job.tier)} · ${l.regionName(job.regionId)}',
+            siteAddress(l, ref.watch(cityProvider), job),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: displayStyle(
               SiteUiTokens.titleSize,
               color: AppColors.yellow,
             ),
+          ),
+          const SizedBox(height: AppSizes.gapTiny),
+          Row(
+            children: [
+              Flexible(
+                child: Text(
+                  l.jobTierName(job.tier),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: AppColors.steel,
+                    fontSize: SiteUiTokens.subtitleSize,
+                  ),
+                ),
+              ),
+              const SizedBox(width: AppSizes.gapTiny),
+              SoilBadge(soil: job.soil),
+            ],
           ),
           const SizedBox(height: SiteUiTokens.statGap),
           if (!finished) ...[
@@ -264,6 +283,54 @@ class _InstantFinishButtonState extends ConsumerState<_InstantFinishButton> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Küçük zemin rozeti (Aşama 6): yumuşak / killi / kayalık. Hız farkı motordadır;
+/// rozet yalnızca gösterir.
+class SoilBadge extends StatelessWidget {
+  const SoilBadge({super.key, required this.soil});
+
+  final SoilType soil;
+
+  static String label(AppLocalizations l, SoilType soil) => switch (soil) {
+    SoilType.soft => l.siteSoilSoft,
+    SoilType.clay => l.siteSoilClay,
+    SoilType.rock => l.siteSoilRock,
+  };
+
+  static IconData icon(SoilType soil) => switch (soil) {
+    SoilType.soft => Icons.grain_rounded,
+    SoilType.clay => Icons.water_drop_rounded,
+    SoilType.rock => Icons.landscape_rounded,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final color = SiteSceneColors.soilBadge[soil]!;
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: SiteUiTokens.soilBadgePadH,
+        vertical: SiteUiTokens.soilBadgePadV,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.asphalt,
+        borderRadius: BorderRadius.circular(SiteUiTokens.soilBadgeRadius),
+        border: Border.all(color: color, width: SiteUiTokens.soilBadgeBorder),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon(soil), size: SiteUiTokens.soilBadgeIcon, color: color),
+          const SizedBox(width: AppSizes.gapTiny),
+          Text(
+            label(AppLocalizations.of(context), soil),
+            maxLines: 1,
+            style: displayStyle(SiteUiTokens.soilBadgeSize, color: color),
+          ),
+        ],
       ),
     );
   }

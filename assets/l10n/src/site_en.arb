@@ -207,13 +207,12 @@
   },
   "siteChanceScrapAccept": "Collect",
   "siteSignDefaultTitle": "EXCAVATION",
-  "siteSignWorking": "EARTHWORKS · {region}",
-  "@siteSignWorking": {
-    "placeholders": {
-      "region": {
-        "type": "String"
-      }
-    }
-  },
-  "siteSignDone": "EXCAVATION COMPLETE"
+  "siteSignDone": "EXCAVATION COMPLETE",
+  "siteAddress": "{neighborhood} · {district}",
+  "siteSoilSoft": "Soft ground",
+  "siteSoilClay": "Clay ground",
+  "siteSoilRock": "Rocky ground",
+  "sitePaymentClient": "Client: {name}",
+  "sitePaymentReputation": "+{amount} Reputation",
+  "sitePaymentReputationLabel": "Reputation earned"
 }

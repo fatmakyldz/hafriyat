@@ -8,6 +8,7 @@ import '../ui/kit/kit.dart';
 import 'chance/chance_card_view.dart';
 import 'payment/auto_paid_notice.dart';
 import 'payment/payment_screen.dart';
+import 'site_address.dart';
 import 'site_panel.dart';
 import 'site_providers.dart';
 import 'site_scene_view.dart';
@@ -116,6 +117,7 @@ class _SiteTabs extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final city = ref.watch(cityProvider);
     return SizedBox(
       height: SiteUiTokens.tabBarHeight,
       child: ColoredBox(
@@ -125,8 +127,7 @@ class _SiteTabs extends ConsumerWidget {
           children: [
             for (final job in jobs)
               _SiteTabChip(
-                label:
-                    '${l.jobTierName(job.tier)} · ${l.regionName(job.regionId)}',
+                label: siteAddress(l, city, job),
                 selected: job.id == selectedId,
                 finished: job.status == JobStatus.finished,
                 onTap: () =>

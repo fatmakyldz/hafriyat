@@ -3,12 +3,16 @@
 // showRewarded(doublePayment) → collectPayment(multiplier). Kapanırken (yalnızca burada)
 // adService.maybeShowInterstitial(); başka biten iş varsa onun hakedişi sırayla açılır,
 // hepsi bitince İhaleler sekmesine dönülür.
+// Aşama 6: işin adresi, doğrudan işte işveren adı, kazanılan İtibar satırı
+// (economy.reputationForJob, tahsilattan önce hesaplanır) ve oyuncu firma rozeti.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/core.dart';
 import '../../l10n/app_localizations.dart';
 import '../../ui/kit/kit.dart';
+import '../site_address.dart';
 import '../site_providers.dart';
 import '../site_tokens.dart';
 import 'payment_view.dart';
@@ -38,6 +42,8 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
   )..forward();
 
   PaymentView? _view;
+  Job? _job;
+  int? _reputation;
   int _netShown = 0;
   int _netFrom = 0;
   int? _multiplied;
@@ -58,7 +64,18 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
       ref.read(economyProvider).computePayment(job, state),
     );
     _view = view;
+    _job = job;
     _netShown = view.net;
+    _reputation = _reputationFor(job, state);
+  }
+
+  /// Tahsilatta kazanılacak İtibar (önizleme; motor collectPayment'ta ekler).
+  int? _reputationFor(Job job, GameState state) {
+    try {
+      return ref.read(economyProvider).reputationForJob(job, state);
+    } on UnimplementedError {
+      return null; // motor henüz yazılmadıysa satır gösterilmez
+    }
   }
 
   @override
@@ -127,19 +144,38 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
   @override
   Widget build(BuildContext context) {
     final view = _view;
-    if (view == null) return const Scaffold(body: SizedBox.expand());
+    final job = _job;
+    if (view == null || job == null) {
+      return const Scaffold(body: SizedBox.expand());
+    }
     final l = AppLocalizations.of(context);
     final mult = ref.watch(balanceProvider).payment.i('rewardedAdMultiplier');
     final ads = ref.watch(adServiceProvider);
     return PopScope(
       canPop: false,
       child: FullScreenLayout(
-        main: _Rows(view: view, animation: _rows),
+        main: _Rows(
+          view: view,
+          animation: _rows,
+          address: siteAddress(l, ref.watch(cityProvider), job),
+          client: siteClientName(
+            ref.watch(gameStateProvider),
+            ref.watch(clientNamesProvider),
+            job,
+          ),
+          reputation: _reputation,
+        ),
         panel: Padding(
           padding: const EdgeInsets.all(SiteUiTokens.paymentPadding),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              const Center(
+                child: PlayerCompanyBadge(
+                  logoSize: SiteUiTokens.paymentBadgeLogo,
+                  textSize: SiteUiTokens.paymentBadgeText,
+                ),
+              ),
               const Spacer(),
               Text(
                 l.sitePaymentNet,
@@ -203,10 +239,23 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
 }
 
 class _Rows extends StatelessWidget {
-  const _Rows({required this.view, required this.animation});
+  const _Rows({
+    required this.view,
+    required this.animation,
+    required this.address,
+    this.client,
+    this.reputation,
+  });
 
   final PaymentView view;
   final Animation<double> animation;
+  final String address;
+
+  /// Doğrudan işte işveren adı.
+  final String? client;
+
+  /// Kazanılan İtibar; null = gösterilmez.
+  final int? reputation;
 
   String _label(AppLocalizations l, PaymentLine line) => switch (line) {
     PaymentLine.gross => l.sitePaymentGross,
@@ -247,6 +296,19 @@ class _Rows extends StatelessWidget {
                 color: AppColors.yellow,
               ),
             ),
+            Text(
+              [
+                address,
+                if (client != null) l.sitePaymentClient(client!),
+              ].join(' · '),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: SiteUiTokens.paymentAddressSize,
+                color: AppColors.steel,
+              ),
+            ),
+            const SizedBox(height: AppSizes.gapTiny),
             const HazardStripe(),
             const SizedBox(height: AppSizes.gap),
             Expanded(
@@ -288,6 +350,53 @@ class _Rows extends StatelessWidget {
                                 style: displayStyle(
                                   SiteUiTokens.paymentRowValueSize,
                                   color: _color(row),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    if (reputation case final rep? when rep > 0)
+                      FadeTransition(
+                        opacity: CurvedAnimation(
+                          parent: animation,
+                          curve: const Interval(
+                            1 - fade,
+                            1,
+                            curve: Curves.easeOut,
+                          ),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: SiteUiTokens.paymentRowGap / 2,
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(
+                                Icons.military_tech_rounded,
+                                color: AppColors.yellow,
+                                size: SiteUiTokens.paymentRowValueSize,
+                              ),
+                              const SizedBox(width: AppSizes.gapTiny),
+                              Expanded(
+                                child: Text(
+                                  l.sitePaymentReputationLabel,
+                                  style: const TextStyle(
+                                    fontSize: SiteUiTokens.paymentRowLabelSize,
+                                    color: AppColors.text,
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                l.sitePaymentReputation(
+                                  NumberFormat(
+                                    '#,##0',
+                                    Localizations.localeOf(context).toString(),
+                                  ).format(rep),
+                                ),
+                                style: displayStyle(
+                                  SiteUiTokens.paymentRowValueSize,
+                                  color: AppColors.yellow,
                                 ),
                               ),
                             ],

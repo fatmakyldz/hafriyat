@@ -207,14 +207,36 @@
   },
   "siteChanceScrapAccept": "Topla",
   "siteSignDefaultTitle": "HAFRİYAT",
-  "siteSignWorking": "KAZI ÇALIŞMASI · {region}",
-  "@siteSignWorking": {
-    "description": "Şantiye levhası alt satırı (sahnede).",
+  "siteSignDone": "KAZI TAMAMLANDI",
+  "siteAddress": "{neighborhood} Mah. · {district}",
+  "siteSoilSoft": "Yumuşak zemin",
+  "siteSoilClay": "Killi zemin",
+  "siteSoilRock": "Kayalık zemin",
+  "sitePaymentClient": "İşveren: {name}",
+  "sitePaymentReputation": "+{amount} İtibar",
+  "sitePaymentReputationLabel": "Kazanılan itibar",
+  "@siteAddress": {
     "placeholders": {
-      "region": {
+      "neighborhood": {
+        "type": "String"
+      },
+      "district": {
         "type": "String"
       }
     }
   },
-  "siteSignDone": "KAZI TAMAMLANDI"
+  "@sitePaymentClient": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@sitePaymentReputation": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

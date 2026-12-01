@@ -7,6 +7,10 @@
 // levha → toprak kesiti (strata) · ayrıntılar · çukur (karartılmış arka duvar, iksa,
 // kuşaklar, rampa) · zemin şeridi · yol → kamyon kuyruğu · işçiler · kamyonlar ·
 // ekskavatör → toprak / toz / kıvılcım / konfeti.
+//
+// Zemin (Aşama 6, job.soil) yalnızca görünümü değiştirir: kesit sprite'ı, toprak tonu;
+// kayalıkta çukur duvarında kaya katmanları ve kovanın yerine kırıcı uç (kazıda kıvılcım).
+// Hız farkı motordadır (Economy.soilSpeedMult).
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -16,6 +20,7 @@ import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/painting.dart' show TextPainter, TextSpan;
 
+import '../../core/core.dart' show SoilType;
 import '../../ui/kit/kit.dart' show displayStyle;
 import '../site_tokens.dart';
 import 'site_sprites.dart';
@@ -36,7 +41,11 @@ class SiteSceneSnapshot {
     this.workerCount = 1,
     this.signTitle = '',
     this.signSubtitle = '',
+    this.soil = SoilType.clay,
   });
+
+  /// İşin zemini (job.soil): kesit, toprak tonu, kayalıkta kırıcı.
+  final SoilType soil;
 
   final String jobId;
 
@@ -126,12 +135,17 @@ class SiteGame extends FlameGame {
     _workers = _Workers();
     _excavator = _Excavator();
     _trucks = [_Truck(), _Truck()];
-    _dirt = _DirtParticles(_rng, [_C.dirt], _T.dirtPoolSize, _T.dirtGravity);
+    _dirt = _DirtParticles(
+      _rng,
+      _C.soilDirt[SoilType.clay]!,
+      _T.dirtPoolSize,
+      _T.dirtGravity,
+    );
     _dust = _Dust(_rng);
     _golden = _GoldenBucket();
     _sparks = _DirtParticles(
       _rng,
-      [_C.sparks],
+      _C.sparkColors,
       _T.dirtPoolSize,
       _T.dirtGravity,
     );
@@ -174,6 +188,9 @@ class SiteGame extends FlameGame {
       load(_backdrop.sign, SiteSprites.sceneSign),
       load(_ground.groundTop, SiteSprites.groundTop),
       load(_ground.strata, SiteSprites.sceneStrata),
+      for (final e in _ground.strataBySoil.entries)
+        load(e.value, SiteSprites.sceneStrataFor(e.key)),
+      load(_excavator.breaker, SiteSprites.sceneBreaker),
       load(_ground.rock, SiteSprites.sceneRock),
       load(_ground.root, SiteSprites.sceneRoot),
       load(_ground.pipe, SiteSprites.scenePipe),
@@ -209,6 +226,8 @@ class SiteGame extends FlameGame {
 
   SiteSceneSnapshot? get snapshot => _snap;
   bool get finished => _snap?.finished ?? false;
+  SoilType get soil => _snap?.soil ?? SoilType.clay;
+  bool get rocky => soil == SoilType.rock;
 
   void sync(SiteSceneSnapshot snap) {
     final prev = _snap;
@@ -218,6 +237,7 @@ class SiteGame extends FlameGame {
       _resetFor(snap);
       return;
     }
+    if (prev.soil != snap.soil) _applySoil(snap.soil);
     _targetDepthFrac = snap.progress * config.maxPitDepthFraction;
     if (!prev.finished && snap.finished) _celebrate();
     final load = _sceneLoad(snap);
@@ -244,7 +264,19 @@ class SiteGame extends FlameGame {
     _excavator.resetCycle();
     _golden.hide();
     finishT = snap.finished ? _T.finishStampSec : -1;
+    _applySoil(snap.soil);
     unawaited(_loadRegion(snap.regionId));
+  }
+
+  /// Zemine göre toprak tonu (parçacık, kasa yükü, kovadaki yük, çukur tabanı).
+  void _applySoil(SoilType soil) {
+    final dirt = _C.soilDirt[soil]!;
+    _dirt.recolor(dirt);
+    _ground.floorColor = _C.soilPitFloor[soil]!;
+    _excavator.loadColor = dirt.first;
+    for (final t in _trucks) {
+      t.loadColor = dirt.first;
+    }
   }
 
   /// Bitiş anı: konfeti, işçiler sevinir, çukurun üstünde onay mührü.
@@ -298,6 +330,16 @@ class SiteGame extends FlameGame {
     final right = math.max(left, pitFloorRightX);
     final x = at.x.clamp(left, right);
     _dirt.burst(x, pitFloorY);
+    if (rocky) {
+      _sparks.burst(
+        x,
+        pitFloorY,
+        count: _T.sparksPerTapRock,
+        speedMin: _T.breakerSparkSpeedMin,
+        speedMax: _T.breakerSparkSpeedMax * 2,
+        life: _T.breakerSparkLifeSec,
+      );
+    }
     for (var i = 0; i < _T.dustPerTap; i++) {
       _dust.puff(x, pitFloorY);
     }
@@ -545,12 +587,25 @@ class _Backdrop extends Component with HasGameReference<SiteGame> {
           ),
         )
         ..layout(maxWidth: maxW);
+      // Alt satır (adres) sığmazsa yazı küçülür (en az signSubMinScale), sonra kırpılır.
+      final subSize = face.height * _T.signSubShare;
       _sub
         ..text = TextSpan(
           text: snap.signSubtitle,
-          style: displayStyle(face.height * _T.signSubShare, color: _C.signSub),
+          style: displayStyle(subSize, color: _C.signSub),
         )
-        ..layout(maxWidth: maxW);
+        ..layout();
+      final scale = (maxW / math.max(1.0, _sub.width)).clamp(
+        _T.signSubMinScale,
+        1.0,
+      );
+      if (scale < 1) {
+        _sub.text = TextSpan(
+          text: snap.signSubtitle,
+          style: displayStyle(subSize * scale, color: _C.signSub),
+        );
+      }
+      _sub.layout(maxWidth: maxW);
     }
     final total = _title.height + _sub.height;
     var y = face.center.dy - total / 2;
@@ -590,6 +645,11 @@ class _RegionSkyline {
 class _Ground extends Component with HasGameReference<SiteGame> {
   final groundTop = PlaceholderSprite(_C.groundTop);
   final strata = PlaceholderSprite(_C.soilLight);
+
+  /// Zemine göre kesit; dosya yoksa [strata].
+  final strataBySoil = {
+    for (final s in SoilType.values) s: PlaceholderSprite(_C.soilLight),
+  };
   final rock = PlaceholderSprite(_C.pile);
   final root = PlaceholderSprite(_C.soilDark);
   final pipe = PlaceholderSprite(_C.pileBack);
@@ -605,6 +665,26 @@ class _Ground extends Component with HasGameReference<SiteGame> {
   ];
   final _shade = Paint()..color = _C.pitShade;
   final _floor = Paint()..color = _C.pitFloor;
+  set floorColor(Color c) => _floor.color = c;
+
+  // Kayalık çukur duvarı: katman dolguları, kontur, ışık; kırık kenar sabit dizi.
+  final _rockBands = [for (final c in _C.rockWall) Paint()..color = c];
+  final _rockInk = Paint()
+    ..color = _C.ink
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = _T.rockWallStroke;
+  final _rockLight = Paint()
+    ..color = _C.rockWallLight
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = _T.rockWallHighlight;
+  final _rockPath = Path();
+  final _rockEdge = Path();
+  final List<double> _jag = () {
+    final r = math.Random(_T.rockWallJagSeed);
+    return [
+      for (var i = 0; i < _T.rockWallJagCount; i++) r.nextDouble() * 2 - 1,
+    ];
+  }();
   final _pileBack = Paint()..color = _C.pileBack;
   final _pile = Paint()..color = _C.pile;
   final _waler = Paint()..color = _C.waler;
@@ -704,6 +784,7 @@ class _Ground extends Component with HasGameReference<SiteGame> {
       ..drawRect(Rect.fromLTRB(pl, g, pr, floor), _shade);
     // Arka duvarın iksası: dikey kazıklar + yatay kuşaklar (derinleştikçe çoğalır).
     final ps = u * _T.pileSpacing, pw = u * _T.pileW;
+    if (game.rocky) _renderRockWall(canvas, pl, pr, g, floor, soilH, u);
     for (var x = pl + ps / 2; x < pr; x += ps) {
       canvas.drawRect(Rect.fromLTWH(x - pw / 2, g, pw, depth), _pileBack);
     }
@@ -814,7 +895,7 @@ class _Ground extends Component with HasGameReference<SiteGame> {
     double soilH,
   ) {
     canvas.drawRect(Rect.fromLTRB(0, g + soilH - 1, w, h), _bands.last);
-    final s = strata.sprite;
+    final s = strataBySoil[game.soil]?.sprite ?? strata.sprite;
     if (s != null) {
       // Tam piksel genişlik + 1 px bindirme: döşeme dikişi görünmesin.
       final tw = (soilH * _T.strataAspect).roundToDouble();
@@ -835,6 +916,67 @@ class _Ground extends Component with HasGameReference<SiteGame> {
         Rect.fromLTRB(0, g + soilH * edges[i], w, g + soilH * edges[i + 1]),
         _bands[i],
       );
+    }
+  }
+
+  /// Kayalık: çukurun arka duvarında kırık kenarlı kaya katmanları ve düşey derzler.
+  /// Katmanlar zemine sabittir (çukur derinleştikçe alttakiler açığa çıkar).
+  void _renderRockWall(
+    Canvas canvas,
+    double pl,
+    double pr,
+    double g,
+    double floor,
+    double soilH,
+    double u,
+  ) {
+    final band = soilH * _T.rockWallBand;
+    final step = u * _T.rockWallStep;
+    final jag = u * _T.rockWallJag;
+    final n = _jag.length;
+    // Kırık kenar x'e (zemine) bağlı: çukur genişleyince kenar kaymaz.
+    double edgeY(double top, double x, int layer) =>
+        top +
+        _jag[((x / step).floor() + layer * _T.rockWallLayerShift) % n] * jag;
+    var layer = 0;
+    for (
+      var top = g + soilH * _T.rockWallStart;
+      top < floor;
+      top += band, layer++
+    ) {
+      final x0 = (pl / step).floor() * step;
+      _rockEdge.reset();
+      _rockPath
+        ..reset()
+        ..moveTo(x0, edgeY(top, x0, layer));
+      _rockEdge.moveTo(x0, edgeY(top, x0, layer));
+      for (var x = x0 + step; x <= pr + step; x += step) {
+        final y = edgeY(top, x, layer);
+        _rockPath.lineTo(x, y);
+        _rockEdge.lineTo(x, y);
+      }
+      _rockPath
+        ..lineTo(pr + step, top + band + jag)
+        ..lineTo(x0, top + band + jag)
+        ..close();
+      canvas
+        ..drawPath(_rockPath, _rockBands[layer % _rockBands.length])
+        ..drawPath(_rockEdge, _rockInk);
+      canvas
+        ..save()
+        ..translate(0, _T.rockWallStroke + _T.rockWallHighlight)
+        ..drawPath(_rockEdge, _rockLight)
+        ..restore();
+      // Düşey derzler: her katmanda yarım aralık kaydırılmış (tuğla düzeni).
+      final every = u * _T.rockWallJointEvery;
+      final shift = layer.isEven ? 0.0 : every / 2;
+      for (var x = (pl / every).floor() * every + shift; x < pr; x += every) {
+        canvas.drawLine(
+          Offset(x, edgeY(top, x, layer)),
+          Offset(x + jag, top + band),
+          _rockInk,
+        );
+      }
     }
   }
 
@@ -973,8 +1115,13 @@ class _Excavator extends Component with HasGameReference<SiteGame> {
   final boom = PlaceholderSprite(_C.excBoom);
   final arm = PlaceholderSprite(_C.excArm);
   final bucket = PlaceholderSprite(_C.excBucket);
+
+  /// Kayalıkta kovanın yerine (kol ekseninde) çizilir.
+  final breaker = PlaceholderSprite(_C.breakerFallback);
   final _track = Paint()..color = _C.excTrack;
   final _load = Paint()..color = _C.dirt;
+  set loadColor(Color c) => _load.color = c;
+  double _sparkAcc = 0;
 
   double _phase = 0;
   double _kick = 0;
@@ -1064,11 +1211,59 @@ class _Excavator extends Component with HasGameReference<SiteGame> {
     _ay = _by + armLen * math.sin(_armDrawA);
   }
 
-  /// Kazarken kovanın ucunda toz; boşaltırken kovadan kasaya toprak akışı.
+  /// Kırıcının vuruş titreşimi (kol ekseninde ileri-geri), yalnızca kazı evresinde.
+  double get _hammer =>
+      _phase < _T.dustUntilPhase && game.excavatorCycleSec != null
+      ? game.unit *
+            _T.breakerAmp *
+            math.sin(game.clock * _T.breakerHz * 2 * math.pi)
+      : 0.0;
+
+  /// Kırıcı keski ucu.
+  Offset get _breakerTip {
+    final len =
+        game.unit * _T.excBucketSize * _T.breakerLen * _T.breakerTipAt +
+        _hammer;
+    return Offset(
+      _ax + len * math.cos(_armDrawA),
+      _ay + len * math.sin(_armDrawA),
+    );
+  }
+
+  /// Kazarken kovanın ucunda toz (kayalıkta kırıcı ucunda kıvılcım ve taş kırığı);
+  /// boşaltırken kovadan kasaya toprak akışı.
   void _emit(double dt) {
     final s = game.unit * _T.excBucketSize;
-    final mx = _ax + s * 0.5 * math.cos(_bucketDrawA);
-    final my = _ay + s * 0.5 * math.sin(_bucketDrawA);
+    var mx = _ax + s * 0.5 * math.cos(_bucketDrawA);
+    var my = _ay + s * 0.5 * math.sin(_bucketDrawA);
+    if (game.rocky && _phase < _T.dustUntilPhase) {
+      final tip = _breakerTip;
+      mx = tip.dx;
+      my = tip.dy;
+      if (my > game.groundY) {
+        _sparkAcc += dt * _T.breakerSparksPerSec;
+        while (_sparkAcc >= 1) {
+          _sparkAcc -= 1;
+          final y = math.min(my, game.pitFloorY);
+          game._sparks.burst(
+            mx,
+            y,
+            count: _T.breakerSparkCount,
+            speedMin: _T.breakerSparkSpeedMin,
+            speedMax: _T.breakerSparkSpeedMax,
+            life: _T.breakerSparkLifeSec,
+          );
+          game._dirt.burst(
+            mx,
+            y,
+            count: _T.breakerChipCount,
+            speedMin: _T.breakerSparkSpeedMin,
+            speedMax: _T.breakerSparkSpeedMax,
+            life: _T.breakerSparkLifeSec,
+          );
+        }
+      }
+    }
     if (_phase < _T.dustUntilPhase && my > game.groundY) {
       _dustAcc += dt * _T.dustPerSec;
       while (_dustAcc >= 1) {
@@ -1113,6 +1308,33 @@ class _Excavator extends Component with HasGameReference<SiteGame> {
       h * _T.excArmThick,
     );
     final s = h * _T.excBucketSize;
+    if (game.rocky) {
+      final len = s * _T.breakerLen;
+      final th = s * _T.breakerThick;
+      final hm = _hammer;
+      // Keski çukur tabanına gömülür: tabanın altı kırpılır.
+      canvas
+        ..save()
+        ..clipRect(
+          Rect.fromLTRB(
+            0,
+            0,
+            game.size.x,
+            game.pitFloorY - h * _T.pitFloorThick * _T.breakerEmbed,
+          ),
+        );
+      _bar(
+        canvas,
+        breaker,
+        _ax + hm * math.cos(_armDrawA),
+        _ay + hm * math.sin(_armDrawA),
+        _armDrawA,
+        len,
+        th,
+      );
+      canvas.restore();
+      return;
+    }
     if (_carrying) {
       // Kovanın ağzından taşan toprak (kovanın arkasında).
       final mx = _ax + s * _T.excBucketLoadAt * math.cos(_bucketDrawA);
@@ -1149,6 +1371,7 @@ class _Truck extends Component with HasGameReference<SiteGame> {
   final _cab = Paint()..color = _C.truckCab;
   final _wheel = Paint()..color = _C.truckWheel;
   final _load = Paint()..color = _C.truckLoad;
+  set loadColor(Color c) => _load.color = c;
   final _heapInk = Paint()
     ..color = _C.ink
     ..style = PaintingStyle.stroke
@@ -1250,6 +1473,14 @@ class _DirtParticles extends Component with HasGameReference<SiteGame> {
 
   final math.Random _rng;
   final List<Paint> _paints;
+
+  /// Renkleri yerinde değiştirir (zemin değişince); renk sayısı korunur.
+  void recolor(List<Color> colors) {
+    for (var i = 0; i < _paints.length; i++) {
+      _paints[i].color = colors[i % colors.length];
+    }
+  }
+
   final int _n;
   final double _gravity; // u/sn²
   final List<double> _x, _y, _vx, _vy, _size, _life, _floor;

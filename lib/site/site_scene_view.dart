@@ -12,6 +12,7 @@ import '../l10n/app_localizations.dart';
 import '../ui/kit/kit.dart';
 import 'bonus/golden_bucket.dart';
 import 'scene/site_game.dart';
+import 'site_address.dart';
 import 'site_providers.dart';
 import 'site_tokens.dart';
 
@@ -110,7 +111,8 @@ class _SiteSceneViewState extends ConsumerState<SiteSceneView> {
         signTitle: crew.companyName ?? l.siteSignDefaultTitle,
         signSubtitle: finished
             ? l.siteSignDone
-            : l.siteSignWorking(l.regionName(job.regionId)),
+            : siteAddress(l, ref.watch(cityProvider), job),
+        soil: job.soil,
       ),
     );
     return Listener(
