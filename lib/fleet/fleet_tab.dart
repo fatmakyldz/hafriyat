@@ -376,6 +376,7 @@ class _VehiclePanel extends ConsumerWidget {
         : () => runFleetPurchase(context, ref, (a) => a.buyOutRental(vehicle.id));
 
     return SidePanel(
+      scrollable: false,
       title: l.vehicleName(vehicle.type),
       action: Column(
         mainAxisSize: MainAxisSize.min,
@@ -410,8 +411,7 @@ class _VehiclePanel extends ConsumerWidget {
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: FleetPanelBody(
         children: [
           FleetSprite.vehicle(
             vehicle.type,
@@ -519,6 +519,7 @@ class _BuyPanel extends ConsumerWidget {
     final leaseReason = fleetCashShortReason(context, cash, down);
 
     return SidePanel(
+      scrollable: false,
       title: l.vehicleName(type),
       action: Column(
         mainAxisSize: MainAxisSize.min,
@@ -547,8 +548,7 @@ class _BuyPanel extends ConsumerWidget {
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: FleetPanelBody(
         children: [
           FleetSprite.vehicle(
             type,

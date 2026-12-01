@@ -152,7 +152,7 @@
       }
     }
   },
-  "fleetLeaseButton": "Lease · {price} down",
+  "fleetLeaseButton": "Lease · {price}",
   "@fleetLeaseButton": {
     "placeholders": {
       "price": {

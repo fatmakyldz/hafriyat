@@ -355,6 +355,7 @@ class _CandidatePanel extends ConsumerWidget {
     );
 
     return SidePanel(
+      scrollable: false,
       title: l.staffRoleName(role),
       action: PrimaryButton(
         expand: true,
@@ -367,8 +368,7 @@ class _CandidatePanel extends ConsumerWidget {
                 (a) => a.hireStaff(candidate.id),
               ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: FleetPanelBody(
         children: [
           FleetInfoRow(
             label: l.fleetStarsLabelShort,
@@ -438,6 +438,7 @@ class _StaffPanel extends ConsumerWidget {
     final job = vehicle?.jobId == null ? null : state.jobById(vehicle!.jobId!);
 
     return SidePanel(
+      scrollable: false,
       title: l.staffRoleName(staff.role),
       action: vehicle != null
           ? null
@@ -450,8 +451,7 @@ class _StaffPanel extends ConsumerWidget {
                 ref.read(currentTabProvider.notifier).go(ShellTab.fleet);
               },
             ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: FleetPanelBody(
         children: [
           FleetInfoRow(
             label: l.fleetStarsLabelShort,
@@ -530,6 +530,7 @@ class _ManagerPanel extends ConsumerWidget {
     }
 
     return SidePanel(
+      scrollable: false,
       title: l.managerName(type),
       action: PrimaryButton(
         expand: true,
@@ -539,8 +540,7 @@ class _ManagerPanel extends ConsumerWidget {
             : () =>
                   runFleetPurchase(context, ref, (a) => a.upgradeManager(type)),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: FleetPanelBody(
         children: [
           FleetSprite(
             asset: FleetSprites.manager(type),

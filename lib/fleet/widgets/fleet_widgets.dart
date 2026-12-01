@@ -357,3 +357,34 @@ class FleetSprite extends StatelessWidget {
     );
   }
 }
+
+/// Sağ panel gövdesi (SidePanel scrollable: false ile): kaydırılır, alt kenarda
+/// solar — görünüm sınırında yarım kalan satır kırpık bir çizgi gibi görünmez.
+class FleetPanelBody extends StatelessWidget {
+  const FleetPanelBody({super.key, required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => ShaderMask(
+    blendMode: BlendMode.dstIn,
+    shaderCallback: (rect) {
+      final stop = rect.height <= FleetTokens.panelFadeHeight
+          ? 0.0
+          : 1 - FleetTokens.panelFadeHeight / rect.height;
+      return LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: const [Colors.white, Colors.white, Colors.transparent],
+        stops: [0, stop, 1],
+      ).createShader(rect);
+    },
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.only(bottom: FleetTokens.panelFadeHeight),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
+    ),
+  );
+}

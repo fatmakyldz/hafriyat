@@ -152,7 +152,7 @@
       }
     }
   },
-  "fleetLeaseButton": "Leasing · {price} peşinat",
+  "fleetLeaseButton": "Leasing · {price}",
   "@fleetLeaseButton": {
     "placeholders": {
       "price": {

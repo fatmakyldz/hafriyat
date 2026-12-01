@@ -335,7 +335,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fleetLeaseButton(String price) {
-    return 'Lease · $price down';
+    return 'Lease · $price';
   }
 
   @override

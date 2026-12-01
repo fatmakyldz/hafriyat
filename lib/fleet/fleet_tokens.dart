@@ -29,13 +29,16 @@ abstract final class FleetTokens {
   static const vehicleSpriteHeight = 40.0;
 
   /// Sağ panel başındaki araç / yönetici görseli yüksekliği.
-  static const panelSpriteHeight = 80.0;
+  static const panelSpriteHeight = 64.0;
 
   /// Yönetici kartındaki portre kenarı.
   static const managerPortrait = 48.0;
 
   /// Personeli olmayan aracın sprite'ı soluk çizilir.
   static const idleSpriteOpacity = 0.55;
+
+  /// Sağ panel kaydırma alanının altındaki solma şeridi.
+  static const panelFadeHeight = 24.0;
 
   /// Saniye → saat dönüşümü (çevrimdışı tavanı metni).
   static const secPerHour = 3600;

@@ -677,7 +677,7 @@ abstract class AppLocalizations {
   /// No description provided for @fleetLeaseButton.
   ///
   /// In tr, this message translates to:
-  /// **'Leasing · {price} peşinat'**
+  /// **'Leasing · {price}'**
   String fleetLeaseButton(String price);
 
   /// No description provided for @fleetPriceLabel.
