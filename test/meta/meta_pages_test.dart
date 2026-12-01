@@ -63,6 +63,12 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tester.tap(find.text('Başla'));
     await tester.pump(const Duration(seconds: 1));
+    if (find.text('Önerileni seç').evaluate().isNotEmpty) {
+      await tester.tap(find.text('Önerileni seç'));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.text('Bu ilçelerde çalış'));
+      await tester.pump(const Duration(seconds: 1));
+    }
     return ProviderScope.containerOf(tester.element(find.byType(HafriyatApp)));
   }
 

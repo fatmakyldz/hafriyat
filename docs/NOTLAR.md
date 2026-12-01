@@ -85,3 +85,25 @@ ikinci bölge 1:44. [aktif] taşlar ~2 kat erken.
 - [Yayın] Xcode proje dosyası (InfoPlist.strings variant group) elle düzenlendi; Mac'te ilk açılışta Runner → Info.plist / InfoPlist.strings görünümü kontrol edilmeli.
 - [Yayın] App Privacy tablosu (docs/store) Google'ın güncel AdMob veri açıklamasıyla karşılaştırılmalı; gizlilik politikasındaki yer tutucular doldurulmalı.
 - [Yayın] iOS derlemesi bu ortamda hiç yapılmadı; ilk `pod install` ve `flutter build ios` Mac'te.
+
+## Aşama 5–6 sonu (2026-12-01) — v1.1
+
+Kullanıcı kararları: HAFRIYAT_PATRONU.md Bölüm 14–15 (sıfırlama yok, ilçe seçimi, seyrek süreli
+ihaleler, doğrudan işler ve pazarlık, Game Center, firma kimliği, piyasa fiyatları).
+check.sh --quick YEŞİL (277 test). Duman testleri yeni akışa uyarlandı (Başla → Önerileni seç →
+Bu ilçelerde çalış; ihale testte enjekte edilir).
+
+Piyasa ayarı (Ajan 7 uyguladı; kaynaklar kullanıcıya verildi): birim fiyat 430→330 ₺/m³ (kademe),
+ilçe çarpanı 0,88–1,45, zemin (kaya ×1,9 bedel, ×0,55 hız); kamyon 7,8 Mn, tır 9,5 Mn, ekskavatör
+11/16/30 Mn, loder 8,5 Mn, dozer 14 Mn; maaş/yakıt/kira saniyelik yeniden; döküm 60 ₺/m³ + 2 ₺/m³/km;
+bot taban marjı %13–30 (sektör %15–25); başlangıç kasası 20 Mn; yönetici, yan iş, arsa ×2–3.
+
+Simülasyon (20 sa, rahat oyuncu): ilk ihale 0:25 · ilk hakediş 1:09 · Kademe 2 21:30 · 5 basamak
+42:24 · ilk şube ~13,7 sa · filo 58 araç, 5 eş zamanlı şantiye · en uzun durgunluk 51 dk.
+
+- [Denge] Seyrek ihale akışıyla ikinci eş zamanlı şantiye geç (sim'de ~7,5 sa); doğrudan teklif sıklığı (offers.intervalSec) cihazda denenip ayarlanmalı.
+- [Denge] Geç oyunda kasa birikiyor; v2 inşaat/müteahhitlik genişlemesi ve büyük makineler para batağı olacak.
+- [Ajan 2] İhale ve teklif zamanlayıcıları (nextTenderAtMs) bellekte; uygulama yeniden açılınca ilk duyuru firstDelaySec sonra.
+- [Ajan 1] prestige()/canPrestige/reputationFor ölü kod (Bölüm 14); temizlenebilir.
+- [Ajan 5] Tablet (4:3) şantiye sahnesinin üstünde geniş boş gökyüzü kalıyor (Ajan 3 notu).
+- [Yayın] App Store Connect'te Game Center liderlik tabloları (hafriyat.total_dug, hafriyat.reputation) ve 44 başarım (hafriyat.<id>) tanımlanmalı; Xcode'da Game Center capability görünmeli (Runner.entitlements bağlı).

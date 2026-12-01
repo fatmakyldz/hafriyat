@@ -2,7 +2,7 @@
   "schemaVersion": 1,
 
   "start": {
-    "cash": 5000000,
+    "cash": 20000000,
     "regionId": "kartal",
     "vehicles": [
       { "type": "truck", "rented": false },
@@ -23,13 +23,13 @@
   },
 
   "vehicles": {
-    "truck":       { "role": "haul", "crew": "driver",   "price": 2000000, "haulM3PerSec": 7.0,  "digM3PerSec": 0.0,  "fuelPerSec": 120, "rentPerSec": 200 },
-    "tir":         { "role": "haul", "crew": "driver",   "price": 4500000, "haulM3PerSec": 14.0, "digM3PerSec": 0.0,  "fuelPerSec": 200, "rentPerSec": 380 },
-    "excavator20": { "role": "dig",  "crew": "operator", "price": 2800000, "haulM3PerSec": 0.0,  "digM3PerSec": 6.5,  "fuelPerSec": 150, "rentPerSec": 250 },
-    "excavator30": { "role": "dig",  "crew": "operator", "price": 5500000, "haulM3PerSec": 0.0,  "digM3PerSec": 10.0, "fuelPerSec": 220, "rentPerSec": 420 },
-    "excavator50": { "role": "dig",  "crew": "operator", "price": 9000000, "haulM3PerSec": 0.0,  "digM3PerSec": 16.0, "fuelPerSec": 340, "rentPerSec": 700 },
-    "loader":      { "role": "load", "crew": "operator", "price": 2800000, "haulM3PerSec": 0.0,  "digM3PerSec": 0.0,  "fuelPerSec": 110, "rentPerSec": 220, "haulBoost": 0.15 },
-    "dozer":       { "role": "push", "crew": "operator", "price": 4000000, "haulM3PerSec": 0.0,  "digM3PerSec": 0.0,  "fuelPerSec": 160, "rentPerSec": 320, "siteBoost": 0.10 }
+    "truck":       { "role": "haul", "crew": "driver",   "price": 7800000, "haulM3PerSec": 7.0,  "digM3PerSec": 0.0,  "fuelPerSec": 240, "rentPerSec": 330 },
+    "tir":         { "role": "haul", "crew": "driver",   "price": 9500000, "haulM3PerSec": 14.0, "digM3PerSec": 0.0,  "fuelPerSec": 380, "rentPerSec": 450 },
+    "excavator20": { "role": "dig",  "crew": "operator", "price": 11000000, "haulM3PerSec": 0.0,  "digM3PerSec": 6.5,  "fuelPerSec": 220, "rentPerSec": 380 },
+    "excavator30": { "role": "dig",  "crew": "operator", "price": 16000000, "haulM3PerSec": 0.0,  "digM3PerSec": 10.0, "fuelPerSec": 330, "rentPerSec": 560 },
+    "excavator50": { "role": "dig",  "crew": "operator", "price": 30000000, "haulM3PerSec": 0.0,  "digM3PerSec": 16.0, "fuelPerSec": 520, "rentPerSec": 1000 },
+    "loader":      { "role": "load", "crew": "operator", "price": 8500000, "haulM3PerSec": 0.0,  "digM3PerSec": 0.0,  "fuelPerSec": 180, "rentPerSec": 300, "haulBoost": 0.15 },
+    "dozer":       { "role": "push", "crew": "operator", "price": 14000000, "haulM3PerSec": 0.0,  "digM3PerSec": 0.0,  "fuelPerSec": 300, "rentPerSec": 500, "siteBoost": 0.10 }
   },
 
   "upgrades": {
@@ -41,8 +41,8 @@
   "staff": {
     "maxStars": 3,
     "speedByStars": [1.0, 1.2, 1.4],
-    "wagePerSecByStars": [60, 90, 130],
-    "hireCostByStars": [40000, 90000, 180000],
+    "wagePerSecByStars": [80, 115, 160],
+    "hireCostByStars": [60000, 120000, 220000],
     "dailyCandidates": 3,
     "candidateStarWeights": [55, 33, 12],
     "candidateDriverShare": 0.5,
@@ -52,19 +52,19 @@
 
   "managers": {
     "maxLevel": 5,
-    "siteChief":      { "costByLevel": [1800000,  7700000,  17000000,  37000000,  82000000] },
-    "accountant":     { "costByLevel": [1600000,  6600000,  14500000,  32000000,  70000000], "expenseCutByLevel": [0.05, 0.075, 0.10, 0.125, 0.15] },
-    "tenderExpert":   { "costByLevel": [2000000,  8800000,  19400000,  42600000,  94000000] },
-    "logisticsChief": { "costByLevel": [1700000,  7000000,  15500000,  34000000,  75000000], "haulBoostByLevel": [0.05, 0.10, 0.15, 0.20, 0.25] }
+    "siteChief":      { "costByLevel": [3600000,  15400000,  34000000,  74000000,  164000000] },
+    "accountant":     { "costByLevel": [3200000,  13200000,  29000000,  64000000,  140000000], "expenseCutByLevel": [0.05, 0.075, 0.10, 0.125, 0.15] },
+    "tenderExpert":   { "costByLevel": [4000000,  17600000,  38800000,  85200000,  188000000] },
+    "logisticsChief": { "costByLevel": [3400000,  14000000,  31000000,  68000000,  150000000], "haulBoostByLevel": [0.05, 0.10, 0.15, 0.20, 0.25] }
   },
 
   "tiers": [
-    { "tier": 1, "volumeM3": 500,     "durationSec": 90,   "unitPrice": 360, "unlockLevel": 1, "minFleet": { "haul": 1,  "dig": 1  } },
-    { "tier": 2, "volumeM3": 3000,    "durationSec": 240,  "unitPrice": 380, "unlockLevel": 2, "minFleet": { "haul": 2,  "dig": 1  } },
-    { "tier": 3, "volumeM3": 15000,   "durationSec": 600,  "unitPrice": 350, "unlockLevel": 3, "minFleet": { "haul": 3,  "dig": 2  } },
-    { "tier": 4, "volumeM3": 60000,   "durationSec": 1200, "unitPrice": 330, "unlockLevel": 4, "minFleet": { "haul": 6,  "dig": 3  } },
-    { "tier": 5, "volumeM3": 250000,  "durationSec": 2400, "unitPrice": 310, "unlockLevel": 5, "minFleet": { "haul": 10, "dig": 4  } },
-    { "tier": 6, "volumeM3": 2000000, "durationSec": 7200, "unitPrice": 290, "unlockLevel": 5, "minFleet": { "haul": 40, "dig": 12 } }
+    { "tier": 1, "volumeM3": 500,     "durationSec": 90,   "unitPrice": 430, "unlockLevel": 1, "minFleet": { "haul": 1,  "dig": 1  } },
+    { "tier": 2, "volumeM3": 3000,    "durationSec": 240,  "unitPrice": 410, "unlockLevel": 2, "minFleet": { "haul": 2,  "dig": 1  } },
+    { "tier": 3, "volumeM3": 15000,   "durationSec": 600,  "unitPrice": 390, "unlockLevel": 3, "minFleet": { "haul": 3,  "dig": 2  } },
+    { "tier": 4, "volumeM3": 60000,   "durationSec": 1200, "unitPrice": 370, "unlockLevel": 4, "minFleet": { "haul": 6,  "dig": 3  } },
+    { "tier": 5, "volumeM3": 250000,  "durationSec": 2400, "unitPrice": 350, "unlockLevel": 5, "minFleet": { "haul": 10, "dig": 4  } },
+    { "tier": 6, "volumeM3": 2000000, "durationSec": 7200, "unitPrice": 330, "unlockLevel": 5, "minFleet": { "haul": 40, "dig": 12 } }
   ],
 
   "regions": [
@@ -76,7 +76,7 @@
   ],
 
   "payment": {
-    "dumpCostPerM3": 30,
+    "dumpCostPerM3": 60,
     "dumpCostPerKmPerM3": 2,
     "earlyBonusMin": 0.10,
     "earlyBonusMax": 0.25,
@@ -102,8 +102,8 @@
   },
 
   "sideBusinesses": {
-    "dumpSite": { "price": 6000000, "passiveIncomePerSec": 120 },
-    "quarry": { "costByLevel": [4000000, 8000000, 16000000, 32000000, 64000000], "incomePerSecByLevel": [80, 180, 400, 850, 1800] }
+    "dumpSite": { "price": 20000000, "passiveIncomePerSec": 400 },
+    "quarry": { "costByLevel": [12000000,  24000000,  48000000,  96000000,  192000000], "incomePerSecByLevel": [240,  540,  1200,  2550,  5400] }
   },
 
   "wheel": {
@@ -139,9 +139,9 @@
   "construction": {
     "licenseRank": 5,
     "plots": [
-      { "price": 12000000, "volumeM3": 3000,  "durationSec": 300, "buildSec": 600,  "salePrice": 30000000 },
-      { "price": 40000000, "volumeM3": 15000, "durationSec": 900, "buildSec": 1500, "salePrice": 100000000 },
-      { "price": 150000000, "volumeM3": 60000, "durationSec": 1800, "buildSec": 3600, "salePrice": 380000000 }
+      { "price": 36000000, "volumeM3": 3000,  "durationSec": 300, "buildSec": 600,  "salePrice": 90000000 },
+      { "price": 120000000, "volumeM3": 15000, "durationSec": 900, "buildSec": 1500, "salePrice": 300000000 },
+      { "price": 450000000, "volumeM3": 60000, "durationSec": 1800, "buildSec": 3600, "salePrice": 1140000000 }
     ]
   },
 
@@ -204,9 +204,9 @@
       { "id": "reputation_10", "type": "reputationEarned", "target": 10, "reward": 5000000 },
       { "id": "reputation_100", "type": "reputationEarned", "target": 100, "reward": 25000000 },
       { "id": "reputation_500", "type": "reputationEarned", "target": 500, "reward": 100000000 },
-      { "id": "cash_10m", "type": "cash", "target": 10000000, "reward": 1000000 },
-      { "id": "cash_100m", "type": "cash", "target": 100000000, "reward": 5000000 },
-      { "id": "cash_1b", "type": "cash", "target": 1000000000, "reward": 50000000 },
+      { "id": "cash_50m", "type": "cash", "target": 50000000, "reward": 2500000 },
+      { "id": "cash_500m", "type": "cash", "target": 500000000, "reward": 25000000 },
+      { "id": "cash_5b", "type": "cash", "target": 5000000000, "reward": 250000000 },
       { "id": "manager_1", "type": "managersOwned", "target": 1, "reward": 1000000 },
       { "id": "managers_4", "type": "managersOwned", "target": 4, "reward": 10000000 },
       { "id": "construction_1", "type": "constructionsSold", "target": 1, "reward": 10000000 }
@@ -285,9 +285,9 @@
       "minMarginDivisions": 40
     },
     "bots": {
-      "cautious": { "cutFractionMin": 0.01, "cutFractionMax": 0.02, "thinkSecMin": 1.8, "thinkSecMax": 3.5, "stopMarginMin": 0.35, "stopMarginMax": 0.45, "quitAfterSec": 14 },
-      "stubborn": { "cutFractionMin": 0.01, "cutFractionMax": 0.02, "thinkSecMin": 1.2, "thinkSecMax": 2.5, "stopMarginMin": 0.15, "stopMarginMax": 0.25 },
-      "bluffer":  { "cutFractionMin": 0.04, "cutFractionMax": 0.06, "thinkSecMin": 0.8, "thinkSecMax": 1.6, "stopMarginMin": 0.30, "stopMarginMax": 0.40, "aggressiveSec": 7 }
+      "cautious": { "cutFractionMin": 0.01, "cutFractionMax": 0.02, "thinkSecMin": 1.8, "thinkSecMax": 3.5, "stopMarginMin": 0.22, "stopMarginMax": 0.3, "quitAfterSec": 14 },
+      "stubborn": { "cutFractionMin": 0.01, "cutFractionMax": 0.02, "thinkSecMin": 1.2, "thinkSecMax": 2.5, "stopMarginMin": 0.13, "stopMarginMax": 0.18 },
+      "bluffer":  { "cutFractionMin": 0.04, "cutFractionMax": 0.06, "thinkSecMin": 0.8, "thinkSecMax": 1.6, "stopMarginMin": 0.16, "stopMarginMax": 0.22, "aggressiveSec": 7 }
     }
   },
 

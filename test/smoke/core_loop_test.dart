@@ -12,6 +12,7 @@ import 'package:hafriyat_patronu/core/core.dart';
 import 'package:flutter/services.dart';
 import 'package:hafriyat_patronu/core/engine/game_controller.dart';
 import 'package:hafriyat_patronu/tender/auction_page.dart';
+import 'package:hafriyat_patronu/tender/logic/tender_board.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -94,51 +95,79 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAllTestValues);
   }
 
+  /// Yeni oyun: Başla → önerilen 3 ilçe → "Bu ilçelerde çalış" (Bölüm 15.1).
+  Future<void> startNewGame(WidgetTester tester) async {
+    await tapText(tester, 'Başla');
+    await tester.pump(const Duration(seconds: 1));
+    await tapText(tester, 'Önerileni seç');
+    await tapText(tester, 'Bu ilçelerde çalış');
+    await tester.pump(const Duration(seconds: 1));
+    expect(
+      containerOf(tester).read(gameStateProvider).company.unlockedRegionIds,
+      hasLength(3),
+      reason: 'ilçe seçimi kaydedilmedi',
+    );
+  }
+
+  /// İhaleler seyrek ve zamanla gelir (Bölüm 15.3); test bir duyuruyu hemen enjekte eder.
+  void announceTenders(WidgetTester tester) {
+    final c = containerOf(tester);
+    final actions = c.read(gameActionsProvider);
+    final board = TenderBoardGenerator(
+      balance,
+      city: CityConfig.fromJsonString(
+        File(CityConfig.assetPath).readAsStringSync(),
+      ),
+    ).fill(c.read(gameStateProvider), actions.newId);
+    actions.setTenderBoard(board);
+  }
+
   for (final screen in screens.keys) {
-    testWidgets('A ($screen): açılış → 2 dokunuş → canlı eksiltme kazanılır', (
-      tester,
-    ) async {
-      await setUpView(tester, screen);
-      await tester.pumpWidget(appWith(InMemorySaveRepository(), null));
-      await tester.pump(const Duration(seconds: 1));
-      expect(tester.takeException(), isNull, reason: 'açılışta hata');
+    testWidgets(
+      'A ($screen): açılış → ilçe seçimi → canlı eksiltme kazanılır',
+      (tester) async {
+        await setUpView(tester, screen);
+        await tester.pumpWidget(appWith(InMemorySaveRepository(), null));
+        await tester.pump(const Duration(seconds: 1));
+        expect(tester.takeException(), isNull, reason: 'açılışta hata');
 
-      // 1. dokunuş: Başla · 2. dokunuş: Teklif ver (ilk ihale baştan seçili)
-      await tapText(tester, 'Başla');
-      await tester.pump(const Duration(seconds: 1));
-      final board = containerOf(tester).read(gameStateProvider).tenderBoard;
-      expect(board.where((t) => !t.invited), isNotEmpty, reason: 'pano boş');
-      await tapText(tester, 'Teklif ver');
-      await tester.pump(const Duration(milliseconds: 500));
-      expect(find.byType(TenderAuctionPage), findsOneWidget);
+        await startNewGame(tester);
+        announceTenders(tester);
+        await tester.pump(const Duration(seconds: 1));
+        final board = containerOf(tester).read(gameStateProvider).tenderBoard;
+        expect(board.where((t) => !t.invited), isNotEmpty, reason: 'pano boş');
+        await tapText(tester, 'Teklif ver');
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(find.byType(TenderAuctionPage), findsOneWidget);
 
-      // Eksiltme duvar saatiyle (Stopwatch) işler: gerçek zamanla, yarım saniyede bir kır.
-      await tester.runAsync(() async {
-        for (var i = 0; i < 80; i++) {
-          final stats = containerOf(tester)
-              .read(gameStateProvider)
-              .company
-              .stats;
-          if (stats.tendersWon + stats.tendersLost > 0) break;
-          final cut = find.descendant(
-            of: find.byType(TenderAuctionPage),
-            matching: find.textContaining('KIR'),
-          );
-          if (cut.evaluate().isEmpty) break;
-          await tester.tap(cut.last, warnIfMissed: false);
-          await Future<void>.delayed(const Duration(milliseconds: 500));
-          await tester.pump();
-        }
-      });
-      final state = containerOf(tester).read(gameStateProvider);
-      expect(
-        state.company.stats.tendersWon,
-        1,
-        reason: 'ilk ihale kazanılmadı',
-      );
-      expect(state.activeJobs, hasLength(1));
-      expect(tester.takeException(), isNull);
-    });
+        // Eksiltme duvar saatiyle (Stopwatch) işler: gerçek zamanla, yarım saniyede bir kır.
+        await tester.runAsync(() async {
+          for (var i = 0; i < 80; i++) {
+            final stats = containerOf(tester)
+                .read(gameStateProvider)
+                .company
+                .stats;
+            if (stats.tendersWon + stats.tendersLost > 0) break;
+            final cut = find.descendant(
+              of: find.byType(TenderAuctionPage),
+              matching: find.textContaining('KIR'),
+            );
+            if (cut.evaluate().isEmpty) break;
+            await tester.tap(cut.last, warnIfMissed: false);
+            await Future<void>.delayed(const Duration(milliseconds: 500));
+            await tester.pump();
+          }
+        });
+        final state = containerOf(tester).read(gameStateProvider);
+        expect(
+          state.company.stats.tendersWon,
+          1,
+          reason: 'ilk ihale kazanılmadı',
+        );
+        expect(state.activeJobs, hasLength(1));
+        expect(tester.takeException(), isNull);
+      },
+    );
   }
 
   testWidgets('B: kazı → hakediş → Topla → kapat-aç kayıt duruyor', (
@@ -148,7 +177,8 @@ void main() {
     final repo = InMemorySaveRepository();
     await tester.pumpWidget(appWith(repo, null));
     await tester.pump(const Duration(seconds: 1));
-    await tapText(tester, 'Başla');
+    await startNewGame(tester);
+    announceTenders(tester);
     await tester.pump(const Duration(seconds: 1));
 
     final c = containerOf(tester);
@@ -221,8 +251,7 @@ void main() {
     final repo = InMemorySaveRepository();
     await tester.pumpWidget(appWith(repo, null));
     await tester.pump(const Duration(seconds: 1));
-    await tapText(tester, 'Başla');
-    await tester.pump(const Duration(seconds: 1));
+    await startNewGame(tester);
     final c = containerOf(tester);
 
     for (final tab in ShellTab.values) {
@@ -282,12 +311,12 @@ void main() {
         ),
       );
       await tester.pump(const Duration(seconds: 1));
-      await tapText(tester, 'Başla');
+      await startNewGame(tester);
       for (var i = 0; i < 6; i++) {
         await tester.pump(const Duration(seconds: 1));
       }
       expect(tester.takeException(), isNull);
-      expect(find.text('Teklif ver'), findsWidgets);
+      expect(find.textContaining('Teklifler'), findsWidgets);
     },
   );
 }

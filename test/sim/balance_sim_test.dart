@@ -20,13 +20,20 @@ import 'package:hafriyat_patronu/core/core.dart';
 import 'package:hafriyat_patronu/core/engine/default_economy.dart';
 import 'package:hafriyat_patronu/core/engine/game_controller.dart';
 import 'package:hafriyat_patronu/tender/logic/tender_board.dart';
+import 'package:hafriyat_patronu/tender/logic/tender_flow.dart';
 
 var tapsPerSec = 2.0;
-const playerMargin = 0.25;
+
+/// Oyuncunun eksiltmede kazandığı ortalama kâr marjı (botlar %7–25'te durur).
+const playerMargin = 0.15;
+
+/// Eksiltmeyi kazanma oranı ve doğrudan teklifte kabul edilen asgari marj.
+const auctionWinRate = 0.6;
+const offerMinMargin = 0.03;
 
 /// Aşama 3: ritimli dokunuşla ortalama kombo çarpanı.
 var avgCombo = 3;
-const firstTenderMargin = 0.35;
+const firstTenderMargin = 0.15;
 const simSeconds = 20 * 3600;
 
 class _Clock implements GameClock {
@@ -78,7 +85,18 @@ void _run(String profile) {
     GameState st() => container.read(gameStateProvider);
 
     final rnd = Random(7);
-    final boardGen = TenderBoardGenerator(balance, random: rnd);
+    final city = CityConfig.fromJsonString(
+      File(CityConfig.assetPath).readAsStringSync(),
+    );
+    final names = ClientNames.fromJsonString(
+      File(ClientNames.assetPath).readAsStringSync(),
+    );
+    // Aşama 6: oyuncu 3 ilçe seçer; ihaleler seyrek duyurulur, işverenler teklif getirir.
+    actions.chooseHomeDistricts(const ['kartal', 'maltepe', 'kadikoy']);
+    final flow = TenderFlow(
+      TenderBoardGenerator(balance, random: rnd, city: city, economy: economy),
+      clientNames: names,
+    );
     final auctionSec = balance.tender.d('auctionSec');
     final milestones = <String, double>{};
     void mark(String key, double t) => milestones.putIfAbsent(key, () => t);
@@ -89,8 +107,6 @@ void _run(String profile) {
     var tapCarry = 0.0;
     var maxConcurrent = 0;
     final snapshots = StringBuffer();
-    var prestiges = 0;
-    var lastPrestigeRep = 0;
     var lastPurchases = 0, lastLevel = 1, lastRank = 99;
     double lastProgressT = 0, maxGap = 0, maxGapAt = 0;
     void progressEvent() {
@@ -104,10 +120,12 @@ void _run(String profile) {
     while (t < simSeconds) {
       var s = st();
 
-      // Pano
-      if (boardGen.needsFill(st().tenderBoard)) {
-        actions.setTenderBoard(boardGen.fill(st(), actions.newId));
+      // Pano: duyurular, süresi dolanlar, işveren teklifleri
+      final stepRes = flow.step(st(), clock.ms, actions.newId);
+      for (final c in stepRes.newClients) {
+        actions.addClient(c);
       }
+      if (stepRes.board != null) actions.setTenderBoard(stepRes.board!);
 
       // Hakediş
       for (final j in st().finishedJobs) {
@@ -135,7 +153,21 @@ void _run(String profile) {
           if (!tender.invited) {
             auctionBusyUntil = t + auctionSec;
           }
-          final id = actions.startJob(tender, price);
+          final margin = (price - cost) / price;
+          final win = tender.invited
+              ? margin >= offerMinMargin
+              : (first || rnd.nextDouble() < auctionWinRate);
+          if (!win) {
+            if (tender.invited) {
+              actions.setTenderBoard([
+                for (final x in st().tenderBoard)
+                  if (x.id != tender.id) x,
+              ]);
+            } else {
+              actions.recordTenderLost(tender.id);
+            }
+          }
+          final id = win ? actions.startJob(tender, price) : null;
           if (id != null) {
             if (!tender.invited) mark('ilk ihale kazanıldı', t + auctionSec);
             if (tender.tier >= 2) mark('Kademe 2 iş alındı', t);
@@ -202,19 +234,22 @@ void _run(String profile) {
         if (actions.upgradeVehicle(ups.first.$1.id)) mark('ilk alım', t);
       }
 
-      // 5) holding: devir mümkünse ve bu dönem yeterli İtibar birikmişse devret,
-      //    sonra en ucuz yatırımları al.
-      if (economy.canPrestige(st()) &&
-          economy.reputationFor(st()) >= max(20, lastPrestigeRep)) {
-        lastPrestigeRep = economy.reputationFor(st());
-        if (actions.prestige()) {
-          prestiges += 1;
-          mark('ilk holding devri', t);
-          if (prestiges >= 2) mark('2. holding devri', t);
-          if (prestiges >= 3) mark('3. holding devri', t);
+      // 5) şube: kasa ve İtibar yetiyorsa yeni ilçe aç (bedelin 2 katı kasa varken)
+      final bCash = economy.branchCashCost(st());
+      final bRep = economy.branchReputationCost(st());
+      if (st().company.cash > bCash * 2 &&
+          st().holding.reputation >= bRep + 10) {
+        final free = city.districts
+            .map((d) => d.id)
+            .where((id) => !st().company.unlockedRegionIds.contains(id))
+            .toList();
+        if (free.isNotEmpty &&
+            actions.openBranch(free[rnd.nextInt(free.length)])) {
+          mark('ilk şube', t);
           progressEvent();
         }
       }
+      // 6) holding yatırımları (İtibar işlerden gelir; sıfırlama yok)
       while (true) {
         final opts = [
           for (final pk in HoldingPerk.values)
@@ -223,6 +258,7 @@ void _run(String profile) {
         ]..sort((a, b) => a.$2.compareTo(b.$2));
         if (opts.isEmpty || st().holding.reputation < opts.first.$2) break;
         if (!actions.buyPerk(opts.first.$1)) break;
+        mark('ilk holding yatırımı', t);
         progressEvent();
       }
 
@@ -269,7 +305,7 @@ void _run(String profile) {
 
       final rank = economy.playerRank(st());
       if (startRank - rank >= 5) mark('sıralamada 5 basamak', t);
-      if (st().company.unlockedRegionIds.length >= 2) mark('ikinci bölge', t);
+      if (st().company.unlockedRegionIds.length >= 4) mark('ilk şube', t);
     }
 
     String fmt(double? sec) {
@@ -289,11 +325,9 @@ void _run(String profile) {
       '(seviye 2)': '—',
       '(seviye 3)': '—',
       'Kademe 3 iş alındı': '1. gün',
-      'ikinci bölge': '1. gün',
+      'ilk şube': '1. gün',
       'Kademe 5 iş alındı': '1. hafta',
-      'ilk holding devri': '—',
-      '2. holding devri': '—',
-      '3. holding devri': '—',
+      'ilk holding yatırımı': '—',
     };
     final out = StringBuffer(
       '\nDENGE SİMÜLASYONU [$profile] (${simSeconds ~/ 3600} sa, dokunuş $tapsPerSec/sn, kombo x$avgCombo)\n',
@@ -306,7 +340,7 @@ void _run(String profile) {
     final end = st();
     out.writeln(
       '  en uzun durgunluk (1. saatten sonra): ${fmt(maxGap)} (bitiş ${fmt(maxGapAt)})\n'
-      '  devir $prestiges, İtibar toplam ${end.holding.reputationEarned}, '
+      '  şube ${end.company.unlockedRegionIds.length - 3}, İtibar toplam ${end.holding.reputationEarned}, '
       'yatırım ${end.holding.perks.values.fold<int>(0, (a, b) => a + b)}\n'
       '  bitiş: kasa ${end.company.cash}, seviye ${end.company.level}, '
       'sıra ${economy.playerRank(end)}, araç ${end.vehicles.length}, '

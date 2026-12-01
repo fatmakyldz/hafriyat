@@ -137,10 +137,15 @@ void main() {
 
     test('net eksiye düşmez (kesinti net kadar)', () {
       final s = withDebt(10000000);
-      final cheap = finished(s, 50).copyWith(contractPrice: 42000);
+      // Sözleşme bedeli giderlerin hemen üstünde: kesinti tam olsa net eksiye düşerdi.
+      final base = eco.computePayment(finished(s, 50), s);
+      // gross + zaman ayarı − gider = 5000 olacak bedel (zaman ayarı bedelle orantılı).
+      final f = base.timeAdjustment / base.gross;
+      final price = ((base.expenses + 5000) / (1 + f)).round();
+      final cheap = finished(s, 50).copyWith(contractPrice: price);
       final p = eco.computePayment(cheap, s);
       expect(p.net, greaterThanOrEqualTo(0));
-      expect(p.leaseDeduction, lessThan((42000 * frac).round()));
+      expect(p.leaseDeduction, lessThan((price * frac).round()));
     });
   });
 }
