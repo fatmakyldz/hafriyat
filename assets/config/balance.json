@@ -92,7 +92,7 @@
 
   "company": {
     "levelThresholdsM3": [0, 5000, 25000, 100000, 300000, 800000, 2000000, 5000000],
-    "levelTurnover": [0, 2000000, 15000000, 80000000, 300000000, 1000000000, 3000000000, 8000000000],
+    "levelTurnover": [0, 1500000, 8000000, 30000000, 100000000, 300000000, 800000000, 2000000000],
     "levelReputation": [0, 10, 60, 200, 600, 1500, 3500, 8000],
     "maxSitesByLevel": [1, 2, 3, 4, 5, 6, 7, 8],
     "keepPaidJobs": 5
@@ -283,12 +283,7 @@
   },
 
   "projects": {
-    "types": [
-      { "id": "villa",    "unlockLevel": 2, "units": 1,   "volumeM3": 900,    "landPerUnit": 9000000,  "unitPrice": 32000000, "phases": { "foundation": [0.10, 240], "structure": [0.30, 480], "finishing": [0.20, 360] }, "salesPerDay": 0.5 },
-      { "id": "apartman", "unlockLevel": 3, "units": 12,  "volumeM3": 4000,   "landPerUnit": 2500000,  "unitPrice": 9500000,  "phases": { "foundation": [0.08, 360], "structure": [0.30, 900], "finishing": [0.22, 600] }, "salesPerDay": 2 },
-      { "id": "site",     "unlockLevel": 5, "units": 80,  "volumeM3": 25000,  "landPerUnit": 2000000,  "unitPrice": 8500000,  "phases": { "foundation": [0.08, 600], "structure": [0.30, 1800], "finishing": [0.22, 1200] }, "salesPerDay": 6 },
-      { "id": "rezidans", "unlockLevel": 7, "units": 220, "volumeM3": 90000,  "landPerUnit": 3500000,  "unitPrice": 14000000, "phases": { "foundation": [0.08, 900], "structure": [0.30, 3600], "finishing": [0.22, 2400] }, "salesPerDay": 12 }
-    ],
+    "types": [{"id": "villa", "unlockLevel": 2, "units": 1, "volumeM3": 900, "landPerUnit": 6000000, "unitPrice": 30000000, "phases": {"foundation": [0.06, 240], "structure": [0.22, 480], "finishing": [0.15, 360]}, "salesPerDay": 0.5}, {"id": "apartman", "unlockLevel": 3, "units": 12, "volumeM3": 4000, "landPerUnit": 2200000, "unitPrice": 9500000, "phases": {"foundation": [0.06, 360], "structure": [0.22, 900], "finishing": [0.15, 600]}, "salesPerDay": 2}, {"id": "site", "unlockLevel": 5, "units": 80, "volumeM3": 25000, "landPerUnit": 1800000, "unitPrice": 8500000, "phases": {"foundation": [0.06, 600], "structure": [0.22, 1800], "finishing": [0.15, 1200]}, "salesPerDay": 6}, {"id": "rezidans", "unlockLevel": 7, "units": 220, "volumeM3": 90000, "landPerUnit": 3000000, "unitPrice": 14000000, "phases": {"foundation": [0.06, 900], "structure": [0.22, 3600], "finishing": [0.15, 2400]}, "salesPerDay": 12}],
     "phaseCostNote": "phases.X = [bedel, sn]; bedel = birim satış bedeli × daire sayısı × oran (ilçe çarpanıyla)",
     "salesDistrictExponent": 1.0
   },

@@ -85,7 +85,12 @@ double achievementValue(AchievementType type, AchievementInputs input) {
     AchievementType.cash => s.company.cash.toDouble(),
     AchievementType.managersOwned =>
       s.managers.where((m) => m.owned).length.toDouble(),
-    AchievementType.constructionsSold => input.constructionsSold.toDouble(),
+    // Aşama 7: kalıcı sayaç (eski oturum sayımıyla en büyüğü).
+    AchievementType.constructionsSold =>
+      (stats.constructionsSold > input.constructionsSold
+              ? stats.constructionsSold
+              : input.constructionsSold)
+          .toDouble(),
   };
 }
 

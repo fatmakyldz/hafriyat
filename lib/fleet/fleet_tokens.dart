@@ -87,8 +87,8 @@ abstract final class FleetTokens {
   static const emptyIcon = 40.0;
 
   /// İlçe seçim çipi.
-  static const chipHeight = 28.0;
-  static const chipRadius = 14.0;
+  static const chipHeight = 40.0;
+  static const chipRadius = 20.0;
 }
 
 /// Filo / İş Gücü sprite dosyaları (Ajan 5, assets/sprites/). Tek eşleme tablosu.

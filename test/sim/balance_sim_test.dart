@@ -192,7 +192,7 @@ void _run(String profile) {
       // 2) filo: şantiye sınırı dolmamışken boştaki filo en iyi ihaleyi alamıyorsa
       //    eksik rolü al (peşin; yetmezse leasing).
       final open = st().activeJobs.length + st().finishedJobs.length;
-      final maxSites = economy.maxConcurrentSites(st().company.level);
+      final maxSites = economy.siteCapacity(st());
       final best =
           (st().tenderBoard.where((x) => !x.invited).toList()
                 ..sort((a, b) => b.tier.compareTo(a.tier)))
@@ -234,6 +234,58 @@ void _run(String profile) {
         if (actions.upgradeVehicle(ups.first.$1.id)) mark('ilk alım', t);
       }
 
+      // 4b) ofis / garaj: kapasite dolduysa ve kasa bedelin 1,5 katıysa büyüt
+      final openNow = st().activeJobs.length + st().finishedJobs.length;
+      final oc = economy.officeUpgradeCost(st());
+      if (oc != null &&
+          (openNow >= economy.siteCapacity(st()) ||
+              st().staff.length >= economy.staffCapacity(st())) &&
+          st().company.cash > oc * 1.5) {
+        if (actions.upgradeOffice()) {
+          mark('ofis büyütüldü', t);
+          progressEvent();
+        }
+      }
+      final gc = economy.garageUpgradeCost(st());
+      if (gc != null &&
+          st().vehicles.length >= economy.vehicleCapacity(st()) &&
+          st().company.cash > gc * 1.5) {
+        if (actions.upgradeGarage()) progressEvent();
+      }
+      // 4c) konut projesi: açık en büyük tür; kasa arsa + aşamaların 1,3 katıyken başlat,
+      //     bekleyen aşamayı kasa yetince başlat.
+      for (final pr in st().constructions) {
+        if (pr.buildingType != null &&
+            !pr.phaseStarted &&
+            (pr.phase == ConstructionPhase.foundation ||
+                pr.phase == ConstructionPhase.structure ||
+                pr.phase == ConstructionPhase.finishing) &&
+            st().company.cash > economy.projectPhaseCost(pr, pr.phase) * 1.2) {
+          if (actions.startProjectPhase(pr.id)) progressEvent();
+        }
+        if (pr.phase == ConstructionPhase.done)
+          mark('ilk konut projesi bitti', t);
+      }
+      final activeProjects = st().constructions
+          .where((c) => c.phase != ConstructionPhase.done)
+          .length;
+      if (activeProjects < 2) {
+        final types = (balance.projects.subList('types').reversed)
+            .map((x) => x.s('id'))
+            .where((id) => economy.projectTypeUnlocked(id, st()))
+            .toList();
+        final district = st().company.unlockedRegionIds.first;
+        for (final type in types) {
+          final land = economy.projectLandCost(type, district);
+          if (st().company.cash > land * 3) {
+            if (actions.startProject(type, district) != null) {
+              mark('ilk konut projesi', t);
+              progressEvent();
+            }
+            break;
+          }
+        }
+      }
       // 5) şube: kasa ve İtibar yetiyorsa yeni ilçe aç (bedelin 2 katı kasa varken)
       final bCash = economy.branchCashCost(st());
       final bRep = economy.branchReputationCost(st());
@@ -282,6 +334,9 @@ void _run(String profile) {
       if (maxConcurrent >= 2) mark('ikinci şantiye açıldı', t);
       if (st().company.level >= 2) mark('(seviye 2)', t);
       if (st().company.level >= 3) mark('(seviye 3)', t);
+      if (st().company.level >= 3) mark('sınıf F', t);
+      if (st().company.level >= 5) mark('sınıf D', t);
+      if (st().company.level >= 7) mark('sınıf B', t);
       if (active.isNotEmpty) {
         tapCarry += tapsPerSec;
         while (tapCarry >= 1) {
@@ -327,6 +382,12 @@ void _run(String profile) {
       'Kademe 3 iş alındı': '1. gün',
       'ilk şube': '1. gün',
       'Kademe 5 iş alındı': '1. hafta',
+      'ofis büyütüldü': '—',
+      'ilk konut projesi': '—',
+      'ilk konut projesi bitti': '—',
+      'sınıf F': '—',
+      'sınıf D': '—',
+      'sınıf B': '—',
       'ilk holding yatırımı': '—',
     };
     final out = StringBuffer(

@@ -120,7 +120,8 @@ double projectSalesPerDay(BalanceConfig b, Economy eco, ConstructionProject c) {
       final elapsed = p.buildElapsedSec + dtSec;
       final target = math.min(
         p.unitsTotal,
-        (elapsed / daySec * projectSalesPerDay(b, eco, p) + 1e-9).floor(), // num-ok
+        (elapsed / daySec * projectSalesPerDay(b, eco, p) + 1e-9)
+            .floor(), // num-ok
       );
       final sold = math.max(0, target - p.unitsSold);
       final income = sold * eco.projectUnitPrice(p);
