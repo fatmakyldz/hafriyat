@@ -6,13 +6,12 @@
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/foundation.dart'
-    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/core.dart';
 import 'feedback_tokens.dart';
+import 'native_sound_stub.dart' if (dart.library.io) 'native_sound_io.dart';
 
 class AppFeedback implements GameFeedback {
   AppFeedback(this.ref) {
@@ -85,10 +84,8 @@ class _SoundBank {
   DateTime _lastDig = DateTime.fromMillisecondsSinceEpoch(0);
 
   static bool get _supported {
-    if (kIsWeb) return false;
     try {
-      return defaultTargetPlatform == TargetPlatform.iOS ||
-          defaultTargetPlatform == TargetPlatform.android;
+      return nativeSoundPlatform;
     } on Object {
       return false;
     }
