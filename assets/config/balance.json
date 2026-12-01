@@ -23,13 +23,13 @@
   },
 
   "vehicles": {
-    "truck":       { "role": "haul", "crew": "driver",   "price": 7800000, "haulM3PerSec": 7.0,  "digM3PerSec": 0.0,  "fuelPerSec": 240, "rentPerSec": 330 },
-    "tir":         { "role": "haul", "crew": "driver",   "price": 9500000, "haulM3PerSec": 14.0, "digM3PerSec": 0.0,  "fuelPerSec": 380, "rentPerSec": 450 },
-    "excavator20": { "role": "dig",  "crew": "operator", "price": 11000000, "haulM3PerSec": 0.0,  "digM3PerSec": 6.5,  "fuelPerSec": 220, "rentPerSec": 380 },
-    "excavator30": { "role": "dig",  "crew": "operator", "price": 16000000, "haulM3PerSec": 0.0,  "digM3PerSec": 10.0, "fuelPerSec": 330, "rentPerSec": 560 },
-    "excavator50": { "role": "dig",  "crew": "operator", "price": 30000000, "haulM3PerSec": 0.0,  "digM3PerSec": 16.0, "fuelPerSec": 520, "rentPerSec": 1000 },
-    "loader":      { "role": "load", "crew": "operator", "price": 8500000, "haulM3PerSec": 0.0,  "digM3PerSec": 0.0,  "fuelPerSec": 180, "rentPerSec": 300, "haulBoost": 0.15 },
-    "dozer":       { "role": "push", "crew": "operator", "price": 14000000, "haulM3PerSec": 0.0,  "digM3PerSec": 0.0,  "fuelPerSec": 300, "rentPerSec": 500, "siteBoost": 0.10 }
+    "truck":       { "role": "haul", "crew": "driver",   "price": 7800000, "haulM3PerSec": 7.0,  "digM3PerSec": 0.0,  "fuelPerSec": 312, "rentPerSec": 429 },
+    "tir":         { "role": "haul", "crew": "driver",   "price": 9500000, "haulM3PerSec": 14.0, "digM3PerSec": 0.0,  "fuelPerSec": 494, "rentPerSec": 585 },
+    "excavator20": { "role": "dig",  "crew": "operator", "price": 11000000, "haulM3PerSec": 0.0,  "digM3PerSec": 6.5,  "fuelPerSec": 286, "rentPerSec": 494 },
+    "excavator30": { "role": "dig",  "crew": "operator", "price": 16000000, "haulM3PerSec": 0.0,  "digM3PerSec": 10.0, "fuelPerSec": 429, "rentPerSec": 728 },
+    "excavator50": { "role": "dig",  "crew": "operator", "price": 30000000, "haulM3PerSec": 0.0,  "digM3PerSec": 16.0, "fuelPerSec": 676, "rentPerSec": 1300 },
+    "loader":      { "role": "load", "crew": "operator", "price": 8500000, "haulM3PerSec": 0.0,  "digM3PerSec": 0.0,  "fuelPerSec": 234, "rentPerSec": 390, "haulBoost": 0.15 },
+    "dozer":       { "role": "push", "crew": "operator", "price": 14000000, "haulM3PerSec": 0.0,  "digM3PerSec": 0.0,  "fuelPerSec": 390, "rentPerSec": 650, "siteBoost": 0.10 }
   },
 
   "upgrades": {
@@ -41,7 +41,7 @@
   "staff": {
     "maxStars": 3,
     "speedByStars": [1.0, 1.2, 1.4],
-    "wagePerSecByStars": [80, 115, 160],
+    "wagePerSecByStars": [105, 150, 210],
     "hireCostByStars": [60000, 120000, 220000],
     "dailyCandidates": 3,
     "candidateStarWeights": [55, 33, 12],
@@ -76,8 +76,8 @@
   ],
 
   "payment": {
-    "dumpCostPerM3": 60,
-    "dumpCostPerKmPerM3": 2,
+    "dumpCostPerM3": 80,
+    "dumpCostPerKmPerM3": 3,
     "earlyBonusMin": 0.10,
     "earlyBonusMax": 0.25,
     "lateCut": 0.10,
