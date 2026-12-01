@@ -859,9 +859,9 @@ class _Ground extends Component with HasGameReference<SiteGame> {
     _check.strokeWidth = game.unit * _T.finishCheckStroke * t;
     _checkPath
       ..reset()
-      ..moveTo(cx - r * 0.45, cy)
-      ..lineTo(cx - r * 0.1, cy + r * 0.35)
-      ..lineTo(cx + r * 0.5, cy - r * 0.35);
+      ..moveTo(cx + r * _T.checkAX, cy + r * _T.checkAY)
+      ..lineTo(cx + r * _T.checkBX, cy + r * _T.checkBY)
+      ..lineTo(cx + r * _T.checkCX, cy + r * _T.checkCY);
     canvas.drawPath(_checkPath, _check);
   }
 }
@@ -957,7 +957,7 @@ class _Workers extends Component with HasGameReference<SiteGame> {
     final x2 = game.size.x * _T.worker2XFrac - w / 2;
     final b2 = game.groundY - game.groundTopPx / 2 - jump(0.5);
     _drawFit(canvas, done ? cheer : digDown, x2, b2, h, _T.workerAspect);
-    if (n < 3) return;
+    if (n < _T.maxWorkers) return;
     // 3) İskelenin tahtasında.
     final sc = game.scaffoldRect;
     final x3 = sc.center.dx - w / 2;

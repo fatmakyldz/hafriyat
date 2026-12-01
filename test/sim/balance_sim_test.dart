@@ -19,7 +19,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hafriyat_patronu/core/core.dart';
 import 'package:hafriyat_patronu/core/engine/default_economy.dart';
 import 'package:hafriyat_patronu/core/engine/game_controller.dart';
-import 'package:hafriyat_patronu/fleet/logic/candidates.dart';
 import 'package:hafriyat_patronu/tender/logic/tender_board.dart';
 
 var tapsPerSec = 2.0;

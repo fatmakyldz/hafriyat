@@ -142,6 +142,11 @@ abstract final class SiteSceneTokens {
   static const finishCheckStroke = 0.035; // u
   static const confettiPerBurst = 40;
 
+  /// Onay işareti köşeleri (mühür yarıçapının oranı).
+  static const checkAX = -0.45, checkAY = 0.0;
+  static const checkBX = -0.1, checkBY = 0.35;
+  static const checkCX = 0.5, checkCY = -0.35;
+
   // ── Ekskavatör (u oranı) ──────────────────────────────────────────
   static const excCenterXFrac = 0.47; // w
   static const excBodyW = 0.30;

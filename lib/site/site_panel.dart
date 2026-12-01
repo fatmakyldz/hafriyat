@@ -72,40 +72,50 @@ class SitePanel extends ConsumerWidget {
             const ComboMeter(),
             const SizedBox(height: SiteUiTokens.statGap),
           ],
-          // Öne çıkan iki satır: ilerleme ve kalan süre. Gerisi küçük ayrıntı.
-          _Stat(
-            label: l.siteProgressLabel,
-            value: l.coreVolumeM3(
-              l.siteProgressValue(
-                whole.format(job.dugM3.floor()),
-                whole.format(job.volumeM3.round()),
-              ),
-            ),
-          ),
-          const SizedBox(height: AppSizes.gapTiny),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(SiteUiTokens.progressRadius),
-            child: LinearProgressIndicator(
-              value: job.progress,
-              minHeight: SiteUiTokens.progressHeight,
-              color: finished ? AppColors.profit : AppColors.yellow,
-              backgroundColor: AppColors.asphalt,
-            ),
-          ),
-          const SizedBox(height: SiteUiTokens.statGap),
-          _Stat(
-            label: late ? l.siteLateLabel : l.siteTimeLeftLabel,
-            value: late
-                ? l.siteLateValue(formatSiteDuration(l, -remaining))
-                : formatSiteDuration(l, remaining),
-            color: late ? AppColors.warning : AppColors.text,
-          ),
-          const SizedBox(height: SiteUiTokens.statGap),
           Expanded(
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  // Öne çıkan iki satır: ilerleme ve kalan süre. Gerisi küçük ayrıntı.
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: _Stat(
+                          label: l.siteProgressLabel,
+                          value: l.coreVolumeM3(
+                            l.siteProgressValue(
+                              whole.format(job.dugM3.floor()),
+                              whole.format(job.volumeM3.round()),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: AppSizes.gap),
+                      _Stat(
+                        label: late ? l.siteLateLabel : l.siteTimeLeftLabel,
+                        value: late
+                            ? l.siteLateValue(formatSiteDuration(l, -remaining))
+                            : formatSiteDuration(l, remaining),
+                        color: late ? AppColors.warning : AppColors.text,
+                        end: true,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSizes.gapTiny),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(
+                      SiteUiTokens.progressRadius,
+                    ),
+                    child: LinearProgressIndicator(
+                      value: job.progress,
+                      minHeight: SiteUiTokens.progressHeight,
+                      color: finished ? AppColors.profit : AppColors.yellow,
+                      backgroundColor: AppColors.asphalt,
+                    ),
+                  ),
+                  const SizedBox(height: SiteUiTokens.statGap),
                   if (!finished && rushLeft != null && rushLeft >= 0)
                     _Detail(
                       label: l.siteRushLabel(
@@ -268,15 +278,23 @@ String formatSiteDuration(AppLocalizations l, int seconds) {
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat({required this.label, required this.value, this.color});
+  const _Stat({
+    required this.label,
+    required this.value,
+    this.color,
+    this.end = false,
+  });
 
   final String label;
   final String value;
   final Color? color;
 
+  /// Sağa yaslı (satırın sağındaki kalan süre).
+  final bool end;
+
   @override
   Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
+    crossAxisAlignment: end ? CrossAxisAlignment.end : CrossAxisAlignment.start,
     children: [
       Text(
         label,
