@@ -704,6 +704,37 @@ def tab_company():
     return s
 
 
+def tab_dashboard():
+    """Merkez: gösterge paneli — çerçeve içinde yükselen çubuklar ve trend çizgisi."""
+    s = Sprite(TAB, TAB)
+    s.rect(10, 18, 134, 126, WHITE, r=14)
+    hole = Sprite(TAB, TAB)
+    hole.rect(22, 30, 122, 114, WHITE, r=6)
+    _cut(s, hole)
+    for x0, top in ((32, 84), (56, 66), (80, 74), (104, 48)):
+        s.rect(x0, top, x0 + 14, 104, WHITE, r=3)
+    s.line([(30, 66), (56, 48), (80, 56), (114, 34)], WHITE, 7)
+    return s
+
+
+def tab_projects():
+    """Projeler: vinç kolu altında yükselen bina (konut projesi)."""
+    s = Sprite(TAB, TAB)
+    s.rect(18, 22, 30, 134, WHITE)  # vinç kulesi
+    s.rect(18, 22, 132, 32, WHITE)  # kol
+    s.poly([(30, 22), (48, 8), (48, 22)], WHITE)  # tepe
+    s.line([(104, 32), (104, 58)], WHITE, 4)  # halat
+    s.rect(96, 56, 112, 64, WHITE, r=2)  # kanca yükü
+    s.rect(52, 66, 126, 134, WHITE, r=4)  # bina
+    hole = Sprite(TAB, TAB)
+    for i in range(3):
+        for j in range(3):
+            hole.rect(62 + i * 22, 76 + j * 18, 74 + i * 22, 86 + j * 18, WHITE)
+    hole.rect(82, 120, 96, 134, WHITE)
+    _cut(s, hole)
+    return s
+
+
 # ═════════════════════════════ BÖLGE SİLÜETLERİ ══════════════════════════
 # Yatay, yan yana döşenebilir (sol ve sağ kenar aynı yükseklikte biter).
 REG_W, REG_H = 1536, 384
@@ -843,14 +874,20 @@ def all_sprites():
         "tab_fleet.png": tab_fleet(),
         "tab_workforce.png": tab_workforce(),
         "tab_company.png": tab_company(),
+        "tab_dashboard.png": tab_dashboard(),
+        "tab_projects.png": tab_projects(),
     }
     out.update(regions())
     return out
 
 
 def main():
+    """Argüman verilirse yalnızca o adlarla başlayan sprite'lar yazılır
+    (ör. `python3 tool/art/make_sprites.py tab_`)."""
     OUT.mkdir(parents=True, exist_ok=True)
     sprites = all_sprites()
+    if len(sys.argv) > 1:
+        sprites = {n: sp for n, sp in sprites.items() if n.startswith(tuple(sys.argv[1:]))}
     for name, sp in sprites.items():
         sp.save(OUT / name)
     print(f"{len(sprites)} sprite -> {OUT.relative_to(ROOT)}")

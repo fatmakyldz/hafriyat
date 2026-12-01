@@ -1203,7 +1203,8 @@ class AppLocalizationsTr extends AppLocalizations {
       'Filo yetmiyor: boşta yeterli araç ya da eleman yok.';
 
   @override
-  String get tenderBlockedSites => 'Şantiye sınırı dolu: önce bir işi bitir.';
+  String get tenderBlockedSites =>
+      'Şantiye sınırı dolu: bir işi bitir ya da ofisi büyüt.';
 
   @override
   String get tenderNoVehicles => 'Boşta araç yok, iş başlatılamadı.';
@@ -1475,6 +1476,38 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tenderJobTypeLabel => 'İş türü';
+
+  @override
+  String get tenderGrowOffice => 'Şirket → Ofisi büyüt';
+
+  @override
+  String tenderNextClassHint(String cls) {
+    return 'Daha büyük işler için firma sınıfı: $cls';
+  }
+
+  @override
+  String get tenderClassH => 'H';
+
+  @override
+  String get tenderClassG => 'G';
+
+  @override
+  String get tenderClassF => 'F';
+
+  @override
+  String get tenderClassE => 'E';
+
+  @override
+  String get tenderClassD => 'D';
+
+  @override
+  String get tenderClassC => 'C';
+
+  @override
+  String get tenderClassB => 'B';
+
+  @override
+  String get tenderClassA => 'A';
 
   @override
   String get uiStart => 'Başla';

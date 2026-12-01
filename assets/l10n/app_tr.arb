@@ -1097,7 +1097,7 @@
   "tenderBidButton": "Teklif ver",
   "tenderAcceptButton": "Kabul et",
   "tenderBlockedFleet": "Filo yetmiyor: boşta yeterli araç ya da eleman yok.",
-  "tenderBlockedSites": "Şantiye sınırı dolu: önce bir işi bitir.",
+  "tenderBlockedSites": "Şantiye sınırı dolu: bir işi bitir ya da ofisi büyüt.",
   "tenderNoVehicles": "Boşta araç yok, iş başlatılamadı.",
   "tenderAuctionTitle": "Canlı eksiltme",
   "tenderWithdraw": "Vazgeç",
@@ -1373,6 +1373,23 @@
   },
   "tenderNoticeShow": "Göster",
   "tenderJobTypeLabel": "İş türü",
+  "tenderGrowOffice": "Şirket → Ofisi büyüt",
+  "tenderNextClassHint": "Daha büyük işler için firma sınıfı: {cls}",
+  "tenderClassH": "H",
+  "tenderClassG": "G",
+  "tenderClassF": "F",
+  "tenderClassE": "E",
+  "tenderClassD": "D",
+  "tenderClassC": "C",
+  "tenderClassB": "B",
+  "tenderClassA": "A",
+  "@tenderNextClassHint": {
+    "placeholders": {
+      "cls": {
+        "type": "String"
+      }
+    }
+  },
   "uiStart": "Başla",
   "uiEntryTagline": "İhaleye gir, işi kap, kaz, hakedişi al, filonu büyüt.",
   "uiTabTenders": "İhaleler",

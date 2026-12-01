@@ -2057,7 +2057,7 @@ abstract class AppLocalizations {
   /// No description provided for @tenderBlockedSites.
   ///
   /// In tr, this message translates to:
-  /// **'Şantiye sınırı dolu: önce bir işi bitir.'**
+  /// **'Şantiye sınırı dolu: bir işi bitir ya da ofisi büyüt.'**
   String get tenderBlockedSites;
 
   /// No description provided for @tenderNoVehicles.
@@ -2485,6 +2485,66 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İş türü'**
   String get tenderJobTypeLabel;
+
+  /// No description provided for @tenderGrowOffice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şirket → Ofisi büyüt'**
+  String get tenderGrowOffice;
+
+  /// No description provided for @tenderNextClassHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha büyük işler için firma sınıfı: {cls}'**
+  String tenderNextClassHint(String cls);
+
+  /// No description provided for @tenderClassH.
+  ///
+  /// In tr, this message translates to:
+  /// **'H'**
+  String get tenderClassH;
+
+  /// No description provided for @tenderClassG.
+  ///
+  /// In tr, this message translates to:
+  /// **'G'**
+  String get tenderClassG;
+
+  /// No description provided for @tenderClassF.
+  ///
+  /// In tr, this message translates to:
+  /// **'F'**
+  String get tenderClassF;
+
+  /// No description provided for @tenderClassE.
+  ///
+  /// In tr, this message translates to:
+  /// **'E'**
+  String get tenderClassE;
+
+  /// No description provided for @tenderClassD.
+  ///
+  /// In tr, this message translates to:
+  /// **'D'**
+  String get tenderClassD;
+
+  /// No description provided for @tenderClassC.
+  ///
+  /// In tr, this message translates to:
+  /// **'C'**
+  String get tenderClassC;
+
+  /// No description provided for @tenderClassB.
+  ///
+  /// In tr, this message translates to:
+  /// **'B'**
+  String get tenderClassB;
+
+  /// No description provided for @tenderClassA.
+  ///
+  /// In tr, this message translates to:
+  /// **'A'**
+  String get tenderClassA;
 
   /// No description provided for @uiStart.
   ///

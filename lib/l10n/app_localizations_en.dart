@@ -1204,7 +1204,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fleet too small: not enough idle vehicles or crew.';
 
   @override
-  String get tenderBlockedSites => 'Site limit reached: finish a job first.';
+  String get tenderBlockedSites =>
+      'Site limit reached: finish a job or expand the office.';
 
   @override
   String get tenderNoVehicles => 'No idle vehicles, the job could not start.';
@@ -1476,6 +1477,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tenderJobTypeLabel => 'Job type';
+
+  @override
+  String get tenderGrowOffice => 'Company → Expand office';
+
+  @override
+  String tenderNextClassHint(String cls) {
+    return 'Bigger jobs need company class: $cls';
+  }
+
+  @override
+  String get tenderClassH => 'H';
+
+  @override
+  String get tenderClassG => 'G';
+
+  @override
+  String get tenderClassF => 'F';
+
+  @override
+  String get tenderClassE => 'E';
+
+  @override
+  String get tenderClassD => 'D';
+
+  @override
+  String get tenderClassC => 'C';
+
+  @override
+  String get tenderClassB => 'B';
+
+  @override
+  String get tenderClassA => 'A';
 
   @override
   String get uiStart => 'Start';
