@@ -403,14 +403,17 @@ Kullanıcı Aşama 4 sonrası web önizlemesini telefonda denedi. Aşağıdakile
 
 Kullanıcı: "sürekli açık ihale olmasın, ihalesiz de iş bağlayabilsin, kısır döngü olmasın."
 
-1. **Semt seçimi:** Oyun başında oyuncu İstanbul'da çalışmak istediği **3 ilçeyi** seçer (ilk ihale
-   ekranına giden 2 dokunuş kuralı bu tek seçim ekranı için esnetilir: seçim hızlı ve önerili olur).
+0. **Öncelik:** Kullanıcı: "başlangıç kurallarına illa uymak için isteklerimi bozma." Bölüm 14–15
+   ile çelişen eski kurallar geçersizdir; özellikle: açılıştan ilk ihaleye 2 dokunuş (Aşama 1
+   kabulü), panoda her zaman 3 ihale + 1 davetli iş (Bölüm 3.1), "akış durmaz" için panoda her zaman
+   alınabilir ihale bulunması (Aşama 2 düzeltmesi), bölge kilidinin sıralamaya bağlı olması.
+1. **Semt seçimi:** Oyun başında oyuncu İstanbul'da çalışmak istediği **3 ilçeyi** seçer.
    İşler yalnızca bu ilçelerden gelir. Yeni ilçeye **şube açarak** genişler (kasa + İtibar).
    Bölge kilidinin sıralamaya bağlı olması (Bölüm 4.4) kaldırıldı.
 2. **Gerçek adres:** Her iş gerçek bir ilçe ve mahallede geçer; parsel bilgisi tapu biçimindedir
    (ör. "Kadıköy · Caddebostan Mah. · Ada 482 Parsel 7"). Projeler ve işverenler uydurmadır.
    İlçe fiyat çarpanı, zemin (yumuşak / killi / kayalı), döküm sahası uzaklığı gerçeğe yakın.
-3. **İhale akışı:** İhaleler sürekli açık durmaz. Zamanla duyurulur (seçili ilçelerde, şirket
+3. **İhale akışı:** İhaleler **seyrek** gelir, sürekli açık durmaz. Zamanla duyurulur (seçili ilçelerde, şirket
    büyüdükçe daha sık ve büyük), her birinin **son teklif zamanı** vardır, süresi dolunca kapanır.
    Panonun boş kaldığı anlar olabilir; o anlarda doğrudan işler ve şantiyeler oyuncuyu meşgul eder.
 4. **Doğrudan işler (ihalesiz):** Özel müteahhitler ve bireysel işverenler telefonla teklif getirir
