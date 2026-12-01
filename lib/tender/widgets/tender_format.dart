@@ -117,6 +117,11 @@ String formatClock(double sec) {
   return '${s ~/ _secPerMin}:${(s % _secPerMin).toString().padLeft(2, '0')}';
 }
 
+/// Şantiye kapasitesi (merkez ofis, Bölüm 16) dolu mu.
+bool sitesFull(Economy economy, GameState state) =>
+    state.jobs.where((j) => j.status != JobStatus.paid).length >=
+    economy.siteCapacity(state);
+
 /// Neden alınamıyor: şantiye sınırı mı, filo mu. Alınabiliyorsa null.
 String? blockedReason(
   AppLocalizations l,
@@ -125,12 +130,21 @@ String? blockedReason(
   GameState state,
 ) {
   if (economy.canTake(tender, state)) return null;
-  final openSites = state.jobs.where((j) => j.status != JobStatus.paid).length;
-  if (openSites >= economy.maxConcurrentSites(state.company.level)) {
-    return l.tenderBlockedSites;
-  }
+  if (sitesFull(economy, state)) return l.tenderBlockedSites;
   return l.tenderBlockedFleet;
 }
+
+/// Firma sınıfı harfi (Bölüm 16.3): seviye 1 → H … seviye 8 → A.
+String companyClassLetter(AppLocalizations l, int level) => switch (level) {
+  <= 1 => l.tenderClassH,
+  2 => l.tenderClassG,
+  3 => l.tenderClassF,
+  4 => l.tenderClassE,
+  5 => l.tenderClassD,
+  6 => l.tenderClassC,
+  7 => l.tenderClassB,
+  _ => l.tenderClassA,
+};
 
 class TenderBadge extends StatelessWidget {
   const TenderBadge(

@@ -103,6 +103,7 @@ class _TenderTabPageState extends ConsumerState<TenderTabPage> {
         noDistricts: state.company.unlockedRegionIds.isEmpty,
         selectedId: selected?.id,
         isMega: _runtime.generator.isMega,
+        nextClassLevel: _runtime.generator.nextUnlockLevel(state.company),
         quoteOf: (t) => TenderQuote.forTender(economy, t, state),
         header: expert > 0
             ? _AutoBidBar(
@@ -134,6 +135,7 @@ class _BoardList extends StatelessWidget {
     required this.noDistricts,
     required this.selectedId,
     required this.isMega,
+    required this.nextClassLevel,
     required this.quoteOf,
     required this.header,
     required this.onSelect,
@@ -144,6 +146,9 @@ class _BoardList extends StatelessWidget {
   final bool noDistricts;
   final String? selectedId;
   final bool Function(int tier) isMega;
+
+  /// Bir sonraki (kilitli) kademenin açıldığı firma seviyesi; hepsi açıksa null.
+  final int? nextClassLevel;
   final TenderQuote Function(Tender t) quoteOf;
   final Widget? header;
   final ValueChanged<Tender> onSelect;
@@ -166,6 +171,14 @@ class _BoardList extends StatelessWidget {
 
     final tenderSection = <Widget>[
       SectionLabel(l.tenderBoardTitle),
+      if (nextClassLevel case final next?)
+        Padding(
+          padding: const EdgeInsets.only(bottom: AppSizes.gapTiny),
+          child: Text(
+            l.tenderNextClassHint(companyClassLetter(l, next)),
+            style: muted,
+          ),
+        ),
       if (tenders.isEmpty)
         _EmptyTenders(noDistricts: noDistricts)
       else
@@ -819,6 +832,7 @@ class _TenderPanel extends ConsumerWidget {
                         color: AppColors.warning,
                       ),
                     ),
+                    if (sitesFull(economy, state)) const _GrowOfficeLink(),
                   ],
                 ],
               ),
@@ -987,6 +1001,7 @@ class _OfferPanelState extends ConsumerState<_OfferPanel> {
                         color: AppColors.warning,
                       ),
                     ),
+                    if (sitesFull(economy, state)) const _GrowOfficeLink(),
                   ],
                 ],
               ),
@@ -1052,4 +1067,23 @@ class _OfferPanelState extends ConsumerState<_OfferPanel> {
       ),
     );
   }
+}
+
+/// "Şantiye sınırı dolu" yanında: Şirket sekmesine (ofisi büyüt) götürür.
+class _GrowOfficeLink extends ConsumerWidget {
+  const _GrowOfficeLink();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Align(
+    alignment: Alignment.centerLeft,
+    child: TextButton.icon(
+      onPressed: () =>
+          ref.read(currentTabProvider.notifier).go(ShellTab.company),
+      icon: const Icon(Icons.apartment, color: AppColors.yellow),
+      label: Text(
+        AppLocalizations.of(context).tenderGrowOffice,
+        style: bodyStyle(TenderTokens.smallText, color: AppColors.yellow),
+      ),
+    ),
+  );
 }

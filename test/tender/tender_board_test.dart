@@ -201,4 +201,28 @@ void main() {
     final board = g.fill(stateWith(), IdCounter().call);
     expect(g.needsFill(board), isFalse);
   });
+
+  group('kilitli kademe bilgisi (Bölüm 16.3)', () {
+    test(
+      'nextUnlockLevel: açılmamış ilk kademenin sınıfı; hepsi açıksa null',
+      () {
+        final g = gen(1);
+        for (var level = 1; level <= balance.tiers.last.unlockLevel; level++) {
+          final company = stateWith(level: level).company;
+          final locked = [
+            for (final tier in balance.tiers)
+              if (tier.unlockLevel > level) tier.unlockLevel,
+          ];
+          expect(
+            g.nextUnlockLevel(company),
+            locked.isEmpty ? isNull : locked.reduce(min),
+          );
+          // Pano yalnızca açık kademelerden üretir.
+          for (final tier in g.unlockedTiers(company)) {
+            expect(tier.unlockLevel, lessThanOrEqualTo(level));
+          }
+        }
+      },
+    );
+  });
 }

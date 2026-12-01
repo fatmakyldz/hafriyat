@@ -111,6 +111,18 @@ class TenderBoardGenerator {
     return rank != null && rank(state) <= _t.i('megaUnlockRank');
   }
 
+  /// Henüz açılmamış ilk kademenin unlockLevel'i (firma sınıfı); hepsi açıksa null.
+  int? nextUnlockLevel(Company company) {
+    int? next;
+    for (final t in balance.tiers) {
+      if (t.unlockLevel > company.level &&
+          (next == null || t.unlockLevel < next)) {
+        next = t.unlockLevel;
+      }
+    }
+    return next;
+  }
+
   /// Açılmış kademeler: unlockLevel ≤ şirket seviyesi.
   List<TierSpec> unlockedTiers(Company company) {
     final open = [
