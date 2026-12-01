@@ -33,6 +33,12 @@ final cityProvider = Provider<CityConfig>((ref) => _missing('cityProvider'));
 /// İstanbul ilçe sınırları haritası (Aşama 7 eki; ODbL).
 final cityMapProvider = Provider<CityMap>((ref) => _missing('cityMapProvider'));
 
+/// İlçenin mahalle sınırları (Aşama 8); yakınlaşınca tembel yüklenir. Testte override edilir.
+final neighborhoodShapesProvider =
+    FutureProvider.family<List<NeighborhoodShape>, String>(
+      (ref, districtId) => NeighborhoodMaps.load(districtId),
+    );
+
 /// Uydurma işveren adları (assets/config/clients.json; Aşama 6). Ham liste.
 final clientNamesProvider = Provider<List<({String name, ClientType type})>>(
   (ref) => _missing('clientNamesProvider'),

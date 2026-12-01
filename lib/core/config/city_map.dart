@@ -57,3 +57,51 @@ class CityMap {
   final double aspect;
   final Map<String, DistrictShape> shapes;
 }
+
+/// Bir ilçenin mahalle sınırları (Aşama 8). `assets/config/mahalle/<ilçe>.json`;
+/// ilçe haritasıyla AYNI normalize koordinat düzlemindedir (üst üste çizilir).
+class NeighborhoodShape {
+  NeighborhoodShape(this.name, Map<String, dynamic> j)
+    : rings = [
+        for (final r in j['rings'] as List)
+          [
+            for (final p in r as List)
+              (
+                x: ((p as List)[0] as num).toDouble(),
+                y: (p[1] as num).toDouble(),
+              ),
+          ],
+      ],
+      label = (
+        x: ((j['label'] as List)[0] as num).toDouble(),
+        y: ((j['label'] as List)[1] as num).toDouble(),
+      );
+
+  /// Mahalle adı (OSM; "Mahallesi" eki atılmış). istanbul.json neighborhoods ile aynı.
+  final String name;
+  final List<List<MapPoint>> rings;
+  final MapPoint label;
+}
+
+abstract final class NeighborhoodMaps {
+  static String assetPath(String districtId) =>
+      'assets/config/mahalle/$districtId.json';
+
+  static List<NeighborhoodShape> fromJsonString(String source) => [
+    for (final e
+        in ((jsonDecode(source) as Map)['neighborhoods'] as Map).entries)
+      NeighborhoodShape(
+        e.key as String,
+        (e.value as Map).cast<String, dynamic>(),
+      ),
+  ];
+
+  /// İlçenin mahalleleri; dosya yoksa boş liste.
+  static Future<List<NeighborhoodShape>> load(String districtId) async {
+    try {
+      return fromJsonString(await rootBundle.loadString(assetPath(districtId)));
+    } on Object {
+      return const [];
+    }
+  }
+}

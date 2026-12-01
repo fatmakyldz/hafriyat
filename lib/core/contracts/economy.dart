@@ -132,4 +132,9 @@ abstract interface class Economy {
   int projectPhaseCost(ConstructionProject project, ConstructionPhase phase);
   int projectUnitPrice(ConstructionProject project);
   bool projectTypeUnlocked(String buildingTypeId, GameState state);
+
+  // ── Aşama 8 eki ──────────────────────────────────────────────────
+
+  /// Keşif bedeli (çalışılmayan ilçede balance.survey.outsideMult katı).
+  int surveyCost(GameState state, String districtId);
 }

@@ -288,6 +288,16 @@
     "salesDistrictExponent": 1.0
   },
 
+  "survey": {
+    "cost": 150000,
+    "outsideMult": 2.0,
+    "durationSec": 45,
+    "maxActive": 2,
+    "offerPriceBonus": 0.15,
+    "offerDelaySec": 5,
+    "offerValidSec": 300
+  },
+
   "tender": {
     "arrival": { "intervalSecMin": 120, "intervalSecMax": 300, "intervalLevelFactor": 0.85, "maxOpen": 3, "deadlineSecMin": 90, "deadlineSecMax": 240, "firstDelaySec": 5, "tierWeightDecay": 0.6 },
     "auctionSec": 20,

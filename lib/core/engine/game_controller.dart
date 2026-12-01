@@ -1289,4 +1289,14 @@ class GameController extends Notifier<GameState> implements GameActions {
     unawaited(_save());
     return true;
   }
+
+  // ── Aşama 8 eki — TODO(Ajan1) ───────────────────────────────────
+
+  @override
+  bool startSurvey(String districtId, String neighborhood) =>
+      throw UnimplementedError();
+
+  @override
+  void markSurveyOfferUsed(String districtId, String neighborhood) =>
+      throw UnimplementedError();
 }

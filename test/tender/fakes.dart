@@ -64,6 +64,9 @@ class FakeEconomy implements Economy {
   @override
   int siteCapacity(GameState state) => 1;
   @override
+  int surveyCost(GameState state, String districtId) =>
+      throw UnimplementedError();
+  @override
   int vehicleCapacity(GameState state) => throw UnimplementedError();
   @override
   int staffCapacity(GameState state) => throw UnimplementedError();

@@ -36,6 +36,7 @@ flutter:
 
   assets:
     - assets/config/
+    - assets/config/mahalle/
     - assets/sprites/
     - assets/sounds/
 

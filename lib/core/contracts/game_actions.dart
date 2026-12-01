@@ -178,6 +178,16 @@ abstract interface class GameActions {
   /// Hafriyat bitince proje foundation'a geçer ama bedel ödenene kadar beklemede kalır.
   bool startProjectPhase(String projectId);
 
+  // ── Aşama 8: hafriyat keşfi ─────────────────────────────────────
+
+  /// Mahalleye keşif ekibi gönderir (Economy.surveyCost; süre balance.survey.durationSec).
+  /// Aynı mahallede süren ya da teklifi kullanılmamış keşif varsa, eşzamanlı keşif sınırı
+  /// doluysa ya da kasa yetmezse false. Motor süre dolunca zemini (ilçe ağırlığıyla) yazar.
+  bool startSurvey(String districtId, String neighborhood);
+
+  /// Keşif teklifi üretildi (Ajan 2): offerUsed = true.
+  void markSurveyOfferUsed(String districtId, String neighborhood);
+
   // ── Müteahhitlik (Ajan 4, Aşama 4, kesilebilir) ─────────────────
 
   /// Arsayı satın alır ve temel kazısı işini açar (filo şartı: canTake gibi).

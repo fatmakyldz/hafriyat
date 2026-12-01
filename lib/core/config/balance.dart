@@ -163,6 +163,9 @@ class BalanceConfig {
   BalanceSection get garage => root.sub('garage');
   BalanceSection get projects => root.sub('projects');
 
+  /// Aşama 8 eki: hafriyat keşfi (Ajan 1 / Ajan 2).
+  BalanceSection get survey => root.sub('survey');
+
   /// Ajan 2'nin bölümü.
   BalanceSection get tender => root.sub('tender');
 

@@ -9,6 +9,7 @@ import 'job.dart';
 import 'manager_card.dart';
 import 'records.dart';
 import 'staff.dart';
+import 'survey.dart';
 import 'tender.dart';
 import 'vehicle.dart';
 
@@ -87,6 +88,7 @@ class GameState {
     this.jobHistory = const [],
     this.officeLevel = 1,
     this.garageLevel = 1,
+    this.surveys = const [],
   });
 
   static const currentSchemaVersion = 1;
@@ -186,6 +188,9 @@ class GameState {
   final int officeLevel;
   final int garageLevel;
 
+  /// Aşama 8: hafriyat keşifleri (sürenler ve bitenler).
+  final List<Survey> surveys;
+
   List<Job> get activeJobs =>
       jobs.where((j) => j.status == JobStatus.active).toList();
   List<Job> get finishedJobs =>
@@ -235,6 +240,7 @@ class GameState {
     List<JobRecord>? jobHistory,
     int? officeLevel,
     int? garageLevel,
+    List<Survey>? surveys,
   }) => GameState(
     schemaVersion: schemaVersion,
     company: company ?? this.company,
@@ -273,6 +279,7 @@ class GameState {
     jobHistory: jobHistory ?? this.jobHistory,
     officeLevel: officeLevel ?? this.officeLevel,
     garageLevel: garageLevel ?? this.garageLevel,
+    surveys: surveys ?? this.surveys,
   );
 
   Map<String, dynamic> toJson() => {
@@ -311,6 +318,7 @@ class GameState {
     'jobHistory': [for (final r in jobHistory) r.toJson()],
     'officeLevel': officeLevel,
     'garageLevel': garageLevel,
+    'surveys': [for (final v in surveys) v.toJson()],
   };
 
   factory GameState.fromJson(Map<String, dynamic> j) {
@@ -369,6 +377,7 @@ class GameState {
       jobHistory: list('jobHistory').map(JobRecord.fromJson).toList(),
       officeLevel: (j['officeLevel'] as int?) ?? 1,
       garageLevel: (j['garageLevel'] as int?) ?? 1,
+      surveys: list('surveys').map(Survey.fromJson).toList(),
     );
   }
 }

@@ -403,3 +403,19 @@ Kaynak: HAFRIYAT_PATRONU.md **Bölüm 16**.
 `clock.daySec`, `dashboard`, `office`, `garage`, `projects`, `company.levelThresholdsM3 /
 levelTurnover / levelReputation` (8 sınıf), kademe unlockLevel → Ajan 1. Firma sınıfı adları
 (H…A) ARB'de (`ui` öneki, Ajan 5).
+
+## 17. Aşama 8 eki — mahalle haritası ve hafriyat keşfi (Ajan 0)
+
+Kullanıcı: "mahalleleri de ekleyebilir miyiz, kullanıcılar haritada gezip bakabilse; çok
+komplike olmasına gerek yok, hafriyat keşif falan yaparlar."
+- İlçe haritası: `assets/config/istanbul_map.json` → `CityMap` / `DistrictShape` (`cityMapProvider`).
+  © OpenStreetMap katkıcıları, ODbL; haritada atıf zorunlu. Üretim betiği `tool/map/build_map.py`.
+- Mahalle sınırları: `assets/config/mahalle/<ilçe>.json` → `NeighborhoodMaps.load(id)` /
+  `neighborhoodShapesProvider(id)` (FutureProvider.family, tembel; dosya yoksa boş liste).
+  Biçim: `{"neighborhoods": {"Ad": {"rings": [[[x,y],…]], "label": [x,y]}}}` — ilçe haritasıyla
+  aynı normalize düzlem. Veri OSM'den gelince Ajan 0 ekler; o zamana kadar boş.
+- `Survey {districtId, neighborhood, startedAtSec, doneAtSec, soil?, offerUsed}`, `GameState.surveys`.
+- `startSurvey(districtId, neighborhood)`, `markSurveyOfferUsed(...)`, `Economy.surveyCost(state, id)`;
+  `balance.survey` (Ajan 1; offer* anahtarları Ajan 2 okur).
+- Motor: süre (`playTimeSec` ölçeği) dolunca zemini ilçe ağırlığıyla yazar. Ajan 2: biten ve
+  `offerUsed` false keşif için o mahallede primli (offerPriceBonus) doğrudan teklif üretir ve işaretler.

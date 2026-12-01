@@ -619,4 +619,10 @@ class DefaultEconomy implements Economy {
     final type = projectType(buildingTypeId);
     return type != null && type.i('unlockLevel') <= state.company.level;
   }
+
+  // ── Aşama 8 eki — TODO(Ajan1) ───────────────────────────────────
+
+  @override
+  int surveyCost(GameState state, String districtId) =>
+      throw UnimplementedError();
 }
