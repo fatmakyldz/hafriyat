@@ -174,7 +174,7 @@ abstract final class AppSizes {
   static const logoGridCell = 52.0;
   static const logoRadiusFraction = 0.22;
   static const logoInsetFraction = 0.1;
-  static const colorSwatch = 30.0;
+  static const colorSwatch = 34.0;
   static const companyNameMaxLength = 24;
   static const topBarNameMaxWidth = 120.0;
 

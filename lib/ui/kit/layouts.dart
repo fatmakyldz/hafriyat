@@ -34,21 +34,26 @@ class UiScale extends StatelessWidget {
     final mq = MediaQuery.of(context);
     final scale = uiScaleFor(mq.size);
     if (scale == 1) return _UiScaled(child: child);
+    // Üst öğe gevşek kısıt verebilir (AnimatedSwitcher'ın Stack'i); tam alanı doldur.
     return LayoutBuilder(
-      builder: (context, c) => FittedBox(
-        fit: BoxFit.fill,
-        alignment: Alignment.topLeft,
-        child: SizedBox(
-          width: c.maxWidth / scale,
-          height: c.maxHeight / scale,
-          child: MediaQuery(
-            data: mq.copyWith(
-              size: mq.size / scale,
-              padding: mq.padding / scale,
-              viewPadding: mq.viewPadding / scale,
-              viewInsets: mq.viewInsets / scale,
+      builder: (context, c) => SizedBox(
+        width: c.maxWidth,
+        height: c.maxHeight,
+        child: FittedBox(
+          fit: BoxFit.fill,
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: c.maxWidth / scale,
+            height: c.maxHeight / scale,
+            child: MediaQuery(
+              data: mq.copyWith(
+                size: mq.size / scale,
+                padding: mq.padding / scale,
+                viewPadding: mq.viewPadding / scale,
+                viewInsets: mq.viewInsets / scale,
+              ),
+              child: _UiScaled(child: child),
             ),
-            child: _UiScaled(child: child),
           ),
         ),
       ),

@@ -119,7 +119,7 @@
   "uiFleetBadgeHint": "Başında eleman olmayan araç var",
   "uiWorkforceBadgeHint": "Bugünün adayları geldi",
   "uiWorkforceIdleBadgeHint": "Boşta eleman ve elemansız araç var",
-  "uiLevelProgressTitle": "Seviye {from} → {to}",
+  "uiLevelProgressTitle": "Seviye {from} › {to}",
   "@uiLevelProgressTitle": {
     "placeholders": {
       "from": {
@@ -272,7 +272,7 @@
       }
     }
   },
-  "uiPerkEffectNext": "{current} → {next}",
+  "uiPerkEffectNext": "{current} › {next}",
   "@uiPerkEffectNext": {
     "placeholders": {
       "current": {

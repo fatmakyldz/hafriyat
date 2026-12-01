@@ -119,7 +119,7 @@
   "uiFleetBadgeHint": "A vehicle has no crew",
   "uiWorkforceBadgeHint": "Today's candidates are here",
   "uiWorkforceIdleBadgeHint": "Idle crew and a vehicle with no crew",
-  "uiLevelProgressTitle": "Level {from} → {to}",
+  "uiLevelProgressTitle": "Level {from} › {to}",
   "@uiLevelProgressTitle": {
     "placeholders": {
       "from": {
@@ -200,7 +200,7 @@
   "uiPerkBuy": "Invest",
   "uiPerkEffectPlus": "+{percent}%",
   "uiPerkEffectMinus": "-{percent}%",
-  "uiPerkEffectNext": "{current} → {next}",
+  "uiPerkEffectNext": "{current} › {next}",
   "uiPerkDigSpeed": "Dig Speed",
   "uiPerkDigSpeedDesc": "Diggers dig faster.",
   "uiPerkHaulSpeed": "Haul Speed",

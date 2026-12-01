@@ -273,7 +273,6 @@ class _Choice extends StatelessWidget {
           minWidth: AppSizes.minTouch,
           minHeight: AppSizes.minTouch,
         ),
-        alignment: Alignment.center,
         padding: const EdgeInsets.all(AppSizes.gapTiny),
         decoration: BoxDecoration(
           shape: circle ? BoxShape.circle : BoxShape.rectangle,
