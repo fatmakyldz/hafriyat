@@ -826,7 +826,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get metaAchievementsHint =>
-      'Her başarım bir kez açılır ve ödülü kasana yatar. Holding devri açılmış başarımları silmez.';
+      'Her başarım bir kez açılır ve ödülü kasana yatar.';
 
   @override
   String get metaAchievementsGameCenter => 'Game Center\'da gör';
@@ -893,11 +893,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get metaAchRankFirst => 'Sıralamada birinci ol';
-
-  @override
-  String metaAchPrestigeResets(String count) {
-    return '$count kez holdinge devret';
-  }
 
   @override
   String metaAchReputationEarned(String count) {
@@ -1140,6 +1135,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get siteChanceScrapAccept => 'Topla';
+
+  @override
+  String get siteSignDefaultTitle => 'HAFRİYAT';
+
+  @override
+  String siteSignWorking(String region) {
+    return 'KAZI ÇALIŞMASI · $region';
+  }
+
+  @override
+  String get siteSignDone => 'KAZI TAMAMLANDI';
 
   @override
   String get tenderBoardTitle => 'Açık ihaleler';
@@ -1578,9 +1584,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get uiGoalPrestigeReady => 'Holding devrine hazır';
-
-  @override
   String get uiGoalHint => 'Sonraki hedef';
 
   @override
@@ -1645,57 +1648,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get uiHoldingReputation => 'İtibar';
 
   @override
-  String get uiHoldingResets => 'Devir';
-
-  @override
-  String uiHoldingEarnNow(int reputation) {
-    return 'Şimdi devredersen +$reputation İtibar';
-  }
-
-  @override
   String get uiHoldingRepHint =>
-      'İtibar, bu dönemde kazdığın hacimle artar ve kalıcı yatırımlara harcanır.';
-
-  @override
-  String uiHoldingRequirement(int level, int rank) {
-    return 'Şart: seviye $level ve sıralamada ilk $rank';
-  }
-
-  @override
-  String uiHoldingReqLevel(int level) {
-    return 'Seviye $level';
-  }
-
-  @override
-  String uiHoldingReqRank(int rank) {
-    return 'İlk $rank';
-  }
-
-  @override
-  String get uiHoldingTransfer => 'Holdinge devret';
-
-  @override
-  String get uiHoldingConfirmTitle => 'Şirket holdinge devredilsin mi?';
-
-  @override
-  String get uiHoldingResetList =>
-      'Sıfırlanır: kasa, filo, elemanlar, şantiyeler, şirket seviyesi ve sıralama.';
-
-  @override
-  String get uiHoldingKeepList =>
-      'Korunur: İtibar, holding yatırımları, firma adı ve logo, başarımlar, ayarlar, reklamsız paket.';
-
-  @override
-  String get uiHoldingRivalsNote =>
-      'Rakipler her devirde biraz daha güçlü başlar.';
-
-  @override
-  String get uiHoldingDone => 'Holdinge devredildi!';
-
-  @override
-  String uiHoldingDoneBody(int reputation) {
-    return '+$reputation İtibar kazandın. Yeni dönemde yatırımlarınla daha hızlı büyürsün.';
-  }
+      'İtibar biten işlerden kazanılır ve kalıcı holding yatırımlarına harcanır. Yatırımlar hiç sıfırlanmaz.';
 
   @override
   String get uiHoldingInvestments => 'Holding yatırımları';
@@ -1779,4 +1733,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get uiPerkGoldenChanceDesc => 'Altın kova daha sık çıkar.';
+
+  @override
+  String uiGoalPerk(int reputation) {
+    return 'Sonraki yatırıma $reputation İtibar';
+  }
+
+  @override
+  String get uiGoalPerkReady => 'Holding yatırımı yapabilirsin';
+
+  @override
+  String get uiGoalLeader => 'Sıralamada liderisin';
 }

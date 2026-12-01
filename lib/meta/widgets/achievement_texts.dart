@@ -22,7 +22,6 @@ String achievementTitle(BuildContext context, AchievementDef def) {
     AchievementType.companyLevel => l.metaAchCompanyLevel(n),
     AchievementType.rank =>
       def.target <= 1 ? l.metaAchRankFirst : l.metaAchRank(n),
-    AchievementType.prestigeResets => l.metaAchPrestigeResets(n),
     AchievementType.reputationEarned => l.metaAchReputationEarned(n),
     AchievementType.cash => l.metaAchCash(formatMoney(context, def.target)),
     AchievementType.managersOwned => l.metaAchManagersOwned(n),
@@ -40,7 +39,6 @@ IconData achievementIcon(AchievementType type) => switch (type) {
   AchievementType.vehicles => Icons.local_shipping_rounded,
   AchievementType.companyLevel => Icons.trending_up_rounded,
   AchievementType.rank => Icons.leaderboard_rounded,
-  AchievementType.prestigeResets => Icons.account_balance_rounded,
   AchievementType.reputationEarned => Icons.star_rounded,
   AchievementType.cash => Icons.savings_rounded,
   AchievementType.managersOwned => Icons.badge_rounded,

@@ -14,8 +14,11 @@ const companyLogoCount = 18; // num-ok
 String companyLogoAsset(int logoId) =>
     'assets/sprites/logo_${logoId.clamp(0, companyLogoCount - 1)}.png';
 
-Color companyLogoColor(int colorIndex) => AppColors
-    .logoPalette[colorIndex.clamp(0, AppColors.logoPalette.length - 1)];
+Color companyLogoColor(int colorIndex) =>
+    AppColors.logoPalette[colorIndex.clamp(
+      0,
+      AppColors.logoPalette.length - 1,
+    )];
 
 /// Görünen firma adı: oyuncu yazmadıysa ARB'deki varsayılan ad.
 String companyDisplayName(AppLocalizations l, CompanyIdentity identity) {

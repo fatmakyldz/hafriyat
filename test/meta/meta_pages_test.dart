@@ -124,6 +124,24 @@ void main() {
     await finish(tester);
   });
 
+  testWidgets('başarımlar sayfası açılır; Game Center girişsiz notu', (
+    tester,
+  ) async {
+    await start(tester, null);
+    await tester.tap(find.byTooltip('Başarımlar').first);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(tester.takeException(), isNull);
+    final total = balance.achievements.subList('list').length;
+    expect(find.textContaining('/ $total açık'), findsOneWidget);
+    expect(find.text("Game Center'da gör"), findsNothing);
+    expect(find.byIcon(Icons.lock_rounded), findsWidgets);
+    await tester.drag(find.byType(ListView).first, const Offset(0, -2000));
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    await finish(tester);
+  });
+
   testWidgets('"Sen yokken": reklamla 2 katı kasaya', (tester) async {
     final fresh = newGameState(balance, DefaultEconomy(balance), 1000);
     const report = OfflineReport(seconds: 5400, cash: 300000, dugM3: 1200);

@@ -205,5 +205,15 @@
       }
     }
   },
-  "siteChanceScrapAccept": "Collect"
+  "siteChanceScrapAccept": "Collect",
+  "siteSignDefaultTitle": "EXCAVATION",
+  "siteSignWorking": "EARTHWORKS · {region}",
+  "@siteSignWorking": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "siteSignDone": "EXCAVATION COMPLETE"
 }

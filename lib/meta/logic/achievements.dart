@@ -19,7 +19,6 @@ enum AchievementType {
 
   /// Ters sayaç: sıralamada [AchievementDef.target]. sıra ve üstüne çıkınca açılır.
   rank,
-  prestigeResets,
   reputationEarned,
   cash,
   managersOwned,
@@ -82,7 +81,6 @@ double achievementValue(AchievementType type, AchievementInputs input) {
     AchievementType.vehicles => s.vehicles.length.toDouble(),
     AchievementType.companyLevel => s.company.level.toDouble(),
     AchievementType.rank => input.rank.toDouble(),
-    AchievementType.prestigeResets => s.holding.resets.toDouble(),
     AchievementType.reputationEarned => s.holding.reputationEarned.toDouble(),
     AchievementType.cash => s.company.cash.toDouble(),
     AchievementType.managersOwned =>
@@ -120,10 +118,8 @@ List<AchievementDef> newlyReached(
   ];
 }
 
-/// Bina satışı: önceki durumda hazır olan bir proje yeni durumda yok
-/// (holding devrinde projeler silinir; o geçiş satış sayılmaz).
+/// Bina satışı: önceki durumda hazır olan bir proje yeni durumda yok.
 int soldBetween(GameState before, GameState after) {
-  if (after.holding.resets != before.holding.resets) return 0;
   final now = {for (final c in after.constructions) c.id};
   return before.constructions
       .where((c) => c.phase == ConstructionPhase.ready && !now.contains(c.id))
@@ -134,19 +130,6 @@ int soldBetween(GameState before, GameState after) {
 String gameCenterAchievementId(BalanceConfig balance, String id) =>
     balance.gameCenter.s('achievementPrefix') + id;
 
-/// "Toplam kazılan m³" liderlik skoru: bu dönemin hacmi + önceki dönemlerin alt sınır
-/// tahmini. Önceki dönemlerde kazanılan İtibar R = k·Σ√xᵢ (k =
-/// prestige.reputationPerSqrtM3) olduğundan, r devirde Σxᵢ ≥ (R/k)² / r; eşit dönemlerde
-/// tam değerdir. Game Center en iyi skoru tuttuğu için skor devirde geri düşmez.
-int totalDugScore(BalanceConfig balance, GameState state) {
-  final h = state.holding;
-  var prior = 0.0;
-  if (h.resets > 0 && h.reputationEarned > 0) {
-    final k = balance.prestige.d('reputationPerSqrtM3');
-    if (k > 0) {
-      final sumSqrt = h.reputationEarned / k;
-      prior = sumSqrt * sumSqrt / h.resets;
-    }
-  }
-  return math.max(0, (state.company.totalDugM3 + prior).round());
-}
+/// "Toplam kazılan m³" liderlik skoru (hacim hiç sıfırlanmaz).
+int totalDugScore(GameState state) =>
+    math.max(0, state.company.totalDugM3.round());

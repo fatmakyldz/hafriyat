@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/core.dart';
 import '../../l10n/app_localizations.dart';
 import '../kit/kit.dart';
+import 'holding_page.dart';
+import 'identity_page.dart';
 
 class CompanyTabPage extends ConsumerWidget {
   const CompanyTabPage({super.key});
@@ -78,7 +80,11 @@ class _CompanyMainState extends ConsumerState<_CompanyMain> {
     String m3(double v) => l.coreVolumeM3(volume.format(v.round()));
 
     final rows = [
-      _RankRow(l.corePlayerCompany, s.company.totalDugM3, player: true),
+      _RankRow(
+        companyDisplayName(l, s.identity),
+        s.company.totalDugM3,
+        player: true,
+      ),
       for (final r in s.rivals)
         _RankRow(l.rivalName(r.nameIndex), r.totalDugM3),
     ]..sort((a, b) => b.dugM3.compareTo(a.dugM3));
@@ -113,6 +119,24 @@ class _CompanyMainState extends ConsumerState<_CompanyMain> {
           child: ListView(
             padding: const EdgeInsets.only(bottom: AppSizes.gapLarge),
             children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSizes.gapLarge,
+                  AppSizes.gapMedium,
+                  AppSizes.gapLarge,
+                  0,
+                ),
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(child: _IdentityCard(identity: s.identity)),
+                      const SizedBox(width: AppSizes.gap),
+                      Expanded(child: _HoldingCard(holding: s.holding)),
+                    ],
+                  ),
+                ),
+              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(
                   AppSizes.gapLarge,
@@ -383,6 +407,10 @@ class _RankTile extends StatelessWidget {
               ),
             ),
           ),
+          if (row.player) ...[
+            const _PlayerLogo(),
+            const SizedBox(width: AppSizes.gap),
+          ],
           Expanded(
             child: Text(
               row.name,
@@ -396,6 +424,98 @@ class _RankTile extends StatelessWidget {
             ),
           ),
           Text(volume, style: displayStyle(AppSizes.bodyText, color: color)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Sıralamadaki oyuncu satırının küçük logosu.
+class _PlayerLogo extends ConsumerWidget {
+  const _PlayerLogo();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => CompanyLogo.of(
+    ref.watch(gameStateProvider.select((s) => s.identity)),
+    size: AppSizes.logoRank,
+  );
+}
+
+/// Firma kimliği kartı: logo + ad, dokununca kimlik ekranı.
+class _IdentityCard extends StatelessWidget {
+  const _IdentityCard({required this.identity});
+
+  final CompanyIdentity identity;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return GameCard(
+      padding: const EdgeInsets.all(AppSizes.gap),
+      onTap: () => openIdentityPage(context),
+      child: Row(
+        children: [
+          CompanyLogo.of(identity, size: AppSizes.logoCard),
+          const SizedBox(width: AppSizes.gap),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  l.uiIdentitySection,
+                  style: bodyStyle(AppSizes.statLabel, color: AppColors.steel),
+                ),
+                Text(
+                  companyDisplayName(l, identity),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: displayStyle(AppSizes.statValue),
+                ),
+              ],
+            ),
+          ),
+          Semantics(
+            label: l.uiIdentityEdit,
+            child: const Icon(
+              Icons.edit_rounded,
+              size: AppSizes.topBarIcon,
+              color: AppColors.yellow,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Holding özeti: İtibar bakiyesi, dokununca Holding yatırımları ekranı.
+class _HoldingCard extends StatelessWidget {
+  const _HoldingCard({required this.holding});
+
+  final HoldingState holding;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return GameCard(
+      padding: const EdgeInsets.all(AppSizes.gap),
+      onTap: () => openHoldingPage(context),
+      child: Row(
+        children: [
+          const Icon(
+            Icons.apartment_rounded,
+            size: AppSizes.logoCard,
+            color: AppColors.yellow,
+          ),
+          const SizedBox(width: AppSizes.gap),
+          Expanded(
+            child: StatTile(
+              label: l.uiHoldingReputation,
+              value: Text(holding.reputation.toString()),
+            ),
+          ),
+          const Icon(Icons.chevron_right_rounded, color: AppColors.steel),
         ],
       ),
     );

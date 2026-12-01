@@ -1451,7 +1451,7 @@ abstract class AppLocalizations {
   /// No description provided for @metaAchievementsHint.
   ///
   /// In tr, this message translates to:
-  /// **'Her başarım bir kez açılır ve ödülü kasana yatar. Holding devri açılmış başarımları silmez.'**
+  /// **'Her başarım bir kez açılır ve ödülü kasana yatar.'**
   String get metaAchievementsHint;
 
   /// No description provided for @metaAchievementsGameCenter.
@@ -1543,12 +1543,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sıralamada birinci ol'**
   String get metaAchRankFirst;
-
-  /// No description provided for @metaAchPrestigeResets.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count} kez holdinge devret'**
-  String metaAchPrestigeResets(String count);
 
   /// No description provided for @metaAchReputationEarned.
   ///
@@ -1945,6 +1939,24 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Topla'**
   String get siteChanceScrapAccept;
+
+  /// No description provided for @siteSignDefaultTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'HAFRİYAT'**
+  String get siteSignDefaultTitle;
+
+  /// Şantiye levhası alt satırı (sahnede).
+  ///
+  /// In tr, this message translates to:
+  /// **'KAZI ÇALIŞMASI · {region}'**
+  String siteSignWorking(String region);
+
+  /// No description provided for @siteSignDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'KAZI TAMAMLANDI'**
+  String get siteSignDone;
 
   /// No description provided for @tenderBoardTitle.
   ///
@@ -2642,12 +2654,6 @@ abstract class AppLocalizations {
   /// **'Sıra {rank}: {volume} kaldı'**
   String uiGoalRank(int rank, String volume);
 
-  /// No description provided for @uiGoalPrestigeReady.
-  ///
-  /// In tr, this message translates to:
-  /// **'Holding devrine hazır'**
-  String get uiGoalPrestigeReady;
-
   /// No description provided for @uiGoalHint.
   ///
   /// In tr, this message translates to:
@@ -2762,83 +2768,11 @@ abstract class AppLocalizations {
   /// **'İtibar'**
   String get uiHoldingReputation;
 
-  /// No description provided for @uiHoldingResets.
-  ///
-  /// In tr, this message translates to:
-  /// **'Devir'**
-  String get uiHoldingResets;
-
-  /// No description provided for @uiHoldingEarnNow.
-  ///
-  /// In tr, this message translates to:
-  /// **'Şimdi devredersen +{reputation} İtibar'**
-  String uiHoldingEarnNow(int reputation);
-
   /// No description provided for @uiHoldingRepHint.
   ///
   /// In tr, this message translates to:
-  /// **'İtibar, bu dönemde kazdığın hacimle artar ve kalıcı yatırımlara harcanır.'**
+  /// **'İtibar biten işlerden kazanılır ve kalıcı holding yatırımlarına harcanır. Yatırımlar hiç sıfırlanmaz.'**
   String get uiHoldingRepHint;
-
-  /// No description provided for @uiHoldingRequirement.
-  ///
-  /// In tr, this message translates to:
-  /// **'Şart: seviye {level} ve sıralamada ilk {rank}'**
-  String uiHoldingRequirement(int level, int rank);
-
-  /// No description provided for @uiHoldingReqLevel.
-  ///
-  /// In tr, this message translates to:
-  /// **'Seviye {level}'**
-  String uiHoldingReqLevel(int level);
-
-  /// No description provided for @uiHoldingReqRank.
-  ///
-  /// In tr, this message translates to:
-  /// **'İlk {rank}'**
-  String uiHoldingReqRank(int rank);
-
-  /// No description provided for @uiHoldingTransfer.
-  ///
-  /// In tr, this message translates to:
-  /// **'Holdinge devret'**
-  String get uiHoldingTransfer;
-
-  /// No description provided for @uiHoldingConfirmTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Şirket holdinge devredilsin mi?'**
-  String get uiHoldingConfirmTitle;
-
-  /// No description provided for @uiHoldingResetList.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sıfırlanır: kasa, filo, elemanlar, şantiyeler, şirket seviyesi ve sıralama.'**
-  String get uiHoldingResetList;
-
-  /// No description provided for @uiHoldingKeepList.
-  ///
-  /// In tr, this message translates to:
-  /// **'Korunur: İtibar, holding yatırımları, firma adı ve logo, başarımlar, ayarlar, reklamsız paket.'**
-  String get uiHoldingKeepList;
-
-  /// No description provided for @uiHoldingRivalsNote.
-  ///
-  /// In tr, this message translates to:
-  /// **'Rakipler her devirde biraz daha güçlü başlar.'**
-  String get uiHoldingRivalsNote;
-
-  /// No description provided for @uiHoldingDone.
-  ///
-  /// In tr, this message translates to:
-  /// **'Holdinge devredildi!'**
-  String get uiHoldingDone;
-
-  /// No description provided for @uiHoldingDoneBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'+{reputation} İtibar kazandın. Yeni dönemde yatırımlarınla daha hızlı büyürsün.'**
-  String uiHoldingDoneBody(int reputation);
 
   /// No description provided for @uiHoldingInvestments.
   ///
@@ -2983,6 +2917,24 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Altın kova daha sık çıkar.'**
   String get uiPerkGoldenChanceDesc;
+
+  /// No description provided for @uiGoalPerk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki yatırıma {reputation} İtibar'**
+  String uiGoalPerk(int reputation);
+
+  /// No description provided for @uiGoalPerkReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Holding yatırımı yapabilirsin'**
+  String get uiGoalPerkReady;
+
+  /// No description provided for @uiGoalLeader.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıralamada liderisin'**
+  String get uiGoalLeader;
 }
 
 class _AppLocalizationsDelegate

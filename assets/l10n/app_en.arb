@@ -686,7 +686,7 @@
   "metaAchievementsTooltip": "Achievements",
   "metaAchievementUnlocked": "Achievement unlocked",
   "metaAchievementsCount": "{open} / {total} unlocked",
-  "metaAchievementsHint": "Each achievement unlocks once and pays its reward to your cash. Handing over to the holding keeps unlocked achievements.",
+  "metaAchievementsHint": "Each achievement unlocks once and pays its reward to your cash.",
   "metaAchievementsGameCenter": "View in Game Center",
   "metaAchievementsLeaderboard": "Leaderboards",
   "metaAchievementsPlayer": "Game Center: {alias}",
@@ -702,7 +702,6 @@
   "metaAchCompanyLevel": "Company level {count}",
   "metaAchRank": "Top {count} in the ranking",
   "metaAchRankFirst": "Reach first place",
-  "metaAchPrestigeResets": "Hand over to the holding {count} times",
   "metaAchReputationEarned": "Earn {count} Reputation",
   "metaAchCash": "{money} in cash",
   "metaAchManagersOwned": "{count} manager cards",
@@ -913,6 +912,16 @@
     }
   },
   "siteChanceScrapAccept": "Collect",
+  "siteSignDefaultTitle": "EXCAVATION",
+  "siteSignWorking": "EARTHWORKS · {region}",
+  "@siteSignWorking": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "siteSignDone": "EXCAVATION COMPLETE",
   "tenderBoardTitle": "Open tenders",
   "tenderBoardLoading": "New tenders on the way…",
   "tenderInvitedBadge": "Invited job",
@@ -1221,7 +1230,6 @@
   },
   "uiGoalLevel": "Level {level}: {volume} to go",
   "uiGoalRank": "Rank {rank}: {volume} to go",
-  "uiGoalPrestigeReady": "Ready for holding transfer",
   "uiGoalHint": "Next goal",
   "uiClose": "Close",
   "uiLater": "Later",
@@ -1241,19 +1249,7 @@
   "uiHoldingTitle": "Holding",
   "uiHoldingOpen": "Holding",
   "uiHoldingReputation": "Reputation",
-  "uiHoldingResets": "Transfers",
-  "uiHoldingEarnNow": "Transfer now for +{reputation} Reputation",
-  "uiHoldingRepHint": "Reputation grows with the volume you dig this run and buys permanent investments.",
-  "uiHoldingRequirement": "Requires level {level} and top {rank} in the ranking",
-  "uiHoldingReqLevel": "Level {level}",
-  "uiHoldingReqRank": "Top {rank}",
-  "uiHoldingTransfer": "Transfer to holding",
-  "uiHoldingConfirmTitle": "Transfer the company to your holding?",
-  "uiHoldingResetList": "Reset: cash, fleet, staff, sites, company level and ranking.",
-  "uiHoldingKeepList": "Kept: Reputation, holding investments, company name and logo, achievements, settings, ad-free pack.",
-  "uiHoldingRivalsNote": "Rivals start a little stronger after each transfer.",
-  "uiHoldingDone": "Transferred to holding!",
-  "uiHoldingDoneBody": "You earned +{reputation} Reputation. Your investments help you grow faster this run.",
+  "uiHoldingRepHint": "Reputation is earned from finished jobs and spent on permanent holding investments. Investments never reset.",
   "uiHoldingInvestments": "Holding investments",
   "uiPerkLevel": "Level {level}/{max}",
   "uiPerkCost": "{cost} Reputation",
@@ -1277,5 +1273,8 @@
   "uiPerkManagerDiscount": "Manager Discount",
   "uiPerkManagerDiscountDesc": "Manager cards cost less.",
   "uiPerkGoldenChance": "Golden Bucket Chance",
-  "uiPerkGoldenChanceDesc": "Golden buckets appear more often."
+  "uiPerkGoldenChanceDesc": "Golden buckets appear more often.",
+  "uiGoalPerk": "Next investment: {reputation} Reputation to go",
+  "uiGoalPerkReady": "You can make a holding investment",
+  "uiGoalLeader": "You lead the ranking"
 }

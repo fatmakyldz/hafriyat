@@ -9,8 +9,14 @@ enum NextGoalKind {
   /// Sıralamada bir üstteki firmayı geçmek için kalan hacim.
   rank,
 
-  /// Holding devri şartları sağlandı.
-  prestigeReady,
+  /// En ucuz sıradaki holding yatırımına kalan İtibar.
+  perk,
+
+  /// Yeterli İtibar var: yatırım yapılabilir.
+  perkReady,
+
+  /// Sıralamada birinci ve tüm yatırımlar tamam.
+  leader,
 }
 
 class NextGoal {
@@ -18,7 +24,7 @@ class NextGoal {
 
   final NextGoalKind kind;
 
-  /// Hedef seviye ya da hedef sıra.
+  /// Hedef seviye, hedef sıra ya da yatırıma kalan İtibar.
   final int target;
 
   /// Hedefe kalan hacim (m³, > 0).
@@ -26,6 +32,10 @@ class NextGoal {
 
   /// Dokununca gidilecek sekme.
   ShellTab get tab => ShellTab.company;
+
+  /// Dokununca Holding ekranı açılsın mı.
+  bool get opensHolding =>
+      kind == NextGoalKind.perk || kind == NextGoalKind.perkReady;
 
   @override
   bool operator ==(Object other) =>
@@ -38,24 +48,28 @@ class NextGoal {
   int get hashCode => Object.hash(kind, target, remainingM3);
 }
 
-/// Sıradaki hedef: önce seviye (devir şartı prestige.minLevel'e kadar), sonra
-/// sıralamada ilk prestige.maxRank'e tırmanış, en sonda holding devri.
-/// [rank] Economy.playerRank'ten gelir (tek doğruluk kaynağı).
+/// Sıradaki hedef: önce şirket seviyesi, sonra sıralamada birinciliğe tırmanış;
+/// bir yatırım alınabiliyorsa o öne çıkar, en sonda sıradaki yatırıma kalan İtibar.
+/// [rank] Economy.playerRank'ten gelir (tek doğruluk kaynağı). Holding devri (sıfırlama)
+/// v1.1'de kaldırıldı; hedef şeridi devir göstermez.
 NextGoal nextGoalFor(GameState state, BalanceConfig balance, int rank) {
   final thresholds = balance.company.dList('levelThresholdsM3');
-  final minLevel = balance.prestige.i('minLevel');
-  final maxRank = balance.prestige.i('maxRank');
   final level = state.company.level;
   final total = state.company.totalDugM3;
+  final cheapest = _cheapestPerkCost(state.holding, balance);
+  final reputation = state.holding.reputation;
 
-  if (level < minLevel && level < thresholds.length) {
+  if (cheapest != null && reputation >= cheapest) {
+    return const NextGoal(NextGoalKind.perkReady);
+  }
+  if (level < thresholds.length) {
     return NextGoal(
       NextGoalKind.level,
       target: level + 1,
       remainingM3: _atLeastOne(thresholds[level] - total),
     );
   }
-  if (rank > maxRank) {
+  if (rank > 1) {
     final above = state.rivals.map((r) => r.totalDugM3).toList()
       ..sort((a, b) => b.compareTo(a));
     // Oyuncunun üstünde rank-1 firma var; hemen üstteki above[rank-2].
@@ -67,7 +81,26 @@ NextGoal nextGoalFor(GameState state, BalanceConfig balance, int rank) {
       remainingM3: _atLeastOne(gap),
     );
   }
-  return const NextGoal(NextGoalKind.prestigeReady);
+  if (cheapest != null) {
+    return NextGoal(NextGoalKind.perk, target: cheapest - reputation);
+  }
+  return const NextGoal(NextGoalKind.leader);
+}
+
+/// Azamide olmayan yatırımların bir sonraki seviye bedellerinin en küçüğü (perks bölümü).
+int? _cheapestPerkCost(HoldingState holding, BalanceConfig balance) {
+  final perks = balance.perks;
+  final maxLevel = perks.i('maxLevel');
+  int? best;
+  for (final p in HoldingPerk.values) {
+    if (!perks.has(p.name)) continue;
+    final level = holding.perk(p);
+    final costs = perks.sub(p.name).iList('costByLevel');
+    if (level >= maxLevel || level >= costs.length) continue;
+    final cost = costs[level];
+    if (best == null || cost < best) best = cost;
+  }
+  return best;
 }
 
 double _atLeastOne(double v) => v < 1 ? 1 : v.ceilToDouble();

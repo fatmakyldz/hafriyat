@@ -167,7 +167,7 @@
       }
     }
   },
-  "metaAchievementsHint": "Her başarım bir kez açılır ve ödülü kasana yatar. Holding devri açılmış başarımları silmez.",
+  "metaAchievementsHint": "Her başarım bir kez açılır ve ödülü kasana yatar.",
   "metaAchievementsGameCenter": "Game Center'da gör",
   "metaAchievementsLeaderboard": "Liderlik tablosu",
   "metaAchievementsPlayer": "Game Center: {alias}",
@@ -253,14 +253,6 @@
     }
   },
   "metaAchRankFirst": "Sıralamada birinci ol",
-  "metaAchPrestigeResets": "{count} kez holdinge devret",
-  "@metaAchPrestigeResets": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
   "metaAchReputationEarned": "{count} İtibar kazan",
   "@metaAchReputationEarned": {
     "placeholders": {

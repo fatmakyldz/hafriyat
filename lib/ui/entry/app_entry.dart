@@ -44,61 +44,63 @@ class _Splash extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return Scaffold(
-      backgroundColor: AppColors.asphalt,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSizes.gapXLarge),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(
-                      Icons.construction_rounded,
-                      size: AppSizes.entryIcon,
-                      color: AppColors.yellow,
-                    ),
-                    const SizedBox(height: AppSizes.gap),
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        l.coreAppTitle,
-                        maxLines: 1,
-                        style: displayStyle(AppSizes.entryTitle),
+    return UiScale(
+      child: Scaffold(
+        backgroundColor: AppColors.asphalt,
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSizes.gapXLarge),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(
+                        Icons.construction_rounded,
+                        size: AppSizes.entryIcon,
+                        color: AppColors.yellow,
                       ),
-                    ),
-                    const SizedBox(height: AppSizes.gapMedium),
-                    Text(
-                      l.uiEntryTagline,
-                      style: bodyStyle(
-                        AppSizes.entryTagline,
-                        color: AppColors.steel,
+                      const SizedBox(height: AppSizes.gap),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          l.coreAppTitle,
+                          maxLines: 1,
+                          style: displayStyle(AppSizes.entryTitle),
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: AppSizes.gapXLarge),
-              // Ana eylem sağ altta, sağ başparmağın altında.
-              Align(
-                alignment: Alignment.bottomRight,
-                child: SizedBox(
-                  width: AppSizes.entryButtonWidth,
-                  child: PrimaryButton(
-                    label: l.uiStart,
-                    icon: Icons.play_arrow_rounded,
-                    large: true,
-                    expand: true,
-                    feedback: true,
-                    onPressed: onStart,
+                      const SizedBox(height: AppSizes.gapMedium),
+                      Text(
+                        l.uiEntryTagline,
+                        style: bodyStyle(
+                          AppSizes.entryTagline,
+                          color: AppColors.steel,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-            ],
+                const SizedBox(width: AppSizes.gapXLarge),
+                // Ana eylem sağ altta, sağ başparmağın altında.
+                Align(
+                  alignment: Alignment.bottomRight,
+                  child: SizedBox(
+                    width: AppSizes.entryButtonWidth,
+                    child: PrimaryButton(
+                      label: l.uiStart,
+                      icon: Icons.play_arrow_rounded,
+                      large: true,
+                      expand: true,
+                      feedback: true,
+                      onPressed: onStart,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

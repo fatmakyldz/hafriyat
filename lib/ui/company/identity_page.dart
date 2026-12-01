@@ -8,9 +8,9 @@ import '../../l10n/app_localizations.dart';
 import '../kit/kit.dart';
 
 /// Kimlik ekranını kabuğun üstüne tam ekran açar.
-Future<void> openIdentityPage(BuildContext context) => Navigator.of(
-  context,
-).push(MaterialPageRoute<void>(builder: (_) => const IdentityPage()));
+Future<void> openIdentityPage(BuildContext context) =>
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const IdentityPage()));
 
 class IdentityPage extends ConsumerStatefulWidget {
   const IdentityPage({super.key});
@@ -118,15 +118,21 @@ class _IdentityPageState extends ConsumerState<IdentityPage> {
                       color: AppColors.steel,
                     ),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(AppSizes.buttonRadius),
+                      borderRadius: BorderRadius.circular(
+                        AppSizes.buttonRadius,
+                      ),
                       borderSide: const BorderSide(color: AppColors.divider),
                     ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(AppSizes.buttonRadius),
+                      borderRadius: BorderRadius.circular(
+                        AppSizes.buttonRadius,
+                      ),
                       borderSide: const BorderSide(color: AppColors.divider),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(AppSizes.buttonRadius),
+                      borderRadius: BorderRadius.circular(
+                        AppSizes.buttonRadius,
+                      ),
                       borderSide: const BorderSide(
                         color: AppColors.yellow,
                         width: AppSizes.cardBorderSelected,
@@ -192,9 +198,7 @@ class _IdentityPageState extends ConsumerState<IdentityPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: AppSizes.gap),
-            Center(
-              child: CompanyLogo.of(draft, size: AppSizes.logoPreview),
-            ),
+            Center(child: CompanyLogo.of(draft, size: AppSizes.logoPreview)),
             const SizedBox(height: AppSizes.gapMedium),
             Text(
               companyDisplayName(l, draft),

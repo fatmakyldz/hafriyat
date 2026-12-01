@@ -205,5 +205,16 @@
       }
     }
   },
-  "siteChanceScrapAccept": "Topla"
+  "siteChanceScrapAccept": "Topla",
+  "siteSignDefaultTitle": "HAFRİYAT",
+  "siteSignWorking": "KAZI ÇALIŞMASI · {region}",
+  "@siteSignWorking": {
+    "description": "Şantiye levhası alt satırı (sahnede).",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "siteSignDone": "KAZI TAMAMLANDI"
 }

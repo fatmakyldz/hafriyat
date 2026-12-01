@@ -1,6 +1,12 @@
 // Ajan 3 — şantiye sahnesi (Flame). Yalnızca GÖRSELLEŞTİRİR: hacim, süre ve para
 // motordadır (GameState). Sahne her durum değişiminde [sync] ile yeni anlık görüntüyü
-// alır; component'ler bir kez kurulur, durum değişiminde yeniden yaratılmaz.
+// alır; component'ler bir kez kurulur, durum değişiminde yeniden yaratılmaz. Parçacıklar
+// sabit havuzlardır (kare başına nesne üretilmez).
+//
+// Katmanlar (arkadan öne): gökyüzü · bölge silüeti · vinç · komşu binalar · iskele · çit ·
+// levha → toprak kesiti (strata) · ayrıntılar · çukur (karartılmış arka duvar, iksa,
+// kuşaklar, rampa) · zemin şeridi · yol → kamyon kuyruğu · işçiler · kamyonlar ·
+// ekskavatör → toprak / toz / kıvılcım / konfeti.
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -8,11 +14,14 @@ import 'dart:ui';
 import 'package:flame/cache.dart';
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
+import 'package:flutter/painting.dart' show TextPainter, TextSpan;
 
+import '../../ui/kit/kit.dart' show displayStyle;
 import '../site_tokens.dart';
 import 'site_sprites.dart';
 
 typedef _T = SiteSceneTokens;
+typedef _C = SiteSceneColors;
 
 /// Sahnenin motordan aldığı her şey.
 class SiteSceneSnapshot {
@@ -23,6 +32,10 @@ class SiteSceneSnapshot {
     required this.finished,
     required this.autoDigRate,
     this.regionId,
+    this.truckCount = 1,
+    this.workerCount = 1,
+    this.signTitle = '',
+    this.signSubtitle = '',
   });
 
   final String jobId;
@@ -37,6 +50,17 @@ class SiteSceneSnapshot {
 
   /// economy.autoDigRate, m³/sn.
   final double autoDigRate;
+
+  /// İşteki kamyon sayısı: biri yüklenir, kalanı (en fazla [SiteSceneTokens.queueMax])
+  /// arka şeritte bekler.
+  final int truckCount;
+
+  /// Sahnedeki işçi sayısı (1..[SiteSceneTokens.maxWorkers]).
+  final int workerCount;
+
+  /// Şantiye levhası (ARB'den, görünüm verir).
+  final String signTitle;
+  final String signSubtitle;
 }
 
 /// balance.json "site" bölümünden sahnenin kullandığı değerler.
@@ -67,13 +91,24 @@ class SiteGame extends FlameGame {
   double _truckStartDug = 0;
   double truckFill = 0;
 
+  /// Bitişten beri geçen süre (sn); < 0: iş sürüyor.
+  double finishT = -1;
+
+  /// Sahne saati (işçi ve kuyruk animasyonu).
+  double clock = 0;
+
   late final _Backdrop _backdrop;
   _RegionSkyline get _skyline => _backdrop.skyline;
+  late final _Ground _ground;
+  late final _TruckQueue _queue;
+  late final _Workers _workers;
   late final _Excavator _excavator;
   late final List<_Truck> _trucks;
   late final _DirtParticles _dirt;
+  late final _Dust _dust;
   late final _GoldenBucket _golden;
   late final _DirtParticles _sparks;
+  late final _DirtParticles _confetti;
   int _parked = 0;
 
   /// Ekskavatör her kova döngüsünü tamamladığında (iş sürerken) çağrılır;
@@ -81,17 +116,44 @@ class SiteGame extends FlameGame {
   void Function()? onBucket;
 
   @override
-  Color backgroundColor() => SiteSceneColors.sky;
+  Color backgroundColor() => _C.sky;
 
   @override
   Future<void> onLoad() async {
     _backdrop = _Backdrop();
+    _ground = _Ground();
+    _queue = _TruckQueue();
+    _workers = _Workers();
     _excavator = _Excavator();
     _trucks = [_Truck(), _Truck()];
-    _dirt = _DirtParticles(_rng, SiteSceneColors.dirt);
+    _dirt = _DirtParticles(_rng, [_C.dirt], _T.dirtPoolSize, _T.dirtGravity);
+    _dust = _Dust(_rng);
     _golden = _GoldenBucket();
-    _sparks = _DirtParticles(_rng, SiteSceneColors.sparks);
-    await addAll([_backdrop, ..._trucks, _excavator, _dirt, _golden, _sparks]);
+    _sparks = _DirtParticles(
+      _rng,
+      [_C.sparks],
+      _T.dirtPoolSize,
+      _T.dirtGravity,
+    );
+    _confetti = _DirtParticles(
+      _rng,
+      _C.confetti,
+      _T.confettiPoolSize,
+      _T.confettiGravity,
+    );
+    await addAll([
+      _backdrop,
+      _ground,
+      _queue,
+      _workers,
+      ..._trucks,
+      _excavator,
+      _dirt,
+      _dust,
+      _golden,
+      _sparks,
+      _confetti,
+    ]);
     _trucks[0].park();
     _trucks[1].hide();
     final snap = _snap;
@@ -104,12 +166,25 @@ class SiteGame extends FlameGame {
         p.sprite = await tryLoadSprite(spriteImages, file);
     await Future.wait([
       load(_backdrop.sky, SiteSprites.sky),
-      load(_backdrop.groundTop, SiteSprites.groundTop),
-      load(_backdrop.soil, SiteSprites.soilTile),
+      load(_backdrop.crane, SiteSprites.sceneCrane),
+      load(_backdrop.buildingA, SiteSprites.sceneBuildingA),
+      load(_backdrop.buildingB, SiteSprites.sceneBuildingB),
+      load(_backdrop.scaffold, SiteSprites.sceneScaffold),
+      load(_backdrop.fence, SiteSprites.sceneFence),
+      load(_backdrop.sign, SiteSprites.sceneSign),
+      load(_ground.groundTop, SiteSprites.groundTop),
+      load(_ground.strata, SiteSprites.sceneStrata),
+      load(_ground.rock, SiteSprites.sceneRock),
+      load(_ground.root, SiteSprites.sceneRoot),
+      load(_ground.pipe, SiteSprites.scenePipe),
+      load(_workers.digDown, SiteSprites.sceneWorkerDigDown),
+      load(_workers.digUp, SiteSprites.sceneWorkerDigUp),
+      load(_workers.cheer, SiteSprites.sceneWorkerCheer),
       load(_excavator.body, SiteSprites.excBody),
       load(_excavator.boom, SiteSprites.excBoom),
       load(_excavator.arm, SiteSprites.excArm),
       load(_excavator.bucket, SiteSprites.excBucket),
+      load(_queue.truck, SiteSprites.truck),
       for (final t in _trucks) load(t.body, SiteSprites.truck),
       load(_golden.bucket, SiteSprites.goldenBucket),
     ]);
@@ -132,6 +207,9 @@ class SiteGame extends FlameGame {
 
   // ── Motor → sahne ────────────────────────────────────────────────
 
+  SiteSceneSnapshot? get snapshot => _snap;
+  bool get finished => _snap?.finished ?? false;
+
   void sync(SiteSceneSnapshot snap) {
     final prev = _snap;
     _snap = snap;
@@ -141,6 +219,7 @@ class SiteGame extends FlameGame {
       return;
     }
     _targetDepthFrac = snap.progress * config.maxPitDepthFraction;
+    if (!prev.finished && snap.finished) _celebrate();
     final load = _sceneLoad(snap);
     var fill = (snap.dugM3 - _truckStartDug) / load;
     if (fill >= 1 && !snap.finished) {
@@ -164,7 +243,25 @@ class SiteGame extends FlameGame {
     _trucks[1].hide();
     _excavator.resetCycle();
     _golden.hide();
+    finishT = snap.finished ? _T.finishStampSec : -1;
     unawaited(_loadRegion(snap.regionId));
+  }
+
+  /// Bitiş anı: konfeti, işçiler sevinir, çukurun üstünde onay mührü.
+  void _celebrate() {
+    finishT = 0;
+    _golden.hide();
+    final cx = (pitLeftX + pitRightX) / 2;
+    for (final x in [cx, size.x * _T.excCenterXFrac]) {
+      _confetti.burst(
+        x,
+        groundY,
+        count: _T.confettiPerBurst,
+        speedMin: _T.confettiSpeedMin,
+        speedMax: _T.confettiSpeedMax,
+        life: _T.confettiLifeSec,
+      );
+    }
   }
 
   /// Görsel kamyon yükü: hızlı işlerde kamyonlar ekrandan uçmasın diye büyütülür.
@@ -175,6 +272,7 @@ class SiteGame extends FlameGame {
     _trucks[_parked].leave();
     _parked = 1 - _parked;
     _trucks[_parked].enter();
+    _queue.nudge();
   }
 
   /// Ekskavatör döngü süresi (sn): kamyon döngüsünden türer. null = beklemede.
@@ -192,15 +290,17 @@ class SiteGame extends FlameGame {
 
   // ── Dokunuş geri bildirimi ───────────────────────────────────────
 
-  /// Dokun-kaz sonrası: kova sarsıntısı + dokunulan yerde toprak fışkırması.
+  /// Dokun-kaz sonrası: kova sarsıntısı + dokunulan yerde toprak fışkırması ve toz.
   void onTapDig(Vector2 at) {
     if (!isLoaded) return;
     _excavator.kick();
-    final g = groundY;
-    final floor = g + pitDepthPx;
-    final left = size.x * _T.pitLeftFrac + size.x * _T.pitSlopeFrac;
-    final right = size.x * _T.pitRightFrac - size.x * _T.pitSlopeFrac;
-    _dirt.burst(at.x.clamp(left, right), floor);
+    final left = pitLeftX + unit * _T.frontPileW * 2;
+    final right = math.max(left, pitFloorRightX);
+    final x = at.x.clamp(left, right);
+    _dirt.burst(x, pitFloorY);
+    for (var i = 0; i < _T.dustPerTap; i++) {
+      _dust.puff(x, pitFloorY);
+    }
   }
 
   // ── Altın kova ─────────────────────────────────────────────────
@@ -247,11 +347,50 @@ class SiteGame extends FlameGame {
   /// arasında paylaşılır.
   double get groundY =>
       size.y - soilDepthPx - (size.y - unit) * _T.tallExtraSoilShare;
+  double get groundTopPx => unit * _T.groundTopThickFrac;
   double get pitDepthPx =>
       math.max(unit * _T.pitMinVisibleDepthFrac, pitDepthFrac * soilDepthPx);
 
+  /// Kazının ilerleyişi (0..1), çukurun açılması bundan türer.
+  double get digRatio => config.maxPitDepthFraction <= 0
+      ? 0.0
+      : (pitDepthFrac / config.maxPitDepthFraction).clamp(0.0, 1.0);
+
+  double get pitLeftX =>
+      size.x * _lerp(_T.pitLeftStartFrac, _T.pitLeftFrac, digRatio);
+  double get pitRightX =>
+      size.x * _lerp(_T.pitRightStartFrac, _T.pitRightFrac, digRatio);
+  double get pitFloorY => groundY + pitDepthPx;
+  double get pitFloorRightX => math.max(
+    pitLeftX + size.x * _T.pitMinFloorFrac,
+    pitRightX - pitDepthPx * _T.pitRampRunPerDepth,
+  );
+
+  double get truckParkX => size.x * _T.truckParkXFrac;
+
+  /// Yüklenen kamyonun kasasındaki yığının üstü (toprak akışı burada durur).
+  double get truckBedTopY =>
+      groundY -
+      unit * (_T.truckWheelR + _T.truckH + _T.truckBedHeapMax * truckFill);
+
+  // Arka plan yerleşimi (çizim ve işçi konumu paylaşır).
+  double get backdropBase => groundY - groundTopPx * _T.backdropSink;
+  Rect get buildingARect {
+    final h = unit * _T.buildingAH;
+    final x = size.x * _T.buildingAX;
+    return Rect.fromLTWH(x, backdropBase - h, h * _T.buildingAAspect, h);
+  }
+
+  Rect get scaffoldRect {
+    final h = unit * _T.scaffoldH;
+    final x = buildingARect.right - unit * _T.scaffoldOverlap;
+    return Rect.fromLTWH(x, backdropBase - h, h * _T.scaffoldAspect, h);
+  }
+
   @override
   void update(double dt) {
+    clock += dt;
+    if (finishT >= 0) finishT += dt;
     pitDepthFrac +=
         (_targetDepthFrac - pitDepthFrac) *
         math.min(1, dt * _T.pitDepthLerpPerSec);
@@ -259,60 +398,165 @@ class SiteGame extends FlameGame {
   }
 }
 
-// ── Zemin, toprak, çukur, yol ─────────────────────────────────────────
+/// [sprite]ı en/boy oranını koruyarak alt-sol köşesi ([left], [bottom]) olacak şekilde
+/// çizer; dosya yoksa yer tutucu dikdörtgen.
+void _drawFit(
+  Canvas canvas,
+  PlaceholderSprite part,
+  double left,
+  double bottom,
+  double height,
+  double aspect, {
+  Paint? paint,
+}) {
+  final w = height * aspect;
+  final s = part.sprite;
+  if (s == null) {
+    part.render(canvas, Rect.fromLTWH(left, bottom - height, w, height));
+    return;
+  }
+  s.render(
+    canvas,
+    position: Vector2(left, bottom - height),
+    size: Vector2(w, height),
+    overridePaint: paint,
+  );
+}
+
+// ── Arka plan: gökyüzü, silüet, vinç, binalar, iskele, çit, levha ─────
 
 class _Backdrop extends Component with HasGameReference<SiteGame> {
-  final sky = PlaceholderSprite(SiteSceneColors.sky);
-  final groundTop = PlaceholderSprite(SiteSceneColors.groundTop);
-  final soil = PlaceholderSprite(SiteSceneColors.soilLight);
+  final sky = PlaceholderSprite(_C.sky);
+  final crane = PlaceholderSprite(_C.craneTint);
+  final buildingA = PlaceholderSprite(_C.concrete);
+  final buildingB = PlaceholderSprite(_C.concrete);
+  final scaffold = PlaceholderSprite(_C.pile);
+  final fence = PlaceholderSprite(_C.road);
+  final sign = PlaceholderSprite(_C.signFallback);
   final skyline = _RegionSkyline();
-  final _skyLow = Paint()..color = SiteSceneColors.skyLow;
-  final _soilDark = Paint()..color = SiteSceneColors.soilDark;
-  final _pit = Paint()..color = SiteSceneColors.pit;
-  final _road = Paint()..color = SiteSceneColors.road;
-  final _rim = Paint()
-    ..color = SiteSceneColors.pitRim
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = _T.pitRimStroke;
-  final _path = Path();
+  final _skyLow = Paint()..color = _C.skyLow;
+  final _farRim = Paint()..color = _C.farRim;
+  final _cranePaint = Paint()..color = _C.craneTint;
+  final _bPaint = Paint()..color = _C.buildingBTint;
+
+  final _title = TextPainter(
+    maxLines: 1,
+    ellipsis: '…',
+    textDirection: TextDirection.ltr,
+  );
+  final _sub = TextPainter(
+    maxLines: 1,
+    ellipsis: '…',
+    textDirection: TextDirection.ltr,
+  );
+  String? _laidTitle, _laidSub;
+  double _laidW = 0;
 
   @override
   void render(Canvas canvas) {
-    final w = game.size.x, h = game.size.y;
+    final w = game.size.x;
     final g = game.groundY;
-    final top = game.unit * _T.groundTopThickFrac;
-    final lightBottom = g + (h - g) * _T.soilLightShareOfDepth;
+    final u = game.unit;
+    final top = game.groundTopPx;
+    final base = game.backdropBase;
 
     sky.render(canvas, Rect.fromLTWH(0, 0, w, g));
     if (sky.sprite == null) {
       canvas.drawRect(Rect.fromLTWH(0, g * 0.5, w, g * 0.5), _skyLow);
     }
     skyline.render(canvas, game);
-    soil.render(canvas, Rect.fromLTWH(0, g, w, lightBottom - g));
-    canvas.drawRect(
-      Rect.fromLTWH(0, lightBottom, w, h - lightBottom),
-      _soilDark,
+
+    // Uzak vinç (kule ekseni sabit oranda) ve yandaki yüksek blok.
+    final ch = u * _T.craneH;
+    final cw = ch * _T.craneAspect;
+    _drawFit(
+      canvas,
+      crane,
+      w * _T.craneTowerXFrac - cw * _T.craneTowerInImage,
+      base,
+      ch,
+      _T.craneAspect,
+      paint: _cranePaint,
+    );
+    _drawFit(
+      canvas,
+      buildingB,
+      w * _T.buildingBX,
+      base,
+      u * _T.buildingBH,
+      _T.buildingBAspect,
+      paint: _bPaint,
     );
 
-    // Çukur: yamuk, yukarıda geniş.
-    final pl = w * _T.pitLeftFrac, pr = w * _T.pitRightFrac;
-    final slope = w * _T.pitSlopeFrac;
-    final floor = g + game.pitDepthPx;
-    _path
-      ..reset()
-      ..moveTo(pl, g)
-      ..lineTo(pl + slope, floor)
-      ..lineTo(pr - slope, floor)
-      ..lineTo(pr, g)
-      ..close();
-    canvas.drawPath(_path, _pit);
-    canvas.drawPath(_path, _rim);
+    // Çukurun karşı kenarı: çukur açıkken görünen uzak zemin şeridi.
+    canvas.drawRect(Rect.fromLTWH(0, g - top, w, top), _farRim);
 
-    // Zemin üst şeridi (çukurun iki yanında) ve sağda yol.
-    groundTop.render(canvas, Rect.fromLTWH(0, g - top, pl, top));
+    final a = game.buildingARect;
+    _drawFit(canvas, buildingA, a.left, a.bottom, a.height, _T.buildingAAspect);
+    final sc = game.scaffoldRect;
+    _drawFit(
+      canvas,
+      scaffold,
+      sc.left,
+      sc.bottom,
+      sc.height,
+      _T.scaffoldAspect,
+    );
+
+    // Çit: iskeleden yola kadar döşenir.
+    final fh = u * _T.fenceH;
+    final fw = fh * _T.fenceAspect;
     final roadX = w * _T.roadLeftFrac;
-    groundTop.render(canvas, Rect.fromLTWH(pr, g - top, roadX - pr, top));
-    canvas.drawRect(Rect.fromLTWH(roadX, g - top, w - roadX, top), _road);
+    canvas
+      ..save()
+      ..clipRect(Rect.fromLTRB(sc.right, 0, roadX, g));
+    for (var x = sc.right; x < roadX; x += fw) {
+      _drawFit(canvas, fence, x, base, fh, _T.fenceAspect);
+    }
+    canvas.restore();
+
+    _renderSign(canvas, w * _T.signX, base, u * _T.signH);
+  }
+
+  void _renderSign(Canvas canvas, double left, double bottom, double h) {
+    final w = h * _T.signAspect;
+    _drawFit(canvas, sign, left, bottom, h, _T.signAspect);
+    final snap = game.snapshot;
+    if (snap == null) return;
+    final face = Rect.fromLTRB(
+      left + w * _T.signFaceL,
+      bottom - h + h * _T.signFaceT,
+      left + w * _T.signFaceR,
+      bottom - h + h * _T.signFaceB,
+    );
+    final maxW = face.width * (1 - 2 * _T.signPad);
+    if (_laidTitle != snap.signTitle ||
+        _laidSub != snap.signSubtitle ||
+        _laidW != maxW) {
+      _laidTitle = snap.signTitle;
+      _laidSub = snap.signSubtitle;
+      _laidW = maxW;
+      _title
+        ..text = TextSpan(
+          text: snap.signTitle,
+          style: displayStyle(
+            face.height * _T.signTitleShare,
+            color: _C.signTitle,
+          ),
+        )
+        ..layout(maxWidth: maxW);
+      _sub
+        ..text = TextSpan(
+          text: snap.signSubtitle,
+          style: displayStyle(face.height * _T.signSubShare, color: _C.signSub),
+        )
+        ..layout(maxWidth: maxW);
+    }
+    final total = _title.height + _sub.height;
+    var y = face.center.dy - total / 2;
+    _title.paint(canvas, Offset(face.center.dx - _title.width / 2, y));
+    y += _title.height;
+    _sub.paint(canvas, Offset(face.center.dx - _sub.width / 2, y));
   }
 }
 
@@ -321,7 +565,7 @@ class _Backdrop extends Component with HasGameReference<SiteGame> {
 class _RegionSkyline {
   String? regionId;
   Sprite? sprite;
-  final _paint = Paint()..color = SiteSceneColors.regionTint;
+  final _paint = Paint()..color = _C.regionTint;
   final Vector2 _pos = Vector2.zero();
   final Vector2 _size = Vector2.zero();
 
@@ -341,19 +585,396 @@ class _RegionSkyline {
   }
 }
 
+// ── Zemin: toprak kesiti, ayrıntılar, çukur + iksa, zemin şeridi, yol ──
+
+class _Ground extends Component with HasGameReference<SiteGame> {
+  final groundTop = PlaceholderSprite(_C.groundTop);
+  final strata = PlaceholderSprite(_C.soilLight);
+  final rock = PlaceholderSprite(_C.pile);
+  final root = PlaceholderSprite(_C.soilDark);
+  final pipe = PlaceholderSprite(_C.pileBack);
+
+  final _bands = [
+    for (final c in [
+      _C.strataTop,
+      _C.strataClay,
+      _C.strataGravel,
+      _C.strataRock,
+    ])
+      Paint()..color = c,
+  ];
+  final _shade = Paint()..color = _C.pitShade;
+  final _floor = Paint()..color = _C.pitFloor;
+  final _pileBack = Paint()..color = _C.pileBack;
+  final _pile = Paint()..color = _C.pile;
+  final _waler = Paint()..color = _C.waler;
+  final _ink = Paint()
+    ..color = _C.ink
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = _T.pileStroke;
+  final _raker = Paint()
+    ..color = _C.waler
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round;
+  final _rakerInk = Paint()
+    ..color = _C.ink
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round;
+  final _ramp = Paint()
+    ..color = _C.groundTop
+    ..style = PaintingStyle.stroke;
+  final _road = Paint()..color = _C.road;
+  final _dash = Paint()..color = _C.roadDash;
+  final _guardPost = Paint()..color = _C.guardPost;
+  final _guardRail = Paint()
+    ..color = _C.guardRail
+    ..style = PaintingStyle.stroke;
+  final _concrete = Paint()..color = _C.concrete;
+  final _stamp = Paint()..color = _C.stamp;
+  final _check = Paint()
+    ..color = _C.stampCheck
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round;
+  final _rim = Paint()
+    ..color = _C.pitRim
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = _T.pitRimStroke;
+  final _path = Path();
+  final _checkPath = Path();
+
+  @override
+  void render(Canvas canvas) {
+    final w = game.size.x, h = game.size.y;
+    final u = game.unit;
+    final g = game.groundY;
+    final top = game.groundTopPx;
+    final soilH = h - g;
+
+    _renderStrata(canvas, w, g, soilH);
+    _detail(
+      canvas,
+      root,
+      w * _T.rootX,
+      g + soilH * _T.rootY,
+      u * _T.rootH,
+      _T.rootAspect,
+    );
+    _detail(
+      canvas,
+      root,
+      w * _T.root2X,
+      g + soilH * _T.root2Y,
+      u * _T.root2H,
+      _T.rootAspect,
+    );
+    _detail(
+      canvas,
+      rock,
+      w * _T.rockX,
+      g + soilH * _T.rockY,
+      u * _T.rockH,
+      _T.rockAspect,
+    );
+    _detail(
+      canvas,
+      rock,
+      w * _T.rock2X,
+      g + soilH * _T.rock2Y,
+      u * _T.rock2H,
+      _T.rockAspect,
+    );
+
+    // Çukur: sol duvar dik, sağda rampa.
+    final pl = game.pitLeftX, pr = game.pitRightX;
+    final floor = game.pitFloorY;
+    final fr = game.pitFloorRightX;
+    final depth = floor - g;
+    _path
+      ..reset()
+      ..moveTo(pl, g)
+      ..lineTo(pl, floor)
+      ..lineTo(fr, floor)
+      ..lineTo(pr, g)
+      ..close();
+    canvas
+      ..save()
+      ..clipPath(_path)
+      ..drawRect(Rect.fromLTRB(pl, g, pr, floor), _shade);
+    // Arka duvarın iksası: dikey kazıklar + yatay kuşaklar (derinleştikçe çoğalır).
+    final ps = u * _T.pileSpacing, pw = u * _T.pileW;
+    for (var x = pl + ps / 2; x < pr; x += ps) {
+      canvas.drawRect(Rect.fromLTWH(x - pw / 2, g, pw, depth), _pileBack);
+    }
+    final wh = u * _T.walerH;
+    for (
+      var d = u * _T.walerEvery;
+      d < depth - wh * 2;
+      d += u * _T.walerEvery
+    ) {
+      final r = Rect.fromLTRB(pl, g + d, pr, g + d + wh);
+      canvas
+        ..drawRect(r, _waler)
+        ..drawRect(r, _ink);
+    }
+    // Taban: gevşek toprak; bitince grobeton.
+    final ft = u * _T.pitFloorThick;
+    canvas.drawRect(Rect.fromLTRB(pl, floor - ft, pr, floor), _floor);
+    if (game.finishT >= 0) {
+      final t = _smooth(game.finishT / _T.finishStampSec);
+      final ch = u * _T.finishConcreteH * t;
+      canvas.drawRect(Rect.fromLTRB(pl, floor - ch, pr, floor), _concrete);
+    }
+    canvas.restore();
+
+    // Rampa yüzeyi (sıkıştırılmış yol) ve çukur konturu.
+    _ramp.strokeWidth = top;
+    canvas
+      ..drawLine(Offset(fr, floor), Offset(pr, g), _ramp)
+      ..drawPath(_path, _rim);
+
+    // Sol duvarın kazığı (kesitte) ve eğik destek.
+    final fpw = u * _T.frontPileW;
+    final pile = Rect.fromLTRB(pl - fpw, g - u * _T.pileCapH, pl, floor + ft);
+    canvas
+      ..drawRect(pile, _pile)
+      ..drawRect(pile, _ink);
+    if (depth > u * _T.rakerMinDepth) {
+      final a = Offset(pl, g + u * _T.walerEvery);
+      final b = Offset(pl + u * _T.rakerRun, floor - ft);
+      _rakerInk.strokeWidth = wh + _T.pileStroke * 2;
+      _raker.strokeWidth = wh;
+      canvas
+        ..drawLine(a, b, _rakerInk)
+        ..drawLine(a, b, _raker);
+    }
+
+    // Eski boru: sol duvarın içinden geçer; çukur ona inince duvardan taşar.
+    final py = g + soilH * _T.pipeY;
+    final ph = u * _T.pipeH;
+    final exposed = floor > py + ph / 2;
+    if (pipe.sprite != null) {
+      final right = pl + (exposed ? u * _T.pipeStick : -fpw);
+      pipe.render(
+        canvas,
+        Rect.fromLTRB(right - u * _T.pipeLen, py - ph / 2, right, py + ph / 2),
+      );
+    }
+
+    // Zemin üst şeridi (çukurun iki yanında), korkuluk ve yol.
+    final roadX = w * _T.roadLeftFrac;
+    groundTop.render(canvas, Rect.fromLTWH(0, g - top, pl - fpw, top));
+    groundTop.render(canvas, Rect.fromLTWH(pr, g - top, roadX - pr, top));
+    final gh = u * _T.guardH;
+    _guardRail.strokeWidth = _T.pitRimStroke;
+    final gl = math.max(0.0, pl - fpw - u * _T.guardLen);
+    for (var x = pl - fpw; x >= gl; x -= u * _T.guardPostEvery) {
+      canvas.drawRect(
+        Rect.fromLTWH(
+          x - _T.pitRimStroke,
+          g - top - gh,
+          _T.pitRimStroke * 2,
+          gh,
+        ),
+        _guardPost,
+      );
+    }
+    canvas.drawLine(
+      Offset(gl, g - top - gh),
+      Offset(pl - fpw, g - top - gh),
+      _guardRail,
+    );
+    canvas.drawRect(
+      Rect.fromLTWH(roadX, g - top, w - roadX, top + u * _T.roadDepth),
+      _road,
+    );
+    final dy = g - top / 2 - u * _T.roadDashH / 2;
+    for (
+      var x = roadX + u * _T.roadDashGap;
+      x < w;
+      x += u * (_T.roadDashW + _T.roadDashGap)
+    ) {
+      canvas.drawRect(
+        Rect.fromLTWH(x, dy, u * _T.roadDashW, u * _T.roadDashH),
+        _dash,
+      );
+    }
+
+    if (game.finishT >= 0) {
+      _renderStamp(canvas, (pl + pr) / 2, g + depth * _T.finishStampYFrac);
+    }
+  }
+
+  void _renderStrata(Canvas canvas, double w, double g, double soilH) {
+    final s = strata.sprite;
+    if (s != null) {
+      final tw = soilH * _T.strataAspect;
+      for (var x = 0.0; x < w; x += tw) {
+        s.render(canvas, position: Vector2(x, g), size: Vector2(tw, soilH));
+      }
+      return;
+    }
+    final edges = [
+      0.0,
+      _T.strataClayAt,
+      _T.strataGravelAt,
+      _T.strataRockAt,
+      1.0,
+    ];
+    for (var i = 0; i < _bands.length; i++) {
+      canvas.drawRect(
+        Rect.fromLTRB(0, g + soilH * edges[i], w, g + soilH * edges[i + 1]),
+        _bands[i],
+      );
+    }
+  }
+
+  /// Ortası (x, y) olan toprak ayrıntısı.
+  void _detail(
+    Canvas canvas,
+    PlaceholderSprite part,
+    double cx,
+    double cy,
+    double h,
+    double aspect,
+  ) {
+    if (part.sprite == null) return; // yer tutucu dikdörtgen çizilmez
+    _drawFit(canvas, part, cx - h * aspect / 2, cy + h / 2, h, aspect);
+  }
+
+  void _renderStamp(Canvas canvas, double cx, double cy) {
+    final t = _smooth(game.finishT / _T.finishStampSec);
+    final r = game.unit * _T.finishStampSize / 2 * t;
+    if (r <= 0) return;
+    canvas.drawCircle(Offset(cx, cy), r, _stamp);
+    _check.strokeWidth = game.unit * _T.finishCheckStroke * t;
+    _checkPath
+      ..reset()
+      ..moveTo(cx - r * 0.45, cy)
+      ..lineTo(cx - r * 0.1, cy + r * 0.35)
+      ..lineTo(cx + r * 0.5, cy - r * 0.35);
+    canvas.drawPath(_checkPath, _check);
+  }
+}
+
+// ── Bekleyen kamyonlar (arka şerit) ───────────────────────────────────
+
+class _TruckQueue extends Component with HasGameReference<SiteGame> {
+  final truck = PlaceholderSprite(_C.truckBody);
+  final _paint = Paint()
+    ..colorFilter = ColorFilter.mode(_C.queueTint, BlendMode.modulate);
+  double _nudge = 0;
+
+  void nudge() => _nudge = 1;
+
+  @override
+  void update(double dt) {
+    _nudge = math.max(0, _nudge - dt / _T.queueNudgeSec);
+  }
+
+  @override
+  void render(Canvas canvas) {
+    final n = math.min(
+      _T.queueMax,
+      math.max(0, (game.snapshot?.truckCount ?? 0) - 1),
+    );
+    if (n == 0) return;
+    final u = game.unit;
+    final tw = u * _T.truckW * _T.queueScale;
+    final th = u * _T.truckH * _T.queueScale;
+    final r = u * _T.truckWheelR * _T.queueScale;
+    final shift = u * _T.queueNudge * _smooth(_nudge);
+    for (var i = 0; i < n; i++) {
+      final cx =
+          game.truckParkX +
+          u * (_T.queueFirstOffset + i * _T.queueSpacing) +
+          shift;
+      final bob =
+          u *
+          _T.queueIdleAmp *
+          math.sin(game.clock * _T.queueIdleHz * 2 * math.pi + i);
+      final bottom = game.groundY - u * _T.queueLaneLift - r + bob;
+      final s = truck.sprite;
+      if (s == null) {
+        truck.render(canvas, Rect.fromLTWH(cx - tw / 2, bottom - th, tw, th));
+      } else {
+        s.render(
+          canvas,
+          position: Vector2(cx - tw / 2, bottom - th),
+          size: Vector2(tw, th),
+          overridePaint: _paint,
+        );
+      }
+    }
+  }
+}
+
+// ── İşçiler: çukur tabanında kürekçi, yol kenarında işaretçi, iskelede usta ─
+
+class _Workers extends Component with HasGameReference<SiteGame> {
+  final digDown = PlaceholderSprite(_C.guardPost);
+  final digUp = PlaceholderSprite(_C.guardPost);
+  final cheer = PlaceholderSprite(_C.guardPost);
+
+  @override
+  void render(Canvas canvas) {
+    final snap = game.snapshot;
+    if (snap == null) return;
+    final n = snap.workerCount.clamp(1, _T.maxWorkers);
+    final u = game.unit;
+    final h = u * _T.workerH;
+    final w = h * _T.workerAspect;
+    final done = game.finished;
+    final t = game.clock;
+
+    PlaceholderSprite pose(double phase) {
+      if (done) return cheer;
+      return ((t / _T.workerSwingSec) + phase).floor().isEven ? digDown : digUp;
+    }
+
+    double jump(double phase) => done
+        ? u *
+              _T.workerCheerJump *
+              math.sin((t * _T.workerCheerHz + phase) * math.pi).abs()
+        : 0.0;
+
+    // 1) Çukur tabanında.
+    final fl = game.pitLeftX, fr = game.pitFloorRightX;
+    final x1 = fl + (fr - fl) * _T.workerFloorX - w / 2;
+    final b1 = game.pitFloorY - u * _T.pitFloorThick / 2 - jump(0);
+    _drawFit(canvas, pose(0), x1, b1, h, _T.workerAspect);
+    if (n < 2) return;
+    // 2) Yol kenarında (kamyonlara yol gösterir; kürek dinlenir).
+    final x2 = game.size.x * _T.worker2XFrac - w / 2;
+    final b2 = game.groundY - game.groundTopPx / 2 - jump(0.5);
+    _drawFit(canvas, done ? cheer : digDown, x2, b2, h, _T.workerAspect);
+    if (n < 3) return;
+    // 3) İskelenin tahtasında.
+    final sc = game.scaffoldRect;
+    final x3 = sc.center.dx - w / 2;
+    final b3 = sc.bottom - sc.height * _T.worker3OnScaffold - jump(1);
+    _drawFit(canvas, pose(0.5), x3, b3, h, _T.workerAspect);
+  }
+}
+
 // ── Ekskavatör: gövde + bom + kol + kova ──────────────────────────────
 
 class _Excavator extends Component with HasGameReference<SiteGame> {
-  final body = PlaceholderSprite(SiteSceneColors.excBody);
-  final boom = PlaceholderSprite(SiteSceneColors.excBoom);
-  final arm = PlaceholderSprite(SiteSceneColors.excArm);
-  final bucket = PlaceholderSprite(SiteSceneColors.excBucket);
-  final _track = Paint()..color = SiteSceneColors.excTrack;
-  final _load = Paint()..color = SiteSceneColors.dirt;
+  final body = PlaceholderSprite(_C.excBody);
+  final boom = PlaceholderSprite(_C.excBoom);
+  final arm = PlaceholderSprite(_C.excArm);
+  final bucket = PlaceholderSprite(_C.excBucket);
+  final _track = Paint()..color = _C.excTrack;
+  final _load = Paint()..color = _C.dirt;
 
   double _phase = 0;
   double _kick = 0;
   double _boomA = _T.boomRest, _armA = _T.armRest, _bucketA = _T.bucketRest;
+  double _dustAcc = 0, _streamAcc = 0;
+
+  // Son hesaplanan eklem konumları (update'te; render ve parçacıklar okur).
+  double _px = 0, _py = 0, _bx = 0, _by = 0, _ax = 0, _ay = 0;
+  double _boomLen = 0, _armDrawA = 0, _bucketDrawA = 0;
 
   void resetCycle() {
     _phase = 0;
@@ -380,16 +1001,16 @@ class _Excavator extends Component with HasGameReference<SiteGame> {
       _boomA = _T.boomRest;
       _armA = _T.armRest;
       _bucketA = _T.bucketRest;
-      return;
+    } else {
+      _advance(dt / cycle);
+      _pose(_phase);
     }
-    _advance(dt / cycle);
-    _pose(_phase);
+    _solve();
+    if (cycle != null) _emit(dt);
   }
 
   void _pose(double p) {
-    final d = game.config.maxPitDepthFraction <= 0
-        ? 0.0
-        : (game.pitDepthFrac / game.config.maxPitDepthFraction).clamp(0.0, 1.0);
+    final d = game.digRatio;
     final reachBoom = _lerp(_T.boomReachShallow, _T.boomReachDeep, d);
     final reachArm = _lerp(_T.armReachShallow, _T.armReachDeep, d);
     final keys = [
@@ -412,6 +1033,49 @@ class _Excavator extends Component with HasGameReference<SiteGame> {
     }
   }
 
+  /// Eklem konumları (ileri kinematik).
+  void _solve() {
+    final h = game.unit;
+    final bw = h * _T.excBodyW, bh = h * _T.excBodyH;
+    final left = game.size.x * _T.excCenterXFrac - bw / 2;
+    final top = game.groundY - bh;
+    _px = left + bw * _T.excBoomPivotX;
+    _py = top + bh * _T.excBoomPivotY;
+    final shorten =
+        _T.boomForeshortenMin +
+        (1 - _T.boomForeshortenMin) * math.cos(_boomA).abs();
+    _boomLen = h * _T.excBoomLen * shorten;
+    final kick = _kick * _T.tapKickAngle;
+    _armDrawA = _armA + kick * 0.5;
+    _bucketDrawA = _bucketA - kick;
+    _bx = _px + _boomLen * math.cos(_boomA);
+    _by = _py + _boomLen * math.sin(_boomA);
+    final armLen = h * _T.excArmLen;
+    _ax = _bx + armLen * math.cos(_armDrawA);
+    _ay = _by + armLen * math.sin(_armDrawA);
+  }
+
+  /// Kazarken kovanın ucunda toz; boşaltırken kovadan kasaya toprak akışı.
+  void _emit(double dt) {
+    final s = game.unit * _T.excBucketSize;
+    final mx = _ax + s * 0.5 * math.cos(_bucketDrawA);
+    final my = _ay + s * 0.5 * math.sin(_bucketDrawA);
+    if (_phase < _T.dustUntilPhase && my > game.groundY) {
+      _dustAcc += dt * _T.dustPerSec;
+      while (_dustAcc >= 1) {
+        _dustAcc -= 1;
+        game._dust.puff(mx, math.min(my, game.pitFloorY));
+      }
+    }
+    if (_phase > _T.streamFromPhase && _phase < _T.phaseReturnAt) {
+      _streamAcc += dt * _T.streamPerSec;
+      while (_streamAcc >= 1) {
+        _streamAcc -= 1;
+        game._dirt.stream(mx, my, game.truckBedTopY);
+      }
+    }
+  }
+
   bool get _carrying =>
       game.excavatorCycleSec != null &&
       _phase > _T.phaseLiftAt &&
@@ -429,28 +1093,20 @@ class _Excavator extends Component with HasGameReference<SiteGame> {
     canvas.drawRect(Rect.fromLTWH(left, g - trackH, bw, trackH), _track);
     body.render(canvas, Rect.fromLTWH(left, top, bw, bh - trackH));
 
-    final px = left + bw * _T.excBoomPivotX;
-    final py = top + bh * _T.excBoomPivotY;
-    final shorten =
-        _T.boomForeshortenMin +
-        (1 - _T.boomForeshortenMin) * math.cos(_boomA).abs();
-    final boomLen = h * _T.excBoomLen * shorten;
-    final armLen = h * _T.excArmLen;
-    final kick = _kick * _T.tapKickAngle;
-
-    final armA = _armA + kick * 0.5;
-    final bucketA = _bucketA - kick;
-    final bx = px + boomLen * math.cos(_boomA);
-    final by = py + boomLen * math.sin(_boomA);
-    final ax = bx + armLen * math.cos(armA);
-    final ay = by + armLen * math.sin(armA);
-
-    _bar(canvas, boom, px, py, _boomA, boomLen, h * _T.excBoomThick);
-    _bar(canvas, arm, bx, by, armA, armLen, h * _T.excArmThick);
+    _bar(canvas, boom, _px, _py, _boomA, _boomLen, h * _T.excBoomThick);
+    _bar(
+      canvas,
+      arm,
+      _bx,
+      _by,
+      _armDrawA,
+      h * _T.excArmLen,
+      h * _T.excArmThick,
+    );
     final s = h * _T.excBucketSize;
-    _bar(canvas, bucket, ax, ay, bucketA, s, s);
+    _bar(canvas, bucket, _ax, _ay, _bucketDrawA, s, s);
     if (_carrying) {
-      canvas.drawCircle(Offset(ax, ay), s * _T.excBucketLoadRadius, _load);
+      canvas.drawCircle(Offset(_ax, _ay), s * _T.excBucketLoadRadius, _load);
     }
   }
 
@@ -477,10 +1133,10 @@ class _Excavator extends Component with HasGameReference<SiteGame> {
 enum _TruckState { hidden, entering, parked, leaving }
 
 class _Truck extends Component with HasGameReference<SiteGame> {
-  final body = PlaceholderSprite(SiteSceneColors.truckBody);
-  final _cab = Paint()..color = SiteSceneColors.truckCab;
-  final _wheel = Paint()..color = SiteSceneColors.truckWheel;
-  final _load = Paint()..color = SiteSceneColors.truckLoad;
+  final body = PlaceholderSprite(_C.truckBody);
+  final _cab = Paint()..color = _C.truckCab;
+  final _wheel = Paint()..color = _C.truckWheel;
+  final _load = Paint()..color = _C.truckLoad;
 
   _TruckState _state = _TruckState.hidden;
   double _t = 0;
@@ -520,7 +1176,7 @@ class _Truck extends Component with HasGameReference<SiteGame> {
     if (_state == _TruckState.hidden) return;
     final w = game.size.x, h = game.unit;
     final tw = h * _T.truckW, th = h * _T.truckH;
-    final park = w * _T.truckParkXFrac;
+    final park = game.truckParkX;
     final off = w + tw / 2;
     final cx = switch (_state) {
       _TruckState.entering => _lerp(off, park, _smooth(_t)),
@@ -556,55 +1212,155 @@ class _Truck extends Component with HasGameReference<SiteGame> {
 // ── Toprak parçacıkları: sabit havuz, dokunuşta component üretilmez ──
 
 class _DirtParticles extends Component with HasGameReference<SiteGame> {
-  _DirtParticles(this._rng, Color color) : _paint = Paint()..color = color;
+  _DirtParticles(this._rng, List<Color> colors, this._n, this._gravity)
+    : _paints = [for (final c in colors) Paint()..color = c],
+      _x = List<double>.filled(_n, 0),
+      _y = List<double>.filled(_n, 0),
+      _vx = List<double>.filled(_n, 0),
+      _vy = List<double>.filled(_n, 0),
+      _size = List<double>.filled(_n, 0),
+      _life = List<double>.filled(_n, 0),
+      _floor = List<double>.filled(_n, double.infinity),
+      _color = List<int>.filled(_n, 0);
 
   final math.Random _rng;
-  final Paint _paint;
-  final _x = List<double>.filled(_T.dirtPoolSize, 0);
-  final _y = List<double>.filled(_T.dirtPoolSize, 0);
-  final _vx = List<double>.filled(_T.dirtPoolSize, 0);
-  final _vy = List<double>.filled(_T.dirtPoolSize, 0);
-  final _size = List<double>.filled(_T.dirtPoolSize, 0);
-  final _life = List<double>.filled(_T.dirtPoolSize, 0);
+  final List<Paint> _paints;
+  final int _n;
+  final double _gravity; // u/sn²
+  final List<double> _x, _y, _vx, _vy, _size, _life, _floor;
+  final List<int> _color;
   int _next = 0;
 
-  void burst(double x, double y) {
+  void _spawn(
+    double x,
+    double y,
+    double vx,
+    double vy,
+    double size,
+    double life,
+    double floor,
+  ) {
+    final i = _next;
+    _next = (_next + 1) % _n;
+    _x[i] = x;
+    _y[i] = y;
+    _vx[i] = vx;
+    _vy[i] = vy;
+    _size[i] = size;
+    _life[i] = life;
+    _floor[i] = floor;
+    _color[i] = _rng.nextInt(_paints.length);
+  }
+
+  /// Yukarı doğru yelpaze fışkırma.
+  void burst(
+    double x,
+    double y, {
+    int count = _T.dirtPerTap,
+    double speedMin = _T.dirtSpeedMin,
+    double speedMax = _T.dirtSpeedMax,
+    double life = _T.dirtLifeSec,
+  }) {
     final h = game.unit;
-    for (var k = 0; k < _T.dirtPerTap; k++) {
-      final i = _next;
-      _next = (_next + 1) % _T.dirtPoolSize;
+    for (var k = 0; k < count; k++) {
       final angle =
           -math.pi / 2 + (_rng.nextDouble() - 0.5) * 2 * _T.dirtSpreadRad;
-      final speed =
-          h * _lerp(_T.dirtSpeedMin, _T.dirtSpeedMax, _rng.nextDouble());
-      _x[i] = x;
-      _y[i] = y;
-      _vx[i] = speed * math.cos(angle);
-      _vy[i] = speed * math.sin(angle);
-      _size[i] = h * _lerp(_T.dirtSizeMin, _T.dirtSizeMax, _rng.nextDouble());
-      _life[i] = _T.dirtLifeSec;
+      final speed = h * _lerp(speedMin, speedMax, _rng.nextDouble());
+      _spawn(
+        x,
+        y,
+        speed * math.cos(angle),
+        speed * math.sin(angle),
+        h * _lerp(_T.dirtSizeMin, _T.dirtSizeMax, _rng.nextDouble()),
+        life,
+        double.infinity,
+      );
     }
+  }
+
+  /// Kovadan dökülen tek tane: aşağı düşer, [floor] çizgisinde (kasa) söner.
+  void stream(double x, double y, double floor) {
+    final h = game.unit;
+    _spawn(
+      x + (_rng.nextDouble() - 0.5) * h * _T.excBucketSize * 0.5,
+      y,
+      (_rng.nextDouble() - 0.5) * 2 * h * _T.streamSpread,
+      0,
+      h * _lerp(_T.streamSizeMin, _T.streamSizeMax, _rng.nextDouble()),
+      _T.streamLifeSec,
+      floor,
+    );
   }
 
   @override
   void update(double dt) {
-    final gravity = game.unit * _T.dirtGravity;
-    for (var i = 0; i < _T.dirtPoolSize; i++) {
+    final gravity = game.unit * _gravity;
+    for (var i = 0; i < _n; i++) {
       if (_life[i] <= 0) continue;
       _life[i] -= dt;
       _vy[i] += gravity * dt;
       _x[i] += _vx[i] * dt;
       _y[i] += _vy[i] * dt;
+      if (_y[i] >= _floor[i]) _life[i] = 0;
     }
   }
 
   @override
   void render(Canvas canvas) {
-    for (var i = 0; i < _T.dirtPoolSize; i++) {
+    for (var i = 0; i < _n; i++) {
       if (_life[i] <= 0) continue;
       final s = _size[i];
       canvas.drawRect(
         Rect.fromLTWH(_x[i] - s / 2, _y[i] - s / 2, s, s),
+        _paints[_color[i]],
+      );
+    }
+  }
+}
+
+// ── Toz bulutu: büyüyüp sönen yarı saydam daireler (sabit havuz) ─────
+
+class _Dust extends Component with HasGameReference<SiteGame> {
+  _Dust(this._rng);
+
+  final math.Random _rng;
+  final _paint = Paint();
+  final _x = List<double>.filled(_T.dustPoolSize, 0);
+  final _y = List<double>.filled(_T.dustPoolSize, 0);
+  final _vx = List<double>.filled(_T.dustPoolSize, 0);
+  final _life = List<double>.filled(_T.dustPoolSize, 0);
+  int _next = 0;
+
+  void puff(double x, double y) {
+    final i = _next;
+    _next = (_next + 1) % _T.dustPoolSize;
+    _x[i] = x;
+    _y[i] = y;
+    _vx[i] = (_rng.nextDouble() - 0.5) * 2 * game.unit * _T.dustDrift;
+    _life[i] = _T.dustLifeSec;
+  }
+
+  @override
+  void update(double dt) {
+    final rise = game.unit * _T.dustRise;
+    for (var i = 0; i < _T.dustPoolSize; i++) {
+      if (_life[i] <= 0) continue;
+      _life[i] -= dt;
+      _x[i] += _vx[i] * dt;
+      _y[i] -= rise * dt;
+    }
+  }
+
+  @override
+  void render(Canvas canvas) {
+    final u = game.unit;
+    for (var i = 0; i < _T.dustPoolSize; i++) {
+      if (_life[i] <= 0) continue;
+      final t = 1 - _life[i] / _T.dustLifeSec;
+      _paint.color = _C.dust.withValues(alpha: _T.dustAlpha * (1 - t));
+      canvas.drawCircle(
+        Offset(_x[i], _y[i]),
+        u * _lerp(_T.dustR0, _T.dustR1, t),
         _paint,
       );
     }
@@ -614,10 +1370,10 @@ class _DirtParticles extends Component with HasGameReference<SiteGame> {
 // ── Altın kova: gökyüzünde süzülür, dokunulursa toplanır ─────────────
 
 class _GoldenBucket extends Component with HasGameReference<SiteGame> {
-  final bucket = PlaceholderSprite(SiteSceneColors.golden);
-  final _glow = Paint()..color = SiteSceneColors.goldenGlow;
+  final bucket = PlaceholderSprite(_C.golden);
+  final _glow = Paint()..color = _C.goldenGlow;
   final _handle = Paint()
-    ..color = SiteSceneColors.goldenHandle
+    ..color = _C.goldenHandle
     ..style = PaintingStyle.stroke;
 
   final Vector2 _pos = Vector2.zero();

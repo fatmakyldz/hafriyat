@@ -720,7 +720,7 @@
       }
     }
   },
-  "metaAchievementsHint": "Her başarım bir kez açılır ve ödülü kasana yatar. Holding devri açılmış başarımları silmez.",
+  "metaAchievementsHint": "Her başarım bir kez açılır ve ödülü kasana yatar.",
   "metaAchievementsGameCenter": "Game Center'da gör",
   "metaAchievementsLeaderboard": "Liderlik tablosu",
   "metaAchievementsPlayer": "Game Center: {alias}",
@@ -806,14 +806,6 @@
     }
   },
   "metaAchRankFirst": "Sıralamada birinci ol",
-  "metaAchPrestigeResets": "{count} kez holdinge devret",
-  "@metaAchPrestigeResets": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
   "metaAchReputationEarned": "{count} İtibar kazan",
   "@metaAchReputationEarned": {
     "placeholders": {
@@ -1052,6 +1044,17 @@
     }
   },
   "siteChanceScrapAccept": "Topla",
+  "siteSignDefaultTitle": "HAFRİYAT",
+  "siteSignWorking": "KAZI ÇALIŞMASI · {region}",
+  "@siteSignWorking": {
+    "description": "Şantiye levhası alt satırı (sahnede).",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "siteSignDone": "KAZI TAMAMLANDI",
   "tenderBoardTitle": "Açık ihaleler",
   "tenderBoardLoading": "Yeni ihaleler geliyor…",
   "tenderInvitedBadge": "Davetli iş",
@@ -1428,7 +1431,6 @@
       }
     }
   },
-  "uiGoalPrestigeReady": "Holding devrine hazır",
   "uiGoalHint": "Sonraki hedef",
   "uiClose": "Kapat",
   "uiLater": "Sonra",
@@ -1469,57 +1471,7 @@
   "uiHoldingTitle": "Holding",
   "uiHoldingOpen": "Holding",
   "uiHoldingReputation": "İtibar",
-  "uiHoldingResets": "Devir",
-  "uiHoldingEarnNow": "Şimdi devredersen +{reputation} İtibar",
-  "@uiHoldingEarnNow": {
-    "placeholders": {
-      "reputation": {
-        "type": "int"
-      }
-    }
-  },
-  "uiHoldingRepHint": "İtibar, bu dönemde kazdığın hacimle artar ve kalıcı yatırımlara harcanır.",
-  "uiHoldingRequirement": "Şart: seviye {level} ve sıralamada ilk {rank}",
-  "@uiHoldingRequirement": {
-    "placeholders": {
-      "level": {
-        "type": "int"
-      },
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
-  "uiHoldingReqLevel": "Seviye {level}",
-  "@uiHoldingReqLevel": {
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "uiHoldingReqRank": "İlk {rank}",
-  "@uiHoldingReqRank": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
-  "uiHoldingTransfer": "Holdinge devret",
-  "uiHoldingConfirmTitle": "Şirket holdinge devredilsin mi?",
-  "uiHoldingResetList": "Sıfırlanır: kasa, filo, elemanlar, şantiyeler, şirket seviyesi ve sıralama.",
-  "uiHoldingKeepList": "Korunur: İtibar, holding yatırımları, firma adı ve logo, başarımlar, ayarlar, reklamsız paket.",
-  "uiHoldingRivalsNote": "Rakipler her devirde biraz daha güçlü başlar.",
-  "uiHoldingDone": "Holdinge devredildi!",
-  "uiHoldingDoneBody": "+{reputation} İtibar kazandın. Yeni dönemde yatırımlarınla daha hızlı büyürsün.",
-  "@uiHoldingDoneBody": {
-    "placeholders": {
-      "reputation": {
-        "type": "int"
-      }
-    }
-  },
+  "uiHoldingRepHint": "İtibar biten işlerden kazanılır ve kalıcı holding yatırımlarına harcanır. Yatırımlar hiç sıfırlanmaz.",
   "uiHoldingInvestments": "Holding yatırımları",
   "uiPerkLevel": "Seviye {level}/{max}",
   "@uiPerkLevel": {
@@ -1584,5 +1536,15 @@
   "uiPerkManagerDiscount": "Yönetici İndirimi",
   "uiPerkManagerDiscountDesc": "Yönetici kartları daha ucuza gelir.",
   "uiPerkGoldenChance": "Altın Kova Şansı",
-  "uiPerkGoldenChanceDesc": "Altın kova daha sık çıkar."
+  "uiPerkGoldenChanceDesc": "Altın kova daha sık çıkar.",
+  "uiGoalPerk": "Sonraki yatırıma {reputation} İtibar",
+  "uiGoalPerkReady": "Holding yatırımı yapabilirsin",
+  "uiGoalLeader": "Sıralamada liderisin",
+  "@uiGoalPerk": {
+    "placeholders": {
+      "reputation": {
+        "type": "int"
+      }
+    }
+  }
 }

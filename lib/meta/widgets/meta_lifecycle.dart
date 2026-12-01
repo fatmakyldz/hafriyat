@@ -2,8 +2,7 @@
 // (açılış, dakikada bir, öne geliş), arka plana geçerken bildirimleri yeniden kurar,
 // ilk iş bitince bildirim izni ister. Aşama 5: Game Center sessiz girişi, başarımları
 // periyodik değerlendirip açar (toast + Game Center), skorları seyrek gönderir
-// (birkaç dakikada bir, devirde ve arka plana geçerken), holding devrinde günlük
-// durumu korur.
+// (birkaç dakikada bir ve arka plana geçerken).
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -75,21 +74,12 @@ class _MetaLifecycleState extends ConsumerState<MetaLifecycle> {
     );
   }
 
-  /// Durum geçişleri: holding devri (günlük durum korunur, skor gönderilir) ve bina satışı.
+  /// Bina satışı anını yakalar (durumda kalıcı sayaç yok).
   void _listenTransitions() {
     ref.listenManual(gameStateProvider, (prev, next) {
       if (prev == null || identical(prev, next)) return;
       final sold = soldBetween(prev, next);
       if (sold > 0) ref.read(soldConstructionsProvider.notifier).add(sold);
-      final daily = dailyAfterPrestige(before: prev, after: next);
-      if (daily != null) {
-        // Bildirim sırasında durum yazmamak için bir sonraki mikro görevde.
-        scheduleMicrotask(() {
-          if (!mounted) return;
-          ref.read(gameActionsProvider).setDaily(daily);
-          _submitScores();
-        });
-      }
     });
   }
 
@@ -130,7 +120,7 @@ class _MetaLifecycleState extends ConsumerState<MetaLifecycle> {
     unawaited(
       gc.submitScore(
         Leaderboard.totalDug,
-        totalDugScore(ref.read(balanceProvider), s),
+        totalDugScore(s),
       ),
     );
     unawaited(

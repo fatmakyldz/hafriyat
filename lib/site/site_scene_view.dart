@@ -58,10 +58,16 @@ class _SiteSceneViewState extends ConsumerState<SiteSceneView> {
     )..onBucket = _onBucket;
   }
 
-  /// Her kovada altın kova zarı.
+  /// Her kovada altın kova zarı (holding "altın kova şansı" yatırımıyla çarpılır).
   void _onBucket() {
     if (widget.job.status != JobStatus.active) return;
-    if (_golden.roll(_rng)) _game.showGolden(_golden.visibleSec);
+    final mult = goldenChanceMult(
+      ref.read(economyProvider),
+      ref.read(gameStateProvider),
+    );
+    if (_golden.roll(_rng, chanceMult: mult)) {
+      _game.showGolden(_golden.visibleSec);
+    }
   }
 
   void _onTap(PointerDownEvent e) {
@@ -87,6 +93,10 @@ class _SiteSceneViewState extends ConsumerState<SiteSceneView> {
   Widget build(BuildContext context) {
     final job = widget.job;
     final finished = job.status != JobStatus.active;
+    final l = AppLocalizations.of(context);
+    final crew = ref.watch(
+      gameStateProvider.select((s) => sceneCrewOf(s, job.id)),
+    );
     _game.sync(
       SiteSceneSnapshot(
         jobId: job.id,
@@ -95,9 +105,14 @@ class _SiteSceneViewState extends ConsumerState<SiteSceneView> {
         finished: finished,
         autoDigRate: widget.autoDigRate,
         regionId: job.regionId,
+        truckCount: crew.trucks,
+        workerCount: crew.workers,
+        signTitle: crew.companyName ?? l.siteSignDefaultTitle,
+        signSubtitle: finished
+            ? l.siteSignDone
+            : l.siteSignWorking(l.regionName(job.regionId)),
       ),
     );
-    final l = AppLocalizations.of(context);
     return Listener(
       behavior: HitTestBehavior.opaque,
       onPointerDown: _onTap,
@@ -145,6 +160,25 @@ class _SiteSceneViewState extends ConsumerState<SiteSceneView> {
       ),
     );
   }
+}
+
+/// Sahnenin işten okuduğu kalabalık: işteki kamyonlar (kuyruk), elemanlı araçlar
+/// (işçi figürü, en az 1) ve levhadaki firma adı.
+({int trucks, int workers, String? companyName}) sceneCrewOf(
+  GameState s,
+  String jobId,
+) {
+  var trucks = 0, workers = 0;
+  for (final v in s.vehicles) {
+    if (v.jobId != jobId) continue;
+    if (v.type == VehicleType.truck || v.type == VehicleType.tir) trucks++;
+    if (v.hasCrew) workers++;
+  }
+  return (
+    trucks: trucks,
+    workers: workers.clamp(1, SiteSceneTokens.maxWorkers),
+    companyName: s.identity.name,
+  );
 }
 
 /// Altın kova nakdi: dokunulan yerden yukarı süzülüp söner.

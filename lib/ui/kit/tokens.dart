@@ -180,7 +180,7 @@ abstract final class AppSizes {
 
   // Sonraki hedef rozeti (üst şerit)
   static const goalChipHeight = 22.0;
-  static const goalChipMaxWidth = 230.0;
+  static const goalChipMaxWidth = 260.0;
   static const goalText = 11.5;
 
   // Kimlik daveti (kabuk üstü)
@@ -189,7 +189,6 @@ abstract final class AppSizes {
   // Holding
   static const perkCardWidth = 168.0;
   static const perkPipSize = 7.0;
-  static const holdingStatWidth = 112.0;
 }
 
 abstract final class AppFonts {

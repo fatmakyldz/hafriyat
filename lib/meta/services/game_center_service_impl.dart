@@ -2,8 +2,9 @@
 //   gameCenterProvider.overrideWith(GamesServicesGameCenter.new)
 // Açılışta sessiz giriş denenir (ayrı giriş ekranı yok); hata, iptal ya da eklenti yokluğu
 // (flutter test, web, Game Center kapalı) oyunu etkilemez: servis Noop gibi davranır.
-// Liderlik / başarım kimlikleri balance.json → gameCenter; App Store Connect'te aynı
-// kimliklerle tanımlanmalıdır (bkz. docs/store/game_center.md).
+// App Store Connect'te tanımlanacak kimlikler balance.json'dadır: liderlik tabloları
+// gameCenter.leaderboardTotalDug / leaderboardReputation; başarımlar
+// gameCenter.achievementPrefix + achievements.list[].id (ör. "hafriyat.first_tender").
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';

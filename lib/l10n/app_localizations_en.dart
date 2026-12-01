@@ -827,7 +827,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get metaAchievementsHint =>
-      'Each achievement unlocks once and pays its reward to your cash. Handing over to the holding keeps unlocked achievements.';
+      'Each achievement unlocks once and pays its reward to your cash.';
 
   @override
   String get metaAchievementsGameCenter => 'View in Game Center';
@@ -894,11 +894,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get metaAchRankFirst => 'Reach first place';
-
-  @override
-  String metaAchPrestigeResets(String count) {
-    return 'Hand over to the holding $count times';
-  }
 
   @override
   String metaAchReputationEarned(String count) {
@@ -1141,6 +1136,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get siteChanceScrapAccept => 'Collect';
+
+  @override
+  String get siteSignDefaultTitle => 'EXCAVATION';
+
+  @override
+  String siteSignWorking(String region) {
+    return 'EARTHWORKS · $region';
+  }
+
+  @override
+  String get siteSignDone => 'EXCAVATION COMPLETE';
 
   @override
   String get tenderBoardTitle => 'Open tenders';
@@ -1587,9 +1593,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get uiGoalPrestigeReady => 'Ready for holding transfer';
-
-  @override
   String get uiGoalHint => 'Next goal';
 
   @override
@@ -1654,57 +1657,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiHoldingReputation => 'Reputation';
 
   @override
-  String get uiHoldingResets => 'Transfers';
-
-  @override
-  String uiHoldingEarnNow(int reputation) {
-    return 'Transfer now for +$reputation Reputation';
-  }
-
-  @override
   String get uiHoldingRepHint =>
-      'Reputation grows with the volume you dig this run and buys permanent investments.';
-
-  @override
-  String uiHoldingRequirement(int level, int rank) {
-    return 'Requires level $level and top $rank in the ranking';
-  }
-
-  @override
-  String uiHoldingReqLevel(int level) {
-    return 'Level $level';
-  }
-
-  @override
-  String uiHoldingReqRank(int rank) {
-    return 'Top $rank';
-  }
-
-  @override
-  String get uiHoldingTransfer => 'Transfer to holding';
-
-  @override
-  String get uiHoldingConfirmTitle => 'Transfer the company to your holding?';
-
-  @override
-  String get uiHoldingResetList =>
-      'Reset: cash, fleet, staff, sites, company level and ranking.';
-
-  @override
-  String get uiHoldingKeepList =>
-      'Kept: Reputation, holding investments, company name and logo, achievements, settings, ad-free pack.';
-
-  @override
-  String get uiHoldingRivalsNote =>
-      'Rivals start a little stronger after each transfer.';
-
-  @override
-  String get uiHoldingDone => 'Transferred to holding!';
-
-  @override
-  String uiHoldingDoneBody(int reputation) {
-    return 'You earned +$reputation Reputation. Your investments help you grow faster this run.';
-  }
+      'Reputation is earned from finished jobs and spent on permanent holding investments. Investments never reset.';
 
   @override
   String get uiHoldingInvestments => 'Holding investments';
@@ -1787,4 +1741,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiPerkGoldenChanceDesc => 'Golden buckets appear more often.';
+
+  @override
+  String uiGoalPerk(int reputation) {
+    return 'Next investment: $reputation Reputation to go';
+  }
+
+  @override
+  String get uiGoalPerkReady => 'You can make a holding investment';
+
+  @override
+  String get uiGoalLeader => 'You lead the ranking';
 }

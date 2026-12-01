@@ -27,7 +27,7 @@ abstract final class SiteSceneTokens {
 
   /// Çukur: sol duvar dik (iksalı), sağ yan rampa. İş başında dar; kazı ilerledikçe
   /// (derinlik oranı d = 0..1) sol duvar sola, üst sağ kenar sağa açılır.
-  static const pitLeftStartFrac = 0.17; // w, d = 0
+  static const pitLeftStartFrac = 0.14; // w, d = 0
   static const pitLeftFrac = 0.05; // w, d = 1
   static const pitRightStartFrac = 0.30; // w, d = 0
   static const pitRightFrac = 0.41; // w, d = 1
@@ -89,10 +89,24 @@ abstract final class SiteSceneTokens {
   static const fenceH = 0.065;
   static const signX = 0.21; // w, sol kenar
   static const signH = 0.15;
-  static const backdropSink = 0.5; // zemin şeridinin bu payı kadar aşağıdan başlar
+  static const backdropSink =
+      0.5; // zemin şeridinin bu payı kadar aşağıdan başlar
 
   /// scene_sign.png yazı alanı (resmin oranı) — make_scene.py SIGN_FACE ile aynı.
-  static const signFaceL = 0.07, signFaceT = 0.08, signFaceR = 0.93, signFaceB = 0.66;
+  static const craneAspect =
+      640 / 720; // make_scene.py çıktı boyutları (gen/boy)
+  static const buildingAAspect = 400 / 600;
+  static const buildingBAspect = 300 / 640;
+  static const scaffoldAspect = 200 / 420;
+  static const fenceAspect = 512 / 96;
+  static const signAspect = 420 / 250;
+  static const rockAspect = 200 / 150;
+  static const rootAspect = 280 / 170;
+  static const strataAspect = 1024 / 512;
+  static const signFaceL = 0.07,
+      signFaceT = 0.08,
+      signFaceR = 0.93,
+      signFaceB = 0.66;
   static const signTitleShare = 0.50; // yazı alanı yüksekliğinin
   static const signSubShare = 0.30;
   static const signPad = 0.06; // yazı alanı genişliğinin
@@ -260,15 +274,41 @@ abstract final class SiteSceneColors {
   static final pit = Color.lerp(AppColors.soilDark, AppColors.asphalt, 0.55)!;
   static const pitRim = AppColors.soilDark;
   static const road = AppColors.asphalt;
+  static final farRim = Color.lerp(
+    AppColors.soilLight,
+    AppColors.asphalt,
+    0.25,
+  )!;
+  static const signFallback = AppColors.yellow;
   static final roadDash = AppColors.text.withValues(alpha: 0.7);
   static final pitShade = AppColors.asphalt.withValues(
     alpha: SiteSceneTokens.pitShadeAlpha,
   );
-  static final pitFloor = Color.lerp(AppColors.soilDark, AppColors.soilLight, 0.35)!;
-  static final strataTop = Color.lerp(AppColors.soilDark, AppColors.asphalt, 0.28)!;
-  static final strataClay = Color.lerp(AppColors.soilLight, AppColors.warning, 0.1)!;
-  static final strataGravel = Color.lerp(AppColors.soilDark, AppColors.steel, 0.22)!;
-  static final strataRock = Color.lerp(AppColors.card, AppColors.soilDark, 0.45)!;
+  static final pitFloor = Color.lerp(
+    AppColors.soilDark,
+    AppColors.soilLight,
+    0.35,
+  )!;
+  static final strataTop = Color.lerp(
+    AppColors.soilDark,
+    AppColors.asphalt,
+    0.28,
+  )!;
+  static final strataClay = Color.lerp(
+    AppColors.soilLight,
+    AppColors.warning,
+    0.1,
+  )!;
+  static final strataGravel = Color.lerp(
+    AppColors.soilDark,
+    AppColors.steel,
+    0.22,
+  )!;
+  static final strataRock = Color.lerp(
+    AppColors.card,
+    AppColors.soilDark,
+    0.45,
+  )!;
   static const pile = AppColors.steel;
   static final pileBack = Color.lerp(AppColors.steel, AppColors.asphalt, 0.35)!;
   static const waler = AppColors.yellowDark;

@@ -57,34 +57,3 @@ DailyState newDailyState({
   ),
 );
 
-/// Holding devrinden sonraki günlük durum (devir günlük durumu sıfırlamaz).
-/// Devir günlük olmayan sayaçları başa aldığı için görev baseline'ları yeni sayaca göre
-/// kaydırılır: devirden önceki ilerleme korunur, görev kilitlenmez. Motor günlük durumu
-/// da sıfırladıysa önceki günün durumu (çark hakları, görevler) geri yazılır.
-/// Devir olmadıysa ya da korunacak gün yoksa null.
-DailyState? dailyAfterPrestige({
-  required GameState before,
-  required GameState after,
-}) {
-  if (after.holding.resets <= before.holding.resets) return null;
-  final base = after.daily.dayIndex == before.daily.dayIndex
-      ? after.daily
-      : before.daily;
-  if (base.dayIndex < 0) return null;
-  return base.copyWith(
-    missions: [
-      for (final m in base.missions)
-        m.type == MissionType.reachCombo
-            ? m
-            : Mission(
-                id: m.id,
-                type: m.type,
-                target: m.target,
-                baseline:
-                    missionCounter(m.type, after) - missionProgress(m, before),
-                reward: m.reward,
-                claimed: m.claimed,
-              ),
-    ],
-  );
-}

@@ -29,7 +29,8 @@ class UiScale extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (context.getInheritedWidgetOfExactType<_UiScaled>() != null) return child;
+    final scaled = context.getInheritedWidgetOfExactType<_UiScaled>();
+    if (scaled != null) return child;
     final mq = MediaQuery.of(context);
     final scale = uiScaleFor(mq.size);
     if (scale == 1) return _UiScaled(child: child);

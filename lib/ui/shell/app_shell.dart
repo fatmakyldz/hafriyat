@@ -5,8 +5,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/core.dart';
 import '../../l10n/app_localizations.dart';
+import '../company/holding_page.dart';
+import '../company/identity_page.dart';
 import '../kit/kit.dart';
 import '../tutorial/tutorial_overlay.dart';
+import 'next_goal.dart';
 import 'tab_meta.dart';
 
 class AppShell extends ConsumerStatefulWidget {
@@ -54,36 +57,42 @@ class _AppShellState extends ConsumerState<AppShell> {
       ],
     );
 
-    return Scaffold(
-      backgroundColor: AppColors.asphalt,
-      resizeToAvoidBottomInset: false,
-      body: Stack(
-        children: [
-          Column(
-            children: [
-              const _TopBar(),
-              Expanded(
-                // Çentik / yuvarlak köşe: güvenli alan her iki yanda.
-                child: SafeArea(top: false, bottom: false, child: content),
-              ),
-              _BottomNav(selected: tab, seenCandidatesDay: _seenCandidatesDay),
-            ],
-          ),
-          const Positioned.fill(child: TutorialOverlay()),
-          // Kabuk yuvası: her katman kendi konumunu ve görünürlüğünü yönetir.
-          if (overlays.isNotEmpty)
-            Positioned.fill(
-              child: Stack(
-                children: [for (final b in overlays) Builder(builder: b)],
-              ),
+    return UiScale(
+      child: Scaffold(
+        backgroundColor: AppColors.asphalt,
+        resizeToAvoidBottomInset: false,
+        body: Stack(
+          children: [
+            Column(
+              children: [
+                const _TopBar(),
+                Expanded(
+                  // Çentik / yuvarlak köşe: güvenli alan her iki yanda.
+                  child: SafeArea(top: false, bottom: false, child: content),
+                ),
+                _BottomNav(
+                  selected: tab,
+                  seenCandidatesDay: _seenCandidatesDay,
+                ),
+              ],
             ),
-        ],
+            const Positioned.fill(child: _IdentityInvite()),
+            const Positioned.fill(child: TutorialOverlay()),
+            // Kabuk yuvası: her katman kendi konumunu ve görünürlüğünü yönetir.
+            if (overlays.isNotEmpty)
+              Positioned.fill(
+                child: Stack(
+                  children: [for (final b in overlays) Builder(builder: b)],
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
 }
 
-// ── Üst şerit (36 px): kasa · seviye · sıra ─────────────────────────────
+// ── Üst şerit (32 px): logo · kasa · hedef · seviye · sıra ─────────────────────────────
 
 class _TopBar extends ConsumerWidget {
   const _TopBar();
@@ -99,6 +108,7 @@ class _TopBar extends ConsumerWidget {
     final economy = ref.watch(economyProvider);
     final rank = ref.watch(gameStateProvider.select(economy.playerRank));
     final actions = ref.watch(shellTopActionsProvider);
+    final identity = ref.watch(gameStateProvider.select((s) => s.identity));
     final textStyle = displayStyle(AppSizes.topBarText);
 
     return ColoredBox(
@@ -111,12 +121,44 @@ class _TopBar extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: AppSizes.gapLarge),
             child: Row(
               children: [
+                // Firma kimliği: küçük logo + ad (dokununca kimlik ekranı).
+                Flexible(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => openIdentityPage(context),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        CompanyLogo.of(identity, size: AppSizes.logoTopBar),
+                        const SizedBox(width: AppSizes.gap - AppSizes.gapTiny),
+                        Flexible(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              maxWidth: AppSizes.topBarNameMaxWidth,
+                            ),
+                            child: Text(
+                              companyDisplayName(l, identity),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: bodyStyle(
+                                AppSizes.statLabel,
+                                color: AppColors.steel,
+                                weight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSizes.gapMedium),
                 const Icon(
                   Icons.account_balance_wallet_rounded,
                   size: AppSizes.topBarIcon,
                   color: AppColors.yellow,
                 ),
-                const SizedBox(width: AppSizes.gap),
+                const SizedBox(width: AppSizes.gapTiny),
                 Semantics(
                   label: l.uiCompanyCash,
                   child: MoneyText(
@@ -127,7 +169,7 @@ class _TopBar extends ConsumerWidget {
                 ),
                 // Kabuk yuvası: kasanın sağında küçük eylem simgeleri.
                 for (final b in actions) ...[
-                  const SizedBox(width: AppSizes.gapMedium),
+                  const SizedBox(width: AppSizes.gap),
                   ConstrainedBox(
                     constraints: const BoxConstraints(
                       maxHeight: AppSizes.topBarHeight,
@@ -135,13 +177,15 @@ class _TopBar extends ConsumerWidget {
                     child: Builder(builder: b),
                   ),
                 ],
-                const Spacer(),
+                const SizedBox(width: AppSizes.gapMedium),
+                const Expanded(child: _GoalChip()),
+                const SizedBox(width: AppSizes.gapMedium),
                 _TopChip(
                   icon: Icons.trending_up_rounded,
                   text: l.uiTopLevel(level),
                   style: textStyle,
                 ),
-                const SizedBox(width: AppSizes.gapLarge),
+                const SizedBox(width: AppSizes.gapMedium),
                 _TopChip(
                   icon: Icons.emoji_events_rounded,
                   text: l.uiTopRank(rank, total),
@@ -155,6 +199,225 @@ class _TopBar extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Sonraki hedef rozeti (Bölüm 14.4): ince, tek satır; dokununca ilgili sekme.
+class _GoalChip extends ConsumerWidget {
+  const _GoalChip();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final balance = ref.watch(balanceProvider);
+    final economy = ref.watch(economyProvider);
+    final goal = ref.watch(
+      gameStateProvider.select(
+        (s) => nextGoalFor(s, balance, economy.playerRank(s)),
+      ),
+    );
+    final ready = goal.kind == NextGoalKind.perkReady;
+    final text = switch (goal.kind) {
+      NextGoalKind.level => l.uiGoalLevel(
+        goal.target,
+        formatVolumeShort(context, goal.remainingM3),
+      ),
+      NextGoalKind.rank => l.uiGoalRank(
+        goal.target,
+        formatVolumeShort(context, goal.remainingM3),
+      ),
+      NextGoalKind.perk => l.uiGoalPerk(goal.target),
+      NextGoalKind.perkReady => l.uiGoalPerkReady,
+      NextGoalKind.leader => l.uiGoalLeader,
+    };
+    final color = ready ? AppColors.yellow : AppColors.text;
+    return Semantics(
+      button: true,
+      label: [l.uiGoalHint, text].join(': '),
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          ref.read(feedbackProvider).buttonTap();
+          if (goal.opensHolding) {
+            openHoldingPage(context);
+          } else {
+            ref.read(currentTabProvider.notifier).go(goal.tab);
+          }
+        },
+        child: SizedBox(
+          height: AppSizes.topBarHeight,
+          child: Align(
+            alignment: Alignment.centerRight,
+            widthFactor: 1,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppSizes.goalChipMaxWidth,
+              ),
+              child: Container(
+                height: AppSizes.goalChipHeight,
+                padding: const EdgeInsets.symmetric(horizontal: AppSizes.gap),
+                decoration: BoxDecoration(
+                  color: AppColors.goalChip,
+                  borderRadius: BorderRadius.circular(AppSizes.goalChipHeight),
+                  border: Border.all(
+                    color: ready ? AppColors.yellow : AppColors.divider,
+                    width: AppSizes.cardBorder,
+                  ),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      goal.opensHolding
+                          ? Icons.apartment_rounded
+                          : Icons.flag_rounded,
+                      size: AppSizes.topBarIcon - AppSizes.cardBorder * 2,
+                      color: AppColors.yellow,
+                    ),
+                    const SizedBox(width: AppSizes.gapTiny),
+                    Flexible(
+                      child: Text(
+                        text,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: bodyStyle(
+                          AppSizes.goalText,
+                          color: color,
+                          weight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// İlk hakedişten sonra bir kez, nazik kimlik daveti (Bölüm 14.2). Modal değil:
+/// ana alanın sol altında küçük kart; sağ paneldeki ana düğmeyi örtmez.
+/// İlk kullanım yönlendirmesi sürerken görünmez.
+class _IdentityInvite extends ConsumerWidget {
+  const _IdentityInvite();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final show = ref.watch(
+      gameStateProvider.select(
+        (s) =>
+            s.company.stats.jobsCompleted >= 1 &&
+            !s.identity.asked &&
+            s.tutorialDone,
+      ),
+    );
+    final l = AppLocalizations.of(context);
+    final safe = MediaQuery.paddingOf(context);
+    return Stack(
+      children: [
+        Positioned(
+          left: safe.left + AppSizes.gapLarge,
+          bottom: safe.bottom + AppSizes.bottomNavHeight + AppSizes.gapMedium,
+          child: IgnorePointer(
+            ignoring: !show,
+            child: AnimatedOpacity(
+              opacity: show ? 1 : 0,
+              duration: AppDurations.tutorialFade,
+              child: !show
+                  ? const SizedBox.shrink()
+                  : ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: AppSizes.inviteMaxWidth,
+                      ),
+                      child: Material(
+                        color: AppColors.card,
+                        elevation: AppSizes.tutorialElevation,
+                        borderRadius: BorderRadius.circular(
+                          AppSizes.buttonRadius,
+                        ),
+                        child: Container(
+                          padding: const EdgeInsets.all(AppSizes.gapMedium),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(
+                              AppSizes.buttonRadius,
+                            ),
+                            border: Border.all(
+                              color: AppColors.yellow,
+                              width: AppSizes.cardBorder,
+                            ),
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Row(
+                                children: [
+                                  const CompanyLogo(
+                                    logoId: 0,
+                                    colorIndex: 0,
+                                    size: AppSizes.logoTopBar,
+                                  ),
+                                  const SizedBox(width: AppSizes.gap),
+                                  Expanded(
+                                    child: Text(
+                                      l.uiIdentityInviteTitle,
+                                      style: displayStyle(AppSizes.titleText),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: AppSizes.gapTiny),
+                              Text(
+                                l.uiIdentityInviteBody,
+                                style: bodyStyle(
+                                  AppSizes.smallText,
+                                  color: AppColors.steel,
+                                ),
+                              ),
+                              const SizedBox(height: AppSizes.gap),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  TextButton(
+                                    onPressed: () {
+                                      final actions = ref.read(
+                                        gameActionsProvider,
+                                      );
+                                      final identity = ref
+                                          .read(gameStateProvider)
+                                          .identity;
+                                      actions.setIdentity(
+                                        identity.copyWith(asked: true),
+                                      );
+                                    },
+                                    child: Text(l.uiLater),
+                                  ),
+                                  const SizedBox(width: AppSizes.gap),
+                                  Flexible(
+                                    child: PrimaryButton(
+                                      label: l.uiIdentityInviteTitle,
+                                      icon: Icons.edit_rounded,
+                                      feedback: true,
+                                      onPressed: () =>
+                                          openIdentityPage(context),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -191,7 +454,7 @@ class _TopChip extends StatelessWidget {
   }
 }
 
-// ── Alt simge menüsü (56 px, 5 sekme, ortalanmış) ──────────────────────
+// ── Alt simge menüsü (52 px, 5 sekme, ortalanmış) ──────────────────────
 
 class _BottomNav extends ConsumerWidget {
   const _BottomNav({required this.selected, required this.seenCandidatesDay});

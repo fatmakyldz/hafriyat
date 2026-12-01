@@ -29,8 +29,9 @@ class GoldenBucketRules {
   final int cashMin;
   final int cashMax;
 
-  /// Bu kova altın mı?
-  bool roll(math.Random rng) => rng.nextDouble() < chance;
+  /// Bu kova altın mı? [chanceMult]: holding yatırımı çarpanı ([goldenChanceMult]).
+  bool roll(math.Random rng, {double chanceMult = 1}) =>
+      rng.nextDouble() < chance * chanceMult;
 
   /// Dokunulunca verilecek nakit: [cashMin]..[cashMax] (ikisi dahil).
   int cash(math.Random rng) {
@@ -38,3 +39,7 @@ class GoldenBucketRules {
     return lo + rng.nextInt(hi - lo + 1);
   }
 }
+
+/// Holding "altın kova şansı" yatırımının olasılık çarpanı: 1 + etki (CONTRACTS §14.2).
+double goldenChanceMult(Economy economy, GameState state) =>
+    1 + economy.perkEffect(HoldingPerk.goldenChance, state);
