@@ -28,7 +28,7 @@ const playerMargin = 0.25;
 /// Aşama 3: ritimli dokunuşla ortalama kombo çarpanı.
 var avgCombo = 3;
 const firstTenderMargin = 0.35;
-const simSeconds = 8 * 3600;
+const simSeconds = 20 * 3600;
 
 class _Clock implements GameClock {
   int ms = DateTime(2026, 12, 1, 9).millisecondsSinceEpoch;
@@ -90,22 +90,20 @@ void _run(String profile) {
     var tapCarry = 0.0;
     var maxConcurrent = 0;
     final snapshots = StringBuffer();
+    var prestiges = 0;
+    var lastPrestigeRep = 0;
+    var lastPurchases = 0, lastLevel = 1, lastRank = 99;
+    double lastProgressT = 0, maxGap = 0, maxGapAt = 0;
+    void progressEvent() {
+      if (t > 3600 && t - lastProgressT > maxGap) {
+        maxGap = t - lastProgressT;
+        maxGapAt = t;
+      }
+      lastProgressT = t;
+    }
 
     while (t < simSeconds) {
       var s = st();
-
-      // Günlük adaylar
-      final day = localDayIndex(clock.nowMs());
-      if (s.candidatesDay != day) {
-        actions.setCandidates(
-          generateCandidatesFromBalance(
-            balance,
-            random: rnd,
-            newId: actions.newId,
-          ),
-          day,
-        );
-      }
 
       // Pano
       if (boardGen.needsFill(st().tenderBoard)) {
@@ -205,6 +203,41 @@ void _run(String profile) {
         if (actions.upgradeVehicle(ups.first.$1.id)) mark('ilk alım', t);
       }
 
+      // 5) holding: devir mümkünse ve bu dönem yeterli İtibar birikmişse devret,
+      //    sonra en ucuz yatırımları al.
+      if (economy.canPrestige(st()) &&
+          economy.reputationFor(st()) >= max(20, lastPrestigeRep)) {
+        lastPrestigeRep = economy.reputationFor(st());
+        if (actions.prestige()) {
+          prestiges += 1;
+          mark('ilk holding devri', t);
+          if (prestiges >= 2) mark('2. holding devri', t);
+          if (prestiges >= 3) mark('3. holding devri', t);
+          progressEvent();
+        }
+      }
+      while (true) {
+        final opts = [
+          for (final pk in HoldingPerk.values)
+            if (economy.perkCost(pk, st().holding.perk(pk)) case final c?)
+              (pk, c),
+        ]..sort((a, b) => a.$2.compareTo(b.$2));
+        if (opts.isEmpty || st().holding.reputation < opts.first.$2) break;
+        if (!actions.buyPerk(opts.first.$1)) break;
+        progressEvent();
+      }
+
+      // İlerleme olayları (durgunluk ölçümü): alım, seviye, sıra.
+      final s2 = st();
+      if (s2.company.stats.purchases != lastPurchases ||
+          s2.company.level != lastLevel ||
+          economy.playerRank(s2) != lastRank) {
+        lastPurchases = s2.company.stats.purchases;
+        lastLevel = s2.company.level;
+        lastRank = economy.playerRank(s2);
+        progressEvent();
+      }
+
       // Dokun-kaz: ilk aktif işe
       final active = st().activeJobs;
       maxConcurrent = max(
@@ -222,7 +255,7 @@ void _run(String profile) {
         }
       }
 
-      if (t % 1800 == 0) {
+      if (t % 7200 == 0) {
         final x = st();
         snapshots.writeln(
           '  t=${(t ~/ 60).toString().padLeft(3)}dk kasa ${x.company.cash.toString().padLeft(10)} '
@@ -259,6 +292,9 @@ void _run(String profile) {
       'Kademe 3 iş alındı': '1. gün',
       'ikinci bölge': '1. gün',
       'Kademe 5 iş alındı': '1. hafta',
+      'ilk holding devri': '—',
+      '2. holding devri': '—',
+      '3. holding devri': '—',
     };
     final out = StringBuffer(
       '\nDENGE SİMÜLASYONU [$profile] (${simSeconds ~/ 3600} sa, dokunuş $tapsPerSec/sn, kombo x$avgCombo)\n',
@@ -270,6 +306,9 @@ void _run(String profile) {
     });
     final end = st();
     out.writeln(
+      '  en uzun durgunluk (1. saatten sonra): ${fmt(maxGap)} (bitiş ${fmt(maxGapAt)})\n'
+      '  devir $prestiges, İtibar toplam ${end.holding.reputationEarned}, '
+      'yatırım ${end.holding.perks.values.fold<int>(0, (a, b) => a + b)}\n'
       '  bitiş: kasa ${end.company.cash}, seviye ${end.company.level}, '
       'sıra ${economy.playerRank(end)}, araç ${end.vehicles.length}, '
       'iş ${end.company.stats.jobsCompleted}',

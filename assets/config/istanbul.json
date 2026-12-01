@@ -1,0 +1,765 @@
+{
+ "_note": "İstanbul ilçe ve mahalle adları gerçektir (özel ad; TR/EN aynı). Projeler ve işverenler uydurmadır. Ajan 0.",
+ "districts": [
+  {
+   "id": "arnavutkoy",
+   "name": "Arnavutköy",
+   "side": "avrupa",
+   "priceMult": 0.92,
+   "soil": {
+    "soft": 0.5,
+    "clay": 0.4,
+    "rock": 0.1
+   },
+   "dumpKm": 12,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Hadımköy",
+    "Taşoluk",
+    "Bolluca",
+    "Haraççı",
+    "Anadolu"
+   ]
+  },
+  {
+   "id": "avcilar",
+   "name": "Avcılar",
+   "side": "avrupa",
+   "priceMult": 1.0,
+   "soil": {
+    "soft": 0.3,
+    "clay": 0.65,
+    "rock": 0.05
+   },
+   "dumpKm": 18,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Ambarlı",
+    "Denizköşkler",
+    "Firuzköy",
+    "Cihangir",
+    "Gümüşpala"
+   ]
+  },
+  {
+   "id": "bagcilar",
+   "name": "Bağcılar",
+   "side": "avrupa",
+   "priceMult": 1.0,
+   "soil": {
+    "soft": 0.45,
+    "clay": 0.5,
+    "rock": 0.05
+   },
+   "dumpKm": 20,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Güneşli",
+    "Kirazlı",
+    "Mahmutbey",
+    "Yenimahalle",
+    "Demirkapı"
+   ]
+  },
+  {
+   "id": "bahcelievler",
+   "name": "Bahçelievler",
+   "side": "avrupa",
+   "priceMult": 1.05,
+   "soil": {
+    "soft": 0.45,
+    "clay": 0.5,
+    "rock": 0.05
+   },
+   "dumpKm": 22,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Şirinevler",
+    "Yenibosna Merkez",
+    "Kocasinan Merkez",
+    "Çobançeşme",
+    "Soğanlı"
+   ]
+  },
+  {
+   "id": "bakirkoy",
+   "name": "Bakırköy",
+   "side": "avrupa",
+   "priceMult": 1.3,
+   "soil": {
+    "soft": 0.4,
+    "clay": 0.55,
+    "rock": 0.05
+   },
+   "dumpKm": 24,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Ataköy 1. Kısım",
+    "Yeşilköy",
+    "Florya",
+    "Kartaltepe",
+    "Zeytinlik"
+   ]
+  },
+  {
+   "id": "basaksehir",
+   "name": "Başakşehir",
+   "side": "avrupa",
+   "priceMult": 1.05,
+   "soil": {
+    "soft": 0.5,
+    "clay": 0.35,
+    "rock": 0.15
+   },
+   "dumpKm": 14,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Kayabaşı",
+    "Bahçeşehir 1. Kısım",
+    "Ziya Gökalp",
+    "Altınşehir",
+    "Güvercintepe"
+   ]
+  },
+  {
+   "id": "bayrampasa",
+   "name": "Bayrampaşa",
+   "side": "avrupa",
+   "priceMult": 1.02,
+   "soil": {
+    "soft": 0.45,
+    "clay": 0.45,
+    "rock": 0.1
+   },
+   "dumpKm": 24,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Kocatepe",
+    "Yıldırım",
+    "Altıntepsi",
+    "Muratpaşa",
+    "Kartaltepe"
+   ]
+  },
+  {
+   "id": "besiktas",
+   "name": "Beşiktaş",
+   "side": "avrupa",
+   "priceMult": 1.45,
+   "soil": {
+    "soft": 0.25,
+    "clay": 0.35,
+    "rock": 0.4
+   },
+   "dumpKm": 30,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Levent",
+    "Etiler",
+    "Bebek",
+    "Ortaköy",
+    "Gayrettepe"
+   ]
+  },
+  {
+   "id": "beylikduzu",
+   "name": "Beylikdüzü",
+   "side": "avrupa",
+   "priceMult": 1.05,
+   "soil": {
+    "soft": 0.4,
+    "clay": 0.5,
+    "rock": 0.1
+   },
+   "dumpKm": 16,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Cumhuriyet",
+    "Adnan Kahveci",
+    "Yakuplu",
+    "Kavaklı",
+    "Gürpınar"
+   ]
+  },
+  {
+   "id": "beyoglu",
+   "name": "Beyoğlu",
+   "side": "avrupa",
+   "priceMult": 1.3,
+   "soil": {
+    "soft": 0.25,
+    "clay": 0.4,
+    "rock": 0.35
+   },
+   "dumpKm": 30,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Cihangir",
+    "Kasımpaşa",
+    "Hacıahmet",
+    "Sütlüce",
+    "Kaptanpaşa"
+   ]
+  },
+  {
+   "id": "buyukcekmece",
+   "name": "Büyükçekmece",
+   "side": "avrupa",
+   "priceMult": 0.95,
+   "soil": {
+    "soft": 0.4,
+    "clay": 0.5,
+    "rock": 0.1
+   },
+   "dumpKm": 14,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Mimarsinan",
+    "Kumburgaz",
+    "Celaliye",
+    "Kamiloba",
+    "Fatih"
+   ]
+  },
+  {
+   "id": "catalca",
+   "name": "Çatalca",
+   "side": "avrupa",
+   "priceMult": 0.88,
+   "soil": {
+    "soft": 0.45,
+    "clay": 0.35,
+    "rock": 0.2
+   },
+   "dumpKm": 8,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Ferhatpaşa",
+    "Kaleiçi",
+    "İzzettin",
+    "Binkılıç",
+    "Ormanlı"
+   ]
+  },
+  {
+   "id": "esenler",
+   "name": "Esenler",
+   "side": "avrupa",
+   "priceMult": 0.98,
+   "soil": {
+    "soft": 0.45,
+    "clay": 0.45,
+    "rock": 0.1
+   },
+   "dumpKm": 22,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Menderes",
+    "Tuna",
+    "Fevzi Çakmak",
+    "Kemer",
+    "Oruçreis"
+   ]
+  },
+  {
+   "id": "esenyurt",
+   "name": "Esenyurt",
+   "side": "avrupa",
+   "priceMult": 0.95,
+   "soil": {
+    "soft": 0.45,
+    "clay": 0.5,
+    "rock": 0.05
+   },
+   "dumpKm": 16,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Saadetdere",
+    "Fatih",
+    "Ardıçlı",
+    "Namık Kemal",
+    "Pınar"
+   ]
+  },
+  {
+   "id": "eyupsultan",
+   "name": "Eyüpsultan",
+   "side": "avrupa",
+   "priceMult": 1.1,
+   "soil": {
+    "soft": 0.35,
+    "clay": 0.35,
+    "rock": 0.3
+   },
+   "dumpKm": 18,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Göktürk Merkez",
+    "Kemerburgaz",
+    "Alibeyköy",
+    "Rami Cuma",
+    "Emniyettepe"
+   ]
+  },
+  {
+   "id": "fatih",
+   "name": "Fatih",
+   "side": "avrupa",
+   "priceMult": 1.25,
+   "soil": {
+    "soft": 0.3,
+    "clay": 0.45,
+    "rock": 0.25
+   },
+   "dumpKm": 28,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Balat",
+    "Aksaray",
+    "Cerrahpaşa",
+    "Kocamustafapaşa",
+    "Zeyrek"
+   ]
+  },
+  {
+   "id": "gaziosmanpasa",
+   "name": "Gaziosmanpaşa",
+   "side": "avrupa",
+   "priceMult": 1.0,
+   "soil": {
+    "soft": 0.4,
+    "clay": 0.4,
+    "rock": 0.2
+   },
+   "dumpKm": 20,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Karadeniz",
+    "Karlıtepe",
+    "Yenimahalle",
+    "Bağlarbaşı",
+    "Fevzi Çakmak"
+   ]
+  },
+  {
+   "id": "gungoren",
+   "name": "Güngören",
+   "side": "avrupa",
+   "priceMult": 1.0,
+   "soil": {
+    "soft": 0.45,
+    "clay": 0.5,
+    "rock": 0.05
+   },
+   "dumpKm": 22,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Merkez",
+    "Tozkoparan",
+    "Haznedar",
+    "Gençosman",
+    "Mareşal Çakmak"
+   ]
+  },
+  {
+   "id": "kagithane",
+   "name": "Kağıthane",
+   "side": "avrupa",
+   "priceMult": 1.15,
+   "soil": {
+    "soft": 0.3,
+    "clay": 0.4,
+    "rock": 0.3
+   },
+   "dumpKm": 24,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Seyrantepe",
+    "Çeliktepe",
+    "Gürsel",
+    "Merkez",
+    "Hamidiye"
+   ]
+  },
+  {
+   "id": "kucukcekmece",
+   "name": "Küçükçekmece",
+   "side": "avrupa",
+   "priceMult": 1.02,
+   "soil": {
+    "soft": 0.4,
+    "clay": 0.55,
+    "rock": 0.05
+   },
+   "dumpKm": 18,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Halkalı Merkez",
+    "Atakent",
+    "Cennet",
+    "İnönü",
+    "Kanarya"
+   ]
+  },
+  {
+   "id": "sariyer",
+   "name": "Sarıyer",
+   "side": "avrupa",
+   "priceMult": 1.4,
+   "soil": {
+    "soft": 0.2,
+    "clay": 0.3,
+    "rock": 0.5
+   },
+   "dumpKm": 22,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Maslak",
+    "İstinye",
+    "Tarabya",
+    "Zekeriyaköy",
+    "Ayazağa"
+   ]
+  },
+  {
+   "id": "silivri",
+   "name": "Silivri",
+   "side": "avrupa",
+   "priceMult": 0.88,
+   "soil": {
+    "soft": 0.45,
+    "clay": 0.45,
+    "rock": 0.1
+   },
+   "dumpKm": 10,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Selimpaşa",
+    "Mimarsinan",
+    "Alibey",
+    "Piri Mehmet Paşa",
+    "Ortaköy"
+   ]
+  },
+  {
+   "id": "sultangazi",
+   "name": "Sultangazi",
+   "side": "avrupa",
+   "priceMult": 0.97,
+   "soil": {
+    "soft": 0.4,
+    "clay": 0.4,
+    "rock": 0.2
+   },
+   "dumpKm": 18,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Cebeci",
+    "Habibler",
+    "Esentepe",
+    "Uğur Mumcu",
+    "Gazi"
+   ]
+  },
+  {
+   "id": "sisli",
+   "name": "Şişli",
+   "side": "avrupa",
+   "priceMult": 1.4,
+   "soil": {
+    "soft": 0.25,
+    "clay": 0.4,
+    "rock": 0.35
+   },
+   "dumpKm": 28,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Mecidiyeköy",
+    "Esentepe",
+    "Fulya",
+    "Teşvikiye",
+    "Harbiye"
+   ]
+  },
+  {
+   "id": "zeytinburnu",
+   "name": "Zeytinburnu",
+   "side": "avrupa",
+   "priceMult": 1.08,
+   "soil": {
+    "soft": 0.4,
+    "clay": 0.5,
+    "rock": 0.1
+   },
+   "dumpKm": 26,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Kazlıçeşme",
+    "Merkezefendi",
+    "Seyitnizam",
+    "Telsiz",
+    "Beştelsiz"
+   ]
+  },
+  {
+   "id": "atasehir",
+   "name": "Ataşehir",
+   "side": "anadolu",
+   "priceMult": 1.25,
+   "soil": {
+    "soft": 0.35,
+    "clay": 0.4,
+    "rock": 0.25
+   },
+   "dumpKm": 20,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Atatürk",
+    "Barbaros",
+    "Küçükbakkalköy",
+    "İçerenköy",
+    "Kayışdağı"
+   ]
+  },
+  {
+   "id": "beykoz",
+   "name": "Beykoz",
+   "side": "anadolu",
+   "priceMult": 1.15,
+   "soil": {
+    "soft": 0.2,
+    "clay": 0.3,
+    "rock": 0.5
+   },
+   "dumpKm": 18,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Kavacık",
+    "Paşabahçe",
+    "Çubuklu",
+    "Acarlar",
+    "Riva"
+   ]
+  },
+  {
+   "id": "cekmekoy",
+   "name": "Çekmeköy",
+   "side": "anadolu",
+   "priceMult": 1.0,
+   "soil": {
+    "soft": 0.35,
+    "clay": 0.35,
+    "rock": 0.3
+   },
+   "dumpKm": 14,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Taşdelen",
+    "Ömerli",
+    "Hamidiye",
+    "Merkez",
+    "Mimar Sinan"
+   ]
+  },
+  {
+   "id": "kadikoy",
+   "name": "Kadıköy",
+   "side": "anadolu",
+   "priceMult": 1.35,
+   "soil": {
+    "soft": 0.3,
+    "clay": 0.5,
+    "rock": 0.2
+   },
+   "dumpKm": 26,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Caddebostan",
+    "Moda",
+    "Fenerbahçe",
+    "Göztepe",
+    "Kozyatağı"
+   ]
+  },
+  {
+   "id": "kartal",
+   "name": "Kartal",
+   "side": "anadolu",
+   "priceMult": 1.05,
+   "soil": {
+    "soft": 0.35,
+    "clay": 0.45,
+    "rock": 0.2
+   },
+   "dumpKm": 16,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Soğanlık",
+    "Uğur Mumcu",
+    "Cevizli",
+    "Yakacık",
+    "Atalar"
+   ]
+  },
+  {
+   "id": "maltepe",
+   "name": "Maltepe",
+   "side": "anadolu",
+   "priceMult": 1.12,
+   "soil": {
+    "soft": 0.35,
+    "clay": 0.45,
+    "rock": 0.2
+   },
+   "dumpKm": 18,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Bağlarbaşı",
+    "Küçükyalı",
+    "İdealtepe",
+    "Cevizli",
+    "Altayçeşme"
+   ]
+  },
+  {
+   "id": "pendik",
+   "name": "Pendik",
+   "side": "anadolu",
+   "priceMult": 1.0,
+   "soil": {
+    "soft": 0.4,
+    "clay": 0.4,
+    "rock": 0.2
+   },
+   "dumpKm": 14,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Kurtköy",
+    "Güzelyalı",
+    "Yenişehir",
+    "Kaynarca",
+    "Çamçeşme"
+   ]
+  },
+  {
+   "id": "sancaktepe",
+   "name": "Sancaktepe",
+   "side": "anadolu",
+   "priceMult": 0.98,
+   "soil": {
+    "soft": 0.4,
+    "clay": 0.35,
+    "rock": 0.25
+   },
+   "dumpKm": 14,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Yenidoğan",
+    "Osmangazi",
+    "Akpınar",
+    "Eyüp Sultan",
+    "Abdurrahmangazi"
+   ]
+  },
+  {
+   "id": "sultanbeyli",
+   "name": "Sultanbeyli",
+   "side": "anadolu",
+   "priceMult": 0.95,
+   "soil": {
+    "soft": 0.4,
+    "clay": 0.35,
+    "rock": 0.25
+   },
+   "dumpKm": 14,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Mehmet Akif",
+    "Battalgazi",
+    "Fatih",
+    "Hasanpaşa",
+    "Mecidiye"
+   ]
+  },
+  {
+   "id": "sile",
+   "name": "Şile",
+   "side": "anadolu",
+   "priceMult": 0.88,
+   "soil": {
+    "soft": 0.4,
+    "clay": 0.3,
+    "rock": 0.3
+   },
+   "dumpKm": 10,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Ağva",
+    "Balibey",
+    "Çavuş",
+    "Hacı Kasım",
+    "Kumbaba"
+   ]
+  },
+  {
+   "id": "tuzla",
+   "name": "Tuzla",
+   "side": "anadolu",
+   "priceMult": 1.0,
+   "soil": {
+    "soft": 0.35,
+    "clay": 0.4,
+    "rock": 0.25
+   },
+   "dumpKm": 12,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Aydıntepe",
+    "İçmeler",
+    "Postane",
+    "Şifa",
+    "Aydınlı"
+   ]
+  },
+  {
+   "id": "umraniye",
+   "name": "Ümraniye",
+   "side": "anadolu",
+   "priceMult": 1.1,
+   "soil": {
+    "soft": 0.35,
+    "clay": 0.4,
+    "rock": 0.25
+   },
+   "dumpKm": 18,
+   "narrowStreets": false,
+   "neighborhoods": [
+    "Atakent",
+    "Çakmak",
+    "Esenşehir",
+    "Tatlısu",
+    "Yukarı Dudullu"
+   ]
+  },
+  {
+   "id": "uskudar",
+   "name": "Üsküdar",
+   "side": "anadolu",
+   "priceMult": 1.3,
+   "soil": {
+    "soft": 0.25,
+    "clay": 0.4,
+    "rock": 0.35
+   },
+   "dumpKm": 24,
+   "narrowStreets": true,
+   "neighborhoods": [
+    "Altunizade",
+    "Kuzguncuk",
+    "Çengelköy",
+    "Acıbadem",
+    "Beylerbeyi"
+   ]
+  }
+ ]
+}

@@ -382,12 +382,12 @@ Kullanıcı Aşama 4 sonrası web önizlemesini telefonda denedi. Aşağıdakile
    adaylar gelir; aday sayısı şirket seviyesiyle artar; ödüllü reklamla anında yenilenebilir.
    Adaylar sekme açılmasa da motor tarafından üretilir.
 4. **Uzun soluk (3 saatte sıkılmamak):**
-   - **Holding devri (prestij):** seviye 5 ve sıralamada ilk 10'a girince şirket holdinge devredilir:
-     kasa, filo, eleman ve ilerleme sıfırlanır; oyuncu bu dönemde kazdığı hacimle orantılı
-     **İtibar** kazanır. Rakipler her devirde biraz daha güçlü başlar.
-   - **Holding yatırımları:** İtibar, kalıcı geliştirmelere harcanır (kazı hızı, taşıma hızı, ihale
-     avantajı, başlangıç kasası, çevrimdışı tavanı, pasif gelir, yönetici indirimi, altın kova şansı;
-     her biri 5 seviye). Kendini geliştirme duygusu buradan gelir.
+   - **Sıfırlama YOK** (kullanıcı kararı, 2026-12-01: "holdinge devredip sıfırdan başlamak saçma").
+     Holding devri / prestij kaldırıldı.
+   - **İtibar:** biten her işten kazanılır (zamanında / erken bitirme, semt, iş büyüklüğü). İtibar
+     kalıcı **Holding yatırımlarına** harcanır (kazı hızı, taşıma hızı, ihale avantajı, çevrimdışı
+     tavanı, pasif gelir, yönetici indirimi, altın kova şansı; her biri 5 seviye) ve yeni semtte
+     şube açmaya gerekir. Kendini geliştirme duygusu buradan gelir; hiçbir şey kaybolmaz.
    - **Başarımlar:** 30+ başarım, her biri küçük ödüllü; Game Center'la eşleşir.
    - **Sonraki hedef şeridi:** oyuncu her an bir sonraki somut hedefi görür.
 5. **Görsel:** yazılar telefonda daha küçük ve yoğun; kazı sahnesi zenginleşir (toprak katmanları,
@@ -398,3 +398,24 @@ Kullanıcı Aşama 4 sonrası web önizlemesini telefonda denedi. Aşağıdakile
    korunur).
 7. **Web önizleme:** "yan çevir" engeli yok; oyun her zaman yatay çizilir.
 8. **İnşaat (müteahhitlik)** v2'de genişletilecek; şu anki basit hâli kalır.
+
+## 15. Semtler, ihale akışı ve doğrudan işler (kullanıcı, 2026-12-01) — Aşama 6
+
+Kullanıcı: "sürekli açık ihale olmasın, ihalesiz de iş bağlayabilsin, kısır döngü olmasın."
+
+1. **Semt seçimi:** Oyun başında oyuncu İstanbul'da çalışmak istediği **3 ilçeyi** seçer (ilk ihale
+   ekranına giden 2 dokunuş kuralı bu tek seçim ekranı için esnetilir: seçim hızlı ve önerili olur).
+   İşler yalnızca bu ilçelerden gelir. Yeni ilçeye **şube açarak** genişler (kasa + İtibar).
+   Bölge kilidinin sıralamaya bağlı olması (Bölüm 4.4) kaldırıldı.
+2. **Gerçek adres:** Her iş gerçek bir ilçe ve mahallede geçer; parsel bilgisi tapu biçimindedir
+   (ör. "Kadıköy · Caddebostan Mah. · Ada 482 Parsel 7"). Projeler ve işverenler uydurmadır.
+   İlçe fiyat çarpanı, zemin (yumuşak / killi / kayalı), döküm sahası uzaklığı gerçeğe yakın.
+3. **İhale akışı:** İhaleler sürekli açık durmaz. Zamanla duyurulur (seçili ilçelerde, şirket
+   büyüdükçe daha sık ve büyük), her birinin **son teklif zamanı** vardır, süresi dolunca kapanır.
+   Panonun boş kaldığı anlar olabilir; o anlarda doğrudan işler ve şantiyeler oyuncuyu meşgul eder.
+4. **Doğrudan işler (ihalesiz):** Özel müteahhitler ve bireysel işverenler telefonla teklif getirir
+   (bildirim gibi). Oyuncu kabul eder, reddeder ya da **pazarlık** eder (tek tur karşı teklif;
+   işverenin sabrına göre kabul/ret). İşi iyi bitirilen işveren **müdavim** olur, tekrar ve daha iyi
+   fiyatla gelir. Davetli iş (Bölüm 3.1) bunun parçası olur.
+5. **Zemin ve iş çeşitliliği:** kayalı zeminde kırıcı gerekir (yavaş, pahalı, yüksek bedel);
+   derin kazıda iksa; merkezde dar sokak (tır giremez). Bu çeşitlilik ihale kararını anlamlı kılar.
