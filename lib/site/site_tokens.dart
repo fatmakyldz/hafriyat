@@ -36,7 +36,7 @@ abstract final class SiteSceneTokens {
   static const pitMinVisibleDepthFrac = 0.015; // u, iş başında hafif çukur
   static const pitDepthLerpPerSec = 3.0;
   static const pitRimStroke = 2.0;
-  static const pitShadeAlpha = 0.42; // çukurun arka duvarı (strata) karartması
+  static const pitShadeAlpha = 0.58; // çukurun arka duvarı (strata) karartması
   static const pitFloorThick = 0.022; // u, gevşek toprak tabanı
   static const roadLeftFrac = 0.55; // w
   static const roadDepth = 0.05; // u, asfaltın zeminden aşağı kalınlığı
@@ -88,7 +88,7 @@ abstract final class SiteSceneTokens {
   static const scaffoldOverlap = 0.04; // u, binanın önüne biner
   static const fenceH = 0.065;
   static const signX = 0.21; // w, sol kenar
-  static const signH = 0.15;
+  static const signH = 0.17;
   static const backdropSink =
       0.5; // zemin şeridinin bu payı kadar aşağıdan başlar
 
@@ -107,9 +107,9 @@ abstract final class SiteSceneTokens {
       signFaceT = 0.08,
       signFaceR = 0.93,
       signFaceB = 0.66;
-  static const signTitleShare = 0.50; // yazı alanı yüksekliğinin
-  static const signSubShare = 0.30;
-  static const signPad = 0.06; // yazı alanı genişliğinin
+  static const signTitleShare = 0.40; // yazı alanı yüksekliğinin
+  static const signSubShare = 0.26;
+  static const signPad = 0.04; // yazı alanı genişliğinin
 
   // ── İşçiler ───────────────────────────────────────────────────────
   static const maxWorkers = 3;
@@ -154,7 +154,8 @@ abstract final class SiteSceneTokens {
   static const excArmLen = 0.40;
   static const excArmThick = 0.045;
   static const excBucketSize = 0.10;
-  static const excBucketLoadRadius = 0.45; // kova boyunun, taşınan toprak
+  static const excBucketLoadRadius = 0.28; // kova boyunun, taşınan toprak
+  static const excBucketLoadAt = 0.55; // kova boyunun, pivottan ağza
 
   /// Dünya açıları (radyan, saat yönü pozitif, 0 = sağ). Poz anahtarları:
   /// kaz (sığ / derin çukur), kaldır, kamyona dön, boşalt.
@@ -201,6 +202,8 @@ abstract final class SiteSceneTokens {
   static const truckCabFrac = 0.28; // genişliğin
   static const truckWheelR = 0.035;
   static const truckBedHeapMax = 0.08;
+  static const truckHeapInset = 0.03; // genişliğin, kasa kenarından
+  static const truckHeapSink = 0.25; // yüksekliğin, yığın tabanı kasanın içinde
   static const truckParkXFrac = 0.78; // w, yükleme noktası (kamyon ortası)
   static const truckDriveSec = 0.7;
 
@@ -365,38 +368,42 @@ abstract final class SiteSceneColors {
 
 /// Şantiyeler sekmesi ve hakediş ekranı arayüz ölçüleri.
 abstract final class SiteUiTokens {
-  static const tabBarHeight = 48.0;
+  static const tabBarHeight = 40.0;
   static const tabMinWidth = 96.0;
   static const tabIndicator = 3.0;
-  static const tabIconSize = 18.0;
-  static const tabLabelSize = 16.0;
+  static const tabIconSize = 16.0;
+  static const tabLabelSize = 14.0;
   static const secondsPerMinute = 60;
-  static const panelPadding = 12.0;
-  static const statGap = 10.0;
-  static const progressHeight = 14.0;
-  static const progressRadius = 7.0;
-  static const labelSize = 13.0;
-  static const valueSize = 22.0;
-  static const titleSize = 20.0;
-  static const emptyIconSize = 64.0;
-  static const emptyTitleSize = 28.0;
-  static const tapHintSize = 18.0;
-  static const tapHintPadding = 8.0;
+  static const panelPadding = 10.0;
+  static const statGap = 8.0;
+  static const progressHeight = 8.0;
+  static const progressRadius = 4.0;
+  static const labelSize = 12.0;
+  static const bodySize = 13.0;
+  static const detailSize = 12.0; // sağ paneldeki küçük ayrıntı satırları
+  static const detailValueSize = 13.0;
+  static const detailGap = 3.0;
+  static const valueSize = 18.0;
+  static const titleSize = 16.0;
+  static const emptyIconSize = 48.0;
+  static const emptyTitleSize = 18.0;
+  static const tapHintSize = 13.0;
+  static const tapHintPadding = 5.0;
   static const tapHintOpacity = 0.55;
 
   // Panelde ana düğmenin üstündeki ikincil düğme ("Reklam izle, hemen bitir")
-  static const secondaryButtonHeight = 40.0;
-  static const secondaryButtonText = 15.0;
-  static const secondaryButtonIcon = 18.0;
+  static const secondaryButtonHeight = 36.0;
+  static const secondaryButtonText = 13.0;
+  static const secondaryButtonIcon = 16.0;
 
   // Hakediş
-  static const paymentTitleSize = 34.0;
-  static const paymentRowLabelSize = 16.0;
-  static const paymentRowValueSize = 22.0;
-  static const paymentRowGap = 6.0;
-  static const paymentNetLabelSize = 20.0;
+  static const paymentTitleSize = 18.0;
+  static const paymentRowLabelSize = 13.0;
+  static const paymentRowValueSize = 16.0;
+  static const paymentRowGap = 4.0;
+  static const paymentNetLabelSize = 15.0;
   static const paymentNetSize = 48.0;
-  static const paymentPadding = 20.0;
+  static const paymentPadding = 16.0;
   static const paymentRowsDuration = Duration(milliseconds: 900);
   static const paymentNetCountUp = Duration(milliseconds: 1400);
   static const paymentRowFade =
@@ -404,43 +411,43 @@ abstract final class SiteUiTokens {
   static const paymentDoubledHold = Duration(milliseconds: 1500);
 
   // Kombo sayacı (sağ panel)
-  static const comboLabelSize = 14.0;
-  static const comboValueSize = 44.0;
-  static const comboHintSize = 12.0;
-  static const comboBarHeight = 6.0;
+  static const comboLabelSize = 12.0;
+  static const comboValueSize = 24.0;
+  static const comboHintSize = 11.0;
+  static const comboBarHeight = 4.0;
   static const comboPopScale = 1.35;
   static const comboPopDuration = Duration(milliseconds: 280);
-  static const comboPadding = 8.0;
-  static const comboRadius = 12.0;
+  static const comboPadding = 6.0;
+  static const comboRadius = 10.0;
   static const comboBorder = 2.0;
 
   // Altın kova uçan para
   static const cashPopDuration = Duration(milliseconds: 1000);
   static const cashPopRise = 80.0;
-  static const cashPopSize = 26.0;
-  static const cashPopIcon = 24.0;
+  static const cashPopSize = 18.0;
+  static const cashPopIcon = 18.0;
   static const cashPopOffsetX = 40.0;
 
   // Şans kartı (ana alanın üstünde)
-  static const chanceCardWidth = 300.0;
-  static const chanceCardPadding = 10.0;
+  static const chanceCardWidth = 260.0;
+  static const chanceCardPadding = 8.0;
   static const chanceCardRadius = 12.0;
   static const chanceCardBorder = 2.0;
-  static const chanceIconBox = 40.0;
-  static const chanceIconSize = 26.0;
-  static const chanceSpriteSize = 48.0; // card_*.png (kendi zemini var)
-  static const chanceTitleSize = 18.0;
-  static const chanceBodySize = 13.0;
+  static const chanceIconBox = 32.0;
+  static const chanceIconSize = 20.0;
+  static const chanceSpriteSize = 36.0; // card_*.png (kendi zemini var)
+  static const chanceTitleSize = 15.0;
+  static const chanceBodySize = 12.0;
   static const chanceBodyMaxLines = 3;
-  static const chanceButtonText = 15.0;
-  static const chanceButtonPadH = 12.0;
+  static const chanceButtonText = 13.0;
+  static const chanceButtonPadH = 10.0;
   static const chanceSlideDuration = Duration(milliseconds: 250);
   static const chanceSlideOffset = -0.3;
 
   // Muhasebeci bildirimi
-  static const noticeMaxWidth = 340.0;
-  static const noticeTitleSize = 16.0;
-  static const noticeBodySize = 13.0;
-  static const noticeIconSize = 22.0;
+  static const noticeMaxWidth = 300.0;
+  static const noticeTitleSize = 14.0;
+  static const noticeBodySize = 12.0;
+  static const noticeIconSize = 18.0;
   static const noticeVisible = Duration(seconds: 5);
 }

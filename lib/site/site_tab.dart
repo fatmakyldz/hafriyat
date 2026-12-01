@@ -222,7 +222,10 @@ class _EmptySites extends ConsumerWidget {
                     Text(
                       l.siteEmptyBody,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppColors.steel),
+                      style: const TextStyle(
+                        color: AppColors.steel,
+                        fontSize: SiteUiTokens.bodySize,
+                      ),
                     ),
                   ],
                 ),

@@ -2597,7 +2597,7 @@ abstract class AppLocalizations {
   /// No description provided for @uiLevelProgressTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Seviye {from} → {to}'**
+  /// **'Seviye {from} › {to}'**
   String uiLevelProgressTitle(int from, int to);
 
   /// No description provided for @uiLevelMaxTitle.
@@ -2819,7 +2819,7 @@ abstract class AppLocalizations {
   /// No description provided for @uiPerkEffectNext.
   ///
   /// In tr, this message translates to:
-  /// **'{current} → {next}'**
+  /// **'{current} › {next}'**
   String uiPerkEffectNext(String current, String next);
 
   /// No description provided for @uiPerkDigSpeed.

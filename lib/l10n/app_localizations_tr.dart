@@ -1541,7 +1541,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String uiLevelProgressTitle(int from, int to) {
-    return 'Seviye $from → $to';
+    return 'Seviye $from › $to';
   }
 
   @override
@@ -1682,7 +1682,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String uiPerkEffectNext(String current, String next) {
-    return '$current → $next';
+    return '$current › $next';
   }
 
   @override

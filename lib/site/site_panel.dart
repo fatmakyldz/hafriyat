@@ -1,5 +1,5 @@
-// Ajan 3 — Şantiyeler sağ paneli: kombo sayacı, ilerleme, süre, hız, gider, bedel,
-// şans kartı etkileri + ana eylem düğmesi (kazı sürerken "İhalelere dön", bitince
+// Ajan 3 — Şantiyeler sağ paneli: kombo sayacı, ilerleme ve kalan süre öne çıkar; hız,
+// gider, bedel ve şans kartı etkileri küçük ayrıntı satırlarıdır + ana eylem düğmesi (kazı sürerken "İhalelere dön", bitince
 // "Hakedişi al"). İş erken aşamadaysa ana düğmenin üstünde küçük ikincil
 // "Reklam izle, hemen bitir" düğmesi durur; ana düğmenin yeri hiç değişmez (ilk kullanım balonu).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -72,75 +72,68 @@ class SitePanel extends ConsumerWidget {
             const ComboMeter(),
             const SizedBox(height: SiteUiTokens.statGap),
           ],
+          // Öne çıkan iki satır: ilerleme ve kalan süre. Gerisi küçük ayrıntı.
+          _Stat(
+            label: l.siteProgressLabel,
+            value: l.coreVolumeM3(
+              l.siteProgressValue(
+                whole.format(job.dugM3.floor()),
+                whole.format(job.volumeM3.round()),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSizes.gapTiny),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(SiteUiTokens.progressRadius),
+            child: LinearProgressIndicator(
+              value: job.progress,
+              minHeight: SiteUiTokens.progressHeight,
+              color: finished ? AppColors.profit : AppColors.yellow,
+              backgroundColor: AppColors.asphalt,
+            ),
+          ),
+          const SizedBox(height: SiteUiTokens.statGap),
+          _Stat(
+            label: late ? l.siteLateLabel : l.siteTimeLeftLabel,
+            value: late
+                ? l.siteLateValue(formatSiteDuration(l, -remaining))
+                : formatSiteDuration(l, remaining),
+            color: late ? AppColors.warning : AppColors.text,
+          ),
+          const SizedBox(height: SiteUiTokens.statGap),
           Expanded(
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _Stat(
-                    label: l.siteProgressLabel,
-                    value: l.coreVolumeM3(
-                      l.siteProgressValue(
-                        whole.format(job.dugM3.floor()),
-                        whole.format(job.volumeM3.round()),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: AppSizes.gap / 2),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(
-                      SiteUiTokens.progressRadius,
-                    ),
-                    child: LinearProgressIndicator(
-                      value: job.progress,
-                      minHeight: SiteUiTokens.progressHeight,
-                      color: finished ? AppColors.profit : AppColors.yellow,
-                      backgroundColor: AppColors.asphalt,
-                    ),
-                  ),
-                  const SizedBox(height: SiteUiTokens.statGap),
-                  _Stat(
-                    label: late ? l.siteLateLabel : l.siteTimeLeftLabel,
-                    value: late
-                        ? l.siteLateValue(formatSiteDuration(l, -remaining))
-                        : formatSiteDuration(l, remaining),
-                    color: late ? AppColors.warning : AppColors.text,
-                  ),
-                  if (!finished && rushLeft != null && rushLeft >= 0) ...[
-                    const SizedBox(height: SiteUiTokens.statGap),
-                    _Stat(
+                  if (!finished && rushLeft != null && rushLeft >= 0)
+                    _Detail(
                       label: l.siteRushLabel(
                         oneDecimal.format(job.paymentMult),
                       ),
                       value: formatSiteDuration(l, rushLeft),
                       color: AppColors.yellow,
                     ),
-                  ],
-                  if (!finished && rainLeft != null && rainLeft > 0) ...[
-                    const SizedBox(height: SiteUiTokens.statGap),
-                    _Stat(
+                  if (!finished && rainLeft != null && rainLeft > 0)
+                    _Detail(
                       label: l.siteRainLabel(
                         ((1 - job.slowMult) * 100).round(),
                       ),
                       value: formatSiteDuration(l, rainLeft),
                       color: AppColors.steel,
                     ),
-                  ],
-                  const SizedBox(height: SiteUiTokens.statGap),
-                  _Stat(
+                  _Detail(
                     label: l.siteAutoRateLabel,
                     value: l.siteRateValue(oneDecimal.format(autoDigRate)),
                   ),
-                  const SizedBox(height: SiteUiTokens.statGap),
-                  _Stat(
+                  _Detail(
                     label: l.siteExpenseLabel,
                     value: l.siteExpenseValue(
                       formatMoney(context, expensePerSec.round()),
                     ),
                     color: AppColors.loss,
                   ),
-                  const SizedBox(height: SiteUiTokens.statGap),
-                  _Stat(
+                  _Detail(
                     label: l.siteContractLabel,
                     value: formatMoney(context, job.contractPrice),
                     color: AppColors.profit,
@@ -302,5 +295,43 @@ class _Stat extends StatelessWidget {
         ),
       ),
     ],
+  );
+}
+
+/// Küçük ayrıntı satırı: solda etiket, sağda değer (tek satır).
+class _Detail extends StatelessWidget {
+  const _Detail({required this.label, required this.value, this.color});
+
+  final String label;
+  final String value;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: SiteUiTokens.detailGap),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: AppColors.steel,
+              fontSize: SiteUiTokens.detailSize,
+            ),
+          ),
+        ),
+        const SizedBox(width: AppSizes.gapTiny),
+        Text(
+          value,
+          maxLines: 1,
+          style: displayStyle(
+            SiteUiTokens.detailValueSize,
+            color: color ?? AppColors.text,
+          ),
+        ),
+      ],
+    ),
   );
 }

@@ -649,9 +649,10 @@ class _Ground extends Component with HasGameReference<SiteGame> {
     final u = game.unit;
     final g = game.groundY;
     final top = game.groundTopPx;
-    final soilH = h - g;
+    // Kesit bantları kazılabilir derinliğe göre (tablette alttaki fazlalık kayadır).
+    final soilH = game.soilDepthPx;
 
-    _renderStrata(canvas, w, g, soilH);
+    _renderStrata(canvas, w, g, h, soilH);
     _detail(
       canvas,
       root,
@@ -805,12 +806,20 @@ class _Ground extends Component with HasGameReference<SiteGame> {
     }
   }
 
-  void _renderStrata(Canvas canvas, double w, double g, double soilH) {
+  void _renderStrata(
+    Canvas canvas,
+    double w,
+    double g,
+    double h,
+    double soilH,
+  ) {
+    canvas.drawRect(Rect.fromLTRB(0, g + soilH - 1, w, h), _bands.last);
     final s = strata.sprite;
     if (s != null) {
-      final tw = soilH * _T.strataAspect;
+      // Tam piksel genişlik + 1 px bindirme: döşeme dikişi görünmesin.
+      final tw = (soilH * _T.strataAspect).roundToDouble();
       for (var x = 0.0; x < w; x += tw) {
-        s.render(canvas, position: Vector2(x, g), size: Vector2(tw, soilH));
+        s.render(canvas, position: Vector2(x, g), size: Vector2(tw + 1, soilH));
       }
       return;
     }
@@ -1104,10 +1113,13 @@ class _Excavator extends Component with HasGameReference<SiteGame> {
       h * _T.excArmThick,
     );
     final s = h * _T.excBucketSize;
-    _bar(canvas, bucket, _ax, _ay, _bucketDrawA, s, s);
     if (_carrying) {
-      canvas.drawCircle(Offset(_ax, _ay), s * _T.excBucketLoadRadius, _load);
+      // Kovanın ağzından taşan toprak (kovanın arkasında).
+      final mx = _ax + s * _T.excBucketLoadAt * math.cos(_bucketDrawA);
+      final my = _ay + s * _T.excBucketLoadAt * math.sin(_bucketDrawA);
+      canvas.drawCircle(Offset(mx, my), s * _T.excBucketLoadRadius, _load);
     }
+    _bar(canvas, bucket, _ax, _ay, _bucketDrawA, s, s);
   }
 
   void _bar(
@@ -1137,6 +1149,11 @@ class _Truck extends Component with HasGameReference<SiteGame> {
   final _cab = Paint()..color = _C.truckCab;
   final _wheel = Paint()..color = _C.truckWheel;
   final _load = Paint()..color = _C.truckLoad;
+  final _heapInk = Paint()
+    ..color = _C.ink
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = _T.pileStroke;
+  final _heap = Path();
 
   _TruckState _state = _TruckState.hidden;
   double _t = 0;
@@ -1193,10 +1210,18 @@ class _Truck extends Component with HasGameReference<SiteGame> {
     final cabW = tw * _T.truckCabFrac;
     final heap = h * _T.truckBedHeapMax * fill;
     if (heap > 0) {
-      canvas.drawRect(
-        Rect.fromLTWH(left + cabW, top - heap, tw - cabW, heap),
-        _load,
-      );
+      // Kasadaki yığın: kenarlardan ortaya kabaran tümsek.
+      final x0 = left + cabW + tw * _T.truckHeapInset;
+      final x1 = left + tw - tw * _T.truckHeapInset;
+      final base = top + th * _T.truckHeapSink;
+      _heap
+        ..reset()
+        ..moveTo(x0, base)
+        ..cubicTo(x0, top - heap, x1, top - heap, x1, base)
+        ..close();
+      canvas
+        ..drawPath(_heap, _load)
+        ..drawPath(_heap, _heapInk);
     }
     body.render(canvas, Rect.fromLTWH(left, top, tw, th));
     if (body.sprite == null) {

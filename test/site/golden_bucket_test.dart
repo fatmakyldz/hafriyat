@@ -28,4 +28,41 @@ void main() {
     }
     expect(hits / n, closeTo(rules.chance, 0.01));
   });
+
+  test('holding yatırımı altın kova olasılığını (1 + etki) ile çarpar', () {
+    const state = GameState(
+      company: Company(cash: 0, level: 1, unlockedRegionIds: ['kartal']),
+      vehicles: [],
+      staff: [],
+      managers: [],
+      tenderBoard: [],
+      jobs: [],
+      rivals: [],
+    );
+    expect(goldenChanceMult(_PerkEconomy(0), state), 1);
+    final mult = goldenChanceMult(_PerkEconomy(0.5), state);
+    expect(mult, closeTo(1.5, 1e-9));
+
+    final rng = math.Random(13);
+    const n = 20000;
+    var hits = 0;
+    for (var i = 0; i < n; i++) {
+      if (rules.roll(rng, chanceMult: mult)) hits++;
+    }
+    expect(hits / n, closeTo(rules.chance * 1.5, 0.01));
+  });
+}
+
+/// Yalnızca perkEffect'i bilen sahte Economy.
+class _PerkEconomy implements Economy {
+  _PerkEconomy(this.golden);
+
+  final double golden;
+
+  @override
+  double perkEffect(HoldingPerk perk, GameState state) =>
+      perk == HoldingPerk.goldenChance ? golden : 0;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
 }
