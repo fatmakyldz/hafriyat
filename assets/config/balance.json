@@ -295,7 +295,8 @@
     "maxActive": 2,
     "offerPriceBonus": 0.15,
     "offerDelaySec": 5,
-    "offerValidSec": 300
+    "offerValidSec": 300,
+    "historyKeep": 8
   },
 
   "tender": {

@@ -214,9 +214,13 @@ class GameController extends Notifier<GameState> implements GameActions {
       state = next;
     }
 
+    final surveyed = _resolveSurveys();
     if (state.jobs.any((j) => j.status == JobStatus.finished)) _settleAuto();
     final refreshed = _refreshCandidatesIfDue();
-    if (anyFinished || refreshed || _sinceSaveSec >= clock.d('autosaveSec')) {
+    if (anyFinished ||
+        refreshed ||
+        surveyed ||
+        _sinceSaveSec >= clock.d('autosaveSec')) {
       unawaited(_save());
     }
   }
@@ -1293,10 +1297,85 @@ class GameController extends Notifier<GameState> implements GameActions {
   // ── Aşama 8 eki — TODO(Ajan1) ───────────────────────────────────
 
   @override
-  bool startSurvey(String districtId, String neighborhood) =>
-      throw UnimplementedError();
+  bool startSurvey(String districtId, String neighborhood) {
+    final s = state;
+    final cfg = _balance.survey;
+    if (neighborhood.isEmpty || !_validDistrict(districtId)) return false;
+    final key = '$districtId/$neighborhood';
+    if (s.surveys.any((v) => v.key == key && (!v.done || !v.offerUsed))) {
+      return false;
+    }
+    if (s.surveys.where((v) => !v.done).length >= cfg.i('maxActive')) {
+      return false;
+    }
+    final cost = _economy.surveyCost(s, districtId);
+    if (cost < 0 || s.company.cash < cost) return false;
+    final now = s.playTimeSec + _pendingPlaySec;
+    _pendingPlaySec = 0;
+    final survey = Survey(
+      districtId: districtId,
+      neighborhood: neighborhood,
+      startedAtSec: now,
+      doneAtSec: now + cfg.d('durationSec'),
+    );
+    state = bookDay(_balance, s, expenses: cost).copyWith(
+      playTimeSec: now,
+      company: s.company.copyWith(cash: s.company.cash - cost),
+      surveys: _pruneSurveys([
+        for (final v in s.surveys)
+          if (v.key != key) v,
+        survey,
+      ]),
+    );
+    unawaited(_save());
+    return true;
+  }
 
   @override
-  void markSurveyOfferUsed(String districtId, String neighborhood) =>
-      throw UnimplementedError();
+  void markSurveyOfferUsed(String districtId, String neighborhood) {
+    final key = '$districtId/$neighborhood';
+    final s = state;
+    if (!s.surveys.any((v) => v.key == key && v.done && !v.offerUsed)) return;
+    state = s.copyWith(
+      surveys: _pruneSurveys([
+        for (final v in s.surveys)
+          v.key == key && v.done ? v.copyWith(offerUsed: true) : v,
+      ]),
+    );
+    unawaited(_save());
+  }
+
+  /// Süresi dolan keşiflere zemini (ilçe ağırlığıyla) yazar. Dönüş: değişti mi.
+  bool _resolveSurveys() {
+    final s = state;
+    final now = s.playTimeSec + _pendingPlaySec;
+    if (!s.surveys.any((v) => !v.done && v.doneAtSec <= now)) return false;
+    state = s.copyWith(
+      surveys: [
+        for (final v in s.surveys)
+          !v.done && v.doneAtSec <= now
+              ? v.copyWith(soil: _randomSoil(_city?.byId(v.districtId)).name)
+              : v,
+      ],
+    );
+    return true;
+  }
+
+  /// Süren ve teklifi kullanılmamış keşifler kalır; teklifi kullanılmışlardan mahalle
+  /// başına en yenisi, toplamda son balance.survey.historyKeep kaydı tutulur.
+  List<Survey> _pruneSurveys(List<Survey> list) {
+    final keep = _balance.survey.i('historyKeep');
+    bool used(Survey v) => v.done && v.offerUsed;
+    final latestUsed = <String, int>{};
+    for (var i = 0; i < list.length; i++) {
+      if (used(list[i])) latestUsed[list[i].key] = i;
+    }
+    // Mahalle başına en yeni kullanılmış kayıt; sırayla son [keep] tanesi.
+    final usedIdx = latestUsed.values.toList()..sort();
+    final kept = usedIdx.skip(math.max(0, usedIdx.length - keep)).toSet();
+    return List.unmodifiable([
+      for (var i = 0; i < list.length; i++)
+        if (!used(list[i]) || kept.contains(i)) list[i],
+    ]);
+  }
 }

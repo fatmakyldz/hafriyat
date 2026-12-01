@@ -1615,6 +1615,9 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get tenderSurveyBadge => 'Keşiften';
+
+  @override
   String get tenderNegotiatedBadge => 'Pazarlıklı';
 
   @override

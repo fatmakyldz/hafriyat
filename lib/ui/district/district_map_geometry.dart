@@ -187,3 +187,76 @@ class DistrictGeometry {
     return out;
   }
 }
+
+/// Bir ilçenin mahalle sınırları için bir kez kurulan geometri (Aşama 8).
+/// Mahalleler ilçe haritasıyla aynı normalize düzlemdedir.
+class NeighborhoodGeometry {
+  NeighborhoodGeometry._(this.shapes) {
+    for (final s in shapes) {
+      final path = Path()..fillType = PathFillType.evenOdd;
+      var area = 0.0;
+      var minX = double.infinity, minY = double.infinity;
+      var maxX = -double.infinity, maxY = -double.infinity;
+      for (final ring in s.rings) {
+        if (ring.isEmpty) continue;
+        path.moveTo(ring.first.x, ring.first.y);
+        for (final p in ring.skip(1)) {
+          path.lineTo(p.x, p.y);
+        }
+        path.close();
+        area += ringArea(ring);
+        for (final p in ring) {
+          if (p.x < minX) minX = p.x;
+          if (p.y < minY) minY = p.y;
+          if (p.x > maxX) maxX = p.x;
+          if (p.y > maxY) maxY = p.y;
+        }
+      }
+      paths[s.name] = path;
+      areas[s.name] = area;
+      if (minX.isFinite) bounds[s.name] = Rect.fromLTRB(minX, minY, maxX, maxY);
+    }
+  }
+
+  static final _cache = Expando<NeighborhoodGeometry>();
+
+  /// Aynı liste nesnesi için önbellekten döner (sağlayıcı değeri kalıcıdır).
+  factory NeighborhoodGeometry.of(List<NeighborhoodShape> shapes) =>
+      _cache[shapes] ??= NeighborhoodGeometry._(shapes);
+
+  final List<NeighborhoodShape> shapes;
+  final paths = <String, Path>{};
+  final areas = <String, double>{};
+  final bounds = <String, Rect>{};
+
+  bool get isEmpty => shapes.isEmpty;
+
+  NeighborhoodShape? byName(String name) =>
+      shapes.where((s) => s.name == name).firstOrNull;
+
+  /// Noktayı içeren mahalle adı (yoksa null).
+  String? hitTest(MapPoint p) {
+    for (final s in shapes) {
+      final b = bounds[s.name];
+      if (b == null || !b.contains(Offset(p.x, p.y))) continue;
+      var inside = false;
+      for (final ring in s.rings) {
+        if (ringContains(ring, p.x, p.y)) inside = !inside;
+      }
+      if (inside) return s.name;
+    }
+    return null;
+  }
+}
+
+/// Mahalle katmanı bu yakınlaştırmada mı (bir harita biriminin ekran pikseli).
+bool neighborhoodLayerVisible(double pxPerUnit) =>
+    pxPerUnit >= DistrictMapSizes.neighborhoodMinPxPerUnit;
+
+/// Mahalle adı bu yakınlaştırmada çizilir mi.
+bool neighborhoodLabelVisible({
+  required double area,
+  required double pxPerUnit,
+}) =>
+    neighborhoodLayerVisible(pxPerUnit) &&
+    area * pxPerUnit * pxPerUnit >= DistrictMapSizes.neighborhoodLabelMinAreaPx;

@@ -212,7 +212,8 @@ class TenderBoardGenerator {
   // ── Üretim ─────────────────────────────────────────────────────
 
   /// Seçili ilçelerden birinde rastgele ihale ya da teklif. Yer yoksa null.
-  /// [deadlineAtMs] son teklif / teklif geçerlilik anı.
+  /// [deadlineAtMs] son teklif / teklif geçerlilik anı. [soil] ve [neighborhood]
+  /// verilirse (keşif teklifi) rastgele seçilmez.
   Tender? generate(
     GameState state,
     String id, {
@@ -224,6 +225,8 @@ class TenderBoardGenerator {
     double? offerPriceMult,
     int loyalty = 0,
     String? clientId,
+    SoilType? soil,
+    String? neighborhood,
   }) {
     final all = places(state.company);
     place ??= all.isEmpty ? null : all[random.nextInt(all.length)];
@@ -233,17 +236,21 @@ class TenderBoardGenerator {
     final volume =
         (tier.volumeM3 * (1 + jitter * (2 * random.nextDouble() - 1)))
             .roundToDouble();
-    final soil = pickSoil(place);
-    final value = estimatedValue(tier, place, volume, soil);
+    final pickedSoil = soil ?? pickSoil(place);
+    final value = estimatedValue(tier, place, volume, pickedSoil);
     return build(
       tier: tier,
       place: place,
       volumeM3: volume,
-      soil: soil,
+      soil: pickedSoil,
       id: id,
-      neighborhood: place.neighborhoods.isEmpty
-          ? null
-          : place.neighborhoods[random.nextInt(place.neighborhoods.length)],
+      neighborhood:
+          neighborhood ??
+          (place.neighborhoods.isEmpty
+              ? null
+              : place.neighborhoods[random.nextInt(
+                  place.neighborhoods.length,
+                )]),
       ada: _between(adaMin, adaMax),
       parsel: _between(parselMin, parselMax),
       announcedAtMs: nowMs,

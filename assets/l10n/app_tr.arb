@@ -1499,6 +1499,7 @@
       }
     }
   },
+  "tenderSurveyBadge": "Keşiften",
   "tenderNegotiatedBadge": "Pazarlıklı",
   "tenderAskedPriceLabel": "İstenen bedel",
   "tenderOfferHint": "İşveren seni doğrudan aradı: eksiltme yok. Kabul et, reddet ya da bir kez pazarlık et.",

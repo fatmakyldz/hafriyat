@@ -116,6 +116,9 @@ class TenderRuntime {
     }
     final board = step.board;
     if (board != null) actions.setTenderBoard(board);
+    for (final s in step.surveysUsed) {
+      actions.markSurveyOfferUsed(s.districtId, s.neighborhood);
+    }
     if (step.announced.isNotEmpty) {
       _ref.read(tenderNoticeProvider.notifier).set(step.announced.last);
     }

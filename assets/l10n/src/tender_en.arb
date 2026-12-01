@@ -151,6 +151,7 @@
   "tenderClientIndividual": "Individual",
   "tenderClientCooperative": "Cooperative",
   "tenderLoyalBadge": "Job #{count}",
+  "tenderSurveyBadge": "From survey",
   "tenderNegotiatedBadge": "Negotiated",
   "tenderAskedPriceLabel": "Asking price",
   "tenderOfferHint": "The client called you directly: no bidding. Accept, decline or negotiate once.",

@@ -623,6 +623,9 @@ class DefaultEconomy implements Economy {
   // ── Aşama 8 eki — TODO(Ajan1) ───────────────────────────────────
 
   @override
-  int surveyCost(GameState state, String districtId) =>
-      throw UnimplementedError();
+  int surveyCost(GameState state, String districtId) {
+    final cfg = balance.survey;
+    final inside = state.company.unlockedRegionIds.contains(districtId);
+    return (cfg.d('cost') * (inside ? 1 : cfg.d('outsideMult'))).round();
+  }
 }

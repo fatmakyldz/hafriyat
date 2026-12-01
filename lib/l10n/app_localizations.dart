@@ -2618,6 +2618,12 @@ abstract class AppLocalizations {
   /// **'{count}. iş'**
   String tenderLoyalBadge(int count);
 
+  /// No description provided for @tenderSurveyBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keşiften'**
+  String get tenderSurveyBadge;
+
   /// No description provided for @tenderNegotiatedBadge.
   ///
   /// In tr, this message translates to:

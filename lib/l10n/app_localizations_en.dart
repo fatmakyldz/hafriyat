@@ -1620,6 +1620,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tenderSurveyBadge => 'From survey';
+
+  @override
   String get tenderNegotiatedBadge => 'Negotiated';
 
   @override

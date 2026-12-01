@@ -410,6 +410,14 @@ class _ClientLine extends ConsumerWidget {
             TenderBadge(l.tenderLoyalBadge(client.loyalty + 1)),
           ],
         ],
+        if (TenderFlow.fromSurvey(tender)) ...[
+          const SizedBox(width: AppSizes.gapTiny),
+          TenderBadge(
+            l.tenderSurveyBadge,
+            color: AppColors.steel,
+            textColor: AppColors.text,
+          ),
+        ],
         if (tender.negotiated) ...[
           const SizedBox(width: AppSizes.gapTiny),
           TenderBadge(l.tenderNegotiatedBadge, color: AppColors.profit),

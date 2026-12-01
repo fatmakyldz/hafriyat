@@ -30,6 +30,20 @@ abstract final class DistrictMapColors {
 
   static const overlay = Color(0xD91E1F22);
   static const attribution = Color(0xFFC9CED6);
+
+  /// Mahalle katmanı (Aşama 8): ince açık sınır, seçili mahalle sarı.
+  static const neighborhoodBorder = Color(0x80F4F1EA);
+  static const neighborhoodSelectedFill = Color(0x33FFC20E);
+  static const neighborhoodLabelText = Color(0xFFE4DDD2);
+
+  /// Harita işaretleri: şantiye, ihale/teklif, proje, keşif.
+  static const markerSite = Color(0xFFFFC20E);
+  static const markerTender = Color(0xFF8FB3C4);
+  static const markerProject = Color(0xFF7FC97F);
+  static const markerSurvey = Color(0xFFE58E4F);
+  static const markerSurveyDone = Color(0xFFD9C7B0);
+  static const markerEdge = Color(0xFF1E1F22);
+  static const markerGlyph = Color(0xFF1E1F22);
 }
 
 abstract final class DistrictMapSizes {
@@ -76,6 +90,29 @@ abstract final class DistrictMapSizes {
   static const infoZoneHeight = 64.0;
   static const attributionWidth = 100.0;
   static const attributionHeight = 20.0;
+
+  // ── Aşama 8: harita gezgini ve mahalle katmanı ────────────────────
+  /// Gezginde daha çok yakınlaşılır (mahalleler küçük).
+  static const explorerMaxScale = 28.0;
+
+  /// Bir harita biriminin ekran pikseli bunun üstündeyse mahalleler çizilir.
+  static const neighborhoodMinPxPerUnit = 2600.0;
+
+  /// Mahallenin ekrandaki alanı bunun altındaysa adı gizlenir.
+  static const neighborhoodLabelMinAreaPx = 1600.0;
+  static const neighborhoodStroke = 0.6;
+  static const neighborhoodSelectedStroke = 2.0;
+  static const neighborhoodLabel = 9.5;
+
+  /// İşaret: dairenin yarıçapı ve simge boyu (ekran pikseli).
+  static const marker = 7.5;
+  static const markerGlyph = 10.0;
+  static const markerEdge = 1.4;
+  static const markerGap = 1.5;
+
+  /// Gezgin bilgi kartının genişliği (etiketler bu şeritten kaçınır).
+  static const explorerCardWidth = 236.0;
+  static const explorerLegendIcon = 12.0;
 }
 
 /// Açılış görünümü: kentsel alan (Avcılar–Pendik / Tuzla), normalize harita koordinatı.
