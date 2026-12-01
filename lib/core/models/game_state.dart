@@ -302,6 +302,14 @@ class GameState {
       constructions: list('constructions')
           .map(ConstructionProject.fromJson)
           .toList(),
+      identity: map('identity') == null
+          ? const CompanyIdentity()
+          : CompanyIdentity.fromJson(map('identity')!),
+      holding: map('holding') == null
+          ? const HoldingState()
+          : HoldingState.fromJson(map('holding')!),
+      achievements: ((j['achievements'] as List?) ?? const []).cast<String>(),
+      candidatesRefreshAtMs: (j['candidatesRefreshAtMs'] as int?) ?? 0,
     );
   }
 }
