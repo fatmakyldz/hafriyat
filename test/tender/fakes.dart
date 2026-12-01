@@ -61,6 +61,32 @@ class FakeEconomy implements Economy {
   int branchCashCost(GameState state) => throw UnimplementedError();
   @override
   int branchReputationCost(GameState state) => throw UnimplementedError();
+  @override
+  int siteCapacity(GameState state) => 1;
+  @override
+  int vehicleCapacity(GameState state) => throw UnimplementedError();
+  @override
+  int staffCapacity(GameState state) => throw UnimplementedError();
+  @override
+  int? officeUpgradeCost(GameState state) => throw UnimplementedError();
+  @override
+  int? garageUpgradeCost(GameState state) => throw UnimplementedError();
+  @override
+  ({double dugM3, int turnover, int reputation})? nextClassRequirements(
+    GameState state,
+  ) => throw UnimplementedError();
+  @override
+  int projectLandCost(String buildingTypeId, String districtId) =>
+      throw UnimplementedError();
+  @override
+  int projectPhaseCost(ConstructionProject project, ConstructionPhase phase) =>
+      throw UnimplementedError();
+  @override
+  int projectUnitPrice(ConstructionProject project) =>
+      throw UnimplementedError();
+  @override
+  bool projectTypeUnlocked(String buildingTypeId, GameState state) =>
+      throw UnimplementedError();
 
   FakeEconomy(
     this.balance, {

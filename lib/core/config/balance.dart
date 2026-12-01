@@ -157,6 +157,12 @@ class BalanceConfig {
   BalanceSection get branches => root.sub('branches');
   BalanceSection get offers => root.sub('offers');
 
+  /// Aşama 7 eki (Bölüm 16): merkez, ofis/garaj, konut projeleri (Ajan 1).
+  BalanceSection get dashboard => root.sub('dashboard');
+  BalanceSection get office => root.sub('office');
+  BalanceSection get garage => root.sub('garage');
+  BalanceSection get projects => root.sub('projects');
+
   /// Ajan 2'nin bölümü.
   BalanceSection get tender => root.sub('tender');
 

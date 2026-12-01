@@ -25,7 +25,7 @@ enum JobStatus { active, finished, paid }
 enum ProfitLevel { profit, breakEven, loss }
 
 /// Alt simge menüsündeki 5 sekme, soldan sağa.
-enum ShellTab { tenders, sites, fleet, workforce, company }
+enum ShellTab { dashboard, tenders, sites, projects, fleet, workforce, company }
 
 /// Zemin türü (Aşama 6). balance.json → soil anahtarları.
 enum SoilType { soft, clay, rock }

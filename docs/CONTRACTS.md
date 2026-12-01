@@ -369,3 +369,37 @@ kurallardan önce gelir — 2 dokunuş, 3+1 pano ve "panoda her zaman alınabili
 | `soil`, `reputation`, `branches`, `payment.dumpCostPerKmPerM3` | Ajan 1 |
 | `tender.arrival`, `offers` | Ajan 2 |
 Ekonomi değerleri (fiyat, maliyet, birim fiyat, bot marjı, başlangıç kasası) Ajan 7'nindir.
+
+## 16. Aşama 7 eki — Merkez, takvim, firma sınıfı, ofis/garaj, konut projeleri (Ajan 0)
+
+Kaynak: HAFRIYAT_PATRONU.md **Bölüm 16**.
+
+### 16.1 Model
+- `core/models/records.dart`: `DayRecord {day, income, expenses, jobsCompleted, dugM3, reputation}`,
+  `JobRecord {jobId, tier, regionId, neighborhood, clientId, contractPrice, net, dugM3,
+  durationSec, finishedDay, invited, onTime}`.
+- `GameState` ekleri: `gameDay`, `dayElapsedSec`, `ledger`, `jobHistory`, `officeLevel`, `garageLevel`.
+- `ConstructionPhase`: `excavation, foundation, structure, finishing, sales, done` (+ eski
+  `building`, `ready` yalnızca eski kayıt için; motor okurken çevirir).
+  `ConstructionProject` ekleri: `buildingType, districtId, neighborhood, phaseStarted, unitsTotal,
+  unitsSold, revenue, spent`.
+- `ShellTab`: `dashboard, tenders, sites, projects, fleet, workforce, company`; açılış sekmesi
+  `dashboard`.
+
+### 16.2 Eylemler / hesaplar
+| | Çağıran |
+|---|---|
+| `upgradeOffice()`, `upgradeGarage()` | Ajan 5 (Şirket sekmesi) |
+| `startProject(typeId, districtId)`, `startProjectPhase(projectId)` | Ajan 4 (Projeler) |
+| Economy: `siteCapacity`, `vehicleCapacity`, `staffCapacity`, `officeUpgradeCost`, `garageUpgradeCost`, `nextClassRequirements`, `projectLandCost`, `projectPhaseCost`, `projectUnitPrice`, `projectTypeUnlocked` | Ajan 1 yazar |
+| **`maxConcurrentSites(level)` yerine `siteCapacity(state)` kullanılır** (Ajan 2, 4, 5 çağrılarını değiştirir) | |
+| Motor: takvim, ledger, jobHistory, sınıf atlama (m³ + ciro + İtibar), araç/eleman sınırı (buyVehicle/hireStaff), proje aşamaları ve satış | Ajan 1 |
+
+### 16.3 Giriş noktaları
+`DashboardTabPage()` → `lib/ui/dashboard/dashboard_tab.dart` (Ajan 5),
+`ProjectsTabPage()` → `lib/fleet/projects_tab.dart` (Ajan 4).
+
+### 16.4 balance.json
+`clock.daySec`, `dashboard`, `office`, `garage`, `projects`, `company.levelThresholdsM3 /
+levelTurnover / levelReputation` (8 sınıf), kademe unlockLevel → Ajan 1. Firma sınıfı adları
+(H…A) ARB'de (`ui` öneki, Ajan 5).

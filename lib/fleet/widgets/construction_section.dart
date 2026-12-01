@@ -258,8 +258,10 @@ class _ProjectCard extends ConsumerWidget {
         l.fleetPhaseExcavation,
         AppColors.soilLight,
       ),
-      ConstructionPhase.building => (l.fleetPhaseBuilding, AppColors.yellow),
-      ConstructionPhase.ready => (l.fleetPhaseReady, AppColors.profit),
+      ConstructionPhase.ready ||
+      ConstructionPhase.sales ||
+      ConstructionPhase.done => (l.fleetPhaseReady, AppColors.profit),
+      _ => (l.fleetPhaseBuilding, AppColors.yellow),
     };
 
     final List<Widget> body = switch (project.phase) {
@@ -276,6 +278,12 @@ class _ProjectCard extends ConsumerWidget {
           },
         ),
       ],
+      // geçici (Ajan 0): Aşama 7'de Projeler sekmesi yerini alır
+      ConstructionPhase.foundation ||
+      ConstructionPhase.structure ||
+      ConstructionPhase.finishing ||
+      ConstructionPhase.sales ||
+      ConstructionPhase.done => const <Widget>[],
       ConstructionPhase.building => [
         _Bar(progress: buildProgress(project, plot.buildSec), color: color),
         FleetNote(

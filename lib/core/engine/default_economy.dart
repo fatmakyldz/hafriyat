@@ -509,4 +509,42 @@ class DefaultEconomy implements Economy {
   @override
   int branchReputationCost(GameState state) =>
       _branchCost(state, 'reputationCostBase', 'reputationCostGrowth');
+
+  // ── Aşama 7 eki — TODO(Ajan1) ───────────────────────────────────
+
+  @override
+  int siteCapacity(GameState state) => throw UnimplementedError();
+
+  @override
+  int vehicleCapacity(GameState state) => throw UnimplementedError();
+
+  @override
+  int staffCapacity(GameState state) => throw UnimplementedError();
+
+  @override
+  int? officeUpgradeCost(GameState state) => throw UnimplementedError();
+
+  @override
+  int? garageUpgradeCost(GameState state) => throw UnimplementedError();
+
+  @override
+  ({double dugM3, int turnover, int reputation})? nextClassRequirements(
+    GameState state,
+  ) => throw UnimplementedError();
+
+  @override
+  int projectLandCost(String buildingTypeId, String districtId) =>
+      throw UnimplementedError();
+
+  @override
+  int projectPhaseCost(ConstructionProject project, ConstructionPhase phase) =>
+      throw UnimplementedError();
+
+  @override
+  int projectUnitPrice(ConstructionProject project) =>
+      throw UnimplementedError();
+
+  @override
+  bool projectTypeUnlocked(String buildingTypeId, GameState state) =>
+      throw UnimplementedError();
 }

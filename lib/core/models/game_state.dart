@@ -7,6 +7,7 @@ import 'holding.dart';
 import 'enums.dart';
 import 'job.dart';
 import 'manager_card.dart';
+import 'records.dart';
 import 'staff.dart';
 import 'tender.dart';
 import 'vehicle.dart';
@@ -80,6 +81,12 @@ class GameState {
     this.achievements = const [],
     this.candidatesRefreshAtMs = 0,
     this.clients = const [],
+    this.gameDay = 0,
+    this.dayElapsedSec = 0,
+    this.ledger = const [],
+    this.jobHistory = const [],
+    this.officeLevel = 1,
+    this.garageLevel = 1,
   });
 
   static const currentSchemaVersion = 1;
@@ -165,6 +172,20 @@ class GameState {
   /// Tanınan işverenler (doğrudan teklif getirenler, müdavimlik).
   final List<Client> clients;
 
+  // ── Aşama 7 eki (Bölüm 16) ───────────────────────────────────────
+
+  /// Oyun takvimi: gün (0'dan) ve gün içinde geçen süre (sn; clock.daySec'te gün kapanır).
+  final int gameDay;
+  final double dayElapsedSec;
+
+  /// Son günlerin özeti (en yeni sonda) ve biten işlerin kaydı (en yeni sonda).
+  final List<DayRecord> ledger;
+  final List<JobRecord> jobHistory;
+
+  /// Merkez ofis ve garaj seviyesi (1..6).
+  final int officeLevel;
+  final int garageLevel;
+
   List<Job> get activeJobs =>
       jobs.where((j) => j.status == JobStatus.active).toList();
   List<Job> get finishedJobs =>
@@ -208,6 +229,12 @@ class GameState {
     List<String>? achievements,
     int? candidatesRefreshAtMs,
     List<Client>? clients,
+    int? gameDay,
+    double? dayElapsedSec,
+    List<DayRecord>? ledger,
+    List<JobRecord>? jobHistory,
+    int? officeLevel,
+    int? garageLevel,
   }) => GameState(
     schemaVersion: schemaVersion,
     company: company ?? this.company,
@@ -240,6 +267,12 @@ class GameState {
     achievements: achievements ?? this.achievements,
     candidatesRefreshAtMs: candidatesRefreshAtMs ?? this.candidatesRefreshAtMs,
     clients: clients ?? this.clients,
+    gameDay: gameDay ?? this.gameDay,
+    dayElapsedSec: dayElapsedSec ?? this.dayElapsedSec,
+    ledger: ledger ?? this.ledger,
+    jobHistory: jobHistory ?? this.jobHistory,
+    officeLevel: officeLevel ?? this.officeLevel,
+    garageLevel: garageLevel ?? this.garageLevel,
   );
 
   Map<String, dynamic> toJson() => {
@@ -272,6 +305,12 @@ class GameState {
     'achievements': achievements,
     'candidatesRefreshAtMs': candidatesRefreshAtMs,
     'clients': [for (final c in clients) c.toJson()],
+    'gameDay': gameDay,
+    'dayElapsedSec': dayElapsedSec,
+    'ledger': [for (final d in ledger) d.toJson()],
+    'jobHistory': [for (final r in jobHistory) r.toJson()],
+    'officeLevel': officeLevel,
+    'garageLevel': garageLevel,
   };
 
   factory GameState.fromJson(Map<String, dynamic> j) {
@@ -324,6 +363,12 @@ class GameState {
       achievements: ((j['achievements'] as List?) ?? const []).cast<String>(),
       candidatesRefreshAtMs: (j['candidatesRefreshAtMs'] as int?) ?? 0,
       clients: list('clients').map(Client.fromJson).toList(),
+      gameDay: (j['gameDay'] as int?) ?? 0,
+      dayElapsedSec: (j['dayElapsedSec'] as num?)?.toDouble() ?? 0,
+      ledger: list('ledger').map(DayRecord.fromJson).toList(),
+      jobHistory: list('jobHistory').map(JobRecord.fromJson).toList(),
+      officeLevel: (j['officeLevel'] as int?) ?? 1,
+      garageLevel: (j['garageLevel'] as int?) ?? 1,
     );
   }
 }

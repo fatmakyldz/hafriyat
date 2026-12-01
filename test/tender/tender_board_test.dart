@@ -181,7 +181,11 @@ void main() {
 
     test('mega: ilk megaUnlockRank içindeyse gelebilir', () {
       final g = gen(10, rank: megaRank);
-      final state = bigFleet(stateWith(level: 5));
+      // Mega kademe A sınıfında (balance.tiers'taki unlockLevel) açılır (Bölüm 16.3).
+      final aClass = balance.tiers
+          .firstWhere((t) => t.tier == megaTier)
+          .unlockLevel;
+      final state = bigFleet(stateWith(level: aClass));
       expect(g.feasibleTier(state).tier, megaTier);
       final tiers = {
         for (var i = 0; i < 2000; i++) g.generate(state, 'x$i')!.tier,

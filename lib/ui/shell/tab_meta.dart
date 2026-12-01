@@ -7,6 +7,9 @@ import '../../l10n/app_localizations.dart';
 /// Sekme simgeleri (Bölüm 12): beyaz silüet PNG'ler (tool/art/make_sprites.py),
 /// ImageIcon ile seçili/pasif renge boyanır.
 String shellTabImage(ShellTab tab) => switch (tab) {
+  // Ajan 0 geçici: Merkez ve Projeler simgeleri Ajan 5'te (Aşama 7).
+  ShellTab.dashboard => 'assets/sprites/tab_company.png',
+  ShellTab.projects => 'assets/sprites/tab_sites.png',
   ShellTab.tenders => 'assets/sprites/tab_tenders.png',
   ShellTab.sites => 'assets/sprites/tab_sites.png',
   ShellTab.fleet => 'assets/sprites/tab_fleet.png',
@@ -28,6 +31,8 @@ class ShellTabIcon extends StatelessWidget {
 }
 
 String shellTabLabel(AppLocalizations l, ShellTab tab) => switch (tab) {
+  ShellTab.dashboard => l.uiTabCompany,
+  ShellTab.projects => l.uiTabSites,
   ShellTab.tenders => l.uiTabTenders,
   ShellTab.sites => l.uiTabSites,
   ShellTab.fleet => l.uiTabFleet,

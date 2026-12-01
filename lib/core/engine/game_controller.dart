@@ -1082,4 +1082,19 @@ class GameController extends Notifier<GameState> implements GameActions {
     state = s.copyWith(clients: List.unmodifiable([...s.clients, client]));
     unawaited(_save());
   }
+
+  // ── Aşama 7 eki — TODO(Ajan1) ───────────────────────────────────
+
+  @override
+  bool upgradeOffice() => throw UnimplementedError();
+
+  @override
+  bool upgradeGarage() => throw UnimplementedError();
+
+  @override
+  String? startProject(String buildingTypeId, String districtId) =>
+      throw UnimplementedError();
+
+  @override
+  bool startProjectPhase(String projectId) => throw UnimplementedError();
 }

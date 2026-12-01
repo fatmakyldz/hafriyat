@@ -8,7 +8,7 @@ import '../models/enums.dart';
 /// `ref.read(currentTabProvider.notifier).go(ShellTab.sites)`.
 class CurrentTab extends Notifier<ShellTab> {
   @override
-  ShellTab build() => ShellTab.tenders;
+  ShellTab build() => ShellTab.dashboard;
 
   void go(ShellTab tab) => state = tab;
 }

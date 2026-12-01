@@ -107,4 +107,29 @@ abstract interface class Economy {
   /// Bir sonraki şubenin bedeli (balance.json → branches; açılmış ilçe sayısına göre artar).
   int branchCashCost(GameState state);
   int branchReputationCost(GameState state);
+
+  // ── Aşama 7 eki (Bölüm 16) ───────────────────────────────────────
+
+  /// Aynı anda yürütülebilecek şantiye sayısı (ofis seviyesinden; konut hafriyatı dahil).
+  /// maxConcurrentSites(level) eski hesaptır; canTake ve arayüz bunu kullanır.
+  int siteCapacity(GameState state);
+
+  /// Garajın izin verdiği azami araç ve ofisin izin verdiği azami eleman.
+  int vehicleCapacity(GameState state);
+  int staffCapacity(GameState state);
+
+  int? officeUpgradeCost(GameState state);
+  int? garageUpgradeCost(GameState state);
+
+  /// Firma sınıfı adı için indeks: company.level − 1 (0 = H … 7 = A).
+  /// Bir sonraki sınıfın şartları; azami sınıfta null.
+  ({double dugM3, int turnover, int reputation})? nextClassRequirements(
+    GameState state,
+  );
+
+  /// Konut projesi hesapları (balance.json → projects).
+  int projectLandCost(String buildingTypeId, String districtId);
+  int projectPhaseCost(ConstructionProject project, ConstructionPhase phase);
+  int projectUnitPrice(ConstructionProject project);
+  bool projectTypeUnlocked(String buildingTypeId, GameState state);
 }

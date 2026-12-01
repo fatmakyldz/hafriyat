@@ -17,6 +17,10 @@ import '../models/models.dart';
 /// - inşaat projelerinin kaba inşaat sayacını ilerletir
 /// - candidatesRefreshAtMs geldiyse adayları yeniler (Aşama 5; sekme açık olmasa da)
 /// - holding.runDugM3'ü kazıldıkça artırır
+/// - Aşama 7: oyun takvimini ilerletir (dayElapsedSec, clock.daySec'te gameDay++), her geliri ve
+///   gideri o günün DayRecord'una işler (ledger, son dashboard.keepDays gün), biten her işi
+///   jobHistory'ye yazar (son dashboard.keepJobs); sınıf (company.level) şartlar tutunca atlar;
+///   proje aşama süresini işletir, satış aşamasında daireleri talebe göre satar.
 /// - Aşama 6: collectPayment'ta İtibar kazandırır (Economy.reputationForJob) ve job.clientId
 ///   varsa işverenin müdavimliğini artırır; startJob tender.invited ise directJobsTaken++;
 ///   sellConstruction constructionsSold++. prestige() artık kullanılmaz (Bölüm 14).
@@ -156,6 +160,23 @@ abstract interface class GameActions {
 
   /// Yeni işvereni kaydeder (Ajan 2 doğrudan teklif üretirken). Aynı id varsa değiştirmez.
   void addClient(Client client);
+
+  // ── Aşama 7: ofis, garaj, konut projeleri (Bölüm 16) ────────────
+
+  /// Merkez ofisi bir seviye büyütür (Economy.officeUpgradeCost). Yetmezse/azamideyse false.
+  bool upgradeOffice();
+
+  /// Garajı bir seviye büyütür (Economy.garageUpgradeCost).
+  bool upgradeGarage();
+
+  /// Konut projesi başlatır: arsa bedelini öder (Economy.projectLandCost), hafriyat işini
+  /// (constructionId'li Job) açar. Tür sınıfla kilitliyse, ilçe açık değilse, filo/kapasite
+  /// yetmezse null. Dönüş: proje kimliği.
+  String? startProject(String buildingTypeId, String districtId);
+
+  /// Bekleyen aşamayı (temel / kaba / ince) başlatır: bedeli öder, süre işlemeye başlar.
+  /// Hafriyat bitince proje foundation'a geçer ama bedel ödenene kadar beklemede kalır.
+  bool startProjectPhase(String projectId);
 
   // ── Müteahhitlik (Ajan 4, Aşama 4, kesilebilir) ─────────────────
 

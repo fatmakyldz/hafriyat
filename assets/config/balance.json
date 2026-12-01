@@ -16,6 +16,7 @@
 
   "clock": {
     "tickMs": 100,
+    "daySec": 60,
     "autosaveSec": 5,
     "offlineCapSec": 14400,
     "rivalUpdateSec": 1,
@@ -63,8 +64,8 @@
     { "tier": 2, "volumeM3": 3000,    "durationSec": 240,  "unitPrice": 410, "unlockLevel": 2, "minFleet": { "haul": 2,  "dig": 1  } },
     { "tier": 3, "volumeM3": 15000,   "durationSec": 600,  "unitPrice": 390, "unlockLevel": 3, "minFleet": { "haul": 3,  "dig": 2  } },
     { "tier": 4, "volumeM3": 60000,   "durationSec": 1200, "unitPrice": 370, "unlockLevel": 4, "minFleet": { "haul": 6,  "dig": 3  } },
-    { "tier": 5, "volumeM3": 250000,  "durationSec": 2400, "unitPrice": 350, "unlockLevel": 5, "minFleet": { "haul": 10, "dig": 4  } },
-    { "tier": 6, "volumeM3": 2000000, "durationSec": 7200, "unitPrice": 330, "unlockLevel": 5, "minFleet": { "haul": 40, "dig": 12 } }
+    { "tier": 5, "volumeM3": 250000,  "durationSec": 2400, "unitPrice": 350, "unlockLevel": 6, "minFleet": { "haul": 10, "dig": 4  } },
+    { "tier": 6, "volumeM3": 2000000, "durationSec": 7200, "unitPrice": 330, "unlockLevel": 8, "minFleet": { "haul": 40, "dig": 12 } }
   ],
 
   "regions": [
@@ -90,8 +91,10 @@
   },
 
   "company": {
-    "levelThresholdsM3": [0, 5000, 25000, 100000, 400000],
-    "maxSitesByLevel": [1, 2, 3, 4, 5],
+    "levelThresholdsM3": [0, 5000, 25000, 100000, 300000, 800000, 2000000, 5000000],
+    "levelTurnover": [0, 2000000, 15000000, 80000000, 300000000, 1000000000, 3000000000, 8000000000],
+    "levelReputation": [0, 10, 60, 200, 600, 1500, 3500, 8000],
+    "maxSitesByLevel": [1, 2, 3, 4, 5, 6, 7, 8],
     "keepPaidJobs": 5
   },
 
@@ -256,6 +259,37 @@
     "firstDelaySec": 30,
     "counterLoyaltyBonusPerJob": 0.05,
     "counterLoyaltyBonusMax": 0.25
+  },
+
+  "dashboard": {
+    "keepDays": 60,
+    "keepJobs": 40,
+    "chartDays": 30,
+    "monthDays": 30
+  },
+
+  "office": {
+    "maxLevel": 6,
+    "costByLevel": [8000000, 25000000, 70000000, 180000000, 450000000],
+    "maxSitesByLevel": [1, 2, 3, 4, 6, 8],
+    "maxStaffByLevel": [4, 8, 14, 22, 34, 50]
+  },
+
+  "garage": {
+    "maxLevel": 6,
+    "costByLevel": [5000000, 15000000, 45000000, 120000000, 300000000],
+    "maxVehiclesByLevel": [4, 8, 14, 22, 34, 50]
+  },
+
+  "projects": {
+    "types": [
+      { "id": "villa",    "unlockLevel": 2, "units": 1,   "volumeM3": 900,    "landPerUnit": 9000000,  "unitPrice": 32000000, "phases": { "foundation": [0.10, 240], "structure": [0.30, 480], "finishing": [0.20, 360] }, "salesPerDay": 0.5 },
+      { "id": "apartman", "unlockLevel": 3, "units": 12,  "volumeM3": 4000,   "landPerUnit": 2500000,  "unitPrice": 9500000,  "phases": { "foundation": [0.08, 360], "structure": [0.30, 900], "finishing": [0.22, 600] }, "salesPerDay": 2 },
+      { "id": "site",     "unlockLevel": 5, "units": 80,  "volumeM3": 25000,  "landPerUnit": 2000000,  "unitPrice": 8500000,  "phases": { "foundation": [0.08, 600], "structure": [0.30, 1800], "finishing": [0.22, 1200] }, "salesPerDay": 6 },
+      { "id": "rezidans", "unlockLevel": 7, "units": 220, "volumeM3": 90000,  "landPerUnit": 3500000,  "unitPrice": 14000000, "phases": { "foundation": [0.08, 900], "structure": [0.30, 3600], "finishing": [0.22, 2400] }, "salesPerDay": 12 }
+    ],
+    "phaseCostNote": "phases.X = [bedel, sn]; bedel = birim satış bedeli × daire sayısı × oran (ilçe çarpanıyla)",
+    "salesDistrictExponent": 1.0
   },
 
   "tender": {

@@ -422,3 +422,32 @@ Kullanıcı: "sürekli açık ihale olmasın, ihalesiz de iş bağlayabilsin, k�
    fiyatla gelir. Davetli iş (Bölüm 3.1) bunun parçası olur.
 5. **Zemin ve iş çeşitliliği:** kayalı zeminde kırıcı gerekir (yavaş, pahalı, yüksek bedel);
    derin kazıda iksa; merkezde dar sokak (tır giremez). Bu çeşitlilik ihale kararını anlamlı kılar.
+
+## 16. Uzun döngü: hafriyatçıdan müteahhide (kullanıcı, 2026-12-01) — Aşama 7
+
+Kullanıcı: "Müteahhit simülatörüne en yakın tarzda, döngüsü uzun bir oyun; ana ekran dashboard
+gibi olsun, yaptığı işler, toplam paralar görünsün; öylesine bir şey istemiyorum, kararlarını ver."
+Tür aynı, kopya değil: başka bir oyunun adı, görselleri, bölümleri ya da arayüzü alınmaz.
+Kararlar (Ajan 0):
+
+1. **Merkez (dashboard) — ilk sekme, açılışta gelinen yer.** Şirketin anlık durumu:
+   kasa, bu ay ciro / gider / net kâr, toplam ciro, tamamlanan iş, toplam kazılan m³, aktif şantiye
+   ve kapasite, filo kullanımı, İtibar, firma sınıfı ve bir sonraki sınıfa ilerleme, sıralama;
+   son 30 günün gelir–gider grafiği; aktif şantiyeler (ilerleme), bekleyen ihale/teklif özeti,
+   uyarılar (elemansız araç, biten iş, kapasite dolu), son işler tablosu (adres, işveren, bedel,
+   net kâr, süre). Her kart ilgili sekmeye götürür.
+2. **Oyun takvimi:** 1 oyun günü = `clock.daySec` gerçek saniye (60). Ay = 30 gün. Raporlar ve
+   grafikler oyun gününe göre tutulur. (Takvim yeni gider ya da ceza getirmez.)
+3. **Firma sınıfı H → A** (8 sınıf; müteahhitlik yetki belgesi grupları gibi). Şirket seviyesi artık
+   sınıftır. Sınıf atlamak için üç şart birlikte: iş deneyimi (toplam m³), toplam ciro, İtibar.
+   Büyük kademeler sınıfla açılır (Kademe 4 → D, Kademe 5 → C, mega → A).
+4. **Merkez ofis ve garaj** (her biri 6 seviye, para batağı ve görünür büyüme): ofis aynı anda
+   yürütülebilen şantiye sayısını ve eleman sınırını, garaj araç sınırını belirler. Şantiye
+   kapasitesi artık ofisten gelir (sınıftan değil).
+5. **Müteahhitlik (konut projeleri)** — uzun döngünün omurgası, "Projeler" sekmesi: seçili
+   ilçelerden arsa al → **hafriyat** (kendi filonla, şantiye olarak) → **temel** → **kaba inşaat**
+   → **ince işler** (her aşamanın bedeli başlatırken ödenir, süre işler) → **satış**: daireler
+   ilçe fiyatına ve talebe göre zamanla satılır, hasılat kasaya girer. Yapı türleri: villa,
+   apartman, site, rezidans (sınıfla açılır). Bölüm 4.6'daki basit hâlin yerini alır.
+6. Sekmeler: **Merkez · İhaleler · Şantiyeler · Projeler · Filo · İş Gücü · Şirket**.
+7. Borç, ceza, arıza yine yok (Bölüm 11). Leasing faizsiz kalır.
