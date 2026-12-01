@@ -4087,6 +4087,138 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ofis aynı anda yürütülen şantiye ve eleman sınırını, garaj araç sınırını belirler.'**
   String get uiFacilitiesBody;
+
+  /// No description provided for @uiMapExplorerTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstanbul haritası'**
+  String get uiMapExplorerTitle;
+
+  /// No description provided for @uiMapExplorerHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakınlaş, mahalleler görünsün. Mahalleye dokun: bilgi ve keşif.'**
+  String get uiMapExplorerHint;
+
+  /// No description provided for @uiMapExplorerOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstanbul haritasını aç'**
+  String get uiMapExplorerOpen;
+
+  /// No description provided for @uiMapLegendWorked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışılan ilçe'**
+  String get uiMapLegendWorked;
+
+  /// No description provided for @uiMapLegendSite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şantiye'**
+  String get uiMapLegendSite;
+
+  /// No description provided for @uiMapLegendTender.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhale / teklif'**
+  String get uiMapLegendTender;
+
+  /// No description provided for @uiMapLegendProject.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje'**
+  String get uiMapLegendProject;
+
+  /// No description provided for @uiMapLegendSurvey.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keşif'**
+  String get uiMapLegendSurvey;
+
+  /// No description provided for @uiMapPlace.
+  ///
+  /// In tr, this message translates to:
+  /// **'{neighborhood} · {district}'**
+  String uiMapPlace(String neighborhood, String district);
+
+  /// No description provided for @uiMapSoil.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zemin'**
+  String get uiMapSoil;
+
+  /// No description provided for @uiMapSoilUnknown.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilinmiyor'**
+  String get uiMapSoilUnknown;
+
+  /// No description provided for @uiMapHere.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buradaki işler'**
+  String get uiMapHere;
+
+  /// No description provided for @uiMapHereNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burada işin yok'**
+  String get uiMapHereNone;
+
+  /// No description provided for @uiMapSurveyStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keşif yap · {cost}'**
+  String uiMapSurveyStart(String cost);
+
+  /// No description provided for @uiMapSurveyRunning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keşif sürüyor · {time} kaldı'**
+  String uiMapSurveyRunning(String time);
+
+  /// No description provided for @uiMapSurveyOfferPending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keşif teklifi yolda'**
+  String get uiMapSurveyOfferPending;
+
+  /// No description provided for @uiMapSurveyOfferArrived.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keşif teklifi geldi'**
+  String get uiMapSurveyOfferArrived;
+
+  /// No description provided for @uiMapSurveyBusy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keşif ekipleri dolu (en çok {max})'**
+  String uiMapSurveyBusy(int max);
+
+  /// No description provided for @uiMapSurveyNoCash.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kasa yetmiyor'**
+  String get uiMapSurveyNoCash;
+
+  /// No description provided for @uiMapSurveyOutside.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışmadığın ilçe: keşif daha pahalı'**
+  String get uiMapSurveyOutside;
+
+  /// No description provided for @uiMapSurveyHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keşif zemini ortaya çıkarır ve primli bir teklif getirir.'**
+  String get uiMapSurveyHint;
+
+  /// No description provided for @uiMapPickNeighborhood.
+  ///
+  /// In tr, this message translates to:
+  /// **'{district} · mahalle seç'**
+  String uiMapPickNeighborhood(String district);
 }
 
 class _AppLocalizationsDelegate

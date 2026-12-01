@@ -137,12 +137,12 @@ class MapFit {
   );
 
   /// [area] (normalize) dikdörtgenini kutuya sığdıran InteractiveViewer matrisi.
-  Matrix4 viewOf(Rect area) {
+  Matrix4 viewOf(Rect area, {double maxScale = DistrictMapSizes.maxScale}) {
     final r = rectToBox(area);
     var k = box.width / r.width < box.height / r.height
         ? box.width / r.width
         : box.height / r.height;
-    k = k.clamp(DistrictMapSizes.minScale, DistrictMapSizes.maxScale);
+    k = k.clamp(DistrictMapSizes.minScale, maxScale);
     final tx = (box.width / 2 - k * r.center.dx).clamp(
       box.width * (1 - k),
       0.0,
@@ -165,8 +165,60 @@ class MapFit {
 /// İlçenin haritadaki durumu.
 enum DistrictMapState { normal, dimmed, owned, selected }
 
+/// Harita işareti türü (gezgin, Aşama 8).
+enum MapMarkerKind { site, tender, project, survey, surveyDone }
+
+/// Haritada bir mahallenin (veri yoksa ilçenin) etiket noktasında gösterilen küçük simge.
+@immutable
+class MapMarker {
+  const MapMarker({
+    required this.districtId,
+    required this.kind,
+    this.neighborhood,
+  });
+
+  final String districtId;
+  final String? neighborhood;
+  final MapMarkerKind kind;
+
+  @override
+  bool operator ==(Object other) =>
+      other is MapMarker &&
+      other.districtId == districtId &&
+      other.neighborhood == neighborhood &&
+      other.kind == kind;
+
+  @override
+  int get hashCode => Object.hash(districtId, neighborhood, kind);
+}
+
+IconData mapMarkerIcon(MapMarkerKind k) => switch (k) {
+  MapMarkerKind.site => Icons.construction_rounded,
+  MapMarkerKind.tender => Icons.gavel_rounded,
+  MapMarkerKind.project => Icons.apartment_rounded,
+  MapMarkerKind.survey => Icons.travel_explore_rounded,
+  MapMarkerKind.surveyDone => Icons.layers_rounded,
+};
+
+Color mapMarkerColor(MapMarkerKind k) => switch (k) {
+  MapMarkerKind.site => DistrictMapColors.markerSite,
+  MapMarkerKind.tender => DistrictMapColors.markerTender,
+  MapMarkerKind.project => DistrictMapColors.markerProject,
+  MapMarkerKind.survey => DistrictMapColors.markerSurvey,
+  MapMarkerKind.surveyDone => DistrictMapColors.markerSurveyDone,
+};
+
+/// Seçili mahalle.
+typedef NeighborhoodRef = ({String districtId, String name});
+
 /// Gerçek ilçe sınırlarıyla çizilmiş İstanbul haritası (yakınlaştır / kaydır).
-/// [owned] seçilemez (şube var); [full] iken seçili olmayanlar soluk.
+/// [owned] seçilemez (şube var; [ownedTappable] değilse); [full] iken seçili olmayanlar soluk.
+///
+/// Gezgin kipi ([neighborhoodLayer], Aşama 8): yakınlaşınca ekrandaki ilçelerin mahalleleri
+/// ([neighborhoodShapesProvider]) ince sınırlarla ve adlarıyla çizilir; mahalleye dokunmak
+/// [onNeighborhoodTap]'i çağırır. Mahalle verisi olan ilçeye uzaktan dokununca harita o ilçeye
+/// yakınlaşır; verisi olmayan ilçe [onTap]'e gider. [markers] mahalle (yoksa ilçe) etiket
+/// noktasında küçük simgelerdir.
 class DistrictMap extends ConsumerStatefulWidget {
   const DistrictMap({
     super.key,
@@ -176,6 +228,15 @@ class DistrictMap extends ConsumerStatefulWidget {
     this.owned = const {},
     this.suggested = const {},
     this.full = false,
+    this.ownedTappable = false,
+    this.showInfoCard = true,
+    this.maxScale = DistrictMapSizes.maxScale,
+    this.neighborhoodLayer = false,
+    this.markers = const [],
+    this.selectedNeighborhood,
+    this.onNeighborhoodTap,
+    this.reservedLeft = 0,
+    this.reservedBottomLeft = Size.zero,
   });
 
   final List<District> districts;
@@ -184,6 +245,19 @@ class DistrictMap extends ConsumerStatefulWidget {
   final Set<String> suggested;
   final bool full;
   final ValueChanged<String> onTap;
+  final bool ownedTappable;
+  final bool showInfoCard;
+  final double maxScale;
+  final bool neighborhoodLayer;
+  final List<MapMarker> markers;
+  final NeighborhoodRef? selectedNeighborhood;
+  final void Function(String districtId, String name)? onNeighborhoodTap;
+
+  /// Soldan bu genişlikte şerit üstte bir kartla örtülür; etiketler kaçınır.
+  final double reservedLeft;
+
+  /// Sol altta üstte duran bir ipucu vb. (etiketler kaçınır).
+  final Size reservedBottomLeft;
 
   @override
   ConsumerState<DistrictMap> createState() => _DistrictMapState();
@@ -193,7 +267,12 @@ class _DistrictMapState extends ConsumerState<DistrictMap>
     with SingleTickerProviderStateMixin {
   TransformationController? _view;
   MapFit? _fit;
+  DistrictGeometry? _geo;
   String? _focus;
+
+  /// Mahalle verisi istenen ilçeler (yalnızca büyür; sağlayıcı önbelleğe alır).
+  final _loadIds = <String>{};
+  Map<String, NeighborhoodGeometry> _hoods = const {};
   final _labels = _LabelCache();
   late final _anim = AnimationController(
     vsync: this,
@@ -204,9 +283,79 @@ class _DistrictMapState extends ConsumerState<DistrictMap>
   @override
   void dispose() {
     _anim.dispose();
+    _view?.removeListener(_onView);
     _view?.dispose();
     _labels.dispose();
     super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(DistrictMap old) {
+    super.didUpdateWidget(old);
+    final sel = widget.selectedNeighborhood;
+    if (sel != null && sel != old.selectedNeighborhood) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _reveal(sel));
+    }
+  }
+
+  /// Seçili mahalle soldaki kartın altında kaldıysa haritayı sağa kaydır.
+  void _reveal(NeighborhoodRef sel) {
+    final view = _view;
+    final fit = _fit;
+    final shape = _hoods[sel.districtId]?.byName(sel.name);
+    if (!mounted || view == null || fit == null || shape == null) return;
+    final p = MatrixUtils.transformPoint(view.value, fit.toBox(shape.label));
+    final minX = widget.reservedLeft + DistrictMapSizes.revealMargin;
+    if (p.dx >= minX) return;
+    final m = view.value.clone();
+    final t = m.getTranslation();
+    _goTo(m..setTranslationRaw(t.x + minX - p.dx, t.y, t.z));
+  }
+
+  bool _tappable(String id) =>
+      widget.ownedTappable || !widget.owned.contains(id);
+
+  /// Yakınlaşınca ekrana giren ilçelerin mahalle verisini iste.
+  void _onView() {
+    final view = _view;
+    final fit = _fit;
+    final geo = _geo;
+    if (!widget.neighborhoodLayer ||
+        view == null ||
+        fit == null ||
+        geo == null) {
+      return;
+    }
+    if (!neighborhoodLayerVisible(fit.scale * view.value.getMaxScaleOnAxis())) {
+      return;
+    }
+    final a = fit.toMap(view.toScene(Offset.zero));
+    final b = fit.toMap(view.toScene(fit.box.bottomRight(Offset.zero)));
+    final seen = Rect.fromLTRB(a.x, a.y, b.x, b.y);
+    final add = [
+      for (final MapEntry(key: id, value: r) in geo.bounds.entries)
+        if (!_loadIds.contains(id) && r.overlaps(seen)) id,
+    ];
+    if (add.isNotEmpty && mounted) setState(() => _loadIds.addAll(add));
+  }
+
+  /// Uzaktan dokunulan ilçe: mahalle verisi varsa yakınlaş, yoksa [DistrictMap.onTap].
+  Future<void> _tapDistrictFar(String id, DistrictGeometry geo) async {
+    final shapes = await ref.read(neighborhoodShapesProvider(id).future);
+    if (!mounted) return;
+    final fit = _fit;
+    if (shapes.isEmpty || fit == null) {
+      widget.onTap(id);
+      return;
+    }
+    setState(() => _loadIds.add(id));
+    final b = geo.bounds[id]!;
+    _goTo(
+      fit.viewOf(
+        b.inflate(b.longestSide * DistrictMapViews.districtZoomPad),
+        maxScale: widget.maxScale,
+      ),
+    );
   }
 
   void _animate() {
@@ -236,7 +385,8 @@ class _DistrictMapState extends ConsumerState<DistrictMap>
     final view = _view;
     final fit = _fit;
     if (view == null || fit == null) return;
-    var id = geo.hitTest(fit.toMap(view.toScene(local)));
+    final point = fit.toMap(view.toScene(local));
+    var id = geo.hitTest(point);
     if (id == null) {
       // Denize dokunuldu: küçük ilçeler için en yakın etiket (ekran pikseli).
       var best = DistrictMapSizes.tapSlop;
@@ -251,15 +401,45 @@ class _DistrictMapState extends ConsumerState<DistrictMap>
     }
     if (id == null || !known.contains(id)) return;
     setState(() => _focus = id);
-    if (widget.owned.contains(id)) return;
+    if (!_tappable(id)) return;
     ref.read(feedbackProvider).buttonTap();
+    if (widget.neighborhoodLayer) {
+      final ppu = fit.scale * view.value.getMaxScaleOnAxis();
+      final hoods = _hoods[id];
+      if (neighborhoodLayerVisible(ppu) && hoods != null && !hoods.isEmpty) {
+        final name = hoods.hitTest(point);
+        if (name != null) {
+          widget.onNeighborhoodTap?.call(id, name);
+        } else {
+          widget.onTap(id);
+        }
+        return;
+      }
+      if (!neighborhoodLayerVisible(ppu)) {
+        _tapDistrictFar(id, geo);
+        return;
+      }
+    }
     widget.onTap(id);
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final geo = DistrictGeometry.of(ref.watch(cityMapProvider));
+    final geo = _geo = DistrictGeometry.of(ref.watch(cityMapProvider));
+    if (widget.neighborhoodLayer) {
+      // İşaretler mahalle etiketine otursun diye o ilçelerin verisi baştan istenir.
+      _loadIds.addAll(widget.markers.map((m) => m.districtId));
+      final sel = widget.selectedNeighborhood;
+      if (sel != null) _loadIds.add(sel.districtId);
+      _hoods = {
+        for (final id in _loadIds)
+          if (geo.paths.containsKey(id))
+            if (ref.watch(neighborhoodShapesProvider(id)).value
+                case final shapes? when shapes.isNotEmpty)
+              id: NeighborhoodGeometry.of(shapes),
+      };
+    }
     final byId = {
       for (final d in widget.districts)
         if (geo.paths.containsKey(d.id)) d.id: d,
@@ -282,7 +462,8 @@ class _DistrictMapState extends ConsumerState<DistrictMap>
           builder: (context, box) {
             final fit = MapFit(box.biggest, geo.map.aspect);
             final urban = fit.viewOf(DistrictMapViews.urban);
-            final view = _view ??= TransformationController(urban);
+            final view = _view ??= TransformationController(urban)
+              ..addListener(_onView);
             if (_fit != null && _fit != fit) {
               // Boyut değişti (döndürme): kentsel görünüme dön.
               WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -297,7 +478,7 @@ class _DistrictMapState extends ConsumerState<DistrictMap>
                   child: InteractiveViewer(
                     transformationController: view,
                     minScale: DistrictMapSizes.minScale,
-                    maxScale: DistrictMapSizes.maxScale,
+                    maxScale: widget.maxScale,
                     onInteractionStart: (_) => _anim.stop(),
                     child: CustomPaint(
                       size: fit.box,
@@ -306,6 +487,12 @@ class _DistrictMapState extends ConsumerState<DistrictMap>
                         fit: fit,
                         view: view,
                         states: states,
+                        neighborhoods: _hoods,
+                        selectedNeighborhood: widget.selectedNeighborhood,
+                        tappable: {
+                          for (final id in byId.keys)
+                            if (_tappable(id)) id,
+                        },
                         semantics: {
                           for (final d in byId.values)
                             d.id: [
@@ -317,7 +504,7 @@ class _DistrictMapState extends ConsumerState<DistrictMap>
                             ].join(', '),
                         },
                         onTap: (id) {
-                          if (widget.owned.contains(id)) return;
+                          if (!_tappable(id)) return;
                           setState(() => _focus = id);
                           widget.onTap(id);
                         },
@@ -336,8 +523,25 @@ class _DistrictMapState extends ConsumerState<DistrictMap>
                       states: states,
                       suggested: widget.suggested,
                       cache: _labels,
+                      neighborhoods: _hoods,
+                      selectedNeighborhood: widget.selectedNeighborhood,
+                      markers: widget.markers,
                       obstacles: [
-                        if (focus != null)
+                        if (!widget.reservedBottomLeft.isEmpty)
+                          Rect.fromLTWH(
+                            0,
+                            fit.box.height - widget.reservedBottomLeft.height,
+                            widget.reservedBottomLeft.width,
+                            widget.reservedBottomLeft.height,
+                          ),
+                        if (widget.reservedLeft > 0)
+                          Rect.fromLTWH(
+                            0,
+                            0,
+                            widget.reservedLeft,
+                            fit.box.height,
+                          ),
+                        if (focus != null && widget.showInfoCard)
                           const Rect.fromLTWH(
                             0,
                             0,
@@ -360,7 +564,7 @@ class _DistrictMapState extends ConsumerState<DistrictMap>
                     ),
                   ),
                 ),
-                if (focus != null)
+                if (focus != null && widget.showInfoCard)
                   Positioned(
                     left: AppSizes.gap,
                     top: AppSizes.gap,
@@ -432,6 +636,9 @@ class _ShapePainter extends CustomPainter {
     required this.states,
     required this.semantics,
     required this.onTap,
+    this.neighborhoods = const {},
+    this.selectedNeighborhood,
+    this.tappable = const {},
   }) : super(repaint: view);
 
   final DistrictGeometry geometry;
@@ -440,6 +647,9 @@ class _ShapePainter extends CustomPainter {
   final Map<String, DistrictMapState> states;
   final Map<String, String> semantics;
   final ValueChanged<String> onTap;
+  final Map<String, NeighborhoodGeometry> neighborhoods;
+  final NeighborhoodRef? selectedNeighborhood;
+  final Set<String> tappable;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -470,6 +680,7 @@ class _ShapePainter extends CustomPainter {
         ..drawPath(path, fill)
         ..drawPath(path, stroke);
     }
+    _paintNeighborhoods(canvas, px);
     // Vurgulu konturlar en üstte: komşunun konturu altında kalmasın.
     for (final (state, color, width) in [
       (
@@ -493,6 +704,42 @@ class _ShapePainter extends CustomPainter {
     canvas.restore();
   }
 
+  /// Mahalle sınırları (yakınlaşınca) ve seçili mahalle.
+  void _paintNeighborhoods(Canvas canvas, double px) {
+    if (neighborhoods.isEmpty) return;
+    final sel = selectedNeighborhood;
+    final selPath = sel == null
+        ? null
+        : neighborhoods[sel.districtId]?.paths[sel.name];
+    if (neighborhoodLayerVisible(1 / px)) {
+      final thin = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeJoin = StrokeJoin.round
+        ..color = DistrictMapColors.neighborhoodBorder
+        ..strokeWidth = DistrictMapSizes.neighborhoodStroke * px;
+      for (final hoods in neighborhoods.values) {
+        for (final path in hoods.paths.values) {
+          canvas.drawPath(path, thin);
+        }
+      }
+    }
+    if (selPath != null) {
+      canvas
+        ..drawPath(
+          selPath,
+          Paint()..color = DistrictMapColors.neighborhoodSelectedFill,
+        )
+        ..drawPath(
+          selPath,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeJoin = StrokeJoin.round
+            ..color = DistrictMapColors.selected
+            ..strokeWidth = DistrictMapSizes.neighborhoodSelectedStroke * px,
+        );
+    }
+  }
+
   @override
   SemanticsBuilderCallback get semanticsBuilder =>
       (size) => [
@@ -503,8 +750,8 @@ class _ShapePainter extends CustomPainter {
             properties: SemanticsProperties(
               label: label,
               textDirection: TextDirection.ltr,
-              button: states[id] != DistrictMapState.owned,
-              enabled: states[id] != DistrictMapState.owned,
+              button: tappable.contains(id),
+              enabled: tappable.contains(id),
               selected: states[id] == DistrictMapState.selected,
               onTap: () => onTap(id),
             ),
@@ -516,14 +763,18 @@ class _ShapePainter extends CustomPainter {
       old.geometry != geometry ||
       old.fit != fit ||
       old.view != view ||
-      !mapEquals(old.states, states);
+      !mapEquals(old.states, states) ||
+      !mapEquals(old.neighborhoods, neighborhoods) ||
+      old.selectedNeighborhood != selectedNeighborhood;
 
   @override
   bool shouldRebuildSemantics(_ShapePainter old) =>
-      shouldRepaint(old) || !mapEquals(old.semantics, semantics);
+      shouldRepaint(old) ||
+      !mapEquals(old.semantics, semantics) ||
+      !setEquals(old.tappable, tappable);
 }
 
-enum _LabelKind { normal, dim, selected }
+enum _LabelKind { normal, dim, selected, hood }
 
 /// Etiket TextPainter'ları: ad + tür başına bir kez dizilir.
 class _LabelCache {
@@ -545,7 +796,29 @@ class _LabelCache {
       color: DistrictMapColors.labelText,
       weight: FontWeight.w600,
     ),
+    _LabelKind.hood => displayStyle(
+      DistrictMapSizes.neighborhoodLabel,
+      color: DistrictMapColors.neighborhoodLabelText,
+      weight: FontWeight.w600,
+    ),
   };
+
+  final _glyphs = <IconData, TextPainter>{};
+
+  /// İşaret simgesi (simge yazı tipinden tek karakter).
+  TextPainter glyph(IconData icon) => _glyphs[icon] ??= TextPainter(
+    text: TextSpan(
+      text: String.fromCharCode(icon.codePoint),
+      style: TextStyle(
+        fontFamily: icon.fontFamily,
+        package: icon.fontPackage,
+        fontSize: DistrictMapSizes.markerGlyph,
+        height: 1,
+        color: DistrictMapColors.markerGlyph,
+      ),
+    ),
+    textDirection: TextDirection.ltr,
+  )..layout();
 
   TextPainter fill(String text, _LabelKind kind) =>
       _fill[(text, kind)] ??= TextPainter(
@@ -572,11 +845,12 @@ class _LabelCache {
       )..layout();
 
   void dispose() {
-    for (final p in [..._fill.values, ..._halo.values]) {
+    for (final p in [..._fill.values, ..._halo.values, ..._glyphs.values]) {
       p.dispose();
     }
     _fill.clear();
     _halo.clear();
+    _glyphs.clear();
   }
 }
 
@@ -592,10 +866,16 @@ class _LabelPainter extends CustomPainter {
     required this.suggested,
     required this.cache,
     required this.obstacles,
+    this.neighborhoods = const {},
+    this.selectedNeighborhood,
+    this.markers = const [],
   }) : super(repaint: view);
 
   /// Etiketlerin kaçınacağı dikdörtgenler (düğme, atıf).
   final List<Rect> obstacles;
+  final Map<String, NeighborhoodGeometry> neighborhoods;
+  final NeighborhoodRef? selectedNeighborhood;
+  final List<MapMarker> markers;
 
   final DistrictGeometry geometry;
   final MapFit fit;
@@ -620,7 +900,9 @@ class _LabelPainter extends CustomPainter {
     const star = DistrictMapSizes.star;
     final pos = <String, Offset>{};
     final kinds = <String, _LabelKind>{};
+    final texts = <String, String>{...names};
     final candidates = <LabelCandidate>[];
+    final markerRows = _markerRows(m, screen);
     final ids = names.keys.toList()
       ..sort((a, b) {
         final r = _rank(a).compareTo(_rank(b));
@@ -658,9 +940,10 @@ class _LabelPainter extends CustomPainter {
         always: always,
       ));
     }
+    _hoodCandidates(m, ppu, screen, kinds, texts, candidates);
     final rects = placeLabels(
       candidates,
-      obstacles: obstacles,
+      obstacles: [...obstacles, ...markerRows.map((r) => r.rect)],
       bounds: screen.deflate(DistrictMapSizes.labelGap),
     );
     final placed = rects.keys.toSet();
@@ -668,7 +951,7 @@ class _LabelPainter extends CustomPainter {
     for (final id in placed) {
       final r = rects[id]!;
       final kind = kinds[id]!;
-      final fill = cache.fill(names[id]!, kind);
+      final fill = cache.fill(texts[id]!, kind);
       var x = r.left + DistrictMapSizes.labelPadH;
       if (kind == _LabelKind.selected) {
         canvas.drawRRect(
@@ -685,9 +968,12 @@ class _LabelPainter extends CustomPainter {
       }
       final o = Offset(x, r.center.dy - fill.height / 2);
       if (kind != _LabelKind.selected) {
-        cache.halo(names[id]!, kind).paint(canvas, o);
+        cache.halo(texts[id]!, kind).paint(canvas, o);
       }
       fill.paint(canvas, o);
+    }
+    for (final row in markerRows) {
+      _paintMarkers(canvas, row);
     }
     // Etiketi sığmayan önerilen ilçe: yalnızca yıldız.
     for (final id in suggested) {
@@ -695,6 +981,108 @@ class _LabelPainter extends CustomPainter {
       if (p != null && !placed.contains(id) && screen.contains(p)) {
         _star(canvas, p);
       }
+    }
+  }
+
+  /// Mahalle adayları (en düşük öncelik); seçili mahalle her zaman.
+  void _hoodCandidates(
+    Matrix4 m,
+    double ppu,
+    Rect screen,
+    Map<String, _LabelKind> kinds,
+    Map<String, String> texts,
+    List<LabelCandidate> out,
+  ) {
+    if (!neighborhoodLayerVisible(ppu)) return;
+    final sel = selectedNeighborhood;
+    final hood = <LabelCandidate>[];
+    for (final MapEntry(key: did, value: g) in neighborhoods.entries) {
+      for (final shape in g.shapes) {
+        final selected = sel?.districtId == did && sel?.name == shape.name;
+        if (!selected &&
+            !neighborhoodLabelVisible(
+              area: g.areas[shape.name] ?? 0,
+              pxPerUnit: ppu,
+            )) {
+          continue;
+        }
+        final p = MatrixUtils.transformPoint(m, fit.toBox(shape.label));
+        if (!screen.contains(p)) continue;
+        final id = '$did/${shape.name}';
+        final kind = selected ? _LabelKind.selected : _LabelKind.hood;
+        kinds[id] = kind;
+        texts[id] = shape.name;
+        final tp = cache.fill(shape.name, kind);
+        final c = (
+          id: id,
+          rect: Rect.fromCenter(
+            center: p,
+            width: tp.width + DistrictMapSizes.labelPadH * 2,
+            height: tp.height + DistrictMapSizes.labelPadV * 2,
+          ),
+          always: selected,
+        );
+        selected ? out.insert(0, c) : hood.add(c);
+      }
+    }
+    hood.sort((a, b) => (b.rect.width).compareTo(a.rect.width));
+    out.addAll(hood);
+  }
+
+  /// İşaretler: aynı noktadaki türler yan yana, noktanın hemen üstünde.
+  List<({Rect rect, List<MapMarkerKind> kinds})> _markerRows(
+    Matrix4 m,
+    Rect screen,
+  ) {
+    if (markers.isEmpty) return const [];
+    final groups = <String, ({MapPoint at, Set<MapMarkerKind> kinds})>{};
+    for (final mk in markers) {
+      final shape = geometry.map.shapes[mk.districtId];
+      if (shape == null) continue;
+      final hood = mk.neighborhood == null
+          ? null
+          : neighborhoods[mk.districtId]?.byName(mk.neighborhood!);
+      final key = hood == null
+          ? mk.districtId
+          : '${mk.districtId}/${hood.name}';
+      final g = groups[key] ??= (at: hood?.label ?? shape.label, kinds: {});
+      g.kinds.add(mk.kind);
+    }
+    const r = DistrictMapSizes.marker;
+    const step = r * 2 + DistrictMapSizes.markerGap;
+    return [
+      for (final g in groups.values)
+        if (MatrixUtils.transformPoint(m, fit.toBox(g.at)) case final p
+            when screen.contains(p))
+          (
+            rect: Rect.fromCenter(
+              center: p.translate(0, -(r + DistrictMapSizes.markerLift)),
+              width: step * g.kinds.length - DistrictMapSizes.markerGap,
+              height: r * 2,
+            ),
+            kinds: g.kinds.toList()..sort((a, b) => a.index - b.index),
+          ),
+    ];
+  }
+
+  void _paintMarkers(
+    Canvas canvas,
+    ({Rect rect, List<MapMarkerKind> kinds}) row,
+  ) {
+    const r = DistrictMapSizes.marker;
+    const step = r * 2 + DistrictMapSizes.markerGap;
+    final edge = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = DistrictMapSizes.markerEdge
+      ..color = DistrictMapColors.markerEdge;
+    for (var i = 0; i < row.kinds.length; i++) {
+      final k = row.kinds[i];
+      final c = Offset(row.rect.left + r + step * i, row.rect.center.dy);
+      canvas
+        ..drawCircle(c, r, Paint()..color = mapMarkerColor(k))
+        ..drawCircle(c, r, edge);
+      final g = cache.glyph(mapMarkerIcon(k));
+      g.paint(canvas, c - Offset(g.width / 2, g.height / 2));
     }
   }
 
@@ -730,7 +1118,10 @@ class _LabelPainter extends CustomPainter {
       !mapEquals(old.names, names) ||
       !mapEquals(old.states, states) ||
       !setEquals(old.suggested, suggested) ||
-      !listEquals(old.obstacles, obstacles);
+      !listEquals(old.obstacles, obstacles) ||
+      !mapEquals(old.neighborhoods, neighborhoods) ||
+      old.selectedNeighborhood != selectedNeighborhood ||
+      !listEquals(old.markers, markers);
 }
 
 /// Son dokunulan ilçenin bilgisi (haritanın sol üstü).

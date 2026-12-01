@@ -9,6 +9,7 @@ import '../company/company_class.dart';
 import '../company/holding_page.dart';
 import '../company/identity_page.dart';
 import '../kit/kit.dart';
+import '../map/city_explorer_page.dart';
 import '../tutorial/tutorial_overlay.dart';
 import 'next_goal.dart';
 import 'tab_meta.dart';
@@ -178,7 +179,9 @@ class _TopBar extends ConsumerWidget {
                     child: Builder(builder: b),
                   ),
                 ],
-                const SizedBox(width: AppSizes.gapMedium),
+                const SizedBox(width: AppSizes.gapTiny),
+                const CityMapButton(compact: true),
+                const SizedBox(width: AppSizes.gapTiny),
                 const Expanded(child: _GoalChip()),
                 const SizedBox(width: AppSizes.gapMedium),
                 _TopChip(

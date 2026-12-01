@@ -9,6 +9,7 @@ import '../../core/core.dart';
 import '../../l10n/app_localizations.dart';
 import '../company/company_class.dart';
 import '../kit/kit.dart';
+import '../map/city_explorer_page.dart';
 import 'dashboard_chart.dart';
 import 'dashboard_stats.dart';
 
@@ -31,11 +32,18 @@ class DashboardTabPage extends ConsumerWidget {
       children: [
         ScreenHeader(
           title: l.uiTabDashboard,
-          trailing: _DateChip(
-            text: l.uiDashDate(
-              gameDay ~/ monthDays + 1,
-              gameDay % monthDays + 1,
-            ),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const CityMapButton(),
+              const SizedBox(width: AppSizes.gapMedium),
+              _DateChip(
+                text: l.uiDashDate(
+                  gameDay ~/ monthDays + 1,
+                  gameDay % monthDays + 1,
+                ),
+              ),
+            ],
           ),
         ),
         Expanded(

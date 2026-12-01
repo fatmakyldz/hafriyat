@@ -110,9 +110,18 @@ abstract final class DistrictMapSizes {
   static const markerEdge = 1.4;
   static const markerGap = 1.5;
 
+  /// İşaret dizisi etiket noktasının bu kadar üstünde durur (ad noktaya oturur).
+  static const markerLift = 6.5;
+
   /// Gezgin bilgi kartının genişliği (etiketler bu şeritten kaçınır).
   static const explorerCardWidth = 236.0;
   static const explorerLegendIcon = 12.0;
+
+  /// Seçili mahalle kartın sağında en az bu kadar boşlukla görünsün.
+  static const revealMargin = 64.0;
+
+  /// Gezgin ipucunun etiketlerden ayrılan alanı (sol alt).
+  static const explorerHint = Size(440, 34);
 }
 
 /// Açılış görünümü: kentsel alan (Avcılar–Pendik / Tuzla), normalize harita koordinatı.
@@ -122,6 +131,9 @@ abstract final class DistrictMapViews {
 
   /// Bu ölçeğin üstünde "Tüm İstanbul", altında "Merkez" düğmesi gösterilir.
   static const zoomedScale = 1.15;
+
+  /// Gezginde ilçeye yakınlaşırken çevresine bırakılan pay (en uzun kenarın oranı).
+  static const districtZoomPad = 0.08;
 }
 
 /// Fiyat çarpanı → ₺ / ₺₺ / ₺₺₺ eşikleri.

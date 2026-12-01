@@ -2197,5 +2197,65 @@
   "uiFacilityUpgrade": "Büyüt",
   "uiFacilityMax": "En üst seviye",
   "uiFacilitiesTitle": "Ofis ve garaj",
-  "uiFacilitiesBody": "Ofis aynı anda yürütülen şantiye ve eleman sınırını, garaj araç sınırını belirler."
+  "uiFacilitiesBody": "Ofis aynı anda yürütülen şantiye ve eleman sınırını, garaj araç sınırını belirler.",
+  "uiMapExplorerTitle": "İstanbul haritası",
+  "uiMapExplorerHint": "Yakınlaş, mahalleler görünsün. Mahalleye dokun: bilgi ve keşif.",
+  "uiMapExplorerOpen": "İstanbul haritasını aç",
+  "uiMapLegendWorked": "Çalışılan ilçe",
+  "uiMapLegendSite": "Şantiye",
+  "uiMapLegendTender": "İhale / teklif",
+  "uiMapLegendProject": "Proje",
+  "uiMapLegendSurvey": "Keşif",
+  "uiMapPlace": "{neighborhood} · {district}",
+  "@uiMapPlace": {
+    "placeholders": {
+      "neighborhood": {
+        "type": "String"
+      },
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "uiMapSoil": "Zemin",
+  "uiMapSoilUnknown": "Bilinmiyor",
+  "uiMapHere": "Buradaki işler",
+  "uiMapHereNone": "Burada işin yok",
+  "uiMapSurveyStart": "Keşif yap · {cost}",
+  "@uiMapSurveyStart": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "uiMapSurveyRunning": "Keşif sürüyor · {time} kaldı",
+  "@uiMapSurveyRunning": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "uiMapSurveyOfferPending": "Keşif teklifi yolda",
+  "uiMapSurveyOfferArrived": "Keşif teklifi geldi",
+  "uiMapSurveyBusy": "Keşif ekipleri dolu (en çok {max})",
+  "@uiMapSurveyBusy": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "uiMapSurveyNoCash": "Kasa yetmiyor",
+  "uiMapSurveyOutside": "Çalışmadığın ilçe: keşif daha pahalı",
+  "uiMapSurveyHint": "Keşif zemini ortaya çıkarır ve primli bir teklif getirir.",
+  "uiMapPickNeighborhood": "{district} · mahalle seç",
+  "@uiMapPickNeighborhood": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  }
 }

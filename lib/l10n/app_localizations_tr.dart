@@ -2505,4 +2505,82 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get uiFacilitiesBody =>
       'Ofis aynı anda yürütülen şantiye ve eleman sınırını, garaj araç sınırını belirler.';
+
+  @override
+  String get uiMapExplorerTitle => 'İstanbul haritası';
+
+  @override
+  String get uiMapExplorerHint =>
+      'Yakınlaş, mahalleler görünsün. Mahalleye dokun: bilgi ve keşif.';
+
+  @override
+  String get uiMapExplorerOpen => 'İstanbul haritasını aç';
+
+  @override
+  String get uiMapLegendWorked => 'Çalışılan ilçe';
+
+  @override
+  String get uiMapLegendSite => 'Şantiye';
+
+  @override
+  String get uiMapLegendTender => 'İhale / teklif';
+
+  @override
+  String get uiMapLegendProject => 'Proje';
+
+  @override
+  String get uiMapLegendSurvey => 'Keşif';
+
+  @override
+  String uiMapPlace(String neighborhood, String district) {
+    return '$neighborhood · $district';
+  }
+
+  @override
+  String get uiMapSoil => 'Zemin';
+
+  @override
+  String get uiMapSoilUnknown => 'Bilinmiyor';
+
+  @override
+  String get uiMapHere => 'Buradaki işler';
+
+  @override
+  String get uiMapHereNone => 'Burada işin yok';
+
+  @override
+  String uiMapSurveyStart(String cost) {
+    return 'Keşif yap · $cost';
+  }
+
+  @override
+  String uiMapSurveyRunning(String time) {
+    return 'Keşif sürüyor · $time kaldı';
+  }
+
+  @override
+  String get uiMapSurveyOfferPending => 'Keşif teklifi yolda';
+
+  @override
+  String get uiMapSurveyOfferArrived => 'Keşif teklifi geldi';
+
+  @override
+  String uiMapSurveyBusy(int max) {
+    return 'Keşif ekipleri dolu (en çok $max)';
+  }
+
+  @override
+  String get uiMapSurveyNoCash => 'Kasa yetmiyor';
+
+  @override
+  String get uiMapSurveyOutside => 'Çalışmadığın ilçe: keşif daha pahalı';
+
+  @override
+  String get uiMapSurveyHint =>
+      'Keşif zemini ortaya çıkarır ve primli bir teklif getirir.';
+
+  @override
+  String uiMapPickNeighborhood(String district) {
+    return '$district · mahalle seç';
+  }
 }

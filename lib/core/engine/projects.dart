@@ -15,6 +15,8 @@ import '../models/models.dart';
 import 'ledger.dart';
 import 'settle.dart';
 
+const _eps = 1e-9; // num-ok
+
 /// balance.json → projects.types[] içinde [id]; yoksa null.
 BalanceSection? projectTypeOf(BalanceConfig b, String? id) {
   if (id == null) return null;
@@ -120,8 +122,8 @@ double projectSalesPerDay(BalanceConfig b, Economy eco, ConstructionProject c) {
       final elapsed = p.buildElapsedSec + dtSec;
       final target = math.min(
         p.unitsTotal,
-        (elapsed / daySec * projectSalesPerDay(b, eco, p) + 1e-9)
-            .floor(), // num-ok
+        // Kayan nokta hatasına karşı küçük pay. num-ok
+        (elapsed / daySec * projectSalesPerDay(b, eco, p) + _eps).floor(),
       );
       final sold = math.max(0, target - p.unitsSold);
       final income = sold * eco.projectUnitPrice(p);

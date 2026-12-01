@@ -2520,4 +2520,82 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get uiFacilitiesBody =>
       'The office sets how many sites you run at once and your staff limit; the garage sets your vehicle limit.';
+
+  @override
+  String get uiMapExplorerTitle => 'Istanbul map';
+
+  @override
+  String get uiMapExplorerHint =>
+      'Zoom in to see neighbourhoods. Tap one for info and surveys.';
+
+  @override
+  String get uiMapExplorerOpen => 'Open the Istanbul map';
+
+  @override
+  String get uiMapLegendWorked => 'Your district';
+
+  @override
+  String get uiMapLegendSite => 'Site';
+
+  @override
+  String get uiMapLegendTender => 'Tender / offer';
+
+  @override
+  String get uiMapLegendProject => 'Project';
+
+  @override
+  String get uiMapLegendSurvey => 'Survey';
+
+  @override
+  String uiMapPlace(String neighborhood, String district) {
+    return '$neighborhood · $district';
+  }
+
+  @override
+  String get uiMapSoil => 'Soil';
+
+  @override
+  String get uiMapSoilUnknown => 'Unknown';
+
+  @override
+  String get uiMapHere => 'Work here';
+
+  @override
+  String get uiMapHereNone => 'No work here';
+
+  @override
+  String uiMapSurveyStart(String cost) {
+    return 'Survey · $cost';
+  }
+
+  @override
+  String uiMapSurveyRunning(String time) {
+    return 'Surveying · $time left';
+  }
+
+  @override
+  String get uiMapSurveyOfferPending => 'Survey offer on its way';
+
+  @override
+  String get uiMapSurveyOfferArrived => 'Survey offer arrived';
+
+  @override
+  String uiMapSurveyBusy(int max) {
+    return 'Survey crews busy (max $max)';
+  }
+
+  @override
+  String get uiMapSurveyNoCash => 'Not enough cash';
+
+  @override
+  String get uiMapSurveyOutside => 'Not your district: survey costs more';
+
+  @override
+  String get uiMapSurveyHint =>
+      'A survey reveals the soil and brings a bonus offer.';
+
+  @override
+  String uiMapPickNeighborhood(String district) {
+    return '$district · pick a neighbourhood';
+  }
 }
