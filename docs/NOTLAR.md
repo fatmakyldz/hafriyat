@@ -121,3 +121,15 @@ Simülasyon (20 sa, rahat oyuncu): ofis 0:05 · Kademe 2 25:50 · sınıf F ~2,8
 - [Denge] Simülasyon oyuncusu leasinge çok yükleniyor; konut projeleri geç başlıyor. Cihazda villa projesinin ne zaman alınabildiğine bakılmalı (projects.types).
 - [Ajan 5] Yeni oyunda ilk kullanım sürerken açılış İhaleler'de, sonra Merkez'de (bilinçli).
 - [Ajan 4] Konut proje kartlarında simgeler testte kare çıktı (font yüklenmemesi); cihazda kontrol.
+
+## Aşama 8 sonu (2026-12-01) — gerçek harita ve mahalle keşfi
+
+Tüm İstanbul ilçeleri OSM sınırlarıyla (39 ilçe), yakınlaşınca 33 ilçede 672 mahalle; mahalle kartı
+ve hafriyat keşfi (zemin açığa çıkar, "Keşiften" doğrudan teklif). check.sh --quick YEŞİL (340 test).
+Web önizleme sürüm 4.
+
+- [Veri] Silivri, Çatalca, Şile, Büyükçekmece, Tuzla, Adalar için OSM mahalle sınırı yok; Pendik, Beylikdüzü, Sultanbeyli kısmi. Keşif bu ilçelerde istanbul.json listesine düşer.
+- [Ajan 2] Üst şeritteki harita simgesinin kontrastı düşük.
+- [Ajan 5] İlk kullanım 1. adım balonu, henüz ihale gelmemişken boş panoyu gösteriyor.
+- [Ajan 0] Bildirim, harita gezgininde alttaki ipucu yazısını örtüyor.
+- [Lisans] Harita verisi © OpenStreetMap katkıcıları (ODbL); atıf harita ekranında gösteriliyor, mağaza açıklamasına da eklenmeli.
