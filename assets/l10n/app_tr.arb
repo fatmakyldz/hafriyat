@@ -464,34 +464,6 @@
   "fleetQuarryDescription": "Mıcır ve kum satar: her seviyede pasif gelir artar.",
   "fleetPassiveIncomeLabel": "Pasif gelir",
   "fleetTotalPassiveLabel": "Toplam pasif gelir",
-  "fleetConstructionTitle": "Müteahhitlik",
-  "fleetConstructionDescription": "Arsa al, temeli kendi filonla kaz, kaba inşaat bitince sat. Kazının hakedişi yok; giderleri kasadan düşer.",
-  "fleetConstructionRequiredLabel": "Gereken sıra",
-  "fleetConstructionTopValue": "İlk {rank}",
-  "@fleetConstructionTopValue": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
-  "fleetConstructionRankLabel": "Şu anki sıran",
-  "fleetRankValue": "{rank}.",
-  "@fleetRankValue": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
-  "fleetConstructionLocked": "Müteahhitlik Belgesi için sıralamada ilk {rank} firma arasına gir.",
-  "@fleetConstructionLocked": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
   "fleetPlotTitle": "Arsa {number}",
   "@fleetPlotTitle": {
     "placeholders": {
@@ -500,19 +472,7 @@
       }
     }
   },
-  "fleetPlotPriceLabel": "Arsa bedeli",
-  "fleetPlotDigLabel": "Temel kazısı",
-  "fleetPlotBuildLabel": "Kaba inşaat",
   "fleetPlotSaleLabel": "Satış bedeli",
-  "fleetPlotProfitLabel": "Tahmini kâr",
-  "fleetPlotBuyButton": "Arsa al · {price}",
-  "@fleetPlotBuyButton": {
-    "placeholders": {
-      "price": {
-        "type": "String"
-      }
-    }
-  },
   "fleetPlotBlockSites": "Şantiye sınırı dolu: önce bir işi bitir.",
   "fleetPlotBlockFleet": "Boşta, elemanlı en az {haul} taşıyıcı ve {dig} kazıcı gerekli.",
   "@fleetPlotBlockFleet": {
@@ -525,9 +485,6 @@
       }
     }
   },
-  "fleetPhaseExcavation": "Temel kazılıyor",
-  "fleetPhaseBuilding": "Kaba inşaat",
-  "fleetPhaseReady": "Satışa hazır",
   "fleetPhaseDugValue": "Kazılan: %{pct}",
   "@fleetPhaseDugValue": {
     "placeholders": {
@@ -553,6 +510,234 @@
       }
     }
   },
+  "fleetVehiclesCapacity": "Araçlar {used}/{max} (garaj)",
+  "@fleetVehiclesCapacity": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetStaffCapacity": "Elemanlar {used}/{max} (ofis)",
+  "@fleetStaffCapacity": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetSitesCapacity": "Şantiye {used}/{max} (ofis)",
+  "@fleetSitesCapacity": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetGarageFull": "Garaj dolu: {used}/{max} araç. Yeni araç için garajı büyüt.",
+  "@fleetGarageFull": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetOfficeFull": "Ofis dolu: {used}/{max} eleman. Yeni eleman için ofisi büyüt.",
+  "@fleetOfficeFull": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetGoGarageButton": "Şirket → Garajı büyüt",
+  "fleetGoOfficeButton": "Şirket → Ofisi büyüt",
+  "fleetProjectsTitle": "Projeler",
+  "fleetMyProjectsTitle": "Projelerim",
+  "fleetNewProjectSection": "Yeni proje",
+  "fleetProjectsEmptyTitle": "İlk konut projeni başlat",
+  "fleetProjectsEmptyBody": "Arsayı al, temeli kendi filonla kaz, katları çık, daireleri sat. Aşağıdan bir yapı türü seç.",
+  "fleetProjectType": "{type, select, villa{Villa} apartman{Apartman} site{Site} rezidans{Rezidans} other{Konut}}",
+  "@fleetProjectType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStage": "{phase, select, excavation{Hafriyat} foundation{Temel} structure{Kaba} finishing{İnce} sales{Satış} other{Bitti}}",
+  "@fleetStage": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStageLong": "{phase, select, excavation{Hafriyat} foundation{Temel} structure{Kaba inşaat} finishing{İnce işler} sales{Satış} other{Bitti}}",
+  "@fleetStageLong": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStartPhaseButton": "{phase, select, foundation{Temeli başlat} structure{Kaba inşaatı başlat} other{İnce işleri başlat}} · {price}",
+  "@fleetStartPhaseButton": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStartProjectButton": "Projeyi başlat · {price}",
+  "@fleetStartProjectButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetNewProjectTitle": "{type} projesi",
+  "@fleetNewProjectTitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetNewProjectHint": "Arsa bedeli şimdi ödenir; her aşamanın bedeli o aşama başlarken. Hafriyat şantiye olarak açılır ve kendi filonla kazılır.",
+  "fleetProjectMoneyLine": "Harcanan {spent} · Hasılat {revenue} · Tahmini kâr {profit}",
+  "@fleetProjectMoneyLine": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "revenue": {
+        "type": "String"
+      },
+      "profit": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetUnitsSold": "{sold}/{total} konut satıldı",
+  "@fleetUnitsSold": {
+    "placeholders": {
+      "sold": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetUnitsCount": "{count, plural, other{{count} konut}}",
+  "@fleetUnitsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetClassLetter": "{level, select, 1{H} 2{G} 3{F} 4{E} 5{D} 6{C} 7{B} other{A}}",
+  "@fleetClassLetter": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetClassRequired": "{cls} sınıfı gerekir",
+  "@fleetClassRequired": {
+    "placeholders": {
+      "cls": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetAwaitingBadge": "Bedel bekliyor",
+  "fleetAddressLabel": "Adres",
+  "fleetStageLabel": "Aşama",
+  "fleetUnitsLabel": "Konut sayısı",
+  "fleetUnitPriceLabel": "Konut fiyatı",
+  "fleetSalesSpeedLabel": "Satış hızı",
+  "fleetSalesSpeedValue": "≈ {rate} konut/gün",
+  "@fleetSalesSpeedValue": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetUnitsLeftLabel": "Kalan konut",
+  "fleetSalesEtaLabel": "Tahmini bitiş",
+  "fleetDaysValue": "{count, plural, other{{count} gün}}",
+  "@fleetDaysValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetDaysApproxValue": "≈ {count} gün",
+  "@fleetDaysApproxValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetSpentLabel": "Harcanan",
+  "fleetRevenueLabel": "Hasılat",
+  "fleetRemainingCostLabel": "Kalan aşama bedeli",
+  "fleetEstProfitLabel": "Tahmini kâr",
+  "fleetEstProfitValue": "{profit} (%{pct})",
+  "@fleetEstProfitValue": {
+    "placeholders": {
+      "profit": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetPendingPhaseHint": "Bedeli ödeyince süre işlemeye başlar.",
+  "fleetProjectDoneNote": "Proje tamamlandı: tüm konutlar satıldı.",
+  "fleetSalesHint": "Konutlar ilçe fiyatına ve talebe göre zamanla satılır; hasılat kasaya girer.",
+  "fleetDistrictMultLabel": "İlçe fiyat çarpanı",
+  "fleetMultValue": "×{mult}",
+  "@fleetMultValue": {
+    "placeholders": {
+      "mult": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetLandCostLabel": "Arsa bedeli",
+  "fleetExcavationLabel": "Hafriyat (kendi filon)",
+  "fleetTotalInvestmentLabel": "Toplam yatırım",
+  "fleetEstRevenueLabel": "Tahmini hasılat",
+  "fleetBuildTimeLabel": "İnşaat süresi",
+  "fleetProjectBlockDistrict": "Bu ilçede çalışmıyorsun.",
   "metaWheelTitle": "Günlük Çark",
   "metaWheelTooltip": "Günlük çark",
   "metaWheelSpinFree": "Bedava çevir",
@@ -1761,5 +1946,252 @@
       }
     }
   },
-  "uiGoalBranchReady": "Yeni şube açabilirsin"
+  "uiGoalBranchReady": "Yeni şube açabilirsin",
+  "uiTabDashboard": "Merkez",
+  "uiTabProjects": "Projeler",
+  "uiClass0": "H",
+  "uiClass1": "G",
+  "uiClass2": "F",
+  "uiClass3": "E",
+  "uiClass4": "D",
+  "uiClass5": "C",
+  "uiClass6": "B",
+  "uiClass7": "A",
+  "uiTopClass": "Sınıf {name}",
+  "@uiTopClass": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "uiClassTitle": "Firma sınıfı",
+  "uiClassNext": "Sınıf {name} şartları",
+  "@uiClassNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "uiClassMax": "En üst sınıf — tüm işler açık",
+  "uiClassReqM3": "İş deneyimi",
+  "uiClassReqTurnover": "Toplam ciro",
+  "uiClassReqReputation": "Kazanılan İtibar",
+  "uiClassUnlocks": "Sınıf yükseldikçe büyük kademeler açılır: Kademe 4 → D, Kademe 5 → C, mega → A.",
+  "uiGoalClassM3": "Sınıf {name}: {volume} kaldı",
+  "@uiGoalClassM3": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "uiGoalClassTurnover": "Sınıf {name}: {money} ciro kaldı",
+  "@uiGoalClassTurnover": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "money": {
+        "type": "String"
+      }
+    }
+  },
+  "uiGoalClassReputation": "Sınıf {name}: {count} İtibar kaldı",
+  "@uiGoalClassReputation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiDashDate": "{month}. ay · {day}. gün",
+  "@uiDashDate": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "uiKpiMonthIncome": "Bu ay ciro",
+  "uiKpiMonthExpenses": "Bu ay gider",
+  "uiKpiMonthNet": "Bu ay net kâr",
+  "uiKpiMonthJobs": "Bu ay biten iş",
+  "uiKpiTotalEarned": "Toplam ciro",
+  "uiKpiJobsDone": "Tamamlanan iş",
+  "uiKpiSites": "Aktif şantiye",
+  "uiKpiFleet": "Filo kullanımı",
+  "uiCountOf": "{count}/{total}",
+  "@uiCountOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiChartTitle": "Son {days} gün gelir – gider",
+  "@uiChartTitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "uiChartIncome": "Gelir",
+  "uiChartExpenses": "Gider",
+  "uiChartNet": "Net",
+  "uiChartEmpty": "İlk günler: ilk hakedişle birlikte grafik dolmaya başlar.",
+  "uiChartDay": "{day}. gün",
+  "@uiChartDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "uiChartToday": "Bugün",
+  "uiDashSitesTitle": "Aktif şantiyeler",
+  "uiDashSitesEmpty": "Şu an şantiye yok. İhalelerden ya da doğrudan tekliflerden iş al.",
+  "uiDashSiteLeft": "{time} kaldı",
+  "@uiDashSiteLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "uiDashSiteLate": "Süre aşıldı",
+  "uiDashSitePaymentReady": "Hakediş hazır",
+  "uiDashSiteProject": "Konut hafriyatı",
+  "uiDashSitesMore": "{count, plural, other{+{count} şantiye daha}}",
+  "@uiDashSitesMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiDashPendingTitle": "Bekleyenler",
+  "uiDashPendingTenders": "Açık ihale",
+  "uiDashPendingOffers": "Doğrudan teklif",
+  "uiDashPendingPayments": "Hakediş bekleyen",
+  "uiDashAlertsTitle": "Uyarılar",
+  "uiAlertNone": "Her şey yolunda.",
+  "uiAlertCrewless": "{count, plural, other{{count} araç elemansız duruyor}}",
+  "@uiAlertCrewless": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiAlertSitesFull": "Şantiye kapasitesi dolu ({count}/{total}) — ofisi büyüt",
+  "@uiAlertSitesFull": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiAlertGarageFull": "Garaj dolu ({count}/{total}) — garajı büyüt",
+  "@uiAlertGarageFull": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiAlertMissions": "{count, plural, other{{count} görev ödülü alınmayı bekliyor}}",
+  "@uiAlertMissions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiAlertWheel": "Günlük çark hazır — üst şeritten çevir",
+  "uiDashJobsTitle": "Son işler",
+  "uiDashJobsEmpty": "Henüz biten iş yok. Biten her iş burada listelenir.",
+  "uiJobsColAddress": "Adres",
+  "uiJobsColClient": "İşveren",
+  "uiJobsColPrice": "Bedel",
+  "uiJobsColNet": "Net kâr",
+  "uiJobsColTime": "Süre",
+  "uiJobsTender": "İhale",
+  "uiJobsOnTime": "Zamanında",
+  "uiJobsLate": "Gecikti",
+  "uiDashAddress": "{district} · {neighborhood}",
+  "@uiDashAddress": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      },
+      "neighborhood": {
+        "type": "String"
+      }
+    }
+  },
+  "uiOfficeTitle": "Merkez ofis",
+  "uiGarageTitle": "Garaj",
+  "uiFacilityLevel": "Seviye {level}/{max}",
+  "@uiFacilityLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "uiOfficeLimits": "{sites} şantiye · {staff} eleman",
+  "@uiOfficeLimits": {
+    "placeholders": {
+      "sites": {
+        "type": "int"
+      },
+      "staff": {
+        "type": "int"
+      }
+    }
+  },
+  "uiGarageLimits": "{count} araç",
+  "@uiGarageLimits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiFacilityNext": "Sonraki: {value}",
+  "@uiFacilityNext": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uiFacilityUpgrade": "Büyüt",
+  "uiFacilityMax": "En üst seviye",
+  "uiFacilitiesTitle": "Ofis ve garaj",
+  "uiFacilitiesBody": "Ofis aynı anda yürütülen şantiye ve eleman sınırını, garaj araç sınırını belirler."
 }

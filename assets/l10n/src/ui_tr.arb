@@ -371,5 +371,252 @@
       }
     }
   },
-  "uiGoalBranchReady": "Yeni şube açabilirsin"
+  "uiGoalBranchReady": "Yeni şube açabilirsin",
+  "uiTabDashboard": "Merkez",
+  "uiTabProjects": "Projeler",
+  "uiClass0": "H",
+  "uiClass1": "G",
+  "uiClass2": "F",
+  "uiClass3": "E",
+  "uiClass4": "D",
+  "uiClass5": "C",
+  "uiClass6": "B",
+  "uiClass7": "A",
+  "uiTopClass": "Sınıf {name}",
+  "@uiTopClass": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "uiClassTitle": "Firma sınıfı",
+  "uiClassNext": "Sınıf {name} şartları",
+  "@uiClassNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "uiClassMax": "En üst sınıf — tüm işler açık",
+  "uiClassReqM3": "İş deneyimi",
+  "uiClassReqTurnover": "Toplam ciro",
+  "uiClassReqReputation": "Kazanılan İtibar",
+  "uiClassUnlocks": "Sınıf yükseldikçe büyük kademeler açılır: Kademe 4 → D, Kademe 5 → C, mega → A.",
+  "uiGoalClassM3": "Sınıf {name}: {volume} kaldı",
+  "@uiGoalClassM3": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "uiGoalClassTurnover": "Sınıf {name}: {money} ciro kaldı",
+  "@uiGoalClassTurnover": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "money": {
+        "type": "String"
+      }
+    }
+  },
+  "uiGoalClassReputation": "Sınıf {name}: {count} İtibar kaldı",
+  "@uiGoalClassReputation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiDashDate": "{month}. ay · {day}. gün",
+  "@uiDashDate": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "uiKpiMonthIncome": "Bu ay ciro",
+  "uiKpiMonthExpenses": "Bu ay gider",
+  "uiKpiMonthNet": "Bu ay net kâr",
+  "uiKpiMonthJobs": "Bu ay biten iş",
+  "uiKpiTotalEarned": "Toplam ciro",
+  "uiKpiJobsDone": "Tamamlanan iş",
+  "uiKpiSites": "Aktif şantiye",
+  "uiKpiFleet": "Filo kullanımı",
+  "uiCountOf": "{count}/{total}",
+  "@uiCountOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiChartTitle": "Son {days} gün gelir – gider",
+  "@uiChartTitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "uiChartIncome": "Gelir",
+  "uiChartExpenses": "Gider",
+  "uiChartNet": "Net",
+  "uiChartEmpty": "İlk günler: ilk hakedişle birlikte grafik dolmaya başlar.",
+  "uiChartDay": "{day}. gün",
+  "@uiChartDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "uiChartToday": "Bugün",
+  "uiDashSitesTitle": "Aktif şantiyeler",
+  "uiDashSitesEmpty": "Şu an şantiye yok. İhalelerden ya da doğrudan tekliflerden iş al.",
+  "uiDashSiteLeft": "{time} kaldı",
+  "@uiDashSiteLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "uiDashSiteLate": "Süre aşıldı",
+  "uiDashSitePaymentReady": "Hakediş hazır",
+  "uiDashSiteProject": "Konut hafriyatı",
+  "uiDashSitesMore": "{count, plural, other{+{count} şantiye daha}}",
+  "@uiDashSitesMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiDashPendingTitle": "Bekleyenler",
+  "uiDashPendingTenders": "Açık ihale",
+  "uiDashPendingOffers": "Doğrudan teklif",
+  "uiDashPendingPayments": "Hakediş bekleyen",
+  "uiDashAlertsTitle": "Uyarılar",
+  "uiAlertNone": "Her şey yolunda.",
+  "uiAlertCrewless": "{count, plural, other{{count} araç elemansız duruyor}}",
+  "@uiAlertCrewless": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiAlertSitesFull": "Şantiye kapasitesi dolu ({count}/{total}) — ofisi büyüt",
+  "@uiAlertSitesFull": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiAlertGarageFull": "Garaj dolu ({count}/{total}) — garajı büyüt",
+  "@uiAlertGarageFull": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiAlertMissions": "{count, plural, other{{count} görev ödülü alınmayı bekliyor}}",
+  "@uiAlertMissions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiAlertWheel": "Günlük çark hazır — üst şeritten çevir",
+  "uiDashJobsTitle": "Son işler",
+  "uiDashJobsEmpty": "Henüz biten iş yok. Biten her iş burada listelenir.",
+  "uiJobsColAddress": "Adres",
+  "uiJobsColClient": "İşveren",
+  "uiJobsColPrice": "Bedel",
+  "uiJobsColNet": "Net kâr",
+  "uiJobsColTime": "Süre",
+  "uiJobsTender": "İhale",
+  "uiJobsOnTime": "Zamanında",
+  "uiJobsLate": "Gecikti",
+  "uiDashAddress": "{district} · {neighborhood}",
+  "@uiDashAddress": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      },
+      "neighborhood": {
+        "type": "String"
+      }
+    }
+  },
+  "uiOfficeTitle": "Merkez ofis",
+  "uiGarageTitle": "Garaj",
+  "uiFacilityLevel": "Seviye {level}/{max}",
+  "@uiFacilityLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "uiOfficeLimits": "{sites} şantiye · {staff} eleman",
+  "@uiOfficeLimits": {
+    "placeholders": {
+      "sites": {
+        "type": "int"
+      },
+      "staff": {
+        "type": "int"
+      }
+    }
+  },
+  "uiGarageLimits": "{count} araç",
+  "@uiGarageLimits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiFacilityNext": "Sonraki: {value}",
+  "@uiFacilityNext": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uiFacilityUpgrade": "Büyüt",
+  "uiFacilityMax": "En üst seviye",
+  "uiFacilitiesTitle": "Ofis ve garaj",
+  "uiFacilitiesBody": "Ofis aynı anda yürütülen şantiye ve eleman sınırını, garaj araç sınırını belirler."
 }

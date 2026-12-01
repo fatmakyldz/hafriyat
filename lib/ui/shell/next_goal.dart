@@ -3,7 +3,8 @@
 import '../../core/core.dart';
 
 enum NextGoalKind {
-  /// Bir sonraki şirket seviyesine kalan hacim.
+  /// Bir sonraki firma sınıfı (Aşama 7: m³ + ciro + İtibar); [NextGoal.need] en geride
+  /// kalan şart, [NextGoal.remaining] ona kalan miktar.
   level,
 
   /// Sıralamada bir üstteki firmayı geçmek için kalan hacim.
@@ -25,8 +26,17 @@ enum NextGoalKind {
   leader,
 }
 
+/// Firma sınıfı şartı (Bölüm 16.3).
+enum ClassNeed { m3, turnover, reputation }
+
 class NextGoal {
-  const NextGoal(this.kind, {this.target = 0, this.remainingM3 = 0});
+  const NextGoal(
+    this.kind, {
+    this.target = 0,
+    this.remainingM3 = 0,
+    this.need = ClassNeed.m3,
+    this.remaining = 0,
+  });
 
   final NextGoalKind kind;
 
@@ -35,6 +45,11 @@ class NextGoal {
 
   /// Hedefe kalan hacim (m³, > 0).
   final double remainingM3;
+
+  /// [NextGoalKind.level]: en geride kalan sınıf şartı ve ona kalan miktar
+  /// (m³, ₺ ya da İtibar).
+  final ClassNeed need;
+  final double remaining;
 
   /// Dokununca gidilecek sekme.
   ShellTab get tab => ShellTab.company;
@@ -48,10 +63,12 @@ class NextGoal {
       other is NextGoal &&
       other.kind == kind &&
       other.target == target &&
-      other.remainingM3 == remainingM3;
+      other.remainingM3 == remainingM3 &&
+      other.need == need &&
+      other.remaining == remaining;
 
   @override
-  int get hashCode => Object.hash(kind, target, remainingM3);
+  int get hashCode => Object.hash(kind, target, remainingM3, need, remaining);
 }
 
 /// Sıradaki hedef: önce şirket seviyesi, sonra sıralamada birinciliğe tırmanış;
@@ -83,11 +100,7 @@ NextGoal nextGoalFor(
     return const NextGoal(NextGoalKind.branchReady);
   }
   if (level < thresholds.length) {
-    return NextGoal(
-      NextGoalKind.level,
-      target: level + 1,
-      remainingM3: _atLeastOne(thresholds[level] - total),
-    );
+    return _classGoal(state, balance, thresholds[level]);
   }
   if (rank > 1) {
     final above = state.rivals.map((r) => r.totalDugM3).toList()
@@ -129,6 +142,53 @@ int? _cheapestPerkCost(HoldingState holding, BalanceConfig balance) {
     if (best == null || cost < best) best = cost;
   }
   return best;
+}
+
+/// Sınıf hedefi: üç şarttan (m³, ciro, İtibar) oranca en geride olanı öne çıkar.
+/// Şartlar balance.json → company.levelThresholdsM3 / levelTurnover / levelReputation
+/// (Economy.nextClassRequirements ile aynı kaynak); ciro stats.totalEarned, İtibar
+/// holding.reputationEarned.
+NextGoal _classGoal(GameState state, BalanceConfig balance, double needM3) {
+  final c = balance.company;
+  final level = state.company.level;
+  final total = state.company.totalDugM3;
+  double at(String key) {
+    if (!c.has(key)) return 0;
+    final list = c.dList(key);
+    return level < list.length ? list[level] : 0;
+  }
+
+  final candidates = <(ClassNeed, double, double)>[
+    (ClassNeed.m3, total, needM3),
+    (
+      ClassNeed.turnover,
+      state.company.stats.totalEarned.toDouble(),
+      at('levelTurnover'),
+    ),
+    (
+      ClassNeed.reputation,
+      state.holding.reputationEarned.toDouble(),
+      at('levelReputation'),
+    ),
+  ].where((e) => e.$2 < e.$3).toList();
+  final remainingM3 = _atLeastOne(needM3 - total);
+  if (candidates.isEmpty) {
+    // Şartlar tutuyor; motor bir sonraki tick'te sınıfı yükseltir.
+    return NextGoal(
+      NextGoalKind.level,
+      target: level + 1,
+      remainingM3: remainingM3,
+    );
+  }
+  candidates.sort((a, b) => (a.$2 / a.$3).compareTo(b.$2 / b.$3));
+  final (need, current, target) = candidates.first;
+  return NextGoal(
+    NextGoalKind.level,
+    target: level + 1,
+    remainingM3: remainingM3,
+    need: need,
+    remaining: _atLeastOne(target - current),
+  );
 }
 
 double _atLeastOne(double v) => v < 1 ? 1 : v.ceilToDouble();

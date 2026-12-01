@@ -205,7 +205,9 @@ void main() {
     final s = c.read(gameStateProvider);
     expect(s.rivals.first.totalDugM3, greaterThan(rival0));
     expect(s.company.unlockedRegionIds, isNot(contains('pendik')));
-    expect(s.company.level, eco.companyLevelFor(target));
+    // Aşama 7: yalnız m³ sınıf atlatmaz (ciro ve İtibar şartı da var).
+    expect(eco.companyLevelFor(target), greaterThan(1));
+    expect(s.company.level, 1);
   });
 
   test('newId benzersiz', () {

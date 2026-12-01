@@ -321,7 +321,7 @@ class DefaultEconomy implements Economy {
     final openSites = state.jobs
         .where((j) => j.status != JobStatus.paid)
         .length;
-    if (openSites >= maxConcurrentSites(state.company.level)) return false;
+    if (openSites >= siteCapacity(state)) return false;
     return pickVehiclesFor(tender, state).isNotEmpty;
   }
 
@@ -510,41 +510,113 @@ class DefaultEconomy implements Economy {
   int branchReputationCost(GameState state) =>
       _branchCost(state, 'reputationCostBase', 'reputationCostGrowth');
 
-  // ── Aşama 7 eki — TODO(Ajan1) ───────────────────────────────────
+  // ── Aşama 7 eki (Bölüm 16) ──────────────────────────────────────
+
+  /// Listeden seviyeye (1'den) göre değer; liste dışı seviyeler uca kırpılır.
+  static T _byLevel<T>(List<T> list, int level) =>
+      list[(level - 1).clamp(0, list.length - 1)];
+
+  /// Ofis/garaj için bir sonraki seviyenin bedeli (costByLevel[level − 1]); azamide null.
+  static int? _nextLevelCost(BalanceSection section, int level) {
+    final costs = section.iList('costByLevel');
+    final idx = level - 1;
+    if (level >= section.i('maxLevel') || idx < 0 || idx >= costs.length) {
+      return null;
+    }
+    return costs[idx];
+  }
 
   @override
-  int siteCapacity(GameState state) => throw UnimplementedError();
+  int siteCapacity(GameState state) =>
+      _byLevel(balance.office.iList('maxSitesByLevel'), state.officeLevel);
 
   @override
-  int vehicleCapacity(GameState state) => throw UnimplementedError();
+  int vehicleCapacity(GameState state) =>
+      _byLevel(balance.garage.iList('maxVehiclesByLevel'), state.garageLevel);
 
   @override
-  int staffCapacity(GameState state) => throw UnimplementedError();
+  int staffCapacity(GameState state) =>
+      _byLevel(balance.office.iList('maxStaffByLevel'), state.officeLevel);
 
   @override
-  int? officeUpgradeCost(GameState state) => throw UnimplementedError();
+  int? officeUpgradeCost(GameState state) =>
+      _nextLevelCost(balance.office, state.officeLevel);
 
   @override
-  int? garageUpgradeCost(GameState state) => throw UnimplementedError();
+  int? garageUpgradeCost(GameState state) =>
+      _nextLevelCost(balance.garage, state.garageLevel);
 
+  /// Sınıf (company.level) L'den L+1'e: levelThresholdsM3[L], levelTurnover[L],
+  /// levelReputation[L] üçü birlikte (stats.totalEarned, holding.reputationEarned).
   @override
   ({double dugM3, int turnover, int reputation})? nextClassRequirements(
     GameState state,
-  ) => throw UnimplementedError();
+  ) {
+    final c = balance.company;
+    final m3 = c.dList('levelThresholdsM3');
+    final turnover = c.iList('levelTurnover');
+    final rep = c.iList('levelReputation');
+    final idx = state.company.level;
+    if (idx < 0 ||
+        idx >= m3.length ||
+        idx >= turnover.length ||
+        idx >= rep.length) {
+      return null;
+    }
+    return (dugM3: m3[idx], turnover: turnover[idx], reputation: rep[idx]);
+  }
+
+  /// balance.json → projects.types[] içinde [id]; yoksa null.
+  BalanceSection? projectType(String? id) {
+    if (id == null) return null;
+    return balance.projects
+        .subList('types')
+        .where((t) => t.s('id') == id)
+        .firstOrNull;
+  }
+
+  /// Aşamanın [bedel oranı, süre sn] çifti; bedelsiz/süresiz aşamada null.
+  List<double>? projectPhaseSpec(String? buildingTypeId, ConstructionPhase p) {
+    final type = projectType(buildingTypeId);
+    if (type == null) return null;
+    final phases = type.sub('phases');
+    if (!phases.has(p.name)) return null;
+    return phases.dList(p.name);
+  }
 
   @override
-  int projectLandCost(String buildingTypeId, String districtId) =>
-      throw UnimplementedError();
+  int projectLandCost(String buildingTypeId, String districtId) {
+    final type = projectType(buildingTypeId);
+    if (type == null) return 0;
+    return (type.d('landPerUnit') *
+            type.i('units') *
+            districtPriceMult(districtId))
+        .round();
+  }
 
   @override
-  int projectPhaseCost(ConstructionProject project, ConstructionPhase phase) =>
-      throw UnimplementedError();
+  int projectPhaseCost(ConstructionProject project, ConstructionPhase phase) {
+    final type = projectType(project.buildingType);
+    final spec = projectPhaseSpec(project.buildingType, phase);
+    if (type == null || spec == null || spec.isEmpty) return 0;
+    return (type.d('unitPrice') *
+            project.unitsTotal *
+            spec.first *
+            districtPriceMult(project.districtId ?? ''))
+        .round();
+  }
 
   @override
-  int projectUnitPrice(ConstructionProject project) =>
-      throw UnimplementedError();
+  int projectUnitPrice(ConstructionProject project) {
+    final type = projectType(project.buildingType);
+    if (type == null) return 0;
+    return (type.d('unitPrice') * districtPriceMult(project.districtId ?? ''))
+        .round();
+  }
 
   @override
-  bool projectTypeUnlocked(String buildingTypeId, GameState state) =>
-      throw UnimplementedError();
+  bool projectTypeUnlocked(String buildingTypeId, GameState state) {
+    final type = projectType(buildingTypeId);
+    return type != null && type.i('unlockLevel') <= state.company.level;
+  }
 }

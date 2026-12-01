@@ -1,4 +1,5 @@
-// Ajan 5 — Şirket sekmesi (kasa, seviye, sıralama, ayarlar, dil). Giriş noktası sabit.
+// Ajan 5 — Şirket sekmesi (kasa, firma sınıfı, ofis/garaj, sıralama, ayarlar, dil).
+// Giriş noktası sabit.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,6 +9,8 @@ import '../../l10n/app_localizations.dart';
 import '../district/district_map.dart';
 import '../district/district_picker_page.dart';
 import '../kit/kit.dart';
+import 'company_class.dart';
+import 'facilities.dart';
 import 'holding_page.dart';
 import 'identity_page.dart';
 
@@ -74,7 +77,6 @@ class _CompanyMainState extends ConsumerState<_CompanyMain> {
     final l = AppLocalizations.of(context);
     final s = ref.watch(gameStateProvider);
     final economy = ref.watch(economyProvider);
-    final balance = ref.watch(balanceProvider);
     final sections = ref.watch(companySectionsProvider);
     final rank = economy.playerRank(s);
     final locale = Localizations.localeOf(context).toString();
@@ -97,7 +99,7 @@ class _CompanyMainState extends ConsumerState<_CompanyMain> {
     _revealPlayer(rank);
 
     final openSites = s.jobs.where((j) => j.status != JobStatus.paid).length;
-    final maxSites = economy.maxConcurrentSites(s.company.level);
+    final maxSites = economy.siteCapacity(s);
 
     const hPad = EdgeInsets.symmetric(horizontal: AppSizes.gapLarge);
     Widget title(String text) => Padding(
@@ -161,8 +163,8 @@ class _CompanyMainState extends ConsumerState<_CompanyMain> {
                     ),
                     Expanded(
                       child: StatTile(
-                        label: l.uiCompanyLevel,
-                        value: Text(s.company.level.toString()),
+                        label: l.uiClassTitle,
+                        value: Text(companyClassName(l, s.company.level)),
                       ),
                     ),
                     Expanded(
@@ -187,13 +189,10 @@ class _CompanyMainState extends ConsumerState<_CompanyMain> {
                   AppSizes.gapLarge,
                   0,
                 ),
-                child: _LevelProgress(
-                  level: s.company.level,
-                  totalDugM3: s.company.totalDugM3,
-                  thresholds: balance.company.dList('levelThresholdsM3'),
-                  m3: m3,
-                ),
+                child: const GameCard(child: ClassProgress()),
               ),
+              title(l.uiFacilitiesTitle),
+              const Padding(padding: hPad, child: FacilityCards()),
               title(l.uiBranchesTitle),
               const Padding(padding: hPad, child: _Branches()),
               title(l.uiRankingTitle(rows.length)),
@@ -226,73 +225,6 @@ class _CompanyMainState extends ConsumerState<_CompanyMain> {
                   child: Builder(builder: b),
                 ),
             ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// Seviye ilerleme çubuğu: toplam kazı → bir sonraki seviye eşiği.
-class _LevelProgress extends StatelessWidget {
-  const _LevelProgress({
-    required this.level,
-    required this.totalDugM3,
-    required this.thresholds,
-    required this.m3,
-  });
-
-  final int level;
-  final double totalDugM3;
-  final List<double> thresholds;
-  final String Function(double) m3;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final atMax = level >= thresholds.length;
-    final from = thresholds[(level - 1).clamp(0, thresholds.length - 1)];
-    final to = atMax ? from : thresholds[level];
-    final progress = atMax || to <= from
-        ? 1.0
-        : ((totalDugM3 - from) / (to - from)).clamp(0.0, 1.0);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                atMax
-                    ? l.uiLevelMaxTitle(level)
-                    : l.uiLevelProgressTitle(level, level + 1),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: displayStyle(AppSizes.bodyText),
-              ),
-            ),
-            Text(
-              atMax
-                  ? m3(totalDugM3)
-                  : l.uiProgressValue(m3(totalDugM3), m3(to)),
-              maxLines: 1,
-              style: displayStyle(AppSizes.bodyText, color: AppColors.steel),
-            ),
-          ],
-        ),
-        const SizedBox(height: AppSizes.gapTiny),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(AppSizes.progressHeight),
-          child: TweenAnimationBuilder<double>(
-            tween: Tween(end: progress),
-            duration: AppDurations.moneyCountUp,
-            curve: Curves.easeOutCubic,
-            builder: (context, v, _) => LinearProgressIndicator(
-              value: v,
-              minHeight: AppSizes.progressHeight,
-              color: AppColors.yellow,
-              backgroundColor: AppColors.card,
-            ),
           ),
         ),
       ],

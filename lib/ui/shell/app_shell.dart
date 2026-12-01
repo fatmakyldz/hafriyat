@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/core.dart';
 import '../../l10n/app_localizations.dart';
+import '../company/company_class.dart';
 import '../company/holding_page.dart';
 import '../company/identity_page.dart';
 import '../kit/kit.dart';
@@ -92,7 +93,7 @@ class _AppShellState extends ConsumerState<AppShell> {
   }
 }
 
-// ── Üst şerit (32 px): logo · kasa · hedef · seviye · sıra ─────────────────────────────
+// ── Üst şerit (32 px): logo · kasa · hedef · firma sınıfı · sıra ─────────────────────────────
 
 class _TopBar extends ConsumerWidget {
   const _TopBar();
@@ -181,9 +182,12 @@ class _TopBar extends ConsumerWidget {
                 const Expanded(child: _GoalChip()),
                 const SizedBox(width: AppSizes.gapMedium),
                 _TopChip(
-                  icon: Icons.trending_up_rounded,
-                  text: l.uiTopLevel(level),
+                  icon: Icons.workspace_premium_rounded,
+                  text: l.uiTopClass(companyClassName(l, level)),
                   style: textStyle,
+                  onTap: () => ref
+                      .read(currentTabProvider.notifier)
+                      .go(ShellTab.company),
                 ),
                 const SizedBox(width: AppSizes.gapMedium),
                 _TopChip(
@@ -227,10 +231,20 @@ class _GoalChip extends ConsumerWidget {
         goal.kind == NextGoalKind.perkReady ||
         goal.kind == NextGoalKind.branchReady;
     final text = switch (goal.kind) {
-      NextGoalKind.level => l.uiGoalLevel(
-        goal.target,
-        formatVolumeShort(context, goal.remainingM3),
-      ),
+      NextGoalKind.level => switch (goal.need) {
+        ClassNeed.m3 => l.uiGoalClassM3(
+          companyClassName(l, goal.target),
+          formatVolumeShort(context, goal.remaining),
+        ),
+        ClassNeed.turnover => l.uiGoalClassTurnover(
+          companyClassName(l, goal.target),
+          formatMoney(context, goal.remaining.round()),
+        ),
+        ClassNeed.reputation => l.uiGoalClassReputation(
+          companyClassName(l, goal.target),
+          goal.remaining.round(),
+        ),
+      },
       NextGoalKind.rank => l.uiGoalRank(
         goal.target,
         formatVolumeShort(context, goal.remainingM3),
@@ -467,7 +481,7 @@ class _TopChip extends StatelessWidget {
   }
 }
 
-// ── Alt simge menüsü (52 px, 5 sekme, ortalanmış) ──────────────────────
+// ── Alt simge menüsü (52 px, 7 sekme, ortalanmış) ──────────────────────
 
 class _BottomNav extends ConsumerWidget {
   const _BottomNav({required this.selected, required this.seenCandidatesDay});

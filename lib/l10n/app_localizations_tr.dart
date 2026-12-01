@@ -546,57 +546,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fleetTotalPassiveLabel => 'Toplam pasif gelir';
 
   @override
-  String get fleetConstructionTitle => 'Müteahhitlik';
-
-  @override
-  String get fleetConstructionDescription =>
-      'Arsa al, temeli kendi filonla kaz, kaba inşaat bitince sat. Kazının hakedişi yok; giderleri kasadan düşer.';
-
-  @override
-  String get fleetConstructionRequiredLabel => 'Gereken sıra';
-
-  @override
-  String fleetConstructionTopValue(int rank) {
-    return 'İlk $rank';
-  }
-
-  @override
-  String get fleetConstructionRankLabel => 'Şu anki sıran';
-
-  @override
-  String fleetRankValue(int rank) {
-    return '$rank.';
-  }
-
-  @override
-  String fleetConstructionLocked(int rank) {
-    return 'Müteahhitlik Belgesi için sıralamada ilk $rank firma arasına gir.';
-  }
-
-  @override
   String fleetPlotTitle(int number) {
     return 'Arsa $number';
   }
 
   @override
-  String get fleetPlotPriceLabel => 'Arsa bedeli';
-
-  @override
-  String get fleetPlotDigLabel => 'Temel kazısı';
-
-  @override
-  String get fleetPlotBuildLabel => 'Kaba inşaat';
-
-  @override
   String get fleetPlotSaleLabel => 'Satış bedeli';
-
-  @override
-  String get fleetPlotProfitLabel => 'Tahmini kâr';
-
-  @override
-  String fleetPlotBuyButton(String price) {
-    return 'Arsa al · $price';
-  }
 
   @override
   String get fleetPlotBlockSites => 'Şantiye sınırı dolu: önce bir işi bitir.';
@@ -605,15 +560,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String fleetPlotBlockFleet(int haul, int dig) {
     return 'Boşta, elemanlı en az $haul taşıyıcı ve $dig kazıcı gerekli.';
   }
-
-  @override
-  String get fleetPhaseExcavation => 'Temel kazılıyor';
-
-  @override
-  String get fleetPhaseBuilding => 'Kaba inşaat';
-
-  @override
-  String get fleetPhaseReady => 'Satışa hazır';
 
   @override
   String fleetPhaseDugValue(String pct) {
@@ -632,6 +578,252 @@ class AppLocalizationsTr extends AppLocalizations {
   String fleetSellButton(String price) {
     return 'Sat · $price';
   }
+
+  @override
+  String fleetVehiclesCapacity(int used, int max) {
+    return 'Araçlar $used/$max (garaj)';
+  }
+
+  @override
+  String fleetStaffCapacity(int used, int max) {
+    return 'Elemanlar $used/$max (ofis)';
+  }
+
+  @override
+  String fleetSitesCapacity(int used, int max) {
+    return 'Şantiye $used/$max (ofis)';
+  }
+
+  @override
+  String fleetGarageFull(int used, int max) {
+    return 'Garaj dolu: $used/$max araç. Yeni araç için garajı büyüt.';
+  }
+
+  @override
+  String fleetOfficeFull(int used, int max) {
+    return 'Ofis dolu: $used/$max eleman. Yeni eleman için ofisi büyüt.';
+  }
+
+  @override
+  String get fleetGoGarageButton => 'Şirket → Garajı büyüt';
+
+  @override
+  String get fleetGoOfficeButton => 'Şirket → Ofisi büyüt';
+
+  @override
+  String get fleetProjectsTitle => 'Projeler';
+
+  @override
+  String get fleetMyProjectsTitle => 'Projelerim';
+
+  @override
+  String get fleetNewProjectSection => 'Yeni proje';
+
+  @override
+  String get fleetProjectsEmptyTitle => 'İlk konut projeni başlat';
+
+  @override
+  String get fleetProjectsEmptyBody =>
+      'Arsayı al, temeli kendi filonla kaz, katları çık, daireleri sat. Aşağıdan bir yapı türü seç.';
+
+  @override
+  String fleetProjectType(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'villa': 'Villa',
+      'apartman': 'Apartman',
+      'site': 'Site',
+      'rezidans': 'Rezidans',
+      'other': 'Konut',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String fleetStage(String phase) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'excavation': 'Hafriyat',
+      'foundation': 'Temel',
+      'structure': 'Kaba',
+      'finishing': 'İnce',
+      'sales': 'Satış',
+      'other': 'Bitti',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String fleetStageLong(String phase) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'excavation': 'Hafriyat',
+      'foundation': 'Temel',
+      'structure': 'Kaba inşaat',
+      'finishing': 'İnce işler',
+      'sales': 'Satış',
+      'other': 'Bitti',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String fleetStartPhaseButton(String phase, String price) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'foundation': 'Temeli başlat',
+      'structure': 'Kaba inşaatı başlat',
+      'other': 'İnce işleri başlat',
+    });
+    return '$_temp0 · $price';
+  }
+
+  @override
+  String fleetStartProjectButton(String price) {
+    return 'Projeyi başlat · $price';
+  }
+
+  @override
+  String fleetNewProjectTitle(String type) {
+    return '$type projesi';
+  }
+
+  @override
+  String get fleetNewProjectHint =>
+      'Arsa bedeli şimdi ödenir; her aşamanın bedeli o aşama başlarken. Hafriyat şantiye olarak açılır ve kendi filonla kazılır.';
+
+  @override
+  String fleetProjectMoneyLine(String spent, String revenue, String profit) {
+    return 'Harcanan $spent · Hasılat $revenue · Tahmini kâr $profit';
+  }
+
+  @override
+  String fleetUnitsSold(int sold, int total) {
+    return '$sold/$total konut satıldı';
+  }
+
+  @override
+  String fleetUnitsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count konut',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fleetClassLetter(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      '1': 'H',
+      '2': 'G',
+      '3': 'F',
+      '4': 'E',
+      '5': 'D',
+      '6': 'C',
+      '7': 'B',
+      'other': 'A',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String fleetClassRequired(String cls) {
+    return '$cls sınıfı gerekir';
+  }
+
+  @override
+  String get fleetAwaitingBadge => 'Bedel bekliyor';
+
+  @override
+  String get fleetAddressLabel => 'Adres';
+
+  @override
+  String get fleetStageLabel => 'Aşama';
+
+  @override
+  String get fleetUnitsLabel => 'Konut sayısı';
+
+  @override
+  String get fleetUnitPriceLabel => 'Konut fiyatı';
+
+  @override
+  String get fleetSalesSpeedLabel => 'Satış hızı';
+
+  @override
+  String fleetSalesSpeedValue(String rate) {
+    return '≈ $rate konut/gün';
+  }
+
+  @override
+  String get fleetUnitsLeftLabel => 'Kalan konut';
+
+  @override
+  String get fleetSalesEtaLabel => 'Tahmini bitiş';
+
+  @override
+  String fleetDaysValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fleetDaysApproxValue(int count) {
+    return '≈ $count gün';
+  }
+
+  @override
+  String get fleetSpentLabel => 'Harcanan';
+
+  @override
+  String get fleetRevenueLabel => 'Hasılat';
+
+  @override
+  String get fleetRemainingCostLabel => 'Kalan aşama bedeli';
+
+  @override
+  String get fleetEstProfitLabel => 'Tahmini kâr';
+
+  @override
+  String fleetEstProfitValue(String profit, String pct) {
+    return '$profit (%$pct)';
+  }
+
+  @override
+  String get fleetPendingPhaseHint => 'Bedeli ödeyince süre işlemeye başlar.';
+
+  @override
+  String get fleetProjectDoneNote => 'Proje tamamlandı: tüm konutlar satıldı.';
+
+  @override
+  String get fleetSalesHint =>
+      'Konutlar ilçe fiyatına ve talebe göre zamanla satılır; hasılat kasaya girer.';
+
+  @override
+  String get fleetDistrictMultLabel => 'İlçe fiyat çarpanı';
+
+  @override
+  String fleetMultValue(String mult) {
+    return '×$mult';
+  }
+
+  @override
+  String get fleetLandCostLabel => 'Arsa bedeli';
+
+  @override
+  String get fleetExcavationLabel => 'Hafriyat (kendi filon)';
+
+  @override
+  String get fleetTotalInvestmentLabel => 'Toplam yatırım';
+
+  @override
+  String get fleetEstRevenueLabel => 'Tahmini hasılat';
+
+  @override
+  String get fleetBuildTimeLabel => 'İnşaat süresi';
+
+  @override
+  String get fleetProjectBlockDistrict => 'Bu ilçede çalışmıyorsun.';
 
   @override
   String get metaWheelTitle => 'Günlük Çark';
@@ -2010,4 +2202,295 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get uiGoalBranchReady => 'Yeni şube açabilirsin';
+
+  @override
+  String get uiTabDashboard => 'Merkez';
+
+  @override
+  String get uiTabProjects => 'Projeler';
+
+  @override
+  String get uiClass0 => 'H';
+
+  @override
+  String get uiClass1 => 'G';
+
+  @override
+  String get uiClass2 => 'F';
+
+  @override
+  String get uiClass3 => 'E';
+
+  @override
+  String get uiClass4 => 'D';
+
+  @override
+  String get uiClass5 => 'C';
+
+  @override
+  String get uiClass6 => 'B';
+
+  @override
+  String get uiClass7 => 'A';
+
+  @override
+  String uiTopClass(String name) {
+    return 'Sınıf $name';
+  }
+
+  @override
+  String get uiClassTitle => 'Firma sınıfı';
+
+  @override
+  String uiClassNext(String name) {
+    return 'Sınıf $name şartları';
+  }
+
+  @override
+  String get uiClassMax => 'En üst sınıf — tüm işler açık';
+
+  @override
+  String get uiClassReqM3 => 'İş deneyimi';
+
+  @override
+  String get uiClassReqTurnover => 'Toplam ciro';
+
+  @override
+  String get uiClassReqReputation => 'Kazanılan İtibar';
+
+  @override
+  String get uiClassUnlocks =>
+      'Sınıf yükseldikçe büyük kademeler açılır: Kademe 4 → D, Kademe 5 → C, mega → A.';
+
+  @override
+  String uiGoalClassM3(String name, String volume) {
+    return 'Sınıf $name: $volume kaldı';
+  }
+
+  @override
+  String uiGoalClassTurnover(String name, String money) {
+    return 'Sınıf $name: $money ciro kaldı';
+  }
+
+  @override
+  String uiGoalClassReputation(String name, int count) {
+    return 'Sınıf $name: $count İtibar kaldı';
+  }
+
+  @override
+  String uiDashDate(int month, int day) {
+    return '$month. ay · $day. gün';
+  }
+
+  @override
+  String get uiKpiMonthIncome => 'Bu ay ciro';
+
+  @override
+  String get uiKpiMonthExpenses => 'Bu ay gider';
+
+  @override
+  String get uiKpiMonthNet => 'Bu ay net kâr';
+
+  @override
+  String get uiKpiMonthJobs => 'Bu ay biten iş';
+
+  @override
+  String get uiKpiTotalEarned => 'Toplam ciro';
+
+  @override
+  String get uiKpiJobsDone => 'Tamamlanan iş';
+
+  @override
+  String get uiKpiSites => 'Aktif şantiye';
+
+  @override
+  String get uiKpiFleet => 'Filo kullanımı';
+
+  @override
+  String uiCountOf(int count, int total) {
+    return '$count/$total';
+  }
+
+  @override
+  String uiChartTitle(int days) {
+    return 'Son $days gün gelir – gider';
+  }
+
+  @override
+  String get uiChartIncome => 'Gelir';
+
+  @override
+  String get uiChartExpenses => 'Gider';
+
+  @override
+  String get uiChartNet => 'Net';
+
+  @override
+  String get uiChartEmpty =>
+      'İlk günler: ilk hakedişle birlikte grafik dolmaya başlar.';
+
+  @override
+  String uiChartDay(int day) {
+    return '$day. gün';
+  }
+
+  @override
+  String get uiChartToday => 'Bugün';
+
+  @override
+  String get uiDashSitesTitle => 'Aktif şantiyeler';
+
+  @override
+  String get uiDashSitesEmpty =>
+      'Şu an şantiye yok. İhalelerden ya da doğrudan tekliflerden iş al.';
+
+  @override
+  String uiDashSiteLeft(String time) {
+    return '$time kaldı';
+  }
+
+  @override
+  String get uiDashSiteLate => 'Süre aşıldı';
+
+  @override
+  String get uiDashSitePaymentReady => 'Hakediş hazır';
+
+  @override
+  String get uiDashSiteProject => 'Konut hafriyatı';
+
+  @override
+  String uiDashSitesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count şantiye daha',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get uiDashPendingTitle => 'Bekleyenler';
+
+  @override
+  String get uiDashPendingTenders => 'Açık ihale';
+
+  @override
+  String get uiDashPendingOffers => 'Doğrudan teklif';
+
+  @override
+  String get uiDashPendingPayments => 'Hakediş bekleyen';
+
+  @override
+  String get uiDashAlertsTitle => 'Uyarılar';
+
+  @override
+  String get uiAlertNone => 'Her şey yolunda.';
+
+  @override
+  String uiAlertCrewless(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count araç elemansız duruyor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String uiAlertSitesFull(int count, int total) {
+    return 'Şantiye kapasitesi dolu ($count/$total) — ofisi büyüt';
+  }
+
+  @override
+  String uiAlertGarageFull(int count, int total) {
+    return 'Garaj dolu ($count/$total) — garajı büyüt';
+  }
+
+  @override
+  String uiAlertMissions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count görev ödülü alınmayı bekliyor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get uiAlertWheel => 'Günlük çark hazır — üst şeritten çevir';
+
+  @override
+  String get uiDashJobsTitle => 'Son işler';
+
+  @override
+  String get uiDashJobsEmpty =>
+      'Henüz biten iş yok. Biten her iş burada listelenir.';
+
+  @override
+  String get uiJobsColAddress => 'Adres';
+
+  @override
+  String get uiJobsColClient => 'İşveren';
+
+  @override
+  String get uiJobsColPrice => 'Bedel';
+
+  @override
+  String get uiJobsColNet => 'Net kâr';
+
+  @override
+  String get uiJobsColTime => 'Süre';
+
+  @override
+  String get uiJobsTender => 'İhale';
+
+  @override
+  String get uiJobsOnTime => 'Zamanında';
+
+  @override
+  String get uiJobsLate => 'Gecikti';
+
+  @override
+  String uiDashAddress(String district, String neighborhood) {
+    return '$district · $neighborhood';
+  }
+
+  @override
+  String get uiOfficeTitle => 'Merkez ofis';
+
+  @override
+  String get uiGarageTitle => 'Garaj';
+
+  @override
+  String uiFacilityLevel(int level, int max) {
+    return 'Seviye $level/$max';
+  }
+
+  @override
+  String uiOfficeLimits(int sites, int staff) {
+    return '$sites şantiye · $staff eleman';
+  }
+
+  @override
+  String uiGarageLimits(int count) {
+    return '$count araç';
+  }
+
+  @override
+  String uiFacilityNext(String value) {
+    return 'Sonraki: $value';
+  }
+
+  @override
+  String get uiFacilityUpgrade => 'Büyüt';
+
+  @override
+  String get uiFacilityMax => 'En üst seviye';
+
+  @override
+  String get uiFacilitiesTitle => 'Ofis ve garaj';
+
+  @override
+  String get uiFacilitiesBody =>
+      'Ofis aynı anda yürütülen şantiye ve eleman sınırını, garaj araç sınırını belirler.';
 }

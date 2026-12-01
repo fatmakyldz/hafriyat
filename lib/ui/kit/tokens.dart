@@ -59,6 +59,10 @@ abstract final class AppColors {
   static const soilSoft = Color(0xFFE2C48F);
   static const soilClay = Color(0xFFC0582B);
   static const soilRock = Color(0xFFB4BAC4);
+
+  /// Merkez grafiği: net alanı dolgusu (sarının saydam tonu).
+  static const chartNetFill = Color(0x33FFC20E);
+  static const chartGrid = Color(0xFF34373D);
 }
 
 abstract final class AppSizes {
@@ -219,6 +223,47 @@ abstract final class AppSizes {
   static const districtListTileWidth = 120.0;
   static const districtListTileHeight = 46.0;
   static const districtDisabledOpacity = 0.4;
+
+  // Firma sınıfı rozeti ve şart çubukları (Aşama 7)
+  static const classBadge = 46.0;
+  static const classBadgeCompact = 34.0;
+  static const classBadgeTopBar = 18.0;
+  static const classBadgeTextFraction = 0.62;
+  static const progressHeightThin = 4.0;
+
+  // Merkez (dashboard)
+  static const kpiTileHeight = 50.0;
+  static const kpiValue = 17.0;
+  static const kpiIcon = 13.0;
+  static const kpiColumnsWide = 6;
+  static const kpiColumnsMedium = 4;
+  static const kpiColumnsNarrow = 3;
+  static const kpiWideMinWidth = 640.0;
+  static const kpiMediumMinWidth = 440.0;
+  static const dashTopRowHeight = 172.0;
+  static const dashChartFlex = 3;
+  static const dashSideFlex = 2;
+  static const dashChartBarFill = 0.7;
+  static const dashChartNetLine = 2.0;
+  static const dashChartNetDot = 2.5;
+  static const dashChartZeroLine = 1.0;
+  static const dashChartAxisText = 9.5;
+  static const dashChartMinHeadroom = 0.08;
+  static const dashLegendDot = 7.0;
+  static const dashSiteRows = 4;
+  static const dashSiteRowHeight = 36.0;
+  static const dashJobRows = 8;
+  static const dashJobRowHeight = 26.0;
+  static const dashJobFlexAddress = 4;
+  static const dashJobFlexClient = 3;
+  static const dashJobFlexMoney = 2;
+  static const dashOnTimeColumn = 30.0;
+  static const dashAlertRowHeight = 30.0;
+  static const dashPendingValue = 20.0;
+  static const dashEmptyIcon = 28.0;
+
+  // Şirket: ofis / garaj kartları
+  static const facilityIcon = 30.0;
 }
 
 abstract final class AppFonts {

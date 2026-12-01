@@ -241,5 +241,252 @@
   "uiBranchConfirmBody": "Cost: {cash} cash and {reputation} Reputation.",
   "uiBranchShort": "Not enough cash or Reputation",
   "uiGoalBranch": "{reputation} Reputation to a new branch",
-  "uiGoalBranchReady": "You can open a new branch"
+  "uiGoalBranchReady": "You can open a new branch",
+  "uiTabDashboard": "HQ",
+  "uiTabProjects": "Projects",
+  "uiClass0": "H",
+  "uiClass1": "G",
+  "uiClass2": "F",
+  "uiClass3": "E",
+  "uiClass4": "D",
+  "uiClass5": "C",
+  "uiClass6": "B",
+  "uiClass7": "A",
+  "uiTopClass": "Class {name}",
+  "@uiTopClass": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "uiClassTitle": "Company class",
+  "uiClassNext": "Class {name} requirements",
+  "@uiClassNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "uiClassMax": "Top class — every job unlocked",
+  "uiClassReqM3": "Experience",
+  "uiClassReqTurnover": "Total revenue",
+  "uiClassReqReputation": "Reputation earned",
+  "uiClassUnlocks": "Bigger tiers open as your class rises: Tier 4 → D, Tier 5 → C, mega → A.",
+  "uiGoalClassM3": "Class {name}: {volume} to go",
+  "@uiGoalClassM3": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "uiGoalClassTurnover": "Class {name}: {money} revenue to go",
+  "@uiGoalClassTurnover": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "money": {
+        "type": "String"
+      }
+    }
+  },
+  "uiGoalClassReputation": "Class {name}: {count} Reputation to go",
+  "@uiGoalClassReputation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiDashDate": "Month {month} · Day {day}",
+  "@uiDashDate": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "uiKpiMonthIncome": "Revenue (30d)",
+  "uiKpiMonthExpenses": "Expenses (30d)",
+  "uiKpiMonthNet": "Net profit (30d)",
+  "uiKpiMonthJobs": "Jobs (30d)",
+  "uiKpiTotalEarned": "Total revenue",
+  "uiKpiJobsDone": "Jobs completed",
+  "uiKpiSites": "Active sites",
+  "uiKpiFleet": "Fleet in use",
+  "uiCountOf": "{count}/{total}",
+  "@uiCountOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiChartTitle": "Income vs expenses, last {days} days",
+  "@uiChartTitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "uiChartIncome": "Income",
+  "uiChartExpenses": "Expenses",
+  "uiChartNet": "Net",
+  "uiChartEmpty": "Early days: the chart fills up with your first payment.",
+  "uiChartDay": "Day {day}",
+  "@uiChartDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "uiChartToday": "Today",
+  "uiDashSitesTitle": "Active sites",
+  "uiDashSitesEmpty": "No active sites. Win a tender or take a direct offer.",
+  "uiDashSiteLeft": "{time} left",
+  "@uiDashSiteLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "uiDashSiteLate": "Overdue",
+  "uiDashSitePaymentReady": "Payment ready",
+  "uiDashSiteProject": "Housing dig",
+  "uiDashSitesMore": "{count, plural, =1{+1 more site} other{+{count} more sites}}",
+  "@uiDashSitesMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiDashPendingTitle": "Pending",
+  "uiDashPendingTenders": "Open tenders",
+  "uiDashPendingOffers": "Direct offers",
+  "uiDashPendingPayments": "Awaiting payment",
+  "uiDashAlertsTitle": "Alerts",
+  "uiAlertNone": "All clear.",
+  "uiAlertCrewless": "{count, plural, =1{1 vehicle has no crew} other{{count} vehicles have no crew}}",
+  "@uiAlertCrewless": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiAlertSitesFull": "Site capacity full ({count}/{total}) — expand the office",
+  "@uiAlertSitesFull": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiAlertGarageFull": "Garage full ({count}/{total}) — expand the garage",
+  "@uiAlertGarageFull": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiAlertMissions": "{count, plural, =1{1 mission reward to claim} other{{count} mission rewards to claim}}",
+  "@uiAlertMissions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiAlertWheel": "Daily wheel ready — spin it from the top bar",
+  "uiDashJobsTitle": "Recent jobs",
+  "uiDashJobsEmpty": "No finished jobs yet. Every finished job is listed here.",
+  "uiJobsColAddress": "Address",
+  "uiJobsColClient": "Client",
+  "uiJobsColPrice": "Price",
+  "uiJobsColNet": "Net profit",
+  "uiJobsColTime": "Time",
+  "uiJobsTender": "Tender",
+  "uiJobsOnTime": "On time",
+  "uiJobsLate": "Late",
+  "uiDashAddress": "{district} · {neighborhood}",
+  "@uiDashAddress": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      },
+      "neighborhood": {
+        "type": "String"
+      }
+    }
+  },
+  "uiOfficeTitle": "Head office",
+  "uiGarageTitle": "Garage",
+  "uiFacilityLevel": "Level {level}/{max}",
+  "@uiFacilityLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "uiOfficeLimits": "{sites} sites · {staff} staff",
+  "@uiOfficeLimits": {
+    "placeholders": {
+      "sites": {
+        "type": "int"
+      },
+      "staff": {
+        "type": "int"
+      }
+    }
+  },
+  "uiGarageLimits": "{count} vehicles",
+  "@uiGarageLimits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiFacilityNext": "Next: {value}",
+  "@uiFacilityNext": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uiFacilityUpgrade": "Expand",
+  "uiFacilityMax": "Max level",
+  "uiFacilitiesTitle": "Office and garage",
+  "uiFacilitiesBody": "The office sets how many sites you run at once and your staff limit; the garage sets your vehicle limit."
 }

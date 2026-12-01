@@ -4,6 +4,8 @@ import 'dart:math' as math;
 import '../config/balance.dart';
 import '../contracts/economy.dart';
 import '../models/models.dart';
+import 'ledger.dart';
+import 'projects.dart';
 import 'settle.dart';
 
 /// Son etkin an ile şimdi arasındaki süre (sn), [capSec] ile sınırlı.
@@ -27,7 +29,8 @@ typedef OfflineOutcome = ({GameState state, OfflineReport? report});
 /// aktif işler dokunmadan hızla kazılır. O sürede biten işlerin net hakedişi ve
 /// pasif gelir kasaya DEĞİL rapora yazılır (`pendingOffline`, takeOfflineReport ile
 /// kasaya geçer); biten işler paid yapılır, böylece çift sayılmaz. Temel kazısı biten
-/// inşaat projeleri building'e geçer (giderleri kasadan düşer), kaba inşaat ilerler.
+/// projeler sonraki aşamaya geçer (giderleri kasadan düşer); süreli aşamalar ilerler,
+/// satıştaki projelerin hasılatı rapora yazılır.
 /// Şef yoksa ya da süre offline.minSecForReport altındaysa hiçbir şey olmaz.
 /// Bekleyen eski rapor varsa üstüne eklenir. Zararlı işlerin eksi neti raporu
 /// sıfırın altına indirmez.
@@ -46,12 +49,16 @@ OfflineOutcome applyOfflineProgress({
   var reportCash = economy.passiveIncomePerSec(s) * seconds;
   var dugTotal = 0.0;
 
-  // Önceden building olan projeler tüm süre boyunca ilerler.
-  s = s.copyWith(
-    constructions: [
-      for (final c in s.constructions) advanceBuilding(balance, c, seconds),
-    ],
+  // Süresi işleyen ve satıştaki projeler tüm süre boyunca ilerler; satış hasılatı rapora.
+  final projects = advanceProjects(
+    balance,
+    economy,
+    s,
+    seconds,
+    creditCash: false,
   );
+  s = projects.state;
+  reportCash += projects.salesCash;
 
   for (final original in state.jobs) {
     if (original.status != JobStatus.active) continue;
@@ -93,7 +100,8 @@ OfflineOutcome applyOfflineProgress({
       final p = economy.computePayment(done, s);
       reportCash += p.net;
       s = closeJob(balance, s, done.id, p, cashDelta: 0);
-      s = rewardFinishedJob(economy, s, done);
+      s = recordJobHistory(balance, s, done, p.net);
+      s = rewardFinishedJob(balance, economy, s, done);
     }
   }
 

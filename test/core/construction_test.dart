@@ -1,4 +1,5 @@
-// Ajan 1 — müteahhitlik akışı: buyPlot → temel kazısı → building → ready → sell.
+// Ajan 1 — eski (Aşama 4) arsa akışı: buyPlot → temel kazısı → structure → sales → sell.
+// Aşama 7: building/ready adları structure (süre işler) / sales oldu.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hafriyat_patronu/core/core.dart';
 import 'package:hafriyat_patronu/core/engine/default_economy.dart';
@@ -88,7 +89,8 @@ void main() {
         .computePayment(closed.copyWith(status: JobStatus.finished), s)
         .expenses;
     expect(s.company.cash, cashBefore - expenses);
-    expect(s.constructions.single.phase, ConstructionPhase.building);
+    expect(s.constructions.single.phase, ConstructionPhase.structure);
+    expect(s.constructions.single.phaseStarted, isTrue);
     expect(a.sellConstruction(projectId), isFalse); // henüz hazır değil
 
     // Kaba inşaat sayacı.
@@ -100,8 +102,7 @@ void main() {
     );
     ctl.advance(buildSec);
     s = c.read(gameStateProvider);
-    expect(s.constructions.single.phase, ConstructionPhase.ready);
-    expect(s.constructions.single.buildElapsedSec, buildSec);
+    expect(s.constructions.single.phase, ConstructionPhase.sales);
 
     // Sat.
     final cashReady = s.company.cash;
@@ -127,7 +128,7 @@ void main() {
     expect(s.jobById(jobId)!.status, JobStatus.paid);
     expect(
       s.constructions.firstWhere((p) => p.id == projectId).phase,
-      ConstructionPhase.building,
+      ConstructionPhase.structure,
     );
   });
 }

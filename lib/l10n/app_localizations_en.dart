@@ -546,57 +546,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fleetTotalPassiveLabel => 'Total passive income';
 
   @override
-  String get fleetConstructionTitle => 'Contracting';
-
-  @override
-  String get fleetConstructionDescription =>
-      'Buy a plot, dig the foundation with your own fleet, sell once the shell is up. The dig pays nothing; its costs come out of your cash.';
-
-  @override
-  String get fleetConstructionRequiredLabel => 'Required rank';
-
-  @override
-  String fleetConstructionTopValue(int rank) {
-    return 'Top $rank';
-  }
-
-  @override
-  String get fleetConstructionRankLabel => 'Your rank';
-
-  @override
-  String fleetRankValue(int rank) {
-    return '#$rank';
-  }
-
-  @override
-  String fleetConstructionLocked(int rank) {
-    return 'Make the top $rank to earn your contractor license.';
-  }
-
-  @override
   String fleetPlotTitle(int number) {
     return 'Plot $number';
   }
 
   @override
-  String get fleetPlotPriceLabel => 'Plot price';
-
-  @override
-  String get fleetPlotDigLabel => 'Foundation dig';
-
-  @override
-  String get fleetPlotBuildLabel => 'Shell build';
-
-  @override
   String get fleetPlotSaleLabel => 'Sale price';
-
-  @override
-  String get fleetPlotProfitLabel => 'Est. profit';
-
-  @override
-  String fleetPlotBuyButton(String price) {
-    return 'Buy plot · $price';
-  }
 
   @override
   String get fleetPlotBlockSites =>
@@ -606,15 +561,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String fleetPlotBlockFleet(int haul, int dig) {
     return 'Needs at least $haul idle hauler(s) and $dig digger(s) with crew.';
   }
-
-  @override
-  String get fleetPhaseExcavation => 'Digging';
-
-  @override
-  String get fleetPhaseBuilding => 'Building';
-
-  @override
-  String get fleetPhaseReady => 'Ready to sell';
 
   @override
   String fleetPhaseDugValue(String pct) {
@@ -633,6 +579,256 @@ class AppLocalizationsEn extends AppLocalizations {
   String fleetSellButton(String price) {
     return 'Sell · $price';
   }
+
+  @override
+  String fleetVehiclesCapacity(int used, int max) {
+    return 'Vehicles $used/$max (garage)';
+  }
+
+  @override
+  String fleetStaffCapacity(int used, int max) {
+    return 'Staff $used/$max (office)';
+  }
+
+  @override
+  String fleetSitesCapacity(int used, int max) {
+    return 'Sites $used/$max (office)';
+  }
+
+  @override
+  String fleetGarageFull(int used, int max) {
+    return 'Garage full: $used/$max vehicles. Expand the garage to add more.';
+  }
+
+  @override
+  String fleetOfficeFull(int used, int max) {
+    return 'Office full: $used/$max staff. Expand the office to hire more.';
+  }
+
+  @override
+  String get fleetGoGarageButton => 'Company → Expand garage';
+
+  @override
+  String get fleetGoOfficeButton => 'Company → Expand office';
+
+  @override
+  String get fleetProjectsTitle => 'Projects';
+
+  @override
+  String get fleetMyProjectsTitle => 'My projects';
+
+  @override
+  String get fleetNewProjectSection => 'New project';
+
+  @override
+  String get fleetProjectsEmptyTitle => 'Start your first housing project';
+
+  @override
+  String get fleetProjectsEmptyBody =>
+      'Buy the land, dig the foundation with your own fleet, raise the floors and sell the units. Pick a building type below.';
+
+  @override
+  String fleetProjectType(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'villa': 'Villa',
+      'apartman': 'Apartment block',
+      'site': 'Housing estate',
+      'rezidans': 'Residence tower',
+      'other': 'Housing',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String fleetStage(String phase) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'excavation': 'Excavation',
+      'foundation': 'Foundation',
+      'structure': 'Frame',
+      'finishing': 'Finishing',
+      'sales': 'Sales',
+      'other': 'Done',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String fleetStageLong(String phase) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'excavation': 'Excavation',
+      'foundation': 'Foundation',
+      'structure': 'Frame',
+      'finishing': 'Finishing works',
+      'sales': 'Sales',
+      'other': 'Done',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String fleetStartPhaseButton(String phase, String price) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'foundation': 'Start foundation',
+      'structure': 'Start frame',
+      'other': 'Start finishing',
+    });
+    return '$_temp0 · $price';
+  }
+
+  @override
+  String fleetStartProjectButton(String price) {
+    return 'Start project · $price';
+  }
+
+  @override
+  String fleetNewProjectTitle(String type) {
+    return '$type project';
+  }
+
+  @override
+  String get fleetNewProjectHint =>
+      'The land is paid now, each phase when it starts. Excavation opens as a site and is dug by your own fleet.';
+
+  @override
+  String fleetProjectMoneyLine(String spent, String revenue, String profit) {
+    return 'Spent $spent · Revenue $revenue · Est. profit $profit';
+  }
+
+  @override
+  String fleetUnitsSold(int sold, int total) {
+    return '$sold/$total units sold';
+  }
+
+  @override
+  String fleetUnitsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count homes',
+      one: '1 home',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fleetClassLetter(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      '1': 'H',
+      '2': 'G',
+      '3': 'F',
+      '4': 'E',
+      '5': 'D',
+      '6': 'C',
+      '7': 'B',
+      'other': 'A',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String fleetClassRequired(String cls) {
+    return 'Requires class $cls';
+  }
+
+  @override
+  String get fleetAwaitingBadge => 'Awaiting payment';
+
+  @override
+  String get fleetAddressLabel => 'Address';
+
+  @override
+  String get fleetStageLabel => 'Phase';
+
+  @override
+  String get fleetUnitsLabel => 'Units';
+
+  @override
+  String get fleetUnitPriceLabel => 'Unit price';
+
+  @override
+  String get fleetSalesSpeedLabel => 'Sales pace';
+
+  @override
+  String fleetSalesSpeedValue(String rate) {
+    return '≈ $rate units/day';
+  }
+
+  @override
+  String get fleetUnitsLeftLabel => 'Units left';
+
+  @override
+  String get fleetSalesEtaLabel => 'Est. sell-out';
+
+  @override
+  String fleetDaysValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fleetDaysApproxValue(int count) {
+    return '≈ $count days';
+  }
+
+  @override
+  String get fleetSpentLabel => 'Spent';
+
+  @override
+  String get fleetRevenueLabel => 'Revenue';
+
+  @override
+  String get fleetRemainingCostLabel => 'Remaining phase cost';
+
+  @override
+  String get fleetEstProfitLabel => 'Est. profit';
+
+  @override
+  String fleetEstProfitValue(String profit, String pct) {
+    return '$profit ($pct%)';
+  }
+
+  @override
+  String get fleetPendingPhaseHint =>
+      'The clock starts once you pay for the phase.';
+
+  @override
+  String get fleetProjectDoneNote => 'Project complete: every unit is sold.';
+
+  @override
+  String get fleetSalesHint =>
+      'Units sell over time based on district price and demand; revenue goes to your cash.';
+
+  @override
+  String get fleetDistrictMultLabel => 'District price multiplier';
+
+  @override
+  String fleetMultValue(String mult) {
+    return '×$mult';
+  }
+
+  @override
+  String get fleetLandCostLabel => 'Land cost';
+
+  @override
+  String get fleetExcavationLabel => 'Excavation (own fleet)';
+
+  @override
+  String get fleetTotalInvestmentLabel => 'Total investment';
+
+  @override
+  String get fleetEstRevenueLabel => 'Est. revenue';
+
+  @override
+  String get fleetBuildTimeLabel => 'Build time';
+
+  @override
+  String get fleetProjectBlockDistrict =>
+      'You don\'t operate in this district.';
 
   @override
   String get metaWheelTitle => 'Daily Wheel';
@@ -2018,4 +2214,298 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiGoalBranchReady => 'You can open a new branch';
+
+  @override
+  String get uiTabDashboard => 'HQ';
+
+  @override
+  String get uiTabProjects => 'Projects';
+
+  @override
+  String get uiClass0 => 'H';
+
+  @override
+  String get uiClass1 => 'G';
+
+  @override
+  String get uiClass2 => 'F';
+
+  @override
+  String get uiClass3 => 'E';
+
+  @override
+  String get uiClass4 => 'D';
+
+  @override
+  String get uiClass5 => 'C';
+
+  @override
+  String get uiClass6 => 'B';
+
+  @override
+  String get uiClass7 => 'A';
+
+  @override
+  String uiTopClass(String name) {
+    return 'Class $name';
+  }
+
+  @override
+  String get uiClassTitle => 'Company class';
+
+  @override
+  String uiClassNext(String name) {
+    return 'Class $name requirements';
+  }
+
+  @override
+  String get uiClassMax => 'Top class — every job unlocked';
+
+  @override
+  String get uiClassReqM3 => 'Experience';
+
+  @override
+  String get uiClassReqTurnover => 'Total revenue';
+
+  @override
+  String get uiClassReqReputation => 'Reputation earned';
+
+  @override
+  String get uiClassUnlocks =>
+      'Bigger tiers open as your class rises: Tier 4 → D, Tier 5 → C, mega → A.';
+
+  @override
+  String uiGoalClassM3(String name, String volume) {
+    return 'Class $name: $volume to go';
+  }
+
+  @override
+  String uiGoalClassTurnover(String name, String money) {
+    return 'Class $name: $money revenue to go';
+  }
+
+  @override
+  String uiGoalClassReputation(String name, int count) {
+    return 'Class $name: $count Reputation to go';
+  }
+
+  @override
+  String uiDashDate(int month, int day) {
+    return 'Month $month · Day $day';
+  }
+
+  @override
+  String get uiKpiMonthIncome => 'Revenue (30d)';
+
+  @override
+  String get uiKpiMonthExpenses => 'Expenses (30d)';
+
+  @override
+  String get uiKpiMonthNet => 'Net profit (30d)';
+
+  @override
+  String get uiKpiMonthJobs => 'Jobs (30d)';
+
+  @override
+  String get uiKpiTotalEarned => 'Total revenue';
+
+  @override
+  String get uiKpiJobsDone => 'Jobs completed';
+
+  @override
+  String get uiKpiSites => 'Active sites';
+
+  @override
+  String get uiKpiFleet => 'Fleet in use';
+
+  @override
+  String uiCountOf(int count, int total) {
+    return '$count/$total';
+  }
+
+  @override
+  String uiChartTitle(int days) {
+    return 'Income vs expenses, last $days days';
+  }
+
+  @override
+  String get uiChartIncome => 'Income';
+
+  @override
+  String get uiChartExpenses => 'Expenses';
+
+  @override
+  String get uiChartNet => 'Net';
+
+  @override
+  String get uiChartEmpty =>
+      'Early days: the chart fills up with your first payment.';
+
+  @override
+  String uiChartDay(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String get uiChartToday => 'Today';
+
+  @override
+  String get uiDashSitesTitle => 'Active sites';
+
+  @override
+  String get uiDashSitesEmpty =>
+      'No active sites. Win a tender or take a direct offer.';
+
+  @override
+  String uiDashSiteLeft(String time) {
+    return '$time left';
+  }
+
+  @override
+  String get uiDashSiteLate => 'Overdue';
+
+  @override
+  String get uiDashSitePaymentReady => 'Payment ready';
+
+  @override
+  String get uiDashSiteProject => 'Housing dig';
+
+  @override
+  String uiDashSitesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count more sites',
+      one: '+1 more site',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get uiDashPendingTitle => 'Pending';
+
+  @override
+  String get uiDashPendingTenders => 'Open tenders';
+
+  @override
+  String get uiDashPendingOffers => 'Direct offers';
+
+  @override
+  String get uiDashPendingPayments => 'Awaiting payment';
+
+  @override
+  String get uiDashAlertsTitle => 'Alerts';
+
+  @override
+  String get uiAlertNone => 'All clear.';
+
+  @override
+  String uiAlertCrewless(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vehicles have no crew',
+      one: '1 vehicle has no crew',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String uiAlertSitesFull(int count, int total) {
+    return 'Site capacity full ($count/$total) — expand the office';
+  }
+
+  @override
+  String uiAlertGarageFull(int count, int total) {
+    return 'Garage full ($count/$total) — expand the garage';
+  }
+
+  @override
+  String uiAlertMissions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mission rewards to claim',
+      one: '1 mission reward to claim',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get uiAlertWheel => 'Daily wheel ready — spin it from the top bar';
+
+  @override
+  String get uiDashJobsTitle => 'Recent jobs';
+
+  @override
+  String get uiDashJobsEmpty =>
+      'No finished jobs yet. Every finished job is listed here.';
+
+  @override
+  String get uiJobsColAddress => 'Address';
+
+  @override
+  String get uiJobsColClient => 'Client';
+
+  @override
+  String get uiJobsColPrice => 'Price';
+
+  @override
+  String get uiJobsColNet => 'Net profit';
+
+  @override
+  String get uiJobsColTime => 'Time';
+
+  @override
+  String get uiJobsTender => 'Tender';
+
+  @override
+  String get uiJobsOnTime => 'On time';
+
+  @override
+  String get uiJobsLate => 'Late';
+
+  @override
+  String uiDashAddress(String district, String neighborhood) {
+    return '$district · $neighborhood';
+  }
+
+  @override
+  String get uiOfficeTitle => 'Head office';
+
+  @override
+  String get uiGarageTitle => 'Garage';
+
+  @override
+  String uiFacilityLevel(int level, int max) {
+    return 'Level $level/$max';
+  }
+
+  @override
+  String uiOfficeLimits(int sites, int staff) {
+    return '$sites sites · $staff staff';
+  }
+
+  @override
+  String uiGarageLimits(int count) {
+    return '$count vehicles';
+  }
+
+  @override
+  String uiFacilityNext(String value) {
+    return 'Next: $value';
+  }
+
+  @override
+  String get uiFacilityUpgrade => 'Expand';
+
+  @override
+  String get uiFacilityMax => 'Max level';
+
+  @override
+  String get uiFacilitiesTitle => 'Office and garage';
+
+  @override
+  String get uiFacilitiesBody =>
+      'The office sets how many sites you run at once and your staff limit; the garage sets your vehicle limit.';
 }

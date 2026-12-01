@@ -63,7 +63,7 @@
     { "tier": 1, "volumeM3": 500,     "durationSec": 90,   "unitPrice": 430, "unlockLevel": 1, "minFleet": { "haul": 1,  "dig": 1  } },
     { "tier": 2, "volumeM3": 3000,    "durationSec": 240,  "unitPrice": 410, "unlockLevel": 2, "minFleet": { "haul": 2,  "dig": 1  } },
     { "tier": 3, "volumeM3": 15000,   "durationSec": 600,  "unitPrice": 390, "unlockLevel": 3, "minFleet": { "haul": 3,  "dig": 2  } },
-    { "tier": 4, "volumeM3": 60000,   "durationSec": 1200, "unitPrice": 370, "unlockLevel": 4, "minFleet": { "haul": 6,  "dig": 3  } },
+    { "tier": 4, "volumeM3": 60000,   "durationSec": 1200, "unitPrice": 370, "unlockLevel": 5, "minFleet": { "haul": 6,  "dig": 3  } },
     { "tier": 5, "volumeM3": 250000,  "durationSec": 2400, "unitPrice": 350, "unlockLevel": 6, "minFleet": { "haul": 10, "dig": 4  } },
     { "tier": 6, "volumeM3": 2000000, "durationSec": 7200, "unitPrice": 330, "unlockLevel": 8, "minFleet": { "haul": 40, "dig": 12 } }
   ],
@@ -232,6 +232,7 @@
     "perJobByTier": [1, 2, 4, 8, 16, 40],
     "earlyFinishBonus": 0.5,
     "lateFinishMult": 0.5,
+    "projectDoneByType": { "villa": 3, "apartman": 12, "site": 50, "rezidans": 150 },
     "districtPriceExponent": 1.0
   },
 

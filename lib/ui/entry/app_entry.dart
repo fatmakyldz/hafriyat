@@ -23,8 +23,12 @@ class _AppEntryState extends ConsumerState<AppEntry> {
   bool _started = false;
 
   void _start() {
-    // Kabuk her zaman İhaleler sekmesinde açılır.
-    ref.read(currentTabProvider.notifier).go(ShellTab.tenders);
+    // Kabuk Merkez'de açılır (Bölüm 16.1). İlk kullanım yönlendirmesi sürerken (yeni
+    // oyun) ilk ihaleye götürmek için İhaleler'de açılır.
+    final tutorial = !ref.read(gameStateProvider).tutorialDone;
+    ref
+        .read(currentTabProvider.notifier)
+        .go(tutorial ? ShellTab.tenders : ShellTab.dashboard);
     setState(() => _started = true);
   }
 

@@ -14,9 +14,11 @@ import '../contracts/providers.dart';
 import '../contracts/save_repository.dart';
 import '../models/models.dart';
 import 'candidates_gen.dart';
+import 'ledger.dart';
 import 'missions_progress.dart';
 import 'new_game.dart';
 import 'offline.dart';
+import 'projects.dart';
 import 'settle.dart';
 
 /// Tek oyun durumu sahibi. lib/app/overrides.dart bunu gameStateProvider ve
@@ -42,6 +44,9 @@ class GameController extends Notifier<GameState> implements GameActions {
   double _pendingRivalSec = 0;
   double _sinceSaveSec = 0;
   double _pendingPassiveSec = 0;
+
+  /// Takvime henüz yazılmamış süre (state.dayElapsedSec'e katlanır).
+  double _pendingDaySec = 0;
 
   /// Pasif gelirin tam ₺'ye varmayan kalanı, bir sonraki ödemeye eklenir.
   double _passiveRemainder = 0;
@@ -81,7 +86,7 @@ class GameController extends Notifier<GameState> implements GameActions {
       initial = newGameState(_balance, _economy, now);
       dirty = true;
     } else {
-      final migrated = _migrateHolding(saved);
+      final migrated = _migrateConstructions(_migrateHolding(saved));
       lastOfflineSec = _offlineSince(migrated, now);
       final applied = _applyOffline(migrated, lastOfflineSec);
       initial = applied.copyWith(lastActiveAtMs: now);
@@ -126,6 +131,8 @@ class GameController extends Notifier<GameState> implements GameActions {
     _pendingRivalSec += dtSec;
     _pendingPassiveSec += dtSec;
     _sinceSaveSec += dtSec;
+    _pendingDaySec += dtSec;
+    final dayDue = s.dayElapsedSec + _pendingDaySec >= clock.d('daySec');
 
     // Aktif işler.
     List<Job>? jobs;
@@ -174,28 +181,35 @@ class GameController extends Notifier<GameState> implements GameActions {
       _passiveRemainder = amount - passive;
     }
 
-    // Kaba inşaat sayacı.
-    List<ConstructionProject>? constructions;
-    if (s.constructions.any((c) => c.phase == ConstructionPhase.building)) {
-      constructions = [
-        for (final c in s.constructions) advanceBuilding(_balance, c, dtSec),
-      ];
-    }
+    // Proje aşama süreleri ve satış.
+    final projectsTick = projectsNeedTick(s);
 
     if (jobs != null ||
         rivals != null ||
         passive > 0 ||
-        constructions != null) {
+        projectsTick ||
+        dayDue) {
       var next = s.copyWith(
         jobs: jobs,
         rivals: rivals,
-        constructions: constructions,
         playTimeSec: s.playTimeSec + _pendingPlaySec,
         company: passive > 0
             ? s.company.copyWith(cash: s.company.cash + passive)
             : null,
       );
       _pendingPlaySec = 0;
+      next = advanceCalendar(_balance, next, _pendingDaySec);
+      _pendingDaySec = 0;
+      next = bookDay(_balance, next, income: passive);
+      if (projectsTick) {
+        next = advanceProjects(
+          _balance,
+          eco,
+          next,
+          dtSec,
+          creditCash: true,
+        ).state;
+      }
       next = progressCompany(_balance, eco, next, dug);
       state = next;
     }
@@ -233,8 +247,23 @@ class GameController extends Notifier<GameState> implements GameActions {
     return s.copyWith(holding: h.copyWith(runDugM3: s.company.totalDugM3));
   }
 
+  /// Eski müteahhitlik kayıtları: building → structure (süre işler), ready → sales.
+  GameState _migrateConstructions(GameState s) {
+    if (!s.constructions.any(
+      (c) =>
+          c.phase == ConstructionPhase.building ||
+          c.phase == ConstructionPhase.ready,
+    )) {
+      return s;
+    }
+    return s.copyWith(
+      constructions: [for (final c in s.constructions) migrateLegacyPhase(c)],
+    );
+  }
+
   void _resetAccumulators() {
     _pendingPlaySec = 0;
+    _pendingDaySec = 0;
     _pendingRivalSec = 0;
     _sinceSaveSec = 0;
     _pendingPassiveSec = 0;
@@ -287,24 +316,33 @@ class GameController extends Notifier<GameState> implements GameActions {
 
   Future<void> _save() {
     _sinceSaveSec = 0;
-    // Biriken oynama süresini de yaz.
-    state = state.copyWith(
-      lastActiveAtMs: _clock.nowMs(),
-      playTimeSec: state.playTimeSec + _pendingPlaySec,
+    // Biriken oynama süresini ve takvimi de yaz.
+    state = advanceCalendar(
+      _balance,
+      state.copyWith(
+        lastActiveAtMs: _clock.nowMs(),
+        playTimeSec: state.playTimeSec + _pendingPlaySec,
+      ),
+      _pendingDaySec,
     );
     _pendingPlaySec = 0;
+    _pendingDaySec = 0;
     return _persist(state);
   }
 
   void _onBackground() => unawaited(flush());
 
-  /// Şantiye Şefi varsa çevrimdışı ilerlemeyi uygular (yoksa [s] aynen döner).
-  GameState _applyOffline(GameState s, double seconds) => applyOfflineProgress(
-    balance: _balance,
-    economy: _economy,
-    state: s,
-    seconds: seconds,
-  ).state;
+  /// Takvim çevrimdışı süre kadar her durumda ilerler; Şantiye Şefi varsa işler ve
+  /// projeler de ilerler. Süre 0 ise [s] aynen döner.
+  GameState _applyOffline(GameState s, double seconds) {
+    if (seconds <= 0) return s;
+    return applyOfflineProgress(
+      balance: _balance,
+      economy: _economy,
+      state: advanceCalendar(_balance, s, seconds),
+      seconds: seconds,
+    ).state;
+  }
 
   /// Uygulama öne geldi: arada geçen süre (tavanlı) Şantiye Şefi varsa işlenir.
   /// Yaşam döngüsü dinleyicisi çağırır; testler doğrudan çağırabilir.
@@ -442,14 +480,16 @@ class GameController extends Notifier<GameState> implements GameActions {
     final s = state;
     final i = _jobIndex(jobId);
     final stats = s.company.stats;
+    final cash = math.max<int>(0, s.company.cash + amount);
     var next = s.copyWith(
       company: s.company.copyWith(
-        cash: math.max<int>(0, s.company.cash + amount),
+        cash: cash,
         stats: goldenBucket
             ? stats.copyWith(goldenBuckets: stats.goldenBuckets + 1)
             : null,
       ),
     );
+    next = bookCash(_balance, next, cash - s.company.cash);
     if (i >= 0) {
       final job = s.jobs[i];
       next = _replaceJob(
@@ -519,7 +559,7 @@ class GameController extends Notifier<GameState> implements GameActions {
 
     final p = _economy.computePayment(job, s);
     final credited = p.net > 0 ? p.net * math.max<int>(1, multiplier) : p.net;
-    final closed = closeJob(
+    var closed = closeJob(
       _balance,
       s,
       jobId,
@@ -527,7 +567,16 @@ class GameController extends Notifier<GameState> implements GameActions {
       cashDelta: credited,
       interstitial: true,
     );
-    state = rewardFinishedJob(_economy, closed, job);
+    // Gelir = kasaya giren + iş giderleri + leasing; gider = iş giderleri + leasing.
+    final costs = p.expenses + p.leaseDeduction;
+    closed = bookDay(
+      _balance,
+      closed,
+      income: closed.company.cash - s.company.cash + costs,
+      expenses: costs,
+    );
+    closed = recordJobHistory(_balance, closed, job, credited);
+    state = rewardFinishedJob(_balance, _economy, closed, job);
     _paidBreakdowns[jobId] = p;
     unawaited(flush());
     return p;
@@ -551,11 +600,11 @@ class GameController extends Notifier<GameState> implements GameActions {
 
   @override
   void addCash(int amount) {
-    state = state.copyWith(
-      company: state.company.copyWith(
-        cash: math.max<int>(0, state.company.cash + amount),
-      ),
+    final before = state.company.cash;
+    final next = state.copyWith(
+      company: state.company.copyWith(cash: math.max<int>(0, before + amount)),
     );
+    state = bookCash(_balance, next, next.company.cash - before);
     unawaited(_save());
   }
 
@@ -600,6 +649,7 @@ class GameController extends Notifier<GameState> implements GameActions {
         stats: stats.copyWith(purchases: stats.purchases + 1),
       ),
     );
+    next = bookDay(_balance, next, expenses: cost);
     next = autoAssignCrew(_balance, apply(next));
     state = next;
     unawaited(_save());
@@ -632,6 +682,8 @@ class GameController extends Notifier<GameState> implements GameActions {
   @override
   bool buyVehicle(VehicleType type, {bool lease = false}) {
     final eco = _economy;
+    // Garaj sınırı (kiralık araçlar dahil).
+    if (state.vehicles.length >= eco.vehicleCapacity(state)) return false;
     final price = eco.vehiclePrice(type);
     final pay = lease ? eco.leaseDownPayment(type) : price;
     return _purchase(pay, (s) {
@@ -690,6 +742,8 @@ class GameController extends Notifier<GameState> implements GameActions {
         .where((c) => c.id == candidateId)
         .firstOrNull;
     if (candidate == null) return false;
+    // Ofisin eleman sınırı.
+    if (state.staff.length >= _economy.staffCapacity(state)) return false;
     return _purchase(_economy.hireCost(candidate.stars), (s) {
       var n = s.nextId;
       var id = candidate.id;
@@ -771,7 +825,7 @@ class GameController extends Notifier<GameState> implements GameActions {
     if (mission == null || mission.claimed || !missionComplete(mission, s)) {
       return false;
     }
-    state = s.copyWith(
+    state = bookDay(_balance, s, income: mission.reward).copyWith(
       company: s.company.copyWith(cash: s.company.cash + mission.reward),
       daily: s.daily.copyWith(
         missions: [
@@ -791,13 +845,14 @@ class GameController extends Notifier<GameState> implements GameActions {
     if (report == null) return null;
     final credited = report.cash * math.max<int>(1, multiplier);
     final stats = s.company.stats;
-    state = s.copyWith(
+    final next = s.copyWith(
       pendingOffline: () => null,
       company: s.company.copyWith(
         cash: s.company.cash + credited,
         stats: stats.copyWith(totalEarned: stats.totalEarned + credited),
       ),
     );
+    state = updateClass(_economy, bookDay(_balance, next, income: credited));
     unawaited(_save());
     return report;
   }
@@ -873,7 +928,7 @@ class GameController extends Notifier<GameState> implements GameActions {
       phase: ConstructionPhase.excavation,
     );
     final stats = s.company.stats;
-    state = s.copyWith(
+    state = bookDay(_balance, s, expenses: price).copyWith(
       nextId: n + 2,
       jobs: [...s.jobs, job],
       constructions: [...s.constructions, project],
@@ -894,14 +949,18 @@ class GameController extends Notifier<GameState> implements GameActions {
   bool sellConstruction(String projectId) {
     final s = state;
     final project = s.constructions.where((c) => c.id == projectId).firstOrNull;
-    if (project == null || project.phase != ConstructionPhase.ready) {
+    // Eski arsa projesi: ready (eski kayıt) ya da sales (Aşama 7 adı) satılabilir.
+    if (project == null ||
+        project.buildingType != null ||
+        (project.phase != ConstructionPhase.ready &&
+            project.phase != ConstructionPhase.sales)) {
       return false;
     }
     final sale = _balance.construction
         .subList('plots')[project.plotIndex]
         .i('salePrice');
     final stats = s.company.stats;
-    state = s.copyWith(
+    final next = bookDay(_balance, s, income: sale).copyWith(
       constructions: [
         for (final c in s.constructions)
           if (c.id != projectId) c,
@@ -914,6 +973,7 @@ class GameController extends Notifier<GameState> implements GameActions {
         ),
       ),
     );
+    state = updateClass(_economy, next);
     unawaited(_save());
     return true;
   }
@@ -1018,7 +1078,7 @@ class GameController extends Notifier<GameState> implements GameActions {
         .firstOrNull;
     if (def == null) return false;
     final reward = def.has('reward') ? def.i('reward') : 0;
-    state = s.copyWith(
+    state = bookDay(_balance, s, income: reward).copyWith(
       achievements: List.unmodifiable([...s.achievements, id]),
       company: s.company.copyWith(
         cash: math.max<int>(0, s.company.cash + reward),
@@ -1061,7 +1121,7 @@ class GameController extends Notifier<GameState> implements GameActions {
     final cash = eco.branchCashCost(s);
     final rep = eco.branchReputationCost(s);
     if (c.cash < cash || s.holding.reputation < rep) return false;
-    state = s.copyWith(
+    state = bookDay(_balance, s, expenses: cash).copyWith(
       company: c.copyWith(
         cash: c.cash - cash,
         unlockedRegionIds: List.unmodifiable([
@@ -1083,18 +1143,150 @@ class GameController extends Notifier<GameState> implements GameActions {
     unawaited(_save());
   }
 
-  // ── Aşama 7 eki — TODO(Ajan1) ───────────────────────────────────
+  // ── Aşama 7 eki (Bölüm 16) ──────────────────────────────────────
 
   @override
-  bool upgradeOffice() => throw UnimplementedError();
+  bool upgradeOffice() => _purchase(
+    _economy.officeUpgradeCost(state),
+    (s) => s.copyWith(officeLevel: s.officeLevel + 1),
+  );
 
   @override
-  bool upgradeGarage() => throw UnimplementedError();
+  bool upgradeGarage() => _purchase(
+    _economy.garageUpgradeCost(state),
+    (s) => s.copyWith(garageLevel: s.garageLevel + 1),
+  );
+
+  /// İlçenin zemin ağırlıklarına göre rastgele zemin; ilçe verisi yoksa killi.
+  SoilType _randomSoil(District? district) {
+    if (district == null) return SoilType.clay;
+    final weights = district.soilWeights;
+    final total = weights.values.fold<double>(0, (a, w) => a + w);
+    if (total <= 0) return SoilType.clay;
+    var r = _random.nextDouble() * total;
+    for (final soil in SoilType.values) {
+      r -= weights[soil] ?? 0;
+      if (r < 0) return soil;
+    }
+    return SoilType.values.last;
+  }
 
   @override
-  String? startProject(String buildingTypeId, String districtId) =>
-      throw UnimplementedError();
+  String? startProject(String buildingTypeId, String districtId) {
+    final s = state;
+    final eco = _economy;
+    final b = _balance;
+    final type = projectTypeOf(b, buildingTypeId);
+    if (type == null ||
+        !eco.projectTypeUnlocked(buildingTypeId, s) ||
+        !s.company.unlockedRegionIds.contains(districtId)) {
+      return null;
+    }
+    final land = eco.projectLandCost(buildingTypeId, districtId);
+    if (s.company.cash < land) return null;
+
+    // Filo şartı: ilk kademe kadar (canTake ile aynı mantık; şantiye kapasitesi dahil).
+    // Boşta daha çok araç varsa hacme uygun kademenin istediği kadarı atanır.
+    final volume = type.d('volumeM3');
+    final base = b.tiers.first;
+    final wanted = b.tier(tierForVolume(b, volume));
+    int idleCrewed(String role) => s.vehicles
+        .where((v) => v.isIdle && v.hasCrew && b.vehicles[v.type]!.role == role)
+        .length;
+    final probe = Tender(
+      id: 'project_$buildingTypeId',
+      tier: wanted.tier,
+      regionId: districtId,
+      volumeM3: volume,
+      // Süre kademenin m³ başına süresiyle ölçeklenir (yalnızca gösterim; bedel 0).
+      durationSec: math.max(
+        1,
+        (wanted.durationSec * volume / wanted.volumeM3).round(),
+      ),
+      estimatedValue: 0,
+      minHaul: math.max(
+        base.minHaul,
+        math.min(wanted.minHaul, idleCrewed('haul')),
+      ),
+      minDig: math.max(base.minDig, math.min(wanted.minDig, idleCrewed('dig'))),
+    );
+    if (!eco.canTake(probe, s)) return null;
+    final picked = eco.pickVehiclesFor(probe, s);
+    if (picked.isEmpty) return null;
+
+    final district = _city?.byId(districtId);
+    final hoods = district?.neighborhoods ?? const <String>[];
+    final neighborhood = hoods.isEmpty
+        ? null
+        : hoods[_random.nextInt(hoods.length)];
+    final n = s.nextId;
+    final jobId = 'job_$n';
+    final projectId = 'con_${n + 1}';
+    final ids = {for (final v in picked) v.id};
+    final job = Job(
+      id: jobId,
+      tier: probe.tier,
+      regionId: districtId,
+      volumeM3: volume,
+      contractPrice: 0,
+      durationSec: probe.durationSec,
+      vehicleIds: ids.toList(),
+      constructionId: projectId,
+      neighborhood: neighborhood,
+      soil: _randomSoil(district),
+    );
+    final project = ConstructionProject(
+      id: projectId,
+      // Konut projelerinde arsa construction.plots'tan gelmez (anlamsız, 0).
+      plotIndex: 0,
+      jobId: jobId,
+      phase: ConstructionPhase.excavation,
+      buildingType: buildingTypeId,
+      districtId: districtId,
+      neighborhood: neighborhood,
+      unitsTotal: type.i('units'),
+      spent: land,
+    );
+    state = bookDay(b, s, expenses: land).copyWith(
+      nextId: n + 2,
+      jobs: [...s.jobs, job],
+      constructions: [...s.constructions, project],
+      vehicles: [
+        for (final v in s.vehicles)
+          ids.contains(v.id) ? v.copyWith(jobId: () => jobId) : v,
+      ],
+      company: s.company.copyWith(cash: s.company.cash - land),
+    );
+    unawaited(_save());
+    return projectId;
+  }
 
   @override
-  bool startProjectPhase(String projectId) => throw UnimplementedError();
+  bool startProjectPhase(String projectId) {
+    final s = state;
+    final project = s.constructions.where((c) => c.id == projectId).firstOrNull;
+    if (project == null ||
+        project.buildingType == null ||
+        project.phaseStarted ||
+        !paidProjectPhases.contains(project.phase)) {
+      return false;
+    }
+    final cost = _economy.projectPhaseCost(project, project.phase);
+    if (cost < 0 || s.company.cash < cost) return false;
+    state = bookDay(_balance, s, expenses: cost).copyWith(
+      company: s.company.copyWith(cash: s.company.cash - cost),
+      constructions: [
+        for (final c in s.constructions)
+          c.id == projectId
+              ? c.copyWith(
+                  phaseStarted: true,
+                  buildElapsedSec: 0,
+                  spent: c.spent + cost,
+                )
+              : c,
+      ],
+    );
+    unawaited(_save());
+    return true;
+  }
 }
