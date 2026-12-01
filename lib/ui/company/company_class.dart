@@ -9,17 +9,16 @@ import '../dashboard/dashboard_stats.dart';
 import '../kit/kit.dart';
 
 /// Sınıf harfi: company.level − 1 → 0 = H … 7 = A.
-String companyClassName(AppLocalizations l, int level) =>
-    switch (level - 1) {
-      <= 0 => l.uiClass0,
-      1 => l.uiClass1,
-      2 => l.uiClass2,
-      3 => l.uiClass3,
-      4 => l.uiClass4,
-      5 => l.uiClass5,
-      6 => l.uiClass6,
-      _ => l.uiClass7,
-    };
+String companyClassName(AppLocalizations l, int level) => switch (level - 1) {
+  <= 0 => l.uiClass0,
+  1 => l.uiClass1,
+  2 => l.uiClass2,
+  3 => l.uiClass3,
+  4 => l.uiClass4,
+  5 => l.uiClass5,
+  6 => l.uiClass6,
+  _ => l.uiClass7,
+};
 
 /// Kare sınıf rozeti: sarı zemin, koyu harf.
 class ClassBadge extends StatelessWidget {
@@ -135,6 +134,13 @@ class ClassProgress extends ConsumerWidget {
               reqs.reputation.target.round().toString(),
             ),
             req: reqs.reputation,
+          ),
+        ],
+        if (!compact) ...[
+          const SizedBox(height: AppSizes.gap),
+          Text(
+            l.uiClassUnlocks,
+            style: bodyStyle(AppSizes.captionText, color: AppColors.steel),
           ),
         ],
       ],

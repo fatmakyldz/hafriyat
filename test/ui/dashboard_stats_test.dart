@@ -99,10 +99,7 @@ void main() {
   group('chartSeries', () {
     test('eksik günler sıfırla dolar, eskiden yeniye, en fazla days gün', () {
       final s = chartSeries(
-        const [
-          DayRecord(day: 1, income: 10),
-          DayRecord(day: 4, expenses: 7),
-        ],
+        const [DayRecord(day: 1, income: 10), DayRecord(day: 4, expenses: 7)],
         today: 5,
         days: 30,
       );

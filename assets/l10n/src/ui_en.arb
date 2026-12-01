@@ -323,7 +323,7 @@
   "uiKpiMonthNet": "Net profit (30d)",
   "uiKpiMonthJobs": "Jobs (30d)",
   "uiKpiTotalEarned": "Total revenue",
-  "uiKpiJobsDone": "Jobs completed",
+  "uiKpiJobsDone": "Total jobs",
   "uiKpiSites": "Active sites",
   "uiKpiFleet": "Fleet in use",
   "uiCountOf": "{count}/{total}",
