@@ -373,7 +373,8 @@ class _VehiclePanel extends ConsumerWidget {
         buyOutPrice == null ||
             fleetCashShortReason(context, cash, buyOutPrice) != null
         ? null
-        : () => runFleetPurchase(context, ref, (a) => a.buyOutRental(vehicle.id));
+        : () =>
+              runFleetPurchase(context, ref, (a) => a.buyOutRental(vehicle.id));
 
     return SidePanel(
       scrollable: false,

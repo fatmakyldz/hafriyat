@@ -1,4 +1,5 @@
 // Ajan 0 — MaterialApp: tema, yerelleştirme, dil seçimi.
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -27,7 +28,42 @@ class HafriyatApp extends ConsumerWidget {
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
       ],
+      // Web önizleme: telefon dik tutulursa oyun yerine "yan çevir" uyarısı (iOS'ta yön kilitli).
+      builder: (context, child) => kIsWeb ? _RotateGate(child: child!) : child!,
       home: const AppEntry(),
+    );
+  }
+}
+
+class _RotateGate extends StatelessWidget {
+  const _RotateGate({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    if (size.width >= size.height) return child;
+    return ColoredBox(
+      color: AppColors.asphalt,
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.screen_rotation_rounded,
+              color: AppColors.yellow,
+              size: AppSizes.minTouch * 2,
+            ),
+            const SizedBox(height: AppSizes.gapLarge),
+            Text(
+              AppLocalizations.of(context).coreRotateHint,
+              textAlign: TextAlign.center,
+              style: displayStyle(AppSizes.bodyText * 1.5),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

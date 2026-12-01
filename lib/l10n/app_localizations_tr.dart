@@ -181,6 +181,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get coreAppTitle => 'Hafriyat Patronu';
 
   @override
+  String get coreRotateHint => 'Oynamak için telefonu yan çevir';
+
+  @override
   String get fleetTitle => 'Filo';
 
   @override

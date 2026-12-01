@@ -265,9 +265,7 @@ class _ProjectCard extends ConsumerWidget {
       ConstructionPhase.excavation => [
         _Bar(progress: job?.progress ?? 1, color: color),
         FleetNote(
-          l.fleetPhaseDugValue(
-            fleetPercent(context, job?.progress ?? 1),
-          ),
+          l.fleetPhaseDugValue(fleetPercent(context, job?.progress ?? 1)),
         ),
         _ActionButton(
           label: l.fleetGoSiteButton,

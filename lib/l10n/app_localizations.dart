@@ -428,6 +428,12 @@ abstract class AppLocalizations {
   /// **'Hafriyat Patronu'**
   String get coreAppTitle;
 
+  /// No description provided for @coreRotateHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oynamak için telefonu yan çevir'**
+  String get coreRotateHint;
+
   /// No description provided for @fleetTitle.
   ///
   /// In tr, this message translates to:

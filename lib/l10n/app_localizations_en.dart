@@ -181,6 +181,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coreAppTitle => 'Excavation Boss';
 
   @override
+  String get coreRotateHint => 'Turn your phone sideways to play';
+
+  @override
   String get fleetTitle => 'Fleet';
 
   @override

@@ -22,8 +22,7 @@ List<Staff> generateCandidates({
   double driverShare = 0.5,
 }) {
   if (count <= 0) return const [];
-  final weights =
-      starWeights ?? List<double>.filled(max(1, maxStars ?? 1), 1);
+  final weights = starWeights ?? List<double>.filled(max(1, maxStars ?? 1), 1);
   const roles = StaffRole.values;
   final picked = [
     for (var i = 0; i < count; i++)

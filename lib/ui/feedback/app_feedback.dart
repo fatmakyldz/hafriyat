@@ -4,10 +4,10 @@
 // Ses yalnızca iOS/Android'de çalınır (testlerde ve masaüstünde eklenti yok); her
 // hata sessizce yutulur — ses hiçbir zaman oyunu durdurmaz.
 import 'dart:async';
-import 'dart:io' show Platform;
 
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -87,7 +87,8 @@ class _SoundBank {
   static bool get _supported {
     if (kIsWeb) return false;
     try {
-      return Platform.isIOS || Platform.isAndroid;
+      return defaultTargetPlatform == TargetPlatform.iOS ||
+          defaultTargetPlatform == TargetPlatform.android;
     } on Object {
       return false;
     }
