@@ -1,54 +1,90 @@
-// Ajan 5 — İstanbul ilçe şeması: her ilçenin kareli haritadaki yaklaşık yeri.
+// Ajan 5 — İstanbul ilçe haritasının görsel ölçüleri ve renkleri.
 // Görsel yerleşimdir (oyun dengesi değil); gömülü sayı taramasından muaftır.
-// (sütun, satır): sütun batıdan doğuya, satır kuzeyden güneye. Her yaka kendi ızgarası.
+import 'package:material_ui/material_ui.dart';
 
-abstract final class DistrictMapGrid {
-  static const europeColumns = 8;
-  static const anatoliaColumns = 5;
-  static const rows = 5;
+/// Harita renkleri: deniz koyu mavi-asfalt, kara toprak tonları.
+abstract final class DistrictMapColors {
+  static const sea = Color(0xFF16222D);
+  static const seaEdge = Color(0xFF2A3A48);
 
-  static const cells = <String, (int, int)>{
-    // Avrupa yakası
-    'catalca': (1, 0),
-    'arnavutkoy': (3, 0),
-    'eyupsultan': (5, 0),
-    'sariyer': (7, 0),
-    'basaksehir': (3, 1),
-    'sultangazi': (4, 1),
-    'gaziosmanpasa': (5, 1),
-    'kagithane': (6, 1),
-    'besiktas': (7, 1),
-    'buyukcekmece': (1, 2),
-    'esenyurt': (2, 2),
-    'bagcilar': (3, 2),
-    'esenler': (4, 2),
-    'bayrampasa': (5, 2),
-    'sisli': (6, 2),
-    'beyoglu': (7, 2),
-    'silivri': (0, 3),
-    'beylikduzu': (1, 3),
-    'avcilar': (2, 3),
-    'kucukcekmece': (3, 3),
-    'bahcelievler': (4, 3),
-    'gungoren': (5, 3),
-    'zeytinburnu': (6, 3),
-    'fatih': (7, 3),
-    'bakirkoy': (4, 4),
-    // Anadolu yakası
-    'beykoz': (0, 0),
-    'sile': (3, 0),
-    'uskudar': (0, 1),
-    'umraniye': (1, 1),
-    'cekmekoy': (2, 1),
-    'kadikoy': (0, 2),
-    'atasehir': (1, 2),
-    'sancaktepe': (2, 2),
-    'maltepe': (1, 3),
-    'kartal': (2, 3),
-    'sultanbeyli': (3, 3),
-    'pendik': (3, 4),
-    'tuzla': (4, 4),
-  };
+  /// Komşu ilçeler ayırt edilsin diye üç toprak tonu dönüşümlü kullanılır.
+  static const land = [Color(0xFF6F5440), Color(0xFF64503D), Color(0xFF775C45)];
+  static const landBorder = Color(0xFF2B211A);
+
+  /// Seçim doluyken seçilemeyen ilçeler: toprak tonu denize bu oranda karışır.
+  static const dimBlend = 0.4;
+
+  /// Zaten çalışılan ilçe (şube var).
+  static const owned = Color(0xFF4F6470);
+  static const ownedBorder = Color(0xFF8FB3C4);
+
+  static const selected = Color(0xFFFFC20E);
+  static const selectedBorder = Color(0xFFFFE07A);
+
+  static const labelText = Color(0xFFF4F1EA);
+  static const labelDimText = Color(0xFFB9AFA4);
+  static const labelHalo = Color(0xE6140F0B);
+  static const labelSelectedText = Color(0xFF1E1F22);
+  static const star = Color(0xFFFFC20E);
+  static const starEdge = Color(0xFF1E1F22);
+
+  static const overlay = Color(0xD91E1F22);
+  static const attribution = Color(0xFFC9CED6);
+}
+
+abstract final class DistrictMapSizes {
+  static const radius = 10.0;
+  static const border = 1.0;
+
+  /// Kontur kalınlıkları (ekran pikseli; yakınlaştırmayla değişmez).
+  static const stroke = 0.7;
+  static const selectedStroke = 2.2;
+  static const ownedStroke = 1.4;
+
+  /// Etiketler (ekran pikseli).
+  static const label = 11.0;
+  static const labelSelected = 12.0;
+  static const labelHalo = 2.6;
+  static const labelPadH = 4.0;
+  static const labelPadV = 1.0;
+  static const labelRadius = 4.0;
+  static const labelGap = 2.0;
+
+  /// İlçenin ekrandaki alanı bunun altındaysa adı gizlenir (seçili / önerilen hariç).
+  static const labelMinAreaPx = 950.0;
+
+  static const star = 6.0;
+  static const starInner = 0.45;
+
+  /// Boş denize dokununca en yakın etikete bu kadar mesafe içinde seçilir.
+  static const tapSlop = 16.0;
+
+  static const minScale = 1.0;
+  static const maxScale = 8.0;
+
+  static const chipGap = 6.0;
+  static const chipPadH = 8.0;
+  static const chipPadV = 4.0;
+  static const chipIcon = 14.0;
+  static const chipText = 11.0;
+  static const attributionText = 9.0;
+  static const infoMaxWidth = 170.0;
+
+  /// Etiketlerin kaçındığı köşeler: görünüm düğmesi (sağ üst) ve atıf (sağ alt).
+  static const chipZoneWidth = 150.0;
+  static const chipZoneHeight = 40.0;
+  static const infoZoneHeight = 64.0;
+  static const attributionWidth = 100.0;
+  static const attributionHeight = 20.0;
+}
+
+/// Açılış görünümü: kentsel alan (Avcılar–Pendik / Tuzla), normalize harita koordinatı.
+abstract final class DistrictMapViews {
+  static const urban = Rect.fromLTRB(0.335, 0.30, 0.775, 0.48);
+  static const animation = Duration(milliseconds: 380);
+
+  /// Bu ölçeğin üstünde "Tüm İstanbul", altında "Merkez" düğmesi gösterilir.
+  static const zoomedScale = 1.15;
 }
 
 /// Fiyat çarpanı → ₺ / ₺₺ / ₺₺₺ eşikleri.
@@ -57,11 +93,13 @@ abstract final class DistrictPriceTiers {
   static const three = 1.15;
 }
 
-/// Önerilen 3'lü: komşu (ızgarada en çok 1 kare arayla), ortalama fiyatı dengeli,
+/// Önerilen 3'lü: haritada birbirine komşu, ortalama fiyatı dengeli,
 /// dar sokağı ve kayası az ilçeler.
 abstract final class DistrictSuggestion {
-  static const maxCellDistance = 1;
   static const targetPriceMult = 1.05;
   static const narrowPenalty = 0.04;
   static const rockPenalty = 0.2;
+
+  /// İki ilçenin sınır noktaları bu kadar yakınsa komşu sayılır (normalize).
+  static const adjacencyEps = 0.0035;
 }

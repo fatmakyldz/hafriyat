@@ -3524,6 +3524,24 @@ abstract class AppLocalizations {
   /// **'Seçimi kaldır'**
   String get uiDistrictRemove;
 
+  /// No description provided for @uiMapAttribution.
+  ///
+  /// In tr, this message translates to:
+  /// **'© OpenStreetMap'**
+  String get uiMapAttribution;
+
+  /// No description provided for @uiMapViewAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm İstanbul'**
+  String get uiMapViewAll;
+
+  /// No description provided for @uiMapViewCenter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Merkez'**
+  String get uiMapViewCenter;
+
   /// No description provided for @uiBranchesTitle.
   ///
   /// In tr, this message translates to:

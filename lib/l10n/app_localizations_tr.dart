@@ -2156,6 +2156,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get uiDistrictRemove => 'Seçimi kaldır';
 
   @override
+  String get uiMapAttribution => '© OpenStreetMap';
+
+  @override
+  String get uiMapViewAll => 'Tüm İstanbul';
+
+  @override
+  String get uiMapViewCenter => 'Merkez';
+
+  @override
   String get uiBranchesTitle => 'Şubeler';
 
   @override

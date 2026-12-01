@@ -2168,6 +2168,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiDistrictRemove => 'Remove';
 
   @override
+  String get uiMapAttribution => '© OpenStreetMap';
+
+  @override
+  String get uiMapViewAll => 'All Istanbul';
+
+  @override
+  String get uiMapViewCenter => 'Centre';
+
+  @override
   String get uiBranchesTitle => 'Branches';
 
   @override

@@ -204,7 +204,11 @@ class _DistrictPickerPageState extends ConsumerState<DistrictPickerPage> {
     final l = AppLocalizations.of(context);
     final city = ref.watch(cityProvider);
     final count = homeDistrictCount(ref.watch(balanceProvider));
-    final suggested = suggestedDistricts(city.districts, count);
+    final suggested = suggestedDistricts(
+      city.districts,
+      count,
+      geometry: DistrictGeometry.of(ref.watch(cityMapProvider)),
+    );
     final isSuggested =
         _picked.length == suggested.length && suggested.every(_picked.contains);
 
