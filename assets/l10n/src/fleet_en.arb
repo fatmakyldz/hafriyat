@@ -264,9 +264,27 @@
       }
     }
   },
-  "fleetCandidatesTitle": "Today's candidates",
-  "fleetCandidatesEmpty": "That's everyone for today. New faces tomorrow.",
-  "fleetCandidatesDailyHint": "New candidates every day. More stars = faster.",
+  "fleetCandidatesTitle": "Candidates",
+  "fleetCandidatesEmpty": "No one left. New faces are on the way.",
+  "fleetCandidatesHint": "{count} candidates per refresh. More stars = faster.",
+  "@fleetCandidatesHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetCandidatesNext": "New candidates in {time}",
+  "@fleetCandidatesNext": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetCandidatesSoon": "New candidates arriving…",
+  "fleetCandidatesAdButton": "Watch ad, refresh now",
+  "fleetCandidatesAdFailed": "Ad isn't ready yet. Try again in a moment.",
   "fleetStaffTitle": "My crew",
   "fleetStaffEmpty": "No crew yet.",
   "fleetStaffIdle": "Idle",

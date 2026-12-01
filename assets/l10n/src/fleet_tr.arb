@@ -264,9 +264,27 @@
       }
     }
   },
-  "fleetCandidatesTitle": "Bugünün adayları",
-  "fleetCandidatesEmpty": "Bugünlük aday kalmadı. Yarın yenileri gelir.",
-  "fleetCandidatesDailyHint": "Her gün yeni adaylar gelir. Yıldız = hız.",
+  "fleetCandidatesTitle": "Adaylar",
+  "fleetCandidatesEmpty": "Aday kalmadı. Yenileri yolda.",
+  "fleetCandidatesHint": "Her yenilemede {count} aday gelir. Yıldız = hız.",
+  "@fleetCandidatesHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetCandidatesNext": "Yeni adaylar: {time} sonra",
+  "@fleetCandidatesNext": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetCandidatesSoon": "Yeni adaylar geliyor…",
+  "fleetCandidatesAdButton": "Reklam izle, hemen yenile",
+  "fleetCandidatesAdFailed": "Reklam hazır değil, biraz sonra tekrar dene.",
   "fleetStaffTitle": "Elemanlarım",
   "fleetStaffEmpty": "Henüz elemanın yok.",
   "fleetStaffIdle": "Boşta",

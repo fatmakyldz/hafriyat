@@ -4,41 +4,64 @@ import 'package:material_ui/material_ui.dart';
 import '../core/core.dart';
 
 abstract final class FleetTokens {
-  static const sectionTitleText = 18.0;
-  static const cardTitleText = 18.0;
-  static const panelTitleText = 24.0;
-  static const valueText = 18.0;
+  // Telefon (844×390 pt) yoğunluğu: başlık ≤ 18, gövde 12–13, etiket 11.
+  static const sectionTitleText = 15.0;
+  static const cardTitleText = 14.0;
+  static const panelTitleText = 18.0;
+  static const valueText = 14.0;
   static const smallText = 13.0;
-  static const cardIcon = 32.0;
-  static const panelIcon = 44.0;
-  static const starIcon = 16.0;
-  static const panelStarIcon = 22.0;
+
+  /// Kart / panel açıklama ve durum satırı.
+  static const bodyText = 12.0;
+
+  /// Bilgi satırı etiketi, rozet, ikincil düğme.
+  static const labelText = 11.0;
+  static const cardIcon = 24.0;
+  static const panelIcon = 36.0;
+  static const starIcon = 13.0;
+  static const panelStarIcon = 16.0;
   static const badgeRadius = 6.0;
-  static const badgePadH = 8.0;
-  static const badgePadV = 2.0;
-  static const badgeText = 12.0;
-  static const levelPipWidth = 14.0;
-  static const levelPipHeight = 6.0;
-  static const levelPipGap = 3.0;
-  static const managerCardWidth = 170.0;
-  static const managerCardHeight = 132.0;
-  static const sideButtonWidth = 200.0;
+  static const badgePadH = 6.0;
+  static const badgePadV = 1.0;
+  static const badgeText = 11.0;
+  static const levelPipWidth = 10.0;
+  static const levelPipHeight = 5.0;
+  static const levelPipGap = 2.0;
+  static const managerCardWidth = 168.0;
+  static const managerCardHeight = 60.0;
+  static const sideButtonWidth = 180.0;
+
+  /// Liste kartlarının iç boşluğu ve en küçük satır yüksekliği.
+  static const cardPadH = 10.0;
+  static const cardPadV = 6.0;
+  static const cardMinHeight = 36.0;
+
+  /// Bilgi satırları arası boşluk.
+  static const rowGap = 4.0;
+
+  /// İkincil (reklam) düğmesi.
+  static const secondaryButtonHeight = 32.0;
+  static const secondaryButtonIcon = 14.0;
+  static const secondaryButtonRadius = 8.0;
+
+  /// Aday geri sayımının güncellenme aralığı.
+  static const countdownTick = Duration(seconds: 1);
 
   /// Araç sprite'ı (yandan, oranları farklı → BoxFit.contain) liste kartında.
-  static const vehicleSpriteWidth = 72.0;
-  static const vehicleSpriteHeight = 40.0;
+  static const vehicleSpriteWidth = 52.0;
+  static const vehicleSpriteHeight = 28.0;
 
   /// Sağ panel başındaki araç / yönetici görseli yüksekliği.
-  static const panelSpriteHeight = 64.0;
+  static const panelSpriteHeight = 48.0;
 
   /// Yönetici kartındaki portre kenarı.
-  static const managerPortrait = 48.0;
+  static const managerPortrait = 36.0;
 
   /// Personeli olmayan aracın sprite'ı soluk çizilir.
   static const idleSpriteOpacity = 0.55;
 
   /// Sağ panel kaydırma alanının altındaki solma şeridi.
-  static const panelFadeHeight = 24.0;
+  static const panelFadeHeight = 16.0;
 
   /// Saniye → saat dönüşümü (çevrimdışı tavanı metni).
   static const secPerHour = 3600;

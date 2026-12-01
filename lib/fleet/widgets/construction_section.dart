@@ -68,6 +68,7 @@ class _Card extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: AppSizes.gap),
     child: GameCard(
+      padding: fleetCardPadding,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: children,
@@ -87,7 +88,7 @@ class _CardTitle extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     children: [
       Icon(icon, size: FleetTokens.cardIcon, color: AppColors.yellow),
-      const SizedBox(width: AppSizes.gapMedium),
+      const SizedBox(width: AppSizes.gap),
       Expanded(
         child: Text(
           text,

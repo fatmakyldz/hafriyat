@@ -10,7 +10,6 @@ import '../core/core.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/kit/kit.dart';
 import 'fleet_tokens.dart';
-import 'widgets/candidate_refresher.dart';
 import 'widgets/fleet_widgets.dart';
 
 class FleetTabPage extends ConsumerStatefulWidget {
@@ -37,7 +36,6 @@ class _FleetTabPageState extends ConsumerState<FleetTabPage> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(gameStateProvider);
-    ensureTodayCandidates(ref);
     final vehicles = state.vehicles;
     final selectedVehicle = _buyType != null
         ? null
@@ -98,7 +96,7 @@ class _FleetList extends StatelessWidget {
               if (vehicles.isEmpty) FleetNote(l.fleetOwnedEmpty),
               for (final v in vehicles)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: AppSizes.gap),
+                  padding: const EdgeInsets.only(bottom: FleetTokens.rowGap),
                   child: _VehicleCard(
                     vehicle: v,
                     selected: v.id == selectedVehicleId,
@@ -108,7 +106,7 @@ class _FleetList extends StatelessWidget {
               FleetSectionTitle(l.fleetShopTitle),
               for (final t in VehicleType.values)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: AppSizes.gap),
+                  padding: const EdgeInsets.only(bottom: FleetTokens.rowGap),
                   child: _ShopCard(
                     type: t,
                     selected: t == selectedType,
@@ -162,10 +160,11 @@ class _VehicleCard extends ConsumerWidget {
     ].join(' · ');
 
     return GameCard(
+      padding: fleetCardPadding,
       selected: selected,
       onTap: onTap,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: AppSizes.minTouch),
+        constraints: const BoxConstraints(minHeight: FleetTokens.cardMinHeight),
         child: Row(
           children: [
             FleetSprite.vehicle(
@@ -174,7 +173,7 @@ class _VehicleCard extends ConsumerWidget {
               fallbackColor: crew == null ? AppColors.steel : AppColors.yellow,
               dimmed: crew == null,
             ),
-            const SizedBox(width: AppSizes.gapMedium),
+            const SizedBox(width: AppSizes.gap),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,7 +205,7 @@ class _VehicleCard extends ConsumerWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: bodyStyle(
-                      AppSizes.smallText,
+                      FleetTokens.bodyText,
                       color: crew == null ? AppColors.warning : AppColors.steel,
                     ),
                   ),
@@ -246,14 +245,15 @@ class _ShopCard extends ConsumerWidget {
     final price = ref.watch(economyProvider).vehiclePrice(type);
     final cash = ref.watch(gameStateProvider.select((s) => s.company.cash));
     return GameCard(
+      padding: fleetCardPadding,
       selected: selected,
       onTap: onTap,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: AppSizes.minTouch),
+        constraints: const BoxConstraints(minHeight: FleetTokens.cardMinHeight),
         child: Row(
           children: [
             FleetSprite.vehicle(type, spec),
-            const SizedBox(width: AppSizes.gapMedium),
+            const SizedBox(width: AppSizes.gap),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -272,7 +272,7 @@ class _ShopCard extends ConsumerWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: bodyStyle(
-                      AppSizes.smallText,
+                      FleetTokens.bodyText,
                       color: AppColors.steel,
                     ),
                   ),

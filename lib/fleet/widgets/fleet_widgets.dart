@@ -47,6 +47,12 @@ String? fleetCashShortReason(BuildContext context, int cash, int price) {
       .fleetNotEnoughCash(formatMoney(context, price - cash));
 }
 
+/// Filo / İş Gücü / yan iş kartlarının sıkı iç boşluğu.
+const fleetCardPadding = EdgeInsets.symmetric(
+  horizontal: FleetTokens.cardPadH,
+  vertical: FleetTokens.cardPadV,
+);
+
 class FleetSectionTitle extends StatelessWidget {
   const FleetSectionTitle(this.text, {super.key, this.trailing});
 
@@ -57,9 +63,9 @@ class FleetSectionTitle extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(
       AppSizes.gapTiny,
-      AppSizes.gapMedium,
-      AppSizes.gapTiny,
       AppSizes.gap,
+      AppSizes.gapTiny,
+      AppSizes.gapTiny,
     ),
     child: Row(
       children: [
@@ -89,13 +95,15 @@ class FleetInfoRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: AppSizes.gap),
+    padding: const EdgeInsets.only(bottom: FleetTokens.rowGap),
     child: Row(
       children: [
         Expanded(
           child: Text(
             label,
-            style: bodyStyle(AppSizes.smallText, color: AppColors.steel),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: bodyStyle(FleetTokens.labelText, color: AppColors.steel),
           ),
         ),
         const SizedBox(width: AppSizes.gap),
@@ -130,8 +138,8 @@ class FleetNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: AppSizes.gap),
-    child: Text(text, style: bodyStyle(AppSizes.smallText, color: color)),
+    padding: const EdgeInsets.only(bottom: FleetTokens.rowGap),
+    child: Text(text, style: bodyStyle(FleetTokens.bodyText, color: color)),
   );
 }
 
@@ -239,8 +247,13 @@ class FleetCapacityCard extends ConsumerWidget {
       ref.watch(economyProvider),
     );
     final lines = <(String, Color)>[
-      (l.fleetSummarySites(s.activeSites, s.maxSites), AppColors.text),
-      (l.fleetSummaryIdle(s.idleHaul, s.idleDig), AppColors.text),
+      (
+        [
+          l.fleetSummarySites(s.activeSites, s.maxSites),
+          l.fleetSummaryIdle(s.idleHaul, s.idleDig),
+        ].join(' · '),
+        AppColors.text,
+      ),
       if (s.crewlessVehicles > 0)
         (l.fleetSummaryCrewless(s.crewlessVehicles), AppColors.warning),
       if (s.idleDrivers + s.idleOperators > 0)
@@ -267,11 +280,12 @@ class FleetCapacityCard extends ConsumerWidget {
         ),
     ];
     return GameCard(
+      padding: fleetCardPadding,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           for (final (text, color) in lines)
-            Text(text, style: bodyStyle(AppSizes.smallText, color: color)),
+            Text(text, style: bodyStyle(FleetTokens.bodyText, color: color)),
         ],
       ),
     );
@@ -387,4 +401,68 @@ class FleetPanelBody extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Küçük, çerçeveli ikincil düğme (ör. "Reklam izle, hemen yenile").
+class FleetSecondaryButton extends StatelessWidget {
+  const FleetSecondaryButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = onPressed == null ? AppColors.disabledText : AppColors.yellow;
+    return OutlinedButton(
+      onPressed: onPressed,
+      style: OutlinedButton.styleFrom(
+        foregroundColor: color,
+        minimumSize: const Size(0, FleetTokens.secondaryButtonHeight),
+        padding: const EdgeInsets.symmetric(horizontal: AppSizes.gap),
+        side: BorderSide(color: color),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(
+            FleetTokens.secondaryButtonRadius,
+          ),
+        ),
+        tapTargetSize: MaterialTapTargetSize.padded,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: FleetTokens.secondaryButtonIcon, color: color),
+            const SizedBox(width: AppSizes.gapTiny),
+          ],
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: bodyStyle(
+                FleetTokens.labelText,
+                color: color,
+                weight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Kalan süre → "12:34" (dakika:saniye); bir saati aşarsa dakika büyür.
+String fleetCountdown(int remainingMs) {
+  final sec = (remainingMs / Duration.millisecondsPerSecond).ceil();
+  final clamped = sec < 0 ? 0 : sec;
+  final m = clamped ~/ Duration.secondsPerMinute;
+  final s = clamped % Duration.secondsPerMinute;
+  return '$m:${s.toString().padLeft(2, '0')}';
 }

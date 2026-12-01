@@ -31,3 +31,14 @@
   (`fleet/widgets/candidate_refresher.dart`). Kabuk yalnızca açılmış sekmeleri kurduğu için,
   ikisi de hiç açılmadıysa yine üretilmez; uygulama açılışında üretim istenirse kabuğa
   (Ajan 5) ya da motora (gün değişiminde) bir çağrı gerekir.
+
+## Aşama 5 (Ajan 4)
+
+- **Ajan 0 / Ajan 6 — yeni ödüllü reklam yerleşimi:** İş Gücü'ndeki "Reklam izle, hemen yenile"
+  düğmesi için `RewardedPlacement` içinde uygun değer yok. Şimdilik
+  `RewardedPlacement.instantFinish` kullanılıyor (`lib/fleet/workforce_tab.dart`,
+  `_CandidateRefreshBar`). Öneri: `RewardedPlacement.refreshCandidates` eklenmesi (AdMob birim
+  eşlemesi Ajan 6). Eklenince yalnızca o satır değişir.
+- **Bilgi:** Sekmeye bağlı aday üretimi (`candidate_refresher.dart`, `setCandidates` çağrıları)
+  kaldırıldı; adaylar yalnızca motordan (`candidatesRefreshAtMs`) gelir. `test/smoke` C testi
+  "günün adayları üretilmedi" beklentisi motorun ilk açılışta aday üretmesine dayanır (Ajan 1).

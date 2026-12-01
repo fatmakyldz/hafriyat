@@ -38,13 +38,14 @@ class _SideBusinessCard extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: AppSizes.gap),
     child: GameCard(
+      padding: fleetCardPadding,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
               Icon(icon, size: FleetTokens.cardIcon, color: AppColors.yellow),
-              const SizedBox(width: AppSizes.gapMedium),
+              const SizedBox(width: AppSizes.gap),
               Expanded(
                 child: Text(
                   title,
@@ -57,16 +58,23 @@ class _SideBusinessCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSizes.gapTiny),
           FleetNote(description),
-          ...lines,
-          if (reason != null) FleetNote(reason!, color: AppColors.warning),
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                minWidth: FleetTokens.sideButtonWidth,
+          // Durum satırları solda, düğme sağda: telefonda kart bir satır kısalır.
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ...lines,
+                    if (reason != null)
+                      FleetNote(reason!, color: AppColors.warning),
+                  ],
+                ),
               ),
-              child: button,
-            ),
+              const SizedBox(width: AppSizes.gapMedium),
+              SizedBox(width: FleetTokens.sideButtonWidth, child: button),
+            ],
           ),
         ],
       ),

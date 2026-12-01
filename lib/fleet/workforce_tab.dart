@@ -1,7 +1,9 @@
 // Ajan 4 — İş Gücü sekmesinin giriş noktası (adı ve imzası sabit, lib/app bağlar).
 //
-// Ana alan: "ne eksik" özeti, Bugünün adayları, Elemanlarım, Yönetici kartları.
+// Ana alan: "ne eksik" özeti, Adaylar (motor üretir; geri sayım + reklamla yenile), Elemanlarım, Yönetici kartları.
 // Sağ panel: seçili adayın / elemanın / kartın ayrıntısı ve ana eylem.
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,7 +11,6 @@ import '../core/core.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/kit/kit.dart';
 import 'fleet_tokens.dart';
-import 'widgets/candidate_refresher.dart';
 import 'widgets/fleet_widgets.dart';
 
 /// Sağ paneldeki seçim: aday, eleman ya da yönetici kartı.
@@ -65,7 +66,6 @@ class _WorkforceTabPageState extends ConsumerState<WorkforceTabPage> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(gameStateProvider);
-    ensureTodayCandidates(ref);
     final sel = _resolve(state);
 
     final Widget panel = switch (sel) {
@@ -105,7 +105,7 @@ class _WorkforceList extends ConsumerWidget {
     final sel = selection;
 
     Widget spaced(Widget child) => Padding(
-      padding: const EdgeInsets.only(bottom: AppSizes.gap),
+      padding: const EdgeInsets.only(bottom: FleetTokens.rowGap),
       child: child,
     );
 
@@ -119,6 +119,7 @@ class _WorkforceList extends ConsumerWidget {
             children: [
               const FleetCapacityCard(),
               FleetSectionTitle(l.fleetCandidatesTitle),
+              const _CandidateRefreshBar(),
               if (state.candidates.isEmpty) FleetNote(l.fleetCandidatesEmpty),
               for (final c in state.candidates)
                 spaced(
@@ -200,17 +201,18 @@ class _PersonCard extends ConsumerWidget {
         vehicle == null ? l.fleetStaffIdle : l.vehicleName(vehicle.type),
         maxLines: 1,
         style: bodyStyle(
-          AppSizes.smallText,
+          FleetTokens.bodyText,
           color: vehicle == null ? AppColors.warning : AppColors.steel,
         ),
       );
     }
 
     return GameCard(
+      padding: fleetCardPadding,
       selected: selected,
       onTap: onTap,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: AppSizes.minTouch),
+        constraints: const BoxConstraints(minHeight: FleetTokens.cardMinHeight),
         child: Row(
           children: [
             Icon(
@@ -218,7 +220,7 @@ class _PersonCard extends ConsumerWidget {
               size: FleetTokens.cardIcon,
               color: candidate ? AppColors.steel : AppColors.yellow,
             ),
-            const SizedBox(width: AppSizes.gapMedium),
+            const SizedBox(width: AppSizes.gap),
             Expanded(
               child: Row(
                 children: [
@@ -264,36 +266,39 @@ class _ManagerCardTile extends ConsumerWidget {
       width: FleetTokens.managerCardWidth,
       height: FleetTokens.managerCardHeight,
       child: GameCard(
+        padding: fleetCardPadding,
         selected: selected,
         onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
           children: [
-            Row(
-              children: [
-                FleetSprite(
-                  asset: FleetSprites.manager(type),
-                  fallback: managerIcon(type),
-                  width: FleetTokens.managerPortrait,
-                  height: FleetTokens.managerPortrait,
-                  fallbackColor: card.owned
-                      ? AppColors.yellow
-                      : AppColors.steel,
-                  dimmed: !card.owned,
-                ),
-                const Spacer(),
-                if (!card.owned) FleetBadge(l.fleetManagerLocked),
-              ],
+            FleetSprite(
+              asset: FleetSprites.manager(type),
+              fallback: managerIcon(type),
+              width: FleetTokens.managerPortrait,
+              height: FleetTokens.managerPortrait,
+              fallbackColor: card.owned ? AppColors.yellow : AppColors.steel,
+              dimmed: !card.owned,
             ),
-            const SizedBox(height: AppSizes.gapTiny),
-            Text(
-              l.managerName(type),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: displayStyle(FleetTokens.cardTitleText),
+            const SizedBox(width: AppSizes.gap),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l.managerName(type),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: displayStyle(FleetTokens.cardTitleText),
+                  ),
+                  const SizedBox(height: AppSizes.gapTiny),
+                  if (card.owned)
+                    FleetLevelPips(level: card.level, max: maxLevel)
+                  else
+                    FleetBadge(l.fleetManagerLocked),
+                ],
+              ),
             ),
-            const Spacer(),
-            FleetLevelPips(level: card.level, max: maxLevel),
           ],
         ),
       ),
@@ -333,6 +338,105 @@ String managerEffect(
       fleetPercent(context, atLevel('haulBoostByLevel')),
     ),
   };
+}
+
+/// "Yeni adaylar: 12:34 sonra" + "Reklam izle, hemen yenile".
+/// Adayları motor üretir (candidatesRefreshAtMs); burası yalnızca gösterir.
+class _CandidateRefreshBar extends ConsumerStatefulWidget {
+  const _CandidateRefreshBar();
+
+  @override
+  ConsumerState<_CandidateRefreshBar> createState() =>
+      _CandidateRefreshBarState();
+}
+
+class _CandidateRefreshBarState extends ConsumerState<_CandidateRefreshBar> {
+  bool _busy = false;
+
+  Future<void> _watchAd() async {
+    if (_busy) return;
+    ref.read(feedbackProvider).buttonTap();
+    setState(() => _busy = true);
+    // Aday yenileme için ayrı yerleşim yok (docs/requests/ajan4.md).
+    final ok = await ref
+        .read(adServiceProvider)
+        .showRewarded(RewardedPlacement.instantFinish);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!ok) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context).fleetCandidatesAdFailed),
+        ),
+      );
+      return;
+    }
+    ref.read(gameActionsProvider).refreshCandidates();
+    ref.read(feedbackProvider).coin();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: FleetTokens.rowGap),
+      child: Row(
+        children: [
+          const Expanded(child: _CandidateCountdown()),
+          const SizedBox(width: AppSizes.gap),
+          FleetSecondaryButton(
+            icon: Icons.play_circle_outline,
+            label: l.fleetCandidatesAdButton,
+            onPressed: _busy ? null : _watchAd,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// candidatesRefreshAtMs − şimdi; saniyede bir kendini yeniden çizer.
+class _CandidateCountdown extends ConsumerStatefulWidget {
+  const _CandidateCountdown();
+
+  @override
+  ConsumerState<_CandidateCountdown> createState() =>
+      _CandidateCountdownState();
+}
+
+class _CandidateCountdownState extends ConsumerState<_CandidateCountdown> {
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(FleetTokens.countdownTick, (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final refreshAt = ref.watch(
+      gameStateProvider.select((s) => s.candidatesRefreshAtMs),
+    );
+    final remaining = refreshAt - ref.read(clockProvider).nowMs();
+    return Text(
+      remaining > 0
+          ? l.fleetCandidatesNext(fleetCountdown(remaining))
+          : l.fleetCandidatesSoon,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: bodyStyle(FleetTokens.bodyText, color: AppColors.steel),
+    );
+  }
 }
 
 // ── Sağ panel ────────────────────────────────────────────────────────
@@ -414,7 +518,11 @@ class _CandidatePanel extends ConsumerWidget {
                 : l.fleetHireNoSeat(l.staffRoleName(role)),
             color: hasSeat ? AppColors.steel : AppColors.warning,
           ),
-          FleetNote(l.fleetCandidatesDailyHint),
+          FleetNote(
+            l.fleetCandidatesHint(
+              ref.watch(economyProvider).candidateCount(state),
+            ),
+          ),
           if (reason != null) FleetNote(reason, color: AppColors.warning),
         ],
       ),
