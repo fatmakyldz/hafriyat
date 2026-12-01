@@ -168,10 +168,11 @@ class _VehicleCard extends ConsumerWidget {
         constraints: const BoxConstraints(minHeight: AppSizes.minTouch),
         child: Row(
           children: [
-            Icon(
-              fleetVehicleIcon(spec.role),
-              size: FleetTokens.cardIcon,
-              color: crew == null ? AppColors.steel : AppColors.yellow,
+            FleetSprite.vehicle(
+              vehicle.type,
+              spec,
+              fallbackColor: crew == null ? AppColors.steel : AppColors.yellow,
+              dimmed: crew == null,
             ),
             const SizedBox(width: AppSizes.gapMedium),
             Expanded(
@@ -251,11 +252,7 @@ class _ShopCard extends ConsumerWidget {
         constraints: const BoxConstraints(minHeight: AppSizes.minTouch),
         child: Row(
           children: [
-            Icon(
-              fleetVehicleIcon(spec.role),
-              size: FleetTokens.cardIcon,
-              color: AppColors.steel,
-            ),
+            FleetSprite.vehicle(type, spec),
             const SizedBox(width: AppSizes.gapMedium),
             Expanded(
               child: Column(
@@ -416,6 +413,15 @@ class _VehiclePanel extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          FleetSprite.vehicle(
+            vehicle.type,
+            spec,
+            width: double.infinity,
+            height: FleetTokens.panelSpriteHeight,
+            fallbackColor: crew == null ? AppColors.steel : AppColors.yellow,
+            dimmed: crew == null,
+          ),
+          const SizedBox(height: AppSizes.gap),
           FleetInfoRow(
             label: l.fleetRoleLabel,
             value: fleetValue(fleetRoleName(l, spec.role)),
@@ -544,6 +550,13 @@ class _BuyPanel extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          FleetSprite.vehicle(
+            type,
+            spec,
+            width: double.infinity,
+            height: FleetTokens.panelSpriteHeight,
+          ),
+          const SizedBox(height: AppSizes.gap),
           FleetInfoRow(
             label: l.fleetRoleLabel,
             value: fleetValue(fleetRoleName(l, spec.role)),

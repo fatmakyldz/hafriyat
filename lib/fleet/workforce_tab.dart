@@ -271,10 +271,15 @@ class _ManagerCardTile extends ConsumerWidget {
           children: [
             Row(
               children: [
-                Icon(
-                  managerIcon(type),
-                  size: FleetTokens.cardIcon,
-                  color: card.owned ? AppColors.yellow : AppColors.steel,
+                FleetSprite(
+                  asset: FleetSprites.manager(type),
+                  fallback: managerIcon(type),
+                  width: FleetTokens.managerPortrait,
+                  height: FleetTokens.managerPortrait,
+                  fallbackColor: card.owned
+                      ? AppColors.yellow
+                      : AppColors.steel,
+                  dimmed: !card.owned,
                 ),
                 const Spacer(),
                 if (!card.owned) FleetBadge(l.fleetManagerLocked),
@@ -537,6 +542,15 @@ class _ManagerPanel extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          FleetSprite(
+            asset: FleetSprites.manager(type),
+            fallback: managerIcon(type),
+            width: double.infinity,
+            height: FleetTokens.panelSpriteHeight,
+            fallbackColor: card.owned ? AppColors.yellow : AppColors.steel,
+            dimmed: !card.owned,
+          ),
+          const SizedBox(height: AppSizes.gap),
           FleetInfoRow(
             label: l.fleetLevelLabel,
             value: card.owned

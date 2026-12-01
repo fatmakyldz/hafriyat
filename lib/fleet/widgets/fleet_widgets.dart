@@ -289,3 +289,71 @@ String fleetMult(BuildContext context, double value) {
   final locale = Localizations.localeOf(context).toString();
   return NumberFormat('#,##0.##', locale).format(value);
 }
+
+/// Sprite görseli; dosya yoksa / açılamazsa [fallback] simgesi çizilir.
+class FleetSprite extends StatelessWidget {
+  const FleetSprite({
+    super.key,
+    required this.asset,
+    required this.fallback,
+    required this.width,
+    required this.height,
+    this.fallbackColor = AppColors.steel,
+    this.dimmed = false,
+  });
+
+  /// Araç sprite'ı (FleetSprites.vehicles tablosu üzerinden).
+  factory FleetSprite.vehicle(
+    VehicleType type,
+    VehicleSpec spec, {
+    Key? key,
+    double width = FleetTokens.vehicleSpriteWidth,
+    double height = FleetTokens.vehicleSpriteHeight,
+    Color fallbackColor = AppColors.steel,
+    bool dimmed = false,
+  }) => FleetSprite(
+    key: key,
+    asset: FleetSprites.vehicle(type),
+    fallback: fleetVehicleIcon(spec.role),
+    width: width,
+    height: height,
+    fallbackColor: fallbackColor,
+    dimmed: dimmed,
+  );
+
+  final String asset;
+  final IconData fallback;
+  final double width;
+  final double height;
+  final Color fallbackColor;
+
+  /// Soluk çiz (ör. personeli olmayan araç).
+  final bool dimmed;
+
+  @override
+  Widget build(BuildContext context) {
+    final image = Image.asset(
+      asset,
+      width: width,
+      height: height,
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.medium,
+      errorBuilder: (_, _, _) => SizedBox(
+        width: width,
+        height: height,
+        child: Icon(
+          fallback,
+          size: height >= FleetTokens.panelSpriteHeight
+              ? FleetTokens.panelIcon
+              : FleetTokens.cardIcon,
+          color: fallbackColor,
+        ),
+      ),
+    );
+    return ExcludeSemantics(
+      child: dimmed
+          ? Opacity(opacity: FleetTokens.idleSpriteOpacity, child: image)
+          : image,
+    );
+  }
+}
