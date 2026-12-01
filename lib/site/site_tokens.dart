@@ -186,6 +186,11 @@ abstract final class SiteUiTokens {
   static const tapHintPadding = 8.0;
   static const tapHintOpacity = 0.55;
 
+  // Panelde ana düğmenin üstündeki ikincil düğme ("Reklam izle, hemen bitir")
+  static const secondaryButtonHeight = 40.0;
+  static const secondaryButtonText = 15.0;
+  static const secondaryButtonIcon = 18.0;
+
   // Hakediş
   static const paymentTitleSize = 34.0;
   static const paymentRowLabelSize = 16.0;
@@ -225,6 +230,7 @@ abstract final class SiteUiTokens {
   static const chanceCardBorder = 2.0;
   static const chanceIconBox = 40.0;
   static const chanceIconSize = 26.0;
+  static const chanceSpriteSize = 48.0; // card_*.png (kendi zemini var)
   static const chanceTitleSize = 18.0;
   static const chanceBodySize = 13.0;
   static const chanceBodyMaxLines = 3;

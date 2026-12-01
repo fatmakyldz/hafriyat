@@ -1619,7 +1619,7 @@ abstract class AppLocalizations {
   /// No description provided for @siteInstantFinish.
   ///
   /// In tr, this message translates to:
-  /// **'Reklamla bitir'**
+  /// **'Reklam izle, hemen bitir'**
   String get siteInstantFinish;
 
   /// No description provided for @siteRushLabel.

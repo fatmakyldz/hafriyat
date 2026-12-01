@@ -51,12 +51,16 @@ void main() {
         rushPaymentMult: r.rushPaymentMult,
         rushMaxAutoTimeFactor: r.rushMaxAutoTimeFactor,
         fillCashPerM3: r.fillCashPerM3,
-        rockBreakerCost: r.rockBreakerCost,
-        rockValue: r.rockValue,
+        rockBreakerCostMin: r.rockBreakerCostMin,
+        rockValueMin: r.rockValueMin,
+        rockBreakerCostFraction: r.rockBreakerCostFraction,
+        rockValueFraction: r.rockValueFraction,
         rainSlowMult: r.rainSlowMult,
         rainDurationSec: r.rainDurationSec,
         scrapCashMin: r.scrapCashMin,
         scrapCashMax: r.scrapCashMax,
+        scrapCashMinFraction: r.scrapCashMinFraction,
+        scrapCashMaxFraction: r.scrapCashMaxFraction,
       );
       final j = custom.applyExtraWork(_job);
       expect(j.volumeM3, closeTo(700, 1e-9));
@@ -71,26 +75,68 @@ void main() {
       );
     });
 
-    test(
-      'kaya damarı: net = kaya değeri − kırıcı ücreti, asla negatif değil',
-      () {
-        final rock = c.sub('rockVein');
-        expect(rules.rockVeinNet, rock.i('rockValue') - rock.i('breakerCost'));
-        expect(rules.rockVeinNet, greaterThan(0));
-      },
-    );
+    // Büyük kademe işi: sözleşme bedeli alt sınırların çok üstünde.
+    final big = _job.copyWith(volumeM3: 250000, contractPrice: 80000000);
 
-    test('hurda: cashMin..cashMax', () {
+    test('kaya damarı küçük işte: sabit tutarlar alt sınır', () {
+      final rock = c.sub('rockVein');
+      // 200.000 ₺'lik işte oranlı tutarlar alt sınırın altında kalır.
+      expect(
+        _job.contractPrice * rock.d('rockValueContractFraction'),
+        lessThan(rock.i('rockValue')),
+      );
+      expect(rules.rockValue(_job), rock.i('rockValue'));
+      expect(rules.rockBreakerCost(_job), rock.i('breakerCost'));
+      expect(
+        rules.rockVeinNet(_job),
+        rock.i('rockValue') - rock.i('breakerCost'),
+      );
+      expect(rules.rockVeinNet(_job), greaterThan(0));
+    });
+
+    test('kaya damarı büyük işte: sözleşme bedeliyle ölçeklenir', () {
+      final rock = c.sub('rockVein');
+      final value = (big.contractPrice * rock.d('rockValueContractFraction'))
+          .round();
+      final cost = (big.contractPrice * rock.d('breakerCostContractFraction'))
+          .round();
+      expect(rules.rockValue(big), value);
+      expect(rules.rockBreakerCost(big), cost);
+      expect(rules.rockVeinNet(big), value - cost);
+      expect(rules.rockVeinNet(big), greaterThan(rules.rockVeinNet(_job)));
+    });
+
+    test('kaya damarı neti bedelle hiç azalmaz, asla negatif değil', () {
+      var prev = 0;
+      for (var p = 0; p <= 2000000; p += 10000) {
+        final net = rules.rockVeinNet(_job.copyWith(contractPrice: p));
+        expect(net, greaterThanOrEqualTo(prev), reason: 'bedel $p');
+        prev = net;
+      }
+      expect(prev, greaterThan(0));
+    });
+
+    test('hurda küçük işte: cashMin..cashMax', () {
       final s = c.sub('scrap');
-      expect(rules.scrapCash(0), s.i('cashMin'));
-      expect(rules.scrapCash(1), s.i('cashMax'));
+      expect(rules.scrapCash(_job, 0), s.i('cashMin'));
+      expect(rules.scrapCash(_job, 1), s.i('cashMax'));
       final rng = math.Random(3);
       for (var i = 0; i < 500; i++) {
         expect(
-          rules.scrapCash(rng.nextDouble()),
+          rules.scrapCash(_job, rng.nextDouble()),
           inInclusiveRange(s.i('cashMin'), s.i('cashMax')),
         );
       }
+    });
+
+    test('hurda büyük işte: bedel × oran aralığı', () {
+      final s = c.sub('scrap');
+      final lo = (big.contractPrice * s.d('cashMinContractFraction')).round();
+      final hi = (big.contractPrice * s.d('cashMaxContractFraction')).round();
+      expect(lo, greaterThan(s.i('cashMin')));
+      expect(rules.scrapCash(big, 0), lo);
+      expect(rules.scrapCash(big, 1), hi);
+      expect(rules.scrapCash(big, 0.5), inInclusiveRange(lo, hi));
     });
 
     test('acele primi: şu andan windowSec sonrası, paymentMult', () {

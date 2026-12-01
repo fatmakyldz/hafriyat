@@ -199,9 +199,11 @@
     "extraWork":  { "weight": 1, "volumeFraction": 0.4 },
     "rushBonus":  { "weight": 1, "windowSec": 60, "paymentMult": 2.0, "maxAutoTimeFactor": 1.5 },
     "fillBuyer":  { "weight": 1, "cashPerM3": 40 },
-    "rockVein":   { "weight": 1, "breakerCost": 60000, "rockValue": 140000 },
+    "rockVein":   { "weight": 1, "breakerCost": 60000, "rockValue": 140000,
+                    "breakerCostContractFraction": 0.10, "rockValueContractFraction": 0.25 },
     "rain":       { "weight": 1, "slowMult": 0.8, "durationSec": 30 },
-    "scrap":      { "weight": 1, "cashMin": 8000, "cashMax": 20000 }
+    "scrap":      { "weight": 1, "cashMin": 8000, "cashMax": 20000,
+                    "cashMinContractFraction": 0.02, "cashMaxContractFraction": 0.05 }
   },
 
   "ads": {

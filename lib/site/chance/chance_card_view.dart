@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/core.dart';
 import '../../l10n/app_localizations.dart';
 import '../../ui/kit/kit.dart';
+import '../scene/site_sprites.dart';
 import '../site_panel.dart' show formatSiteDuration;
 import '../site_providers.dart';
 import '../site_tokens.dart';
@@ -76,8 +77,8 @@ class _ChanceCardHostState extends ConsumerState<ChanceCardHost> {
     if (type == null) return;
     final cash = switch (type) {
       ChanceCardType.fillBuyer => _rules.fillBuyerCash(job),
-      ChanceCardType.rockVein => _rules.rockVeinNet,
-      ChanceCardType.scrap => _rules.scrapCash(plan.cashRoll),
+      ChanceCardType.rockVein => _rules.rockVeinNet(job),
+      ChanceCardType.scrap => _rules.scrapCash(job, plan.cashRoll),
       _ => 0,
     };
     pending.open(job.id, PendingChanceCard(type: type, cash: cash));
@@ -192,7 +193,17 @@ class _CardBody extends StatelessWidget {
   final VoidCallback onAccept;
   final VoidCallback onSkip;
 
-  /// Yer tutucu simge (dosya adları: SiteSprites.chance*).
+  /// Kart simgesi: assets/sprites/card_*.png; dosya yoksa [_icons] yer tutucusu.
+  static const _sprites = {
+    ChanceCardType.extraWork: SiteSprites.chanceExtraWork,
+    ChanceCardType.rushBonus: SiteSprites.chanceRushBonus,
+    ChanceCardType.fillBuyer: SiteSprites.chanceFillBuyer,
+    ChanceCardType.rockVein: SiteSprites.chanceRockVein,
+    ChanceCardType.rain: SiteSprites.chanceRain,
+    ChanceCardType.scrap: SiteSprites.chanceScrap,
+  };
+
+  /// Yer tutucu Material simgesi (sprite yüklenemezse).
   static const _icons = {
     ChanceCardType.extraWork: Icons.add_location_alt_rounded,
     ChanceCardType.rushBonus: Icons.bolt_rounded,
@@ -235,8 +246,8 @@ class _CardBody extends StatelessWidget {
       ChanceCardType.rockVein => (
         l.siteChanceRockTitle,
         l.siteChanceRockBody(
-          money(rules.rockBreakerCost),
-          money(rules.rockValue),
+          money(rules.rockBreakerCost(job)),
+          money(rules.rockValue(job)),
           money(card.cash),
         ),
         l.siteChanceRockAccept,
@@ -281,20 +292,9 @@ class _CardBody extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: SiteUiTokens.chanceIconBox,
-                    height: SiteUiTokens.chanceIconBox,
-                    decoration: BoxDecoration(
-                      color: AppColors.yellow,
-                      borderRadius: BorderRadius.circular(
-                        SiteUiTokens.chanceCardRadius / 2,
-                      ),
-                    ),
-                    child: Icon(
-                      _icons[card.type],
-                      color: AppColors.asphalt,
-                      size: SiteUiTokens.chanceIconSize,
-                    ),
+                  _CardIcon(
+                    sprite: _sprites[card.type]!,
+                    fallback: _icons[card.type]!,
                   ),
                   const SizedBox(width: AppSizes.gap),
                   Expanded(
@@ -351,6 +351,36 @@ class _CardBody extends StatelessWidget {
       ),
     );
   }
+}
+
+/// card_*.png; dosya yoksa ya da yüklenemezse sarı kutuda Material simgesi.
+class _CardIcon extends StatelessWidget {
+  const _CardIcon({required this.sprite, required this.fallback});
+
+  final String sprite;
+  final IconData fallback;
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    SiteSprites.prefix + sprite,
+    width: SiteUiTokens.chanceSpriteSize,
+    height: SiteUiTokens.chanceSpriteSize,
+    fit: BoxFit.contain,
+    filterQuality: FilterQuality.medium,
+    errorBuilder: (context, error, stack) => Container(
+      width: SiteUiTokens.chanceIconBox,
+      height: SiteUiTokens.chanceIconBox,
+      decoration: BoxDecoration(
+        color: AppColors.yellow,
+        borderRadius: BorderRadius.circular(SiteUiTokens.chanceCardRadius / 2),
+      ),
+      child: Icon(
+        fallback,
+        color: AppColors.asphalt,
+        size: SiteUiTokens.chanceIconSize,
+      ),
+    ),
+  );
 }
 
 class _CardButton extends StatelessWidget {

@@ -1,5 +1,7 @@
 // Ajan 3 — Şantiyeler sağ paneli: kombo sayacı, ilerleme, süre, hız, gider, bedel,
-// şans kartı etkileri + ana eylem düğmesi (iş erken aşamadaysa "Reklam izle, hemen bitir").
+// şans kartı etkileri + ana eylem düğmesi (kazı sürerken "İhalelere dön", bitince
+// "Hakedişi al"). İş erken aşamadaysa ana düğmenin üstünde küçük ikincil
+// "Reklam izle, hemen bitir" düğmesi durur; ana düğmenin yeri hiç değişmez (ilk kullanım balonu).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -148,6 +150,10 @@ class SitePanel extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: AppSizes.gap),
+          if (canInstant) ...[
+            _InstantFinishButton(jobId: job.id),
+            const SizedBox(height: AppSizes.gap),
+          ],
           if (finished)
             PrimaryButton(
               label: l.siteOpenPayment,
@@ -159,8 +165,6 @@ class SitePanel extends ConsumerWidget {
                 onOpenPayment();
               },
             )
-          else if (canInstant)
-            _InstantFinishButton(jobId: job.id)
           else
             PrimaryButton(
               label: l.siteBackToTenders,
@@ -177,8 +181,9 @@ class SitePanel extends ConsumerWidget {
   }
 }
 
-/// Ödüllü reklam "işi anında bitir" (Bölüm 5): showRewarded(instantFinish) →
-/// finishJobInstantly. Geçen süre değişmez, erken prim buna göre hesaplanır.
+/// İkincil, küçük düğme — ödüllü reklam "işi anında bitir" (Bölüm 5):
+/// showRewarded(instantFinish) → finishJobInstantly. PrimaryButton değildir: ana
+/// eylem (ve ilk kullanım balonunun hedefi) alttaki düğme kalır. Geçen süre değişmez, erken prim buna göre hesaplanır.
 class _InstantFinishButton extends ConsumerStatefulWidget {
   const _InstantFinishButton({required this.jobId});
 
@@ -213,13 +218,52 @@ class _InstantFinishButtonState extends ConsumerState<_InstantFinishButton> {
   }
 
   @override
-  Widget build(BuildContext context) => PrimaryButton(
-    label: AppLocalizations.of(context).siteInstantFinish,
-    icon: Icons.play_circle_fill_rounded,
-    color: AppColors.profit,
-    expand: true,
-    onPressed: _busy ? null : _watch,
-  );
+  Widget build(BuildContext context) {
+    final enabled = !_busy;
+    final fg = enabled ? AppColors.profit : AppColors.disabledText;
+    final radius = BorderRadius.circular(AppSizes.buttonRadius);
+    return Material(
+      color: AppColors.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: BorderSide(color: fg, width: AppSizes.cardBorder),
+      ),
+      child: InkWell(
+        onTap: enabled ? _watch : null,
+        borderRadius: radius,
+        child: SizedBox(
+          height: SiteUiTokens.secondaryButtonHeight,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: SiteUiTokens.chanceButtonPadH,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.play_circle_fill_rounded,
+                  color: fg,
+                  size: SiteUiTokens.secondaryButtonIcon,
+                ),
+                const SizedBox(width: AppSizes.gapTiny),
+                Flexible(
+                  child: Text(
+                    AppLocalizations.of(context).siteInstantFinish,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: displayStyle(
+                      SiteUiTokens.secondaryButtonText,
+                      color: fg,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// "1 dk 05 sn" / "45 sn".

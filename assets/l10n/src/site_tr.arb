@@ -95,7 +95,7 @@
       }
     }
   },
-  "siteInstantFinish": "Reklamla bitir",
+  "siteInstantFinish": "Reklam izle, hemen bitir",
   "siteRushLabel": "Acele primi · {mult} kat",
   "@siteRushLabel": {
     "placeholders": {

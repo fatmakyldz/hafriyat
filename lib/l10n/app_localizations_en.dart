@@ -921,7 +921,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get siteInstantFinish => 'Ad: finish now';
+  String get siteInstantFinish => 'Watch ad, finish now';
 
   @override
   String siteRushLabel(String mult) {

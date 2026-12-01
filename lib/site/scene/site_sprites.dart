@@ -33,7 +33,7 @@ abstract final class SiteSprites {
 
   static const goldenBucket = 'golden_bucket.png'; // Aşama 3
 
-  /// Şans kartı simgeleri (Bölüm 12: "6 şans kartı simgesi"). Dosya gelene kadar
+  /// Şans kartı simgeleri (Bölüm 12: "6 şans kartı simgesi", 192×192). Dosya yoksa
   /// kart, chance_card_view.dart'taki Material simgesini yer tutucu olarak çizer.
   static const chanceExtraWork = 'card_extra_work.png';
   static const chanceRushBonus = 'card_rush_bonus.png';
