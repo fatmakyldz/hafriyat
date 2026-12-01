@@ -82,7 +82,8 @@ class FleetSummary {
         .where((t) => t.unlockLevel <= level + 1)
         .where((t) => t.minHaul > crewedHaul || t.minDig > crewedDig)
         .firstOrNull;
-    final maxSites = economy.maxConcurrentSites(level);
+    // Şantiye kapasitesi merkez ofisten gelir (Bölüm 16.4).
+    final maxSites = economy.siteCapacity(state);
     final active = state.activeJobs.length;
     return FleetSummary(
       idleHaul: idleHaul,
@@ -100,4 +101,22 @@ class FleetSummary {
       targetTier: target,
     );
   }
+}
+
+/// Garaj (araç) / ofis (eleman) doluluğu.
+class CapacityUse {
+  const CapacityUse(this.used, this.max);
+
+  /// Garaj: sahip olunan + kiralık tüm araçlar.
+  factory CapacityUse.vehicles(GameState state, Economy economy) =>
+      CapacityUse(state.vehicles.length, economy.vehicleCapacity(state));
+
+  /// Ofis: işe alınmış tüm elemanlar.
+  factory CapacityUse.staff(GameState state, Economy economy) =>
+      CapacityUse(state.staff.length, economy.staffCapacity(state));
+
+  final int used;
+  final int max;
+
+  bool get full => used >= max;
 }

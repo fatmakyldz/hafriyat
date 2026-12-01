@@ -385,34 +385,6 @@
   "fleetQuarryDescription": "Sells gravel and sand. Passive income grows with each level.",
   "fleetPassiveIncomeLabel": "Passive income",
   "fleetTotalPassiveLabel": "Total passive income",
-  "fleetConstructionTitle": "Contracting",
-  "fleetConstructionDescription": "Buy a plot, dig the foundation with your own fleet, sell once the shell is up. The dig pays nothing; its costs come out of your cash.",
-  "fleetConstructionRequiredLabel": "Required rank",
-  "fleetConstructionTopValue": "Top {rank}",
-  "@fleetConstructionTopValue": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
-  "fleetConstructionRankLabel": "Your rank",
-  "fleetRankValue": "#{rank}",
-  "@fleetRankValue": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
-  "fleetConstructionLocked": "Make the top {rank} to earn your contractor license.",
-  "@fleetConstructionLocked": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
   "fleetPlotTitle": "Plot {number}",
   "@fleetPlotTitle": {
     "placeholders": {
@@ -421,19 +393,7 @@
       }
     }
   },
-  "fleetPlotPriceLabel": "Plot price",
-  "fleetPlotDigLabel": "Foundation dig",
-  "fleetPlotBuildLabel": "Shell build",
   "fleetPlotSaleLabel": "Sale price",
-  "fleetPlotProfitLabel": "Est. profit",
-  "fleetPlotBuyButton": "Buy plot · {price}",
-  "@fleetPlotBuyButton": {
-    "placeholders": {
-      "price": {
-        "type": "String"
-      }
-    }
-  },
   "fleetPlotBlockSites": "All site slots are busy. Finish a job first.",
   "fleetPlotBlockFleet": "Needs at least {haul} idle hauler(s) and {dig} digger(s) with crew.",
   "@fleetPlotBlockFleet": {
@@ -446,9 +406,6 @@
       }
     }
   },
-  "fleetPhaseExcavation": "Digging",
-  "fleetPhaseBuilding": "Building",
-  "fleetPhaseReady": "Ready to sell",
   "fleetPhaseDugValue": "Dug: {pct}%",
   "@fleetPhaseDugValue": {
     "placeholders": {
@@ -473,5 +430,233 @@
         "type": "String"
       }
     }
-  }
+  },
+  "fleetVehiclesCapacity": "Vehicles {used}/{max} (garage)",
+  "@fleetVehiclesCapacity": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetStaffCapacity": "Staff {used}/{max} (office)",
+  "@fleetStaffCapacity": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetSitesCapacity": "Sites {used}/{max} (office)",
+  "@fleetSitesCapacity": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetGarageFull": "Garage full: {used}/{max} vehicles. Expand the garage to add more.",
+  "@fleetGarageFull": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetOfficeFull": "Office full: {used}/{max} staff. Expand the office to hire more.",
+  "@fleetOfficeFull": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetGoGarageButton": "Company → Expand garage",
+  "fleetGoOfficeButton": "Company → Expand office",
+  "fleetProjectsTitle": "Projects",
+  "fleetMyProjectsTitle": "My projects",
+  "fleetNewProjectSection": "New project",
+  "fleetProjectsEmptyTitle": "Start your first housing project",
+  "fleetProjectsEmptyBody": "Buy the land, dig the foundation with your own fleet, raise the floors and sell the units. Pick a building type below.",
+  "fleetProjectType": "{type, select, villa{Villa} apartman{Apartment block} site{Housing estate} rezidans{Residence tower} other{Housing}}",
+  "@fleetProjectType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStage": "{phase, select, excavation{Excavation} foundation{Foundation} structure{Frame} finishing{Finishing} sales{Sales} other{Done}}",
+  "@fleetStage": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStageLong": "{phase, select, excavation{Excavation} foundation{Foundation} structure{Frame} finishing{Finishing works} sales{Sales} other{Done}}",
+  "@fleetStageLong": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStartPhaseButton": "{phase, select, foundation{Start foundation} structure{Start frame} other{Start finishing}} · {price}",
+  "@fleetStartPhaseButton": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetStartProjectButton": "Start project · {price}",
+  "@fleetStartProjectButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetNewProjectTitle": "{type} project",
+  "@fleetNewProjectTitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetNewProjectHint": "The land is paid now, each phase when it starts. Excavation opens as a site and is dug by your own fleet.",
+  "fleetProjectMoneyLine": "Spent {spent} · Revenue {revenue} · Est. profit {profit}",
+  "@fleetProjectMoneyLine": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "revenue": {
+        "type": "String"
+      },
+      "profit": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetUnitsSold": "{sold}/{total} units sold",
+  "@fleetUnitsSold": {
+    "placeholders": {
+      "sold": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetUnitsCount": "{count, plural, =1{1 home} other{{count} homes}}",
+  "@fleetUnitsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetClassLetter": "{level, select, 1{H} 2{G} 3{F} 4{E} 5{D} 6{C} 7{B} other{A}}",
+  "@fleetClassLetter": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetClassRequired": "Requires class {cls}",
+  "@fleetClassRequired": {
+    "placeholders": {
+      "cls": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetAwaitingBadge": "Awaiting payment",
+  "fleetAddressLabel": "Address",
+  "fleetStageLabel": "Phase",
+  "fleetUnitsLabel": "Units",
+  "fleetUnitPriceLabel": "Unit price",
+  "fleetSalesSpeedLabel": "Sales pace",
+  "fleetSalesSpeedValue": "≈ {rate} units/day",
+  "@fleetSalesSpeedValue": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetUnitsLeftLabel": "Units left",
+  "fleetSalesEtaLabel": "Est. sell-out",
+  "fleetDaysValue": "{count, plural, =1{1 day} other{{count} days}}",
+  "@fleetDaysValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetDaysApproxValue": "≈ {count} days",
+  "@fleetDaysApproxValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetSpentLabel": "Spent",
+  "fleetRevenueLabel": "Revenue",
+  "fleetRemainingCostLabel": "Remaining phase cost",
+  "fleetEstProfitLabel": "Est. profit",
+  "fleetEstProfitValue": "{profit} ({pct}%)",
+  "@fleetEstProfitValue": {
+    "placeholders": {
+      "profit": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetPendingPhaseHint": "The clock starts once you pay for the phase.",
+  "fleetProjectDoneNote": "Project complete: every unit is sold.",
+  "fleetSalesHint": "Units sell over time based on district price and demand; revenue goes to your cash.",
+  "fleetDistrictMultLabel": "District price multiplier",
+  "fleetMultValue": "×{mult}",
+  "@fleetMultValue": {
+    "placeholders": {
+      "mult": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetLandCostLabel": "Land cost",
+  "fleetExcavationLabel": "Excavation (own fleet)",
+  "fleetTotalInvestmentLabel": "Total investment",
+  "fleetEstRevenueLabel": "Est. revenue",
+  "fleetBuildTimeLabel": "Build time",
+  "fleetProjectBlockDistrict": "You don't operate in this district."
 }

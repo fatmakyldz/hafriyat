@@ -466,3 +466,43 @@ String fleetCountdown(int remainingMs) {
   final s = clamped % Duration.secondsPerMinute;
   return '$m:${s.toString().padLeft(2, '0')}';
 }
+
+/// Başlık sağındaki doluluk rozeti ("Araçlar 6/8 (garaj)"); doluysa uyarı renginde.
+class FleetCapacityBadge extends StatelessWidget {
+  const FleetCapacityBadge({super.key, required this.text, required this.full});
+
+  final String text;
+  final bool full;
+
+  @override
+  Widget build(BuildContext context) =>
+      FleetBadge(text, color: full ? AppColors.warning : AppColors.steel);
+}
+
+/// Garaj / ofis dolu uyarısı ve Şirket sekmesine yönlendiren düğme.
+class FleetCapacityFullNote extends ConsumerWidget {
+  const FleetCapacityFullNote({
+    super.key,
+    required this.text,
+    required this.buttonLabel,
+  });
+
+  final String text;
+  final String buttonLabel;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      FleetNote(text, color: AppColors.warning),
+      FleetSecondaryButton(
+        icon: Icons.business,
+        label: buttonLabel,
+        onPressed: () {
+          ref.read(feedbackProvider).buttonTap();
+          ref.read(currentTabProvider.notifier).go(ShellTab.company);
+        },
+      ),
+    ],
+  );
+}

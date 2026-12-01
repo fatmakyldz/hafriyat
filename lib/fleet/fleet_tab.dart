@@ -10,6 +10,7 @@ import '../core/core.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/kit/kit.dart';
 import 'fleet_tokens.dart';
+import 'logic/fleet_summary.dart';
 import 'widgets/fleet_widgets.dart';
 
 class FleetTabPage extends ConsumerStatefulWidget {
@@ -65,7 +66,7 @@ class _FleetTabPageState extends ConsumerState<FleetTabPage> {
 
 // ── Ana alan ─────────────────────────────────────────────────────────
 
-class _FleetList extends StatelessWidget {
+class _FleetList extends ConsumerWidget {
   const _FleetList({
     required this.vehicles,
     required this.selectedVehicleId,
@@ -81,12 +82,22 @@ class _FleetList extends StatelessWidget {
   final ValueChanged<VehicleType> onType;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final garage = CapacityUse.vehicles(
+      ref.watch(gameStateProvider),
+      ref.watch(economyProvider),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ScreenHeader(title: l.fleetTitle),
+        ScreenHeader(
+          title: l.fleetTitle,
+          trailing: FleetCapacityBadge(
+            text: l.fleetVehiclesCapacity(garage.used, garage.max),
+            full: garage.full,
+          ),
+        ),
         Expanded(
           child: ListView(
             padding: const EdgeInsets.all(AppSizes.gap),
@@ -512,10 +523,12 @@ class _BuyPanel extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final balance = ref.watch(balanceProvider);
     final economy = ref.watch(economyProvider);
-    final cash = ref.watch(gameStateProvider.select((s) => s.company.cash));
+    final state = ref.watch(gameStateProvider);
+    final cash = state.company.cash;
     final spec = balance.vehicles[type]!;
     final price = economy.vehiclePrice(type);
     final down = economy.leaseDownPayment(type);
+    final garage = CapacityUse.vehicles(state, economy);
     final cashReason = fleetCashShortReason(context, cash, price);
     final leaseReason = fleetCashShortReason(context, cash, down);
 
@@ -530,7 +543,7 @@ class _BuyPanel extends ConsumerWidget {
             expand: true,
             color: AppColors.steel,
             label: l.fleetLeaseButton(formatMoney(context, down)),
-            onPressed: leaseReason != null
+            onPressed: leaseReason != null || garage.full
                 ? null
                 : () => runFleetPurchase(
                     context,
@@ -542,7 +555,7 @@ class _BuyPanel extends ConsumerWidget {
           PrimaryButton(
             expand: true,
             label: l.fleetBuyButton(formatMoney(context, price)),
-            onPressed: cashReason != null
+            onPressed: cashReason != null || garage.full
                 ? null
                 : () =>
                       runFleetPurchase(context, ref, (a) => a.buyVehicle(type)),
@@ -589,7 +602,12 @@ class _BuyPanel extends ConsumerWidget {
             ),
           ),
           FleetNote(l.fleetBuyCrewHint(l.staffRoleName(spec.crew))),
-          if (cashReason != null)
+          if (garage.full)
+            FleetCapacityFullNote(
+              text: l.fleetGarageFull(garage.used, garage.max),
+              buttonLabel: l.fleetGoGarageButton,
+            )
+          else if (cashReason != null)
             FleetNote(
               leaseReason == null ? l.fleetLeaseOnlyHint : cashReason,
               color: AppColors.warning,

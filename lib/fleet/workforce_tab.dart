@@ -11,6 +11,7 @@ import '../core/core.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/kit/kit.dart';
 import 'fleet_tokens.dart';
+import 'logic/fleet_summary.dart';
 import 'widgets/fleet_widgets.dart';
 
 /// Sağ paneldeki seçim: aday, eleman ya da yönetici kartı.
@@ -102,6 +103,7 @@ class _WorkforceList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final state = ref.watch(gameStateProvider);
+    final office = CapacityUse.staff(state, ref.watch(economyProvider));
     final sel = selection;
 
     Widget spaced(Widget child) => Padding(
@@ -112,7 +114,13 @@ class _WorkforceList extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ScreenHeader(title: l.fleetWorkforceTitle),
+        ScreenHeader(
+          title: l.fleetWorkforceTitle,
+          trailing: FleetCapacityBadge(
+            text: l.fleetStaffCapacity(office.used, office.max),
+            full: office.full,
+          ),
+        ),
         Expanded(
           child: ListView(
             padding: const EdgeInsets.all(AppSizes.gap),
@@ -451,7 +459,9 @@ class _CandidatePanel extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final balance = ref.watch(balanceProvider);
     final state = ref.watch(gameStateProvider);
-    final cost = ref.watch(economyProvider).hireCost(candidate.stars);
+    final economy = ref.watch(economyProvider);
+    final cost = economy.hireCost(candidate.stars);
+    final office = CapacityUse.staff(state, economy);
     final reason = fleetCashShortReason(context, state.company.cash, cost);
     final role = candidate.role;
     final hasSeat = state.vehicles.any(
@@ -464,7 +474,7 @@ class _CandidatePanel extends ConsumerWidget {
       action: PrimaryButton(
         expand: true,
         label: l.fleetHireButton(formatMoney(context, cost)),
-        onPressed: reason != null
+        onPressed: reason != null || office.full
             ? null
             : () => runFleetPurchase(
                 context,
@@ -518,12 +528,14 @@ class _CandidatePanel extends ConsumerWidget {
                 : l.fleetHireNoSeat(l.staffRoleName(role)),
             color: hasSeat ? AppColors.steel : AppColors.warning,
           ),
-          FleetNote(
-            l.fleetCandidatesHint(
-              ref.watch(economyProvider).candidateCount(state),
-            ),
-          ),
-          if (reason != null) FleetNote(reason, color: AppColors.warning),
+          FleetNote(l.fleetCandidatesHint(economy.candidateCount(state))),
+          if (office.full)
+            FleetCapacityFullNote(
+              text: l.fleetOfficeFull(office.used, office.max),
+              buttonLabel: l.fleetGoOfficeButton,
+            )
+          else if (reason != null)
+            FleetNote(reason, color: AppColors.warning),
         ],
       ),
     );

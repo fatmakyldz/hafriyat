@@ -71,6 +71,24 @@ abstract final class FleetTokens {
 
   /// Kesir → yüzde gösterimi.
   static const percent = 100;
+
+  // ── Projeler sekmesi ────────────────────────────────────────────
+  /// Aşama zaman çizelgesi şeridinin yüksekliği ve dilimler arası boşluk.
+  static const timelineBarHeight = 5.0;
+  static const timelineGap = 3.0;
+
+  /// Zaman çizelgesi etiketi (gövdeden küçük; altı aşama tek satıra sığar).
+  static const timelineText = 11.0;
+
+  /// Yapı türü kartı (yeni proje) en küçük yüksekliği.
+  static const typeCardMinHeight = 58.0;
+
+  /// Boş durum kartındaki simge.
+  static const emptyIcon = 40.0;
+
+  /// İlçe seçim çipi.
+  static const chipHeight = 28.0;
+  static const chipRadius = 14.0;
 }
 
 /// Filo / İş Gücü sprite dosyaları (Ajan 5, assets/sprites/). Tek eşleme tablosu.
