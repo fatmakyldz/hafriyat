@@ -42,6 +42,12 @@ void main() {
             balance: balance,
             saveRepository: repo,
             savedState: saved,
+            city: CityConfig.fromJsonString(
+              File(CityConfig.assetPath).readAsStringSync(),
+            ),
+            clientNames: ClientNames.fromJsonString(
+              File(ClientNames.assetPath).readAsStringSync(),
+            ),
             realServices: false,
           ),
           gameEngineRuntimeProvider.overrideWithValue(false),
@@ -263,6 +269,12 @@ void main() {
               balance: balance,
               saveRepository: InMemorySaveRepository(),
               savedState: null,
+              city: CityConfig.fromJsonString(
+                File(CityConfig.assetPath).readAsStringSync(),
+              ),
+              clientNames: ClientNames.fromJsonString(
+                File(ClientNames.assetPath).readAsStringSync(),
+              ),
             ),
             gameEngineRuntimeProvider.overrideWithValue(false),
           ],

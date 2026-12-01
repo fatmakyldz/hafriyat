@@ -1005,4 +1005,16 @@ class GameController extends Notifier<GameState> implements GameActions {
     unawaited(_save());
     return true;
   }
+
+  // ── Aşama 6 eki — TODO(Ajan1) ───────────────────────────────────
+
+  @override
+  bool chooseHomeDistricts(List<String> districtIds) =>
+      throw UnimplementedError();
+
+  @override
+  bool openBranch(String districtId) => throw UnimplementedError();
+
+  @override
+  void addClient(Client client) => throw UnimplementedError();
 }

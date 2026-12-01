@@ -360,7 +360,7 @@ class _CandidateRefreshBarState extends ConsumerState<_CandidateRefreshBar> {
     // Aday yenileme için ayrı yerleşim yok (docs/requests/ajan4.md).
     final ok = await ref
         .read(adServiceProvider)
-        .showRewarded(RewardedPlacement.instantFinish);
+        .showRewarded(RewardedPlacement.refreshCandidates);
     if (!mounted) return;
     setState(() => _busy = false);
     if (!ok) {

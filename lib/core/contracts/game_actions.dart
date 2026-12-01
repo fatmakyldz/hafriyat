@@ -17,6 +17,9 @@ import '../models/models.dart';
 /// - inşaat projelerinin kaba inşaat sayacını ilerletir
 /// - candidatesRefreshAtMs geldiyse adayları yeniler (Aşama 5; sekme açık olmasa da)
 /// - holding.runDugM3'ü kazıldıkça artırır
+/// - Aşama 6: collectPayment'ta İtibar kazandırır (Economy.reputationForJob) ve job.clientId
+///   varsa işverenin müdavimliğini artırır; startJob tender.invited ise directJobsTaken++;
+///   sellConstruction constructionsSold++. prestige() artık kullanılmaz (Bölüm 14).
 abstract interface class GameActions {
   // ── İhale (Ajan 2) ──────────────────────────────────────────────
 
@@ -141,6 +144,18 @@ abstract interface class GameActions {
   /// Başarımı açar ve balance.json → achievements[id].reward ödülünü kasaya ekler.
   /// Zaten açıksa ya da tanımsızsa false (Ajan 6 çağırır).
   bool unlockAchievement(String id);
+
+  // ── Aşama 6: semtler ve işverenler ──────────────────────────────
+
+  /// İlk açılışta oyuncunun seçtiği çalışma ilçeleri (Ajan 5 seçim ekranı).
+  /// company.unlockedRegionIds'i bunlarla kurar. Zaten seçilmişse değiştirmez, false döner.
+  bool chooseHomeDistricts(List<String> districtIds);
+
+  /// Yeni ilçede şube açar (Economy.branchCashCost + branchReputationCost). Yetmezse false.
+  bool openBranch(String districtId);
+
+  /// Yeni işvereni kaydeder (Ajan 2 doğrudan teklif üretirken). Aynı id varsa değiştirmez.
+  void addClient(Client client);
 
   // ── Müteahhitlik (Ajan 4, Aşama 4, kesilebilir) ─────────────────
 

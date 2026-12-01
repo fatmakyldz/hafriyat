@@ -87,4 +87,24 @@ abstract interface class Economy {
 
   /// Şu anki şirket seviyesinde gelen aday sayısı.
   int candidateCount(GameState state);
+
+  // ── Aşama 6 eki (semtler, zemin, İtibar) ─────────────────────────
+
+  /// İlçe fiyat çarpanı (istanbul.json); bilinmeyen ilçe 1.0.
+  double districtPriceMult(String districtId);
+
+  /// Zemin kazı hızı çarpanı (balance.json → soil.TÜR.speedMult). autoDigRate ve
+  /// estimateCost bunu ve ilçenin döküm uzaklığını (dökümde km başına ek gider) uygular;
+  /// dar sokaklı ilçede pickVehiclesFor tır seçmez.
+  double soilSpeedMult(SoilType soil);
+
+  /// Zeminin birim fiyat çarpanı (kayada daha yüksek bedel).
+  double soilPriceMult(SoilType soil);
+
+  /// Biten iş için kazanılan İtibar (balance.json → reputation).
+  int reputationForJob(Job job, GameState state);
+
+  /// Bir sonraki şubenin bedeli (balance.json → branches; açılmış ilçe sayısına göre artar).
+  int branchCashCost(GameState state);
+  int branchReputationCost(GameState state);
 }

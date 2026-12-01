@@ -22,6 +22,9 @@ class Job {
     this.chanceCardShown = false,
     this.bonusCash = 0,
     this.constructionId,
+    this.neighborhood,
+    this.soil = SoilType.clay,
+    this.clientId,
   });
 
   final String id;
@@ -62,6 +65,13 @@ class Job {
   /// hakediş ödemez: bitince motor giderini düşer ve projeyi building'e geçirir.
   final String? constructionId;
 
+  // ── Aşama 6 eki ── regionId = İstanbul ilçe kimliği.
+  final String? neighborhood;
+  final SoilType soil;
+
+  /// İşveren; iş bitince o işverenin müdavimliği artar (motor).
+  final String? clientId;
+
   double get progress => volumeM3 <= 0 ? 1 : (dugM3 / volumeM3).clamp(0, 1);
   bool get isDone => dugM3 >= volumeM3;
   double get remainingM3 => (volumeM3 - dugM3).clamp(0, volumeM3);
@@ -100,6 +110,9 @@ class Job {
     chanceCardShown: chanceCardShown ?? this.chanceCardShown,
     bonusCash: bonusCash ?? this.bonusCash,
     constructionId: constructionId,
+    neighborhood: neighborhood,
+    soil: soil,
+    clientId: clientId,
   );
 
   Map<String, dynamic> toJson() => {
@@ -121,6 +134,9 @@ class Job {
     'chanceCardShown': chanceCardShown,
     'bonusCash': bonusCash,
     'constructionId': constructionId,
+    'neighborhood': neighborhood,
+    'soil': soil.name,
+    'clientId': clientId,
   };
 
   factory Job.fromJson(Map<String, dynamic> j) => Job(
@@ -142,5 +158,8 @@ class Job {
     chanceCardShown: j['chanceCardShown'] as bool,
     bonusCash: j['bonusCash'] as int,
     constructionId: j['constructionId'] as String?,
+    neighborhood: j['neighborhood'] as String?,
+    soil: SoilType.values.byName((j['soil'] as String?) ?? SoilType.clay.name),
+    clientId: j['clientId'] as String?,
   );
 }

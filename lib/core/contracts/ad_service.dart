@@ -8,6 +8,9 @@ enum RewardedPlacement {
   doubleOffline,
   extraSpin,
   rainTarp,
+
+  /// Aşama 5: İş Gücü adaylarını hemen yenile.
+  refreshCandidates,
 }
 
 abstract interface class AdService {

@@ -1,4 +1,5 @@
 // Ajan 0 — model barrel.
+export 'client.dart';
 export 'company.dart';
 export 'construction.dart';
 export 'daily.dart';

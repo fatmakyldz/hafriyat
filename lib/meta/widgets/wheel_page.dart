@@ -188,7 +188,10 @@ class _WheelPageState extends ConsumerState<WheelPage>
             const SizedBox(height: AppSizes.gapLarge),
             Text(
               l.metaWheelWon,
-              style: displayStyle(MetaTokens.pageTitle, color: AppColors.yellow),
+              style: displayStyle(
+                MetaTokens.pageTitle,
+                color: AppColors.yellow,
+              ),
             ),
             MoneyText(
               _wonAmount!,

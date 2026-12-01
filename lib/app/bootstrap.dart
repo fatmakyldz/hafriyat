@@ -17,6 +17,8 @@ Future<void> bootstrap() async {
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
   final balance = await BalanceConfig.load();
+  final city = await CityConfig.load();
+  final clientNames = await ClientNames.load();
   final repository = await HiveSaveRepository.open();
   final saved = await repository.load();
 
@@ -26,6 +28,8 @@ Future<void> bootstrap() async {
         balance: balance,
         saveRepository: repository,
         savedState: saved,
+        city: city,
+        clientNames: clientNames,
       ),
       child: const HafriyatApp(),
     ),

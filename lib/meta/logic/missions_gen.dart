@@ -56,4 +56,3 @@ DailyState newDailyState({
     random: random,
   ),
 );
-

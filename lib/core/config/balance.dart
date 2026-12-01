@@ -151,6 +151,12 @@ class BalanceConfig {
   BalanceSection get achievements => root.sub('achievements');
   BalanceSection get gameCenter => root.sub('gameCenter');
 
+  /// Aşama 6 eki: zemin, İtibar, şube (Ajan 1), doğrudan teklifler (Ajan 2).
+  BalanceSection get soil => root.sub('soil');
+  BalanceSection get reputation => root.sub('reputation');
+  BalanceSection get branches => root.sub('branches');
+  BalanceSection get offers => root.sub('offers');
+
   /// Ajan 2'nin bölümü.
   BalanceSection get tender => root.sub('tender');
 

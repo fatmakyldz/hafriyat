@@ -21,6 +21,8 @@ List<Override> appOverrides({
   required BalanceConfig balance,
   required SaveRepository saveRepository,
   required GameState? savedState,
+  CityConfig? city,
+  List<ClientName>? clientNames,
 
   /// false: reklam / satın alım / bildirim için sahte servisler (testler).
   bool realServices = true,
@@ -28,6 +30,8 @@ List<Override> appOverrides({
   balanceProvider.overrideWithValue(balance),
   saveRepositoryProvider.overrideWithValue(saveRepository),
   initialGameStateProvider.overrideWithValue(savedState),
+  if (city != null) cityProvider.overrideWithValue(city),
+  if (clientNames != null) clientNamesProvider.overrideWithValue(clientNames),
   economyProvider.overrideWith(
     (ref) => DefaultEconomy(ref.watch(balanceProvider)),
   ),

@@ -1,0 +1,173 @@
+{
+ "_note": "Uydurma işveren adları (TR/EN aynı). Gerçek kişi/şirket değildir. Ajan 0.",
+ "names": [
+  {
+   "name": "Mavi Çatı Yapı",
+   "type": "contractor"
+  },
+  {
+   "name": "Kırlangıç İnşaat",
+   "type": "contractor"
+  },
+  {
+   "name": "Gölgeli Konut",
+   "type": "contractor"
+  },
+  {
+   "name": "Seraplı Yapı",
+   "type": "contractor"
+  },
+  {
+   "name": "Akbulut Yapı",
+   "type": "contractor"
+  },
+  {
+   "name": "Dörtmevsim Konut",
+   "type": "contractor"
+  },
+  {
+   "name": "Yeşilvadi İnşaat",
+   "type": "contractor"
+  },
+  {
+   "name": "Taşköprü Yapı",
+   "type": "contractor"
+  },
+  {
+   "name": "Güneyrüzgarı Konut",
+   "type": "contractor"
+  },
+  {
+   "name": "Kalemli Yapı",
+   "type": "contractor"
+  },
+  {
+   "name": "Bereketli İnşaat",
+   "type": "contractor"
+  },
+  {
+   "name": "Çınaraltı Konut",
+   "type": "contractor"
+  },
+  {
+   "name": "Mermerli Yapı",
+   "type": "contractor"
+  },
+  {
+   "name": "Defne İnşaat",
+   "type": "contractor"
+  },
+  {
+   "name": "Sahilyolu Konut",
+   "type": "contractor"
+  },
+  {
+   "name": "Yıldızkent Yapı",
+   "type": "contractor"
+  },
+  {
+   "name": "Pusula İnşaat",
+   "type": "contractor"
+  },
+  {
+   "name": "Gökçeada Yapı",
+   "type": "contractor"
+  },
+  {
+   "name": "Altınoran Konut",
+   "type": "contractor"
+  },
+  {
+   "name": "Kuleli Yapı",
+   "type": "contractor"
+  },
+  {
+   "name": "Kaya Ailesi",
+   "type": "individual"
+  },
+  {
+   "name": "Demirtaş Ailesi",
+   "type": "individual"
+  },
+  {
+   "name": "Yalçın Hanım",
+   "type": "individual"
+  },
+  {
+   "name": "Ergin Bey",
+   "type": "individual"
+  },
+  {
+   "name": "Sezer Ailesi",
+   "type": "individual"
+  },
+  {
+   "name": "Tunalı Bey",
+   "type": "individual"
+  },
+  {
+   "name": "Aydemir Hanım",
+   "type": "individual"
+  },
+  {
+   "name": "Ulusoy Ailesi",
+   "type": "individual"
+  },
+  {
+   "name": "Bilgen Bey",
+   "type": "individual"
+  },
+  {
+   "name": "Karakaş Hanım",
+   "type": "individual"
+  },
+  {
+   "name": "Önal Ailesi",
+   "type": "individual"
+  },
+  {
+   "name": "Toprakçı Bey",
+   "type": "individual"
+  },
+  {
+   "name": "Sarıdağ Ailesi",
+   "type": "individual"
+  },
+  {
+   "name": "Çetinkaya Hanım",
+   "type": "individual"
+  },
+  {
+   "name": "Çamlık Konut Kooperatifi",
+   "type": "cooperative"
+  },
+  {
+   "name": "Gülbahçe Yapı Kooperatifi",
+   "type": "cooperative"
+  },
+  {
+   "name": "Öğretmenler Konut Kooperatifi",
+   "type": "cooperative"
+  },
+  {
+   "name": "Esentepe Sitesi Yönetimi",
+   "type": "cooperative"
+  },
+  {
+   "name": "Deniz Manzaralı Kooperatif",
+   "type": "cooperative"
+  },
+  {
+   "name": "Bahar Evleri Kooperatifi",
+   "type": "cooperative"
+  },
+  {
+   "name": "Kardelen Konut Kooperatifi",
+   "type": "cooperative"
+  },
+  {
+   "name": "Lale Sitesi Yönetimi",
+   "type": "cooperative"
+  }
+ ]
+}

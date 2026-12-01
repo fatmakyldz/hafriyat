@@ -6,6 +6,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/balance.dart';
+import '../config/city.dart';
 import '../models/models.dart';
 import 'ad_service.dart';
 import 'economy.dart';
@@ -23,6 +24,14 @@ Never _missing(String name) =>
 /// Açılışta yüklenen denge değerleri.
 final balanceProvider = Provider<BalanceConfig>(
   (ref) => _missing('balanceProvider'),
+);
+
+/// İstanbul ilçe/mahalle verisi (Aşama 6).
+final cityProvider = Provider<CityConfig>((ref) => _missing('cityProvider'));
+
+/// Uydurma işveren adları (assets/config/clients.json; Aşama 6). Ham liste.
+final clientNamesProvider = Provider<List<({String name, ClientType type})>>(
+  (ref) => _missing('clientNamesProvider'),
 );
 
 /// Açılışta diskten okunan kayıt. null = yeni oyun.

@@ -419,4 +419,24 @@ class DefaultEconomy implements Economy {
     if (counts.isEmpty) return 0;
     return counts[(state.company.level - 1).clamp(0, counts.length - 1)];
   }
+
+  // ── Aşama 6 eki — TODO(Ajan1) ───────────────────────────────────
+
+  @override
+  double districtPriceMult(String districtId) => throw UnimplementedError();
+
+  @override
+  double soilSpeedMult(SoilType soil) => throw UnimplementedError();
+
+  @override
+  double soilPriceMult(SoilType soil) => throw UnimplementedError();
+
+  @override
+  int reputationForJob(Job job, GameState state) => throw UnimplementedError();
+
+  @override
+  int branchCashCost(GameState state) => throw UnimplementedError();
+
+  @override
+  int branchReputationCost(GameState state) => throw UnimplementedError();
 }

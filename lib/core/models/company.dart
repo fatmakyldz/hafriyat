@@ -70,6 +70,8 @@ class CompanyStats {
     this.goldenBuckets = 0,
     this.purchases = 0,
     this.totalEarned = 0,
+    this.constructionsSold = 0,
+    this.directJobsTaken = 0,
   });
 
   final int tendersWon;
@@ -83,6 +85,10 @@ class CompanyStats {
   final int purchases;
   final int totalEarned;
 
+  /// Aşama 6 eki: satılan müteahhitlik projesi ve kabul edilen doğrudan (ihalesiz) iş sayısı.
+  final int constructionsSold;
+  final int directJobsTaken;
+
   CompanyStats copyWith({
     int? tendersWon,
     int? tendersLost,
@@ -92,6 +98,8 @@ class CompanyStats {
     int? goldenBuckets,
     int? purchases,
     int? totalEarned,
+    int? constructionsSold,
+    int? directJobsTaken,
   }) => CompanyStats(
     tendersWon: tendersWon ?? this.tendersWon,
     tendersLost: tendersLost ?? this.tendersLost,
@@ -101,6 +109,8 @@ class CompanyStats {
     goldenBuckets: goldenBuckets ?? this.goldenBuckets,
     purchases: purchases ?? this.purchases,
     totalEarned: totalEarned ?? this.totalEarned,
+    constructionsSold: constructionsSold ?? this.constructionsSold,
+    directJobsTaken: directJobsTaken ?? this.directJobsTaken,
   );
 
   Map<String, dynamic> toJson() => {
@@ -112,6 +122,8 @@ class CompanyStats {
     'goldenBuckets': goldenBuckets,
     'purchases': purchases,
     'totalEarned': totalEarned,
+    'constructionsSold': constructionsSold,
+    'directJobsTaken': directJobsTaken,
   };
 
   factory CompanyStats.fromJson(Map<String, dynamic> j) => CompanyStats(
@@ -123,6 +135,8 @@ class CompanyStats {
     goldenBuckets: j['goldenBuckets'] as int,
     purchases: j['purchases'] as int,
     totalEarned: j['totalEarned'] as int,
+    constructionsSold: (j['constructionsSold'] as int?) ?? 0,
+    directJobsTaken: (j['directJobsTaken'] as int?) ?? 0,
   );
 }
 

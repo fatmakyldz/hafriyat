@@ -117,12 +117,7 @@ class _MetaLifecycleState extends ConsumerState<MetaLifecycle> {
     final gc = ref.read(gameCenterProvider);
     if (!gc.signedIn) return;
     final s = ref.read(gameStateProvider);
-    unawaited(
-      gc.submitScore(
-        Leaderboard.totalDug,
-        totalDugScore(s),
-      ),
-    );
+    unawaited(gc.submitScore(Leaderboard.totalDug, totalDugScore(s)));
     unawaited(
       gc.submitScore(Leaderboard.reputation, s.holding.reputationEarned),
     );

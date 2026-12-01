@@ -39,6 +39,18 @@ class FakeEconomy implements Economy {
       throw UnimplementedError();
   @override
   int candidateCount(GameState state) => throw UnimplementedError();
+  @override
+  double districtPriceMult(String districtId) => 1;
+  @override
+  double soilSpeedMult(SoilType soil) => 1;
+  @override
+  double soilPriceMult(SoilType soil) => 1;
+  @override
+  int reputationForJob(Job job, GameState state) => throw UnimplementedError();
+  @override
+  int branchCashCost(GameState state) => throw UnimplementedError();
+  @override
+  int branchReputationCost(GameState state) => throw UnimplementedError();
 
   FakeEconomy(
     this.balance, {

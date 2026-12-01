@@ -328,3 +328,44 @@ aşamada Ajan 7 tarafından piyasa verisiyle yeniden ayarlanır; ajanlar bunlara
 ### 14.5 Sahiplik eki
 Logo sprite'ları `assets/sprites/logo_<n>.png` ve logo renk paleti → Ajan 5.
 Holding ekranı ve kimlik ekranı → Ajan 5 (`lib/ui/`). Başarım ekranı → Ajan 6 (`lib/meta/`).
+
+## 15. Aşama 6 eki — semtler, ihale akışı, doğrudan işler (Ajan 0)
+
+Kaynak: HAFRIYAT_PATRONU.md Bölüm 14 (sıfırlama yok) ve **Bölüm 15** (15.0: kullanıcı isteği eski
+kurallardan önce gelir — 2 dokunuş, 3+1 pano ve "panoda her zaman alınabilir ihale" kuralları kalktı).
+
+### 15.1 Veri
+- `assets/config/istanbul.json` → `CityConfig` / `District` (`core/config/city.dart`),
+  `cityProvider`. 38 ilçe; `id, name, side, priceMult, soil{soft,clay,rock}, dumpKm, narrowStreets,
+  neighborhoods[]`. İlçe/mahalle adları özel ad: ARB'ye girmez, veriden gösterilir.
+- `assets/config/clients.json` → `ClientNames` (`core/config/client_names.dart`),
+  `clientNamesProvider`. Uydurma işveren adları ve türü.
+- `lib/app/overrides.dart` `appOverrides(city:, clientNames:)`; testler dosyadan okur.
+
+### 15.2 Model
+- `Tender.regionId` ve `Job.regionId` artık **ilçe kimliği**. `company.unlockedRegionIds` =
+  çalışılan ilçeler (boşsa ilçe seçim ekranı). Eski 5 bölge kimliği ilçe olarak da geçerli.
+- `Tender` ekleri: `neighborhood, ada, parsel, soil (SoilType), announcedAtMs, deadlineAtMs,
+  clientId, negotiated`, `copyWith`. `invited == true` = ihalesiz doğrudan iş teklifi.
+- `Job` ekleri: `neighborhood, soil, clientId`.
+- `Client {id, nameIndex, type (ClientType), districtId, loyalty, patience}`, `GameState.clients`.
+- `CompanyStats.constructionsSold`, `directJobsTaken`.
+- `RewardedPlacement.refreshCandidates`.
+
+### 15.3 Eylemler / hesaplar
+| | Çağıran |
+|---|---|
+| `chooseHomeDistricts(ids)` | Ajan 5 (ilçe seçim ekranı) |
+| `openBranch(id)` | Ajan 5 (Şirket → Şubeler) |
+| `addClient(client)` | Ajan 2 (doğrudan teklif üretirken) |
+| `setTenderBoard` (var) | Ajan 2: ihale duyurusu, süre dolunca kapanma, doğrudan teklifler, pazarlık sonucu |
+| Economy: `districtPriceMult, soilSpeedMult, soilPriceMult, reputationForJob, branchCashCost, branchReputationCost` | Ajan 1 yazar |
+| Motor: collectPayment → İtibar + müdavimlik; startJob(invited) → directJobsTaken; sellConstruction → constructionsSold; zemin hızı, döküm km gideri, dar sokakta tır yok | Ajan 1 |
+| `prestige()`, `canPrestige`, `reputationFor` | **kullanılmaz** (Bölüm 14) |
+
+### 15.4 balance.json
+| Bölüm | Düzenleyen |
+|---|---|
+| `soil`, `reputation`, `branches`, `payment.dumpCostPerKmPerM3` | Ajan 1 |
+| `tender.arrival`, `offers` | Ajan 2 |
+Ekonomi değerleri (fiyat, maliyet, birim fiyat, bot marjı, başlangıç kasası) Ajan 7'nindir.

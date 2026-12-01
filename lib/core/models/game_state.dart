@@ -1,4 +1,5 @@
 // Ajan 0 — dondurulmuş sözleşme.
+import 'client.dart';
 import 'company.dart';
 import 'construction.dart';
 import 'daily.dart';
@@ -78,6 +79,7 @@ class GameState {
     this.holding = const HoldingState(),
     this.achievements = const [],
     this.candidatesRefreshAtMs = 0,
+    this.clients = const [],
   });
 
   static const currentSchemaVersion = 1;
@@ -156,6 +158,13 @@ class GameState {
   /// Adayların bir sonraki yenilenme anı (epoch ms). Motor bu ana gelince yeniler.
   final int candidatesRefreshAtMs;
 
+  // ── Aşama 6 eki ──────────────────────────────────────────────────
+  // company.unlockedRegionIds artık oyuncunun çalıştığı İSTANBUL İLÇELERİDİR
+  // (ilk seçilen 3 ilçe + açılan şubeler). Boşsa ilçe seçim ekranı gösterilir.
+
+  /// Tanınan işverenler (doğrudan teklif getirenler, müdavimlik).
+  final List<Client> clients;
+
   List<Job> get activeJobs =>
       jobs.where((j) => j.status == JobStatus.active).toList();
   List<Job> get finishedJobs =>
@@ -164,6 +173,7 @@ class GameState {
   Vehicle? vehicleById(String id) =>
       vehicles.where((v) => v.id == id).firstOrNull;
   Staff? staffById(String id) => staff.where((s) => s.id == id).firstOrNull;
+  Client? clientById(String id) => clients.where((c) => c.id == id).firstOrNull;
   ManagerCard manager(ManagerType t) => managers.firstWhere(
     (m) => m.type == t,
     orElse: () => ManagerCard(type: t),
@@ -197,6 +207,7 @@ class GameState {
     HoldingState? holding,
     List<String>? achievements,
     int? candidatesRefreshAtMs,
+    List<Client>? clients,
   }) => GameState(
     schemaVersion: schemaVersion,
     company: company ?? this.company,
@@ -228,6 +239,7 @@ class GameState {
     holding: holding ?? this.holding,
     achievements: achievements ?? this.achievements,
     candidatesRefreshAtMs: candidatesRefreshAtMs ?? this.candidatesRefreshAtMs,
+    clients: clients ?? this.clients,
   );
 
   Map<String, dynamic> toJson() => {
@@ -259,6 +271,7 @@ class GameState {
     'holding': holding.toJson(),
     'achievements': achievements,
     'candidatesRefreshAtMs': candidatesRefreshAtMs,
+    'clients': [for (final c in clients) c.toJson()],
   };
 
   factory GameState.fromJson(Map<String, dynamic> j) {
@@ -310,6 +323,7 @@ class GameState {
           : HoldingState.fromJson(map('holding')!),
       achievements: ((j['achievements'] as List?) ?? const []).cast<String>(),
       candidatesRefreshAtMs: (j['candidatesRefreshAtMs'] as int?) ?? 0,
+      clients: list('clients').map(Client.fromJson).toList(),
     );
   }
 }

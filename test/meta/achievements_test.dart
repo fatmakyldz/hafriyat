@@ -26,10 +26,7 @@ void main() {
     test('30+ başarım, benzersiz kimlik, her tür var, ödül > 0', () {
       expect(defs.length, greaterThanOrEqualTo(30));
       expect(defs.map((d) => d.id).toSet().length, defs.length);
-      expect(
-        defs.map((d) => d.type).toSet(),
-        AchievementType.values.toSet(),
-      );
+      expect(defs.map((d) => d.type).toSet(), AchievementType.values.toSet());
       for (final d in defs) {
         expect(d.reward, greaterThan(0), reason: d.id);
         expect(d.target, greaterThan(0), reason: d.id);
@@ -62,16 +59,19 @@ void main() {
     AchievementDef def(AchievementType t, int target) =>
         AchievementDef(id: 'x', type: t, target: target, reward: 1);
 
-    test('yeni oyunda hiçbir sayaç başarımı açık değil (filo/seviye hariç)', () {
-      final reached = newlyReached(defs, inputs(fresh(), rank: 20), const []);
-      for (final d in reached) {
-        expect(
-          d.type,
-          anyOf(AchievementType.companyLevel, AchievementType.vehicles),
-          reason: d.id,
-        );
-      }
-    });
+    test(
+      'yeni oyunda hiçbir sayaç başarımı açık değil (filo/seviye hariç)',
+      () {
+        final reached = newlyReached(defs, inputs(fresh(), rank: 20), const []);
+        for (final d in reached) {
+          expect(
+            d.type,
+            anyOf(AchievementType.companyLevel, AchievementType.vehicles),
+            reason: d.id,
+          );
+        }
+      },
+    );
 
     test('her tür kendi sayacını okur', () {
       final s0 = fresh();
@@ -138,7 +138,10 @@ void main() {
       expect(achievementReached(top5, inputs(s, rank: 5)), isTrue);
       expect(achievementReached(top5, inputs(s, rank: 1)), isTrue);
       expect(achievementReached(top5, inputs(s, rank: 0)), isFalse);
-      expect(achievementProgress(top5, inputs(s, rank: 20)), closeTo(0.25, 1e-9));
+      expect(
+        achievementProgress(top5, inputs(s, rank: 20)),
+        closeTo(0.25, 1e-9),
+      );
       expect(achievementProgress(top5, inputs(s, rank: 3)), 1);
       final first = def(AchievementType.rank, 1);
       expect(achievementReached(first, inputs(s, rank: 2)), isFalse);

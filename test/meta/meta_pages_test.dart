@@ -47,6 +47,12 @@ void main() {
             balance: balance,
             saveRepository: InMemorySaveRepository(),
             savedState: saved,
+            city: CityConfig.fromJsonString(
+              File(CityConfig.assetPath).readAsStringSync(),
+            ),
+            clientNames: ClientNames.fromJsonString(
+              File(ClientNames.assetPath).readAsStringSync(),
+            ),
             realServices: false,
           ),
           gameEngineRuntimeProvider.overrideWithValue(false),
@@ -128,7 +134,7 @@ void main() {
     tester,
   ) async {
     await start(tester, null);
-    await tester.tap(find.byTooltip('Başarımlar').first);
+    await tester.tap(find.byIcon(Icons.emoji_events_rounded).first);
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(tester.takeException(), isNull);

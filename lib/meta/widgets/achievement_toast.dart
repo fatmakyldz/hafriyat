@@ -69,9 +69,9 @@ class _AchievementToastOverlayState
     if (queue.isNotEmpty && _shownId == null) _start(queue.first);
     final id = _shownId;
     if (id == null) return const SizedBox.shrink();
-    final def = achievementDefs(
-      ref.watch(balanceProvider),
-    ).where((d) => d.id == id).firstOrNull;
+    final def = achievementDefs(ref.watch(balanceProvider))
+        .where((d) => d.id == id)
+        .firstOrNull;
     if (def == null) return const SizedBox.shrink();
     final l = AppLocalizations.of(context);
 
