@@ -2,6 +2,7 @@
 import 'company.dart';
 import 'construction.dart';
 import 'daily.dart';
+import 'holding.dart';
 import 'enums.dart';
 import 'job.dart';
 import 'manager_card.dart';
@@ -73,6 +74,10 @@ class GameState {
     this.daily = const DailyState(),
     this.pendingOffline,
     this.constructions = const [],
+    this.identity = const CompanyIdentity(),
+    this.holding = const HoldingState(),
+    this.achievements = const [],
+    this.candidatesRefreshAtMs = 0,
   });
 
   static const currentSchemaVersion = 1;
@@ -138,6 +143,19 @@ class GameState {
 
   final List<ConstructionProject> constructions;
 
+  // ── Aşama 5 eki (v1.1) ───────────────────────────────────────────
+
+  final CompanyIdentity identity;
+
+  /// Devirden etkilenmeyen holding durumu (İtibar, yatırımlar).
+  final HoldingState holding;
+
+  /// Açılmış başarımların kimlikleri (balance.json → achievements[].id).
+  final List<String> achievements;
+
+  /// Adayların bir sonraki yenilenme anı (epoch ms). Motor bu ana gelince yeniler.
+  final int candidatesRefreshAtMs;
+
   List<Job> get activeJobs =>
       jobs.where((j) => j.status == JobStatus.active).toList();
   List<Job> get finishedJobs =>
@@ -175,6 +193,10 @@ class GameState {
     DailyState? daily,
     OfflineReport? Function()? pendingOffline,
     List<ConstructionProject>? constructions,
+    CompanyIdentity? identity,
+    HoldingState? holding,
+    List<String>? achievements,
+    int? candidatesRefreshAtMs,
   }) => GameState(
     schemaVersion: schemaVersion,
     company: company ?? this.company,
@@ -202,6 +224,10 @@ class GameState {
         ? pendingOffline()
         : this.pendingOffline,
     constructions: constructions ?? this.constructions,
+    identity: identity ?? this.identity,
+    holding: holding ?? this.holding,
+    achievements: achievements ?? this.achievements,
+    candidatesRefreshAtMs: candidatesRefreshAtMs ?? this.candidatesRefreshAtMs,
   );
 
   Map<String, dynamic> toJson() => {
@@ -229,6 +255,10 @@ class GameState {
     'daily': daily.toJson(),
     'pendingOffline': pendingOffline?.toJson(),
     'constructions': [for (final c in constructions) c.toJson()],
+    'identity': identity.toJson(),
+    'holding': holding.toJson(),
+    'achievements': achievements,
+    'candidatesRefreshAtMs': candidatesRefreshAtMs,
   };
 
   factory GameState.fromJson(Map<String, dynamic> j) {

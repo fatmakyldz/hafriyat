@@ -45,7 +45,9 @@
     "hireCostByStars": [40000, 90000, 180000],
     "dailyCandidates": 3,
     "candidateStarWeights": [55, 33, 12],
-    "candidateDriverShare": 0.5
+    "candidateDriverShare": 0.5,
+    "candidateRefreshMin": 15,
+    "candidateCountByLevel": [3, 3, 4, 4, 5]
   },
 
   "managers": {
@@ -140,6 +142,35 @@
       { "price": 40000000, "volumeM3": 15000, "durationSec": 900, "buildSec": 1500, "salePrice": 100000000 },
       { "price": 150000000, "volumeM3": 60000, "durationSec": 1800, "buildSec": 3600, "salePrice": 380000000 }
     ]
+  },
+
+  "prestige": {
+    "minLevel": 5,
+    "maxRank": 10,
+    "reputationPerSqrtM3": 0.1,
+    "rivalScalePerReset": 1.35
+  },
+
+  "perks": {
+    "maxLevel": 5,
+    "digSpeed":        { "costByLevel": [5, 12, 25, 50, 100], "effectByLevel": [0.10, 0.20, 0.35, 0.50, 0.75] },
+    "haulSpeed":       { "costByLevel": [5, 12, 25, 50, 100], "effectByLevel": [0.10, 0.20, 0.35, 0.50, 0.75] },
+    "tenderEdge":      { "costByLevel": [8, 18, 35, 70, 140], "effectByLevel": [0.02, 0.04, 0.06, 0.08, 0.10] },
+    "startCash":       { "costByLevel": [3, 8, 18, 40, 80],   "effectByLevel": [0.5, 1.0, 2.0, 4.0, 8.0] },
+    "offlineCap":      { "costByLevel": [6, 14, 30, 60, 120], "effectByLevel": [0.25, 0.5, 1.0, 1.5, 2.0] },
+    "passiveIncome":   { "costByLevel": [6, 14, 30, 60, 120], "effectByLevel": [0.25, 0.5, 1.0, 1.5, 2.0] },
+    "managerDiscount": { "costByLevel": [4, 10, 22, 45, 90],  "effectByLevel": [0.10, 0.20, 0.30, 0.40, 0.50] },
+    "goldenChance":    { "costByLevel": [4, 10, 22, 45, 90],  "effectByLevel": [0.25, 0.5, 0.75, 1.0, 1.5] }
+  },
+
+  "achievements": {
+    "list": []
+  },
+
+  "gameCenter": {
+    "leaderboardTotalDug": "hafriyat.total_dug",
+    "leaderboardReputation": "hafriyat.reputation",
+    "achievementPrefix": "hafriyat."
   },
 
   "tender": {

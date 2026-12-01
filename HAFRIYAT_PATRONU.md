@@ -363,3 +363,38 @@ Aşama sonunda tool/check.sh çalıştır, sonra Ajan 7 olarak tek geçişte den
 yalnızca dört durduran maddeye bak, gerisini docs/NOTLAR.md'ye yaz ve devam et.
 Bölüm 11'deki hiçbir şeyi ekleme.
 ```
+
+---
+
+## 14. v1.1 kararları (kullanıcı, 2026-12-01) — Aşama 5
+
+Kullanıcı Aşama 4 sonrası web önizlemesini telefonda denedi. Aşağıdakiler onun kararıdır ve
+önceki bölümlerle çelişirse bu bölüm geçerlidir.
+
+1. **Game Center** (iOS): açılışta sessiz giriş denenir, zorunlu değildir, ayrı giriş ekranı yoktur.
+   Liderlik tabloları (toplam kazılan m³, itibar) ve başarımlar Game Center'a gönderilir. Bulut
+   kaydı ve kendi sunucumuz yine yok (Bölüm 11 bu yönüyle geçerli).
+2. **Firma kimliği:** oyuncu firma adını yazar ve hazır logolardan birini seçer (en az 16 logo,
+   renk seçeneğiyle). İlk hakedişten sonra bir kez nazikçe sorulur (açılıştan ilk ihaleye 2 dokunuş
+   kuralı bozulmaz), Şirket sekmesinden her zaman değiştirilir. Üst şeritte, sıralamada ve
+   kutlamalarda görünür.
+3. **Aday kuralı:** "her gün 3 aday" kaldırıldı. Her `staff.candidateRefreshMin` dakikada yeni
+   adaylar gelir; aday sayısı şirket seviyesiyle artar; ödüllü reklamla anında yenilenebilir.
+   Adaylar sekme açılmasa da motor tarafından üretilir.
+4. **Uzun soluk (3 saatte sıkılmamak):**
+   - **Holding devri (prestij):** seviye 5 ve sıralamada ilk 10'a girince şirket holdinge devredilir:
+     kasa, filo, eleman ve ilerleme sıfırlanır; oyuncu bu dönemde kazdığı hacimle orantılı
+     **İtibar** kazanır. Rakipler her devirde biraz daha güçlü başlar.
+   - **Holding yatırımları:** İtibar, kalıcı geliştirmelere harcanır (kazı hızı, taşıma hızı, ihale
+     avantajı, başlangıç kasası, çevrimdışı tavanı, pasif gelir, yönetici indirimi, altın kova şansı;
+     her biri 5 seviye). Kendini geliştirme duygusu buradan gelir.
+   - **Başarımlar:** 30+ başarım, her biri küçük ödüllü; Game Center'la eşleşir.
+   - **Sonraki hedef şeridi:** oyuncu her an bir sonraki somut hedefi görür.
+5. **Görsel:** yazılar telefonda daha küçük ve yoğun; kazı sahnesi zenginleşir (toprak katmanları,
+   kaya, kök, boru, iskele, komşu bina, şantiye çiti, işçiler, toz, kamyon kuyruğu).
+6. **Piyasa uyumu:** birim fiyatlar, araç fiyatları, kira, maaş, yakıt, döküm bedeli ve ihale kâr
+   marjları 2026 İstanbul piyasasına göre (oyun zamanı sıkıştırılmıştır; oranlar korunur).
+   Başlangıç kasası bu fiyatlarla oynanabilir tempo için yeniden ayarlanır (Bölüm 7 tempo hedefleri
+   korunur).
+7. **Web önizleme:** "yan çevir" engeli yok; oyun her zaman yatay çizilir.
+8. **İnşaat (müteahhitlik)** v2'de genişletilecek; şu anki basit hâli kalır.

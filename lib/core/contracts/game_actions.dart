@@ -15,6 +15,8 @@ import '../models/models.dart';
 /// - Şantiye Şefi varsa çevrimdışı süreyi işler ve pendingOffline yazar (açılış ve öne gelişte)
 /// - Muhasebeci varsa biten işin hakedişini kendisi tahsil eder (collectPayment)
 /// - inşaat projelerinin kaba inşaat sayacını ilerletir
+/// - candidatesRefreshAtMs geldiyse adayları yeniler (Aşama 5; sekme açık olmasa da)
+/// - holding.runDugM3'ü kazıldıkça artırır
 abstract interface class GameActions {
   // ── İhale (Ajan 2) ──────────────────────────────────────────────
 
@@ -116,6 +118,29 @@ abstract interface class GameActions {
   OfflineReport? takeOfflineReport({int multiplier = 1});
 
   void recordNotification();
+
+  // ── Aşama 5 (v1.1) ──────────────────────────────────────────────
+
+  /// Firma adı / logo / renk (Ajan 5). [asked] true: kimlik sorusu bir daha sorulmaz.
+  void setIdentity(CompanyIdentity identity);
+
+  /// Adayları hemen yeniler (ödüllü reklam — Ajan 4). Bir sonraki otomatik yenileme
+  /// zamanı da baştan kurulur.
+  void refreshCandidates();
+
+  /// Holding devri (Ajan 5 arayüzü çağırır). Economy.canPrestige false ise false.
+  /// Kazanılan İtibar holding.reputation'a eklenir; kasa, filo, eleman, işler, pano,
+  /// şirket ilerlemesi ve günlük olmayan sayaçlar başlangıca döner (balance.start +
+  /// startCash yatırımı); rakipler prestige.rivalScalePerReset ile güçlenir.
+  /// Kimlik, ayarlar, başarımlar, satın alımlar (removeAds), holding korunur.
+  bool prestige();
+
+  /// Holding yatırımını bir seviye artırır (İtibar ile). Yetmezse/azamideyse false.
+  bool buyPerk(HoldingPerk perk);
+
+  /// Başarımı açar ve balance.json → achievements[id].reward ödülünü kasaya ekler.
+  /// Zaten açıksa ya da tanımsızsa false (Ajan 6 çağırır).
+  bool unlockAchievement(String id);
 
   // ── Müteahhitlik (Ajan 4, Aşama 4, kesilebilir) ─────────────────
 

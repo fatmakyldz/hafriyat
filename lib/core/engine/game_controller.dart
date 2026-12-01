@@ -846,4 +846,21 @@ class GameController extends Notifier<GameState> implements GameActions {
     unawaited(_save());
     return true;
   }
+
+  // ── Aşama 5 eki — TODO(Ajan1) ───────────────────────────────────
+
+  @override
+  void setIdentity(CompanyIdentity identity) => throw UnimplementedError();
+
+  @override
+  void refreshCandidates() => throw UnimplementedError();
+
+  @override
+  bool prestige() => throw UnimplementedError();
+
+  @override
+  bool buyPerk(HoldingPerk perk) => throw UnimplementedError();
+
+  @override
+  bool unlockAchievement(String id) => throw UnimplementedError();
 }

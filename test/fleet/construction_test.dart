@@ -98,22 +98,25 @@ void main() {
     expect(openSiteCount(state), 2);
   });
 
-  test('yoklama ihalesi ilk kademenin filo şartını ve arsanın hacmini taşır', () {
-    const state = GameState(
-      company: Company(cash: 0),
-      vehicles: [],
-      staff: [],
-      managers: [],
-      tenderBoard: [],
-      jobs: [],
-      rivals: [],
-    );
-    final p = plots.last;
-    final t = plotProbeTender(balance, state, p);
-    expect(t.volumeM3, p.volumeM3);
-    expect(t.durationSec, p.durationSec);
-    expect(t.minHaul, balance.tiers.first.minHaul);
-    expect(t.minDig, balance.tiers.first.minDig);
-    expect(t.estimatedValue, 0);
-  });
+  test(
+    'yoklama ihalesi ilk kademenin filo şartını ve arsanın hacmini taşır',
+    () {
+      const state = GameState(
+        company: Company(cash: 0),
+        vehicles: [],
+        staff: [],
+        managers: [],
+        tenderBoard: [],
+        jobs: [],
+        rivals: [],
+      );
+      final p = plots.last;
+      final t = plotProbeTender(balance, state, p);
+      expect(t.volumeM3, p.volumeM3);
+      expect(t.durationSec, p.durationSec);
+      expect(t.minHaul, balance.tiers.first.minHaul);
+      expect(t.minDig, balance.tiers.first.minDig);
+      expect(t.estimatedValue, 0);
+    },
+  );
 }

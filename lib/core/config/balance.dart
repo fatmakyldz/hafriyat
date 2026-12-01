@@ -145,6 +145,12 @@ class BalanceConfig {
   BalanceSection get notifications => root.sub('notifications');
   BalanceSection get offline => root.sub('offline');
 
+  /// Aşama 5 eki: holding (Ajan 1), başarımlar ve Game Center (Ajan 6).
+  BalanceSection get prestige => root.sub('prestige');
+  BalanceSection get perks => root.sub('perks');
+  BalanceSection get achievements => root.sub('achievements');
+  BalanceSection get gameCenter => root.sub('gameCenter');
+
   /// Ajan 2'nin bölümü.
   BalanceSection get tender => root.sub('tender');
 

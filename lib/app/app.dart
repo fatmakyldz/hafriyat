@@ -40,28 +40,23 @@ class _RotateGate extends StatelessWidget {
 
   final Widget child;
 
+  /// Web önizleme: tarayıcı dik ise oyun 90° döndürülüp yatay çizilir (uyarı yok);
+  /// oyuncu telefonu yan çevirince normal yatay görünüme geçer.
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
-    if (size.width >= size.height) return child;
+    final mq = MediaQuery.of(context);
+    if (mq.size.width >= mq.size.height) return child;
     return ColoredBox(
       color: AppColors.asphalt,
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.screen_rotation_rounded,
-              color: AppColors.yellow,
-              size: AppSizes.minTouch * 2,
-            ),
-            const SizedBox(height: AppSizes.gapLarge),
-            Text(
-              AppLocalizations.of(context).coreRotateHint,
-              textAlign: TextAlign.center,
-              style: displayStyle(AppSizes.bodyText * 1.5),
-            ),
-          ],
+      child: RotatedBox(
+        quarterTurns: 1,
+        child: MediaQuery(
+          data: mq.copyWith(
+            size: mq.size.flipped,
+            padding: EdgeInsets.zero,
+            viewPadding: EdgeInsets.zero,
+          ),
+          child: child,
         ),
       ),
     );

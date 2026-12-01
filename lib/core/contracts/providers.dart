@@ -11,6 +11,7 @@ import 'ad_service.dart';
 import 'economy.dart';
 import 'feedback.dart';
 import 'game_actions.dart';
+import 'game_center_service.dart';
 import 'game_clock.dart';
 import 'notification_service.dart';
 import 'purchase_service.dart';
@@ -61,4 +62,8 @@ final feedbackProvider = Provider<GameFeedback>(
 
 final notificationServiceProvider = Provider<NotificationService>(
   (ref) => const NoopNotificationService(),
+);
+
+final gameCenterProvider = Provider<GameCenterService>(
+  (ref) => const NoopGameCenterService(),
 );

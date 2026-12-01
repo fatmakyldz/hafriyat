@@ -368,4 +368,23 @@ class DefaultEconomy implements Economy {
   @override
   bool contractorLicensed(GameState state) =>
       playerRank(state) <= balance.construction.i('licenseRank');
+
+  // ── Aşama 5 eki — TODO(Ajan1) ───────────────────────────────────
+
+  @override
+  bool canPrestige(GameState state) => throw UnimplementedError();
+
+  @override
+  int reputationFor(GameState state) => throw UnimplementedError();
+
+  @override
+  int? perkCost(HoldingPerk perk, int currentLevel) =>
+      throw UnimplementedError();
+
+  @override
+  double perkEffect(HoldingPerk perk, GameState state) =>
+      throw UnimplementedError();
+
+  @override
+  int candidateCount(GameState state) => throw UnimplementedError();
 }

@@ -30,6 +30,18 @@ class FakeEconomy implements Economy {
   double passiveIncomePerSec(GameState state) => throw UnimplementedError();
   @override
   bool contractorLicensed(GameState state) => throw UnimplementedError();
+  @override
+  bool canPrestige(GameState state) => throw UnimplementedError();
+  @override
+  int reputationFor(GameState state) => throw UnimplementedError();
+  @override
+  int? perkCost(HoldingPerk perk, int currentLevel) =>
+      throw UnimplementedError();
+  @override
+  double perkEffect(HoldingPerk perk, GameState state) =>
+      throw UnimplementedError();
+  @override
+  int candidateCount(GameState state) => throw UnimplementedError();
 
   FakeEconomy(this.balance, {this.cost = 0, this.takeable = true});
 

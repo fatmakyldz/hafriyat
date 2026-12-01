@@ -3,6 +3,7 @@ export 'company.dart';
 export 'construction.dart';
 export 'daily.dart';
 export 'enums.dart';
+export 'holding.dart';
 export 'game_state.dart';
 export 'job.dart';
 export 'manager_card.dart';

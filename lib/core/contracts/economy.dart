@@ -70,4 +70,21 @@ abstract interface class Economy {
 
   /// Müteahhitlik Belgesi açık mı (sıralamada construction.licenseRank ve üstü).
   bool contractorLicensed(GameState state);
+
+  // ── Aşama 5 eki (v1.1) ───────────────────────────────────────────
+
+  /// Holding devri şartı (prestige.minLevel ve prestige.maxRank).
+  bool canPrestige(GameState state);
+
+  /// Şimdi devredilse kazanılacak İtibar.
+  int reputationFor(GameState state);
+
+  /// Yatırımın bir sonraki seviyesinin İtibar bedeli; azamide null.
+  int? perkCost(HoldingPerk perk, int currentLevel);
+
+  /// Yatırımın şu anki etkisi (oran; ör. 0.10 = %10). Diğer Economy hesapları bunu uygular.
+  double perkEffect(HoldingPerk perk, GameState state);
+
+  /// Şu anki şirket seviyesinde gelen aday sayısı.
+  int candidateCount(GameState state);
 }

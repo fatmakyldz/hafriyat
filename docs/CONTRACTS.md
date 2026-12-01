@@ -285,3 +285,46 @@ içinde yalnızca reklam/izin anahtarları → Ajan 6 (Aşama 3).
   `lib/ui/feedback/` çalar.
 - Sprite dosya adları Bölüm 12'deki gibidir ve kodda sabittir; görsel aynı adla bırakılır,
   kod değişmez. Kart simgeleri `card_*.png` (lib/site/scene/site_sprites.dart).
+
+## 14. Aşama 5 eki — v1.1 (Ajan 0)
+
+Kaynak: HAFRIYAT_PATRONU.md Bölüm 14 (kullanıcı kararları).
+
+### 14.1 Modeller (`core/models/holding.dart`)
+`CompanyIdentity {name?, logoId, colorIndex, asked}`, `HoldingPerk` (8 yatırım),
+`HoldingState {resets, reputation, reputationEarned, perks, runDugM3}`.
+`GameState` ekleri: `identity`, `holding`, `achievements` (açık kimlikler), `candidatesRefreshAtMs`.
+
+### 14.2 Eylemler / hesaplar
+| | Çağıran |
+|---|---|
+| `setIdentity(identity)` | Ajan 5 |
+| `refreshCandidates()` (ödüllü reklam) | Ajan 4 |
+| `prestige()`, `buyPerk(perk)` | Ajan 5 (Şirket → Holding) |
+| `unlockAchievement(id)` | Ajan 6 |
+| Economy: `canPrestige`, `reputationFor`, `perkCost`, `perkEffect`, `candidateCount` | herkes okur; Ajan 1 yazar |
+| Motor kendiliğinden: aday yenileme (`candidatesRefreshAtMs`), `holding.runDugM3` | Ajan 1 |
+
+Yatırım etkileri Economy içinde uygulanır: digSpeed/haulSpeed → autoDigRate; tenderEdge → bot
+maliyet tahmini (Ajan 2'nin auction.dart'ı `economy.perkEffect(HoldingPerk.tenderEdge, state)` okur:
+botlar bu oran kadar daha yüksek alt sınırla durur); startCash → devirde başlangıç kasası çarpanı;
+offlineCap → çevrimdışı tavan çarpanı; passiveIncome → pasif gelir çarpanı; managerDiscount →
+yönetici kartı bedeli; goldenChance → altın kova olasılığı çarpanı (Ajan 3 okur).
+
+### 14.3 Game Center
+`GameCenterService` (`core/contracts/game_center_service.dart`), `gameCenterProvider`
+(varsayılan Noop). Gerçek uygulama Ajan 6: `lib/meta/services/game_center_service_impl.dart` →
+`GamesServicesGameCenter(Ref)`; `lib/app/real_services_io.dart`'a Ajan 0 bağlar.
+Paket `games_services`. iOS: `Runner.entitlements` (game-center) projeye bağlı.
+
+### 14.4 balance.json yeni bölümler
+| Bölüm | Düzenleyen |
+|---|---|
+| `prestige`, `perks`, `staff.candidateRefreshMin`, `staff.candidateCountByLevel` | Ajan 1 |
+| `achievements.list` (`{id, type, target, reward}`), `gameCenter` | Ajan 6 |
+**Var olan ekonomi değerleri (fiyat, maliyet, birim fiyat, bot marjları, başlangıç kasası) bu
+aşamada Ajan 7 tarafından piyasa verisiyle yeniden ayarlanır; ajanlar bunlara dokunmaz.**
+
+### 14.5 Sahiplik eki
+Logo sprite'ları `assets/sprites/logo_<n>.png` ve logo renk paleti → Ajan 5.
+Holding ekranı ve kimlik ekranı → Ajan 5 (`lib/ui/`). Başarım ekranı → Ajan 6 (`lib/meta/`).
