@@ -33,6 +33,19 @@ ThemeData buildAppTheme() {
   TextStyle? display(TextStyle? s) =>
       s?.copyWith(fontFamily: AppFonts.display, fontWeight: FontWeight.w700);
   return base.copyWith(
+    // Bildirimler alt menünün üstünde yüzer; menüyü örtmez (Ajan 0, Aşama 7 sonu).
+    snackBarTheme: const SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: AppColors.card,
+      actionTextColor: AppColors.yellow,
+      contentTextStyle: TextStyle(color: AppColors.text),
+      insetPadding: EdgeInsets.fromLTRB(
+        AppSizes.gapLarge,
+        AppSizes.gap,
+        AppSizes.snackBarRightInset,
+        AppSizes.bottomNavHeight + AppSizes.gap,
+      ),
+    ),
     textTheme: text.copyWith(
       displayLarge: display(text.displayLarge),
       displayMedium: display(text.displayMedium),

@@ -69,6 +69,9 @@ abstract final class AppSizes {
   // Kabuk
   static const topBarHeight = 32.0;
   static const bottomNavHeight = 52.0;
+
+  /// Yüzen bildirimin sağ boşluğu: sağ paneldeki ana düğmeyi örtmesin.
+  static const snackBarRightInset = 320.0;
   static const bottomNavMaxWidth = 720.0;
   static const bottomNavIcon = 22.0;
   static const bottomNavLabel = 10.5;
