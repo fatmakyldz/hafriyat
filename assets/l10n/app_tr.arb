@@ -1045,25 +1045,43 @@
   },
   "siteChanceScrapAccept": "Topla",
   "siteSignDefaultTitle": "HAFRİYAT",
-  "siteSignWorking": "KAZI ÇALIŞMASI · {region}",
-  "@siteSignWorking": {
-    "description": "Şantiye levhası alt satırı (sahnede).",
+  "siteSignDone": "KAZI TAMAMLANDI",
+  "siteAddress": "{neighborhood} Mah. · {district}",
+  "siteSoilSoft": "Yumuşak zemin",
+  "siteSoilClay": "Killi zemin",
+  "siteSoilRock": "Kayalık zemin",
+  "sitePaymentClient": "İşveren: {name}",
+  "sitePaymentReputation": "+{amount} İtibar",
+  "sitePaymentReputationLabel": "Kazanılan itibar",
+  "@siteAddress": {
     "placeholders": {
-      "region": {
+      "neighborhood": {
+        "type": "String"
+      },
+      "district": {
         "type": "String"
       }
     }
   },
-  "siteSignDone": "KAZI TAMAMLANDI",
+  "@sitePaymentClient": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@sitePaymentReputation": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "tenderBoardTitle": "Açık ihaleler",
-  "tenderBoardLoading": "Yeni ihaleler geliyor…",
-  "tenderInvitedBadge": "Davetli iş",
-  "tenderInvitedHint": "Eksiltmesiz alınır, kârı düşüktür.",
-  "tenderRegionLabel": "Bölge",
+  "tenderRegionLabel": "İlçe",
   "tenderVolumeLabel": "Hacim",
   "tenderDurationLabel": "Süre",
   "tenderEstimatedValueLabel": "Tahmini bedel",
-  "tenderInvitedPriceLabel": "Davetli bedel",
   "tenderMinFleetLabel": "Asgari filo",
   "tenderMinFleetValue": "{haul} taşıyıcı · {dig} kazıcı",
   "@tenderMinFleetValue": {
@@ -1141,7 +1159,7 @@
     }
   },
   "tenderWon": "İhaleyi kazandın!",
-  "tenderLost": "Kaybettin. Panoya yeni ihale geldi.",
+  "tenderLost": "Kaybettin.",
   "tenderWonTitle": "KAZANDIN!",
   "tenderWonContract": "Sözleşme bedeli",
   "tenderMegaBadge": "MEGA İHALE",
@@ -1238,6 +1256,123 @@
       }
     }
   },
+  "tenderBoardEmpty": "Sıradaki ihale duyurusu bekleniyor",
+  "tenderBoardEmptyHint": "İhaleler seyrek duyurulur. Bu arada işverenlerin doğrudan tekliflerine bak.",
+  "tenderNoDistricts": "Önce çalışacağın ilçeleri seç.",
+  "tenderOffersTitle": "Teklifler (ihalesiz)",
+  "tenderOffersEmpty": "Şu an işveren teklifi yok; telefon çalınca burada görünür.",
+  "tenderAddressNeighborhood": "{name} Mah.",
+  "@tenderAddressNeighborhood": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderAddressParcel": "Ada {ada} Parsel {parsel}",
+  "@tenderAddressParcel": {
+    "placeholders": {
+      "ada": {
+        "type": "int"
+      },
+      "parsel": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderSoilSoft": "Yumuşak",
+  "tenderSoilClay": "Killi",
+  "tenderSoilRock": "Kayalı",
+  "tenderSoilLabel": "Zemin",
+  "tenderAddressLabel": "Adres",
+  "tenderNarrowStreet": "Dar sokak: tır giremez",
+  "tenderDeadlineLeft": "Son teklif {time}",
+  "@tenderDeadlineLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderOfferLeft": "Geçerli {time}",
+  "@tenderOfferLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderClientLabel": "İşveren",
+  "tenderClientContractor": "Müteahhit",
+  "tenderClientIndividual": "Bireysel",
+  "tenderClientCooperative": "Kooperatif",
+  "tenderLoyalBadge": "{count}. iş",
+  "@tenderLoyalBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderNegotiatedBadge": "Pazarlıklı",
+  "tenderAskedPriceLabel": "İstenen bedel",
+  "tenderOfferHint": "İşveren seni doğrudan aradı: eksiltme yok. Kabul et, reddet ya da bir kez pazarlık et.",
+  "tenderRejectButton": "Reddet",
+  "tenderNegotiateButton": "Pazarlık et",
+  "tenderCounterTitle": "Karşı teklif: {amount}",
+  "@tenderCounterTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderCounterOver": "İstenenin %{percent} üstü",
+  "@tenderCounterOver": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderCounterSend": "Teklifi sun",
+  "tenderCounterAccepted": "{client} karşı teklifini kabul etti.",
+  "@tenderCounterAccepted": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderCounterRejected": "{client} teklifini geri çekti.",
+  "@tenderCounterRejected": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderNoticeOffer": "Yeni teklif: {client} · {place}",
+  "@tenderNoticeOffer": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderNoticeTender": "Yeni ihale duyuruldu: {place}",
+  "@tenderNoticeTender": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderNoticeShow": "Göster",
+  "tenderJobTypeLabel": "İş türü",
   "uiStart": "Başla",
   "uiEntryTagline": "İhaleye gir, işi kap, kaz, hakedişi al, filonu büyüt.",
   "uiTabTenders": "İhaleler",
@@ -1387,16 +1522,6 @@
       }
     }
   },
-  "uiRegionsTitle": "Bölgeler",
-  "uiRegionUnlockRank": "Sıra {rank}",
-  "@uiRegionUnlockRank": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
-  "uiRegionLocked": "Kilitli",
   "uiCompanySites": "Şantiye",
   "uiSitesOf": "{open}/{max}",
   "@uiSitesOf": {
@@ -1471,7 +1596,7 @@
   "uiHoldingTitle": "Holding",
   "uiHoldingOpen": "Holding",
   "uiHoldingReputation": "İtibar",
-  "uiHoldingRepHint": "İtibar biten işlerden kazanılır ve kalıcı holding yatırımlarına harcanır. Yatırımlar hiç sıfırlanmaz.",
+  "uiHoldingRepHint": "Biten her işten İtibar kazanırsın; erken bitirmek ve pahalı ilçeler daha çok kazandırır.",
   "uiHoldingInvestments": "Holding yatırımları",
   "uiPerkLevel": "Seviye {level}/{max}",
   "@uiPerkLevel": {
@@ -1546,5 +1671,78 @@
         "type": "int"
       }
     }
-  }
+  },
+  "uiDistrictPickTitle": "Hangi ilçelerde çalışacaksın?",
+  "uiDistrictPickBody": "İstanbul'da {count} ilçe seç. İhaleler ve teklifler yalnızca bu ilçelerden gelir; sonra şube açarak büyürsün.",
+  "@uiDistrictPickBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiDistrictSideEurope": "Avrupa Yakası",
+  "uiDistrictSideAnatolia": "Anadolu Yakası",
+  "uiDistrictBosphorus": "BOĞAZ",
+  "uiDistrictPriceTier1": "₺",
+  "uiDistrictPriceTier2": "₺₺",
+  "uiDistrictPriceTier3": "₺₺₺",
+  "uiDistrictPriceLegend": "Fiyat seviyesi",
+  "uiSoilSoft": "Yumuşak zemin",
+  "uiSoilClay": "Killi zemin",
+  "uiSoilRock": "Kayalı zemin",
+  "uiDistrictNarrow": "Dar sokak",
+  "uiDistrictNarrowLegend": "Dar sokak: tır giremez",
+  "uiDistrictSuggested": "Önerilen",
+  "uiDistrictSuggest": "Önerileni seç",
+  "uiDistrictConfirm": "Bu ilçelerde çalış",
+  "uiDistrictSlotEmpty": "İlçe seç",
+  "uiDistrictRemove": "Seçimi kaldır",
+  "uiBranchesTitle": "Şubeler",
+  "uiBranchesBody": "İşler yalnızca çalıştığın ilçelerden gelir.",
+  "uiBranchOpen": "Yeni ilçede şube aç",
+  "uiBranchCost": "{cash} + {reputation} İtibar",
+  "@uiBranchCost": {
+    "placeholders": {
+      "cash": {
+        "type": "String"
+      },
+      "reputation": {
+        "type": "int"
+      }
+    }
+  },
+  "uiBranchPickTitle": "Yeni şube",
+  "uiBranchPickBody": "Şube açacağın ilçeyi seç. Açınca o ilçeden de iş gelir.",
+  "uiBranchOwned": "Şube var",
+  "uiBranchConfirm": "Şube aç",
+  "uiBranchConfirmTitle": "{district} şubesi açılsın mı?",
+  "@uiBranchConfirmTitle": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "uiBranchConfirmBody": "Bedel: {cash} kasadan ve {reputation} İtibar.",
+  "@uiBranchConfirmBody": {
+    "placeholders": {
+      "cash": {
+        "type": "String"
+      },
+      "reputation": {
+        "type": "int"
+      }
+    }
+  },
+  "uiBranchShort": "Kasa ya da İtibar yetmiyor",
+  "uiGoalBranch": "Yeni şube için {reputation} İtibar",
+  "@uiGoalBranch": {
+    "placeholders": {
+      "reputation": {
+        "type": "int"
+      }
+    }
+  },
+  "uiGoalBranchReady": "Yeni şube açabilirsin"
 }

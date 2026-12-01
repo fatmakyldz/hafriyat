@@ -15,6 +15,12 @@ enum NextGoalKind {
   /// Yeterli İtibar var: yatırım yapılabilir.
   perkReady,
 
+  /// Yeni ilçede şube için kalan İtibar.
+  branch,
+
+  /// Yeni şube açılabilir (kasa ve İtibar yetiyor).
+  branchReady,
+
   /// Sıralamada birinci ve tüm yatırımlar tamam.
   leader,
 }
@@ -49,10 +55,18 @@ class NextGoal {
 }
 
 /// Sıradaki hedef: önce şirket seviyesi, sonra sıralamada birinciliğe tırmanış;
-/// bir yatırım alınabiliyorsa o öne çıkar, en sonda sıradaki yatırıma kalan İtibar.
-/// [rank] Economy.playerRank'ten gelir (tek doğruluk kaynağı). Holding devri (sıfırlama)
-/// v1.1'de kaldırıldı; hedef şeridi devir göstermez.
-NextGoal nextGoalFor(GameState state, BalanceConfig balance, int rank) {
+/// bir yatırım alınabiliyorsa o öne çıkar, ardından açılabilir şube; en sonda sıradaki
+/// yatırıma ya da yeni şubeye (hangisi yakınsa) kalan İtibar.
+/// [rank] Economy.playerRank'ten gelir (tek doğruluk kaynağı). [branchCash] /
+/// [branchReputation] Economy.branchCashCost / branchReputationCost; verilmezse şube
+/// hedefi gösterilmez. Holding devri (sıfırlama) v1.1'de kaldırıldı.
+NextGoal nextGoalFor(
+  GameState state,
+  BalanceConfig balance,
+  int rank, {
+  int? branchCash,
+  int? branchReputation,
+}) {
   final thresholds = balance.company.dList('levelThresholdsM3');
   final level = state.company.level;
   final total = state.company.totalDugM3;
@@ -61,6 +75,12 @@ NextGoal nextGoalFor(GameState state, BalanceConfig balance, int rank) {
 
   if (cheapest != null && reputation >= cheapest) {
     return const NextGoal(NextGoalKind.perkReady);
+  }
+  final branch = branchCash != null && branchReputation != null;
+  if (branch &&
+      reputation >= branchReputation &&
+      state.company.cash >= branchCash) {
+    return const NextGoal(NextGoalKind.branchReady);
   }
   if (level < thresholds.length) {
     return NextGoal(
@@ -81,8 +101,15 @@ NextGoal nextGoalFor(GameState state, BalanceConfig balance, int rank) {
       remainingM3: _atLeastOne(gap),
     );
   }
-  if (cheapest != null) {
-    return NextGoal(NextGoalKind.perk, target: cheapest - reputation);
+  final branchLeft = branch && reputation < branchReputation
+      ? branchReputation - reputation
+      : null;
+  final perkLeft = cheapest == null ? null : cheapest - reputation;
+  if (branchLeft != null && (perkLeft == null || branchLeft < perkLeft)) {
+    return NextGoal(NextGoalKind.branch, target: branchLeft);
+  }
+  if (perkLeft != null) {
+    return NextGoal(NextGoalKind.perk, target: perkLeft);
   }
   return const NextGoal(NextGoalKind.leader);
 }
@@ -93,7 +120,8 @@ int? _cheapestPerkCost(HoldingState holding, BalanceConfig balance) {
   final maxLevel = perks.i('maxLevel');
   int? best;
   for (final p in HoldingPerk.values) {
-    if (!perks.has(p.name)) continue;
+    // Başlangıç kasası sıfırlama olmadığı için etkisiz; hedef olarak gösterilmez.
+    if (p == HoldingPerk.startCash || !perks.has(p.name)) continue;
     final level = holding.perk(p);
     final costs = perks.sub(p.name).iList('costByLevel');
     if (level >= maxLevel || level >= costs.length) continue;

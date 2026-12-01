@@ -54,4 +54,16 @@ abstract final class TenderTokens {
   static const badgePadV = 1.0;
   static const borderWidth = 2.0;
   static const overlayAlpha = 0.85;
+
+  /// Geri sayım yenilenmesi (kart / panel).
+  static const countdownTick = Duration(seconds: 1);
+
+  /// Kalan süre bu kadar saniyenin altındaysa sayaç uyarı rengine döner.
+  static const countdownWarnSec = 30.0;
+
+  /// Yeni teklif / ihale bildiriminin ekranda kalma süresi.
+  static const noticeDuration = Duration(seconds: 4);
+
+  static const emptyIcon = 28.0;
+  static const smallIcon = 14.0;
 }

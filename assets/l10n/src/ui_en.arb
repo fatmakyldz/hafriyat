@@ -149,16 +149,6 @@
       }
     }
   },
-  "uiRegionsTitle": "Districts",
-  "uiRegionUnlockRank": "Rank {rank}",
-  "@uiRegionUnlockRank": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
-  "uiRegionLocked": "Locked",
   "uiCompanySites": "Sites",
   "uiSitesOf": "{open}/{max}",
   "@uiSitesOf": {
@@ -192,7 +182,7 @@
   "uiHoldingTitle": "Holding",
   "uiHoldingOpen": "Holding",
   "uiHoldingReputation": "Reputation",
-  "uiHoldingRepHint": "Reputation is earned from finished jobs and spent on permanent holding investments. Investments never reset.",
+  "uiHoldingRepHint": "Every finished job earns Reputation; finishing early and pricey districts earn more.",
   "uiHoldingInvestments": "Holding investments",
   "uiPerkLevel": "Level {level}/{max}",
   "uiPerkCost": "{cost} Reputation",
@@ -219,5 +209,37 @@
   "uiPerkGoldenChanceDesc": "Golden buckets appear more often.",
   "uiGoalPerk": "Next investment: {reputation} Reputation to go",
   "uiGoalPerkReady": "You can make a holding investment",
-  "uiGoalLeader": "You lead the ranking"
+  "uiGoalLeader": "You lead the ranking",
+  "uiDistrictPickTitle": "Which districts will you work in?",
+  "uiDistrictPickBody": "Pick {count} districts in Istanbul. Tenders and offers come only from these; later you grow by opening branches.",
+  "uiDistrictSideEurope": "European side",
+  "uiDistrictSideAnatolia": "Asian side",
+  "uiDistrictBosphorus": "BOSPHORUS",
+  "uiDistrictPriceTier1": "₺",
+  "uiDistrictPriceTier2": "₺₺",
+  "uiDistrictPriceTier3": "₺₺₺",
+  "uiDistrictPriceLegend": "Price level",
+  "uiSoilSoft": "Soft soil",
+  "uiSoilClay": "Clay soil",
+  "uiSoilRock": "Rocky soil",
+  "uiDistrictNarrow": "Narrow streets",
+  "uiDistrictNarrowLegend": "Narrow streets: no trucks",
+  "uiDistrictSuggested": "Suggested",
+  "uiDistrictSuggest": "Pick suggested",
+  "uiDistrictConfirm": "Work in these districts",
+  "uiDistrictSlotEmpty": "Pick a district",
+  "uiDistrictRemove": "Remove",
+  "uiBranchesTitle": "Branches",
+  "uiBranchesBody": "Jobs come only from the districts you work in.",
+  "uiBranchOpen": "Open a branch in a new district",
+  "uiBranchCost": "{cash} + {reputation} Reputation",
+  "uiBranchPickTitle": "New branch",
+  "uiBranchPickBody": "Pick a district for the branch. Jobs will come from there too.",
+  "uiBranchOwned": "Branch open",
+  "uiBranchConfirm": "Open branch",
+  "uiBranchConfirmTitle": "Open a branch in {district}?",
+  "uiBranchConfirmBody": "Cost: {cash} cash and {reputation} Reputation.",
+  "uiBranchShort": "Not enough cash or Reputation",
+  "uiGoalBranch": "{reputation} Reputation to a new branch",
+  "uiGoalBranchReady": "You can open a new branch"
 }

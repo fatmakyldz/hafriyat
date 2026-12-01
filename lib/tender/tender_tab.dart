@@ -1,4 +1,8 @@
 // Ajan 2 — İhaleler sekmesinin giriş noktası (adı ve imzası sabit, lib/app bağlar).
+// Bölüm 15: ihaleler seyrek duyurulur (pano boş olabilir); işverenlerin doğrudan
+// teklifleri ayrı "Teklifler" bölümünde: Kabul et / Reddet / Pazarlık et.
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,8 +11,9 @@ import '../l10n/app_localizations.dart';
 import '../ui/kit/kit.dart';
 import 'auction_page.dart';
 import 'logic/auto_bid.dart';
+import 'logic/negotiation.dart';
+import 'logic/tender_flow.dart';
 import 'logic/tender_quote.dart';
-import 'logic/tender_board.dart';
 import 'tender_runtime.dart';
 import 'tender_tokens.dart';
 import 'widgets/tender_format.dart';
@@ -23,47 +28,79 @@ class TenderTabPage extends ConsumerStatefulWidget {
 class _TenderTabPageState extends ConsumerState<TenderTabPage> {
   late final TenderRuntime _runtime;
   String? _selectedId;
-  bool _fillScheduled = false;
 
   @override
   void initState() {
     super.initState();
-    // Pano yenilenmesi ve otomatik teklif sekme kapalıyken de sürer (keepAlive).
+    // İhale akışı, teklifler ve otomatik teklif sekme kapalıyken de sürer (keepAlive).
     _runtime = ref.read(tenderRuntimeProvider)..start();
   }
 
-  void _scheduleFill() {
-    if (_fillScheduled) return;
-    _fillScheduled = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _fillScheduled = false;
-      if (!mounted) return;
-      final gen = _runtime.generator;
-      final state = ref.read(gameStateProvider);
-      if (!gen.needsFill(state.tenderBoard)) return;
-      final actions = ref.read(gameActionsProvider);
-      actions.setTenderBoard(gen.fill(state, actions.newId));
-    });
+  void _notify(Tender t) {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    if (messenger == null) return;
+    final l = AppLocalizations.of(context);
+    final city = ref.read(cityProvider);
+    final state = ref.read(gameStateProvider);
+    final place = districtName(l, city, t.regionId);
+    final text = t.invited
+        ? l.tenderNoticeOffer(
+            clientName(
+                  ref.read(clientNamesProvider),
+                  state.clientById(t.clientId ?? ''),
+                ) ??
+                l.tenderClientLabel,
+            place,
+          )
+        : l.tenderNoticeTender(place);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(text),
+          duration: TenderTokens.noticeDuration,
+          action: SnackBarAction(
+            label: l.tenderNoticeShow,
+            onPressed: () {
+              if (!mounted) return;
+              setState(() => _selectedId = t.id);
+              ref.read(currentTabProvider.notifier).go(ShellTab.tenders);
+            },
+          ),
+        ),
+      );
   }
 
   @override
   Widget build(BuildContext context) {
-    final balance = ref.watch(balanceProvider);
+    ref.listen<Tender?>(tenderNoticeProvider, (_, t) {
+      if (t != null) _notify(t);
+    });
     final state = ref.watch(gameStateProvider);
     final economy = ref.watch(economyProvider);
     final board = state.tenderBoard;
-    if (TenderBoardGenerator(balance).needsFill(board)) _scheduleFill();
+    final tenders = [
+      for (final t in board)
+        if (!t.invited) t,
+    ];
+    final offers = [
+      for (final t in board)
+        if (t.invited) t,
+    ];
 
     final expert = state.manager(ManagerType.tenderExpert).level;
 
+    // Pano boşken teklifler öne çıkar ve ilk teklif seçili gelir.
     final selected =
         board.where((t) => t.id == _selectedId).firstOrNull ??
-        board.where((t) => !t.invited).firstOrNull ??
+        (tenders.isEmpty ? offers.firstOrNull : tenders.firstOrNull) ??
         board.firstOrNull;
 
     return PanelLayout(
       main: _BoardList(
-        board: board,
+        tenders: tenders,
+        offers: offers,
+        noDistricts: state.company.unlockedRegionIds.isEmpty,
         selectedId: selected?.id,
         isMega: _runtime.generator.isMega,
         quoteOf: (t) => TenderQuote.forTender(economy, t, state),
@@ -78,7 +115,9 @@ class _TenderTabPageState extends ConsumerState<TenderTabPage> {
         onSelect: (t) => setState(() => _selectedId = t.id),
       ),
       panel: selected == null
-          ? const SizedBox.expand()
+          ? const _EmptyPanel()
+          : selected.invited
+          ? _OfferPanel(key: ValueKey(selected.id), offer: selected)
           : _TenderPanel(
               key: ValueKey(selected.id),
               tender: selected,
@@ -90,7 +129,9 @@ class _TenderTabPageState extends ConsumerState<TenderTabPage> {
 
 class _BoardList extends StatelessWidget {
   const _BoardList({
-    required this.board,
+    required this.tenders,
+    required this.offers,
+    required this.noDistricts,
     required this.selectedId,
     required this.isMega,
     required this.quoteOf,
@@ -98,7 +139,9 @@ class _BoardList extends StatelessWidget {
     required this.onSelect,
   });
 
-  final List<Tender> board;
+  final List<Tender> tenders;
+  final List<Tender> offers;
+  final bool noDistricts;
   final String? selectedId;
   final bool Function(int tier) isMega;
   final TenderQuote Function(Tender t) quoteOf;
@@ -108,51 +151,262 @@ class _BoardList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final muted = bodyStyle(TenderTokens.smallText, color: AppColors.steel);
+
+    Widget card(Tender t) => Padding(
+      padding: const EdgeInsets.only(bottom: AppSizes.gapTiny),
+      child: _TenderCard(
+        tender: t,
+        quote: quoteOf(t),
+        mega: !t.invited && isMega(t.tier),
+        selected: t.id == selectedId,
+        onTap: () => onSelect(t),
+      ),
+    );
+
+    final tenderSection = <Widget>[
+      SectionLabel(l.tenderBoardTitle),
+      if (tenders.isEmpty)
+        _EmptyTenders(noDistricts: noDistricts)
+      else
+        for (final t in tenders) card(t),
+    ];
+    final offerSection = <Widget>[
+      SectionLabel(l.tenderOffersTitle),
+      if (offers.isEmpty)
+        Padding(
+          padding: const EdgeInsets.only(bottom: AppSizes.gap),
+          child: Text(l.tenderOffersEmpty, style: muted),
+        )
+      else
+        for (final t in offers) card(t),
+    ];
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSizes.gapLarge,
-            AppSizes.gapTiny,
-            AppSizes.gapLarge,
-            AppSizes.gapTiny,
-          ),
-          child: Text(
-            l.tenderBoardTitle,
-            style: displayStyle(TenderTokens.titleText),
-          ),
-        ),
         const HazardStripe(),
         ?header,
         Expanded(
-          child: board.isEmpty
-              ? Center(
-                  child: Text(
-                    l.tenderBoardLoading,
-                    style: bodyStyle(TenderTokens.bodyText),
-                  ),
-                )
-              : ListView.separated(
-                  padding: const EdgeInsets.all(AppSizes.gap),
-                  itemCount: board.length,
-                  separatorBuilder: (_, _) =>
-                      const SizedBox(height: AppSizes.gapTiny),
-                  itemBuilder: (context, i) => _TenderCard(
-                    tender: board[i],
-                    quote: quoteOf(board[i]),
-                    mega: isMega(board[i].tier),
-                    selected: board[i].id == selectedId,
-                    onTap: () => onSelect(board[i]),
-                  ),
-                ),
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(
+              AppSizes.gap,
+              0,
+              AppSizes.gap,
+              AppSizes.gap,
+            ),
+            // Pano boşken doğrudan teklifler öne çıkar.
+            children: tenders.isEmpty
+                ? [...offerSection, ...tenderSection]
+                : [...tenderSection, ...offerSection],
+          ),
         ),
       ],
     );
   }
 }
 
-class _TenderCard extends StatelessWidget {
+/// Açık ihale yokken: "Sıradaki ihale duyurusu bekleniyor".
+class _EmptyTenders extends StatelessWidget {
+  const _EmptyTenders({required this.noDistricts});
+
+  final bool noDistricts;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return GameCard(
+      child: Row(
+        children: [
+          const Icon(
+            Icons.campaign_outlined,
+            color: AppColors.steel,
+            size: TenderTokens.emptyIcon,
+          ),
+          const SizedBox(width: AppSizes.gap),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  noDistricts ? l.tenderNoDistricts : l.tenderBoardEmpty,
+                  style: displayStyle(TenderTokens.cardTitleText),
+                ),
+                if (!noDistricts)
+                  Text(
+                    l.tenderBoardEmptyHint,
+                    style: bodyStyle(
+                      TenderTokens.smallText,
+                      color: AppColors.steel,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EmptyPanel extends StatelessWidget {
+  const _EmptyPanel();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.all(AppSizes.gapMedium),
+      child: Center(
+        child: Text(
+          l.tenderBoardEmpty,
+          textAlign: TextAlign.center,
+          style: bodyStyle(TenderTokens.bodyText, color: AppColors.steel),
+        ),
+      ),
+    );
+  }
+}
+
+/// Kalan süre geri sayımı ("Son teklif 2:14" / "Geçerli 1:05"); saniyede bir yenilenir.
+class _Countdown extends ConsumerStatefulWidget {
+  const _Countdown({required this.tender, this.size = TenderTokens.smallText});
+
+  final Tender tender;
+  final double size;
+
+  @override
+  ConsumerState<_Countdown> createState() => _CountdownState();
+}
+
+class _CountdownState extends ConsumerState<_Countdown> {
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(TenderTokens.countdownTick, (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final left = TenderFlow.remainingSec(
+      widget.tender,
+      ref.read(clockProvider).nowMs(),
+    );
+    if (left == null) return const SizedBox.shrink();
+    final time = formatClock(left);
+    final warn = left < TenderTokens.countdownWarnSec;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          Icons.timer_outlined,
+          size: TenderTokens.smallIcon,
+          color: warn ? AppColors.warning : AppColors.steel,
+        ),
+        const SizedBox(width: AppSizes.gapTiny),
+        Text(
+          widget.tender.invited
+              ? l.tenderOfferLeft(time)
+              : l.tenderDeadlineLeft(time),
+          style: bodyStyle(
+            widget.size,
+            color: warn ? AppColors.warning : AppColors.steel,
+            weight: FontWeight.w700,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Zemin rozeti (Yumuşak / Killi / Kayalı) ve dar sokak uyarısı.
+class _SiteTags extends ConsumerWidget {
+  const _SiteTags({required this.tender});
+
+  final Tender tender;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final narrow = narrowStreets(ref.watch(cityProvider), tender);
+    return Wrap(
+      spacing: AppSizes.gapTiny,
+      runSpacing: AppSizes.gapTiny,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        TenderBadge(
+          soilName(l, tender.soil),
+          color: soilColor(tender.soil),
+          textColor: AppColors.text,
+        ),
+        if (narrow)
+          TenderBadge(
+            l.tenderNarrowStreet,
+            color: AppColors.warning,
+            textColor: AppColors.asphalt,
+          ),
+      ],
+    );
+  }
+}
+
+/// İşveren satırı: ad · tür · müdavim rozeti ("3. iş").
+class _ClientLine extends ConsumerWidget {
+  const _ClientLine({required this.tender, required this.size});
+
+  final Tender tender;
+  final double size;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final client = ref
+        .watch(gameStateProvider)
+        .clientById(tender.clientId ?? '');
+    final name =
+        clientName(ref.watch(clientNamesProvider), client) ??
+        l.tenderClientLabel;
+    return Row(
+      children: [
+        Flexible(
+          child: Text(
+            name,
+            overflow: TextOverflow.ellipsis,
+            style: displayStyle(size),
+          ),
+        ),
+        if (client != null) ...[
+          const SizedBox(width: AppSizes.gapTiny),
+          Text(
+            clientTypeName(l, client.type),
+            style: bodyStyle(TenderTokens.smallText, color: AppColors.steel),
+          ),
+          if (client.loyalty > 0) ...[
+            const SizedBox(width: AppSizes.gapTiny),
+            TenderBadge(l.tenderLoyalBadge(client.loyalty + 1)),
+          ],
+        ],
+        if (tender.negotiated) ...[
+          const SizedBox(width: AppSizes.gapTiny),
+          TenderBadge(l.tenderNegotiatedBadge, color: AppColors.profit),
+        ],
+      ],
+    );
+  }
+}
+
+class _TenderCard extends ConsumerWidget {
   const _TenderCard({
     required this.tender,
     required this.quote,
@@ -168,8 +422,9 @@ class _TenderCard extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final city = ref.watch(cityProvider);
     final muted = bodyStyle(TenderTokens.smallText, color: AppColors.steel);
     final card = GameCard(
       selected: selected,
@@ -184,36 +439,63 @@ class _TenderCard extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Flexible(
-                        child: Text(
-                          l.jobTierName(tender.tier),
-                          overflow: TextOverflow.ellipsis,
-                          style: displayStyle(TenderTokens.cardTitleText),
-                        ),
+                      Expanded(
+                        child: tender.invited
+                            ? _ClientLine(
+                                tender: tender,
+                                size: TenderTokens.cardTitleText,
+                              )
+                            : Row(
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      l.jobTierName(tender.tier),
+                                      overflow: TextOverflow.ellipsis,
+                                      style: displayStyle(
+                                        TenderTokens.cardTitleText,
+                                      ),
+                                    ),
+                                  ),
+                                  if (mega) ...[
+                                    const SizedBox(width: AppSizes.gapTiny),
+                                    TenderBadge(
+                                      l.tenderMegaBadge,
+                                      color: AppColors.warning,
+                                    ),
+                                  ],
+                                ],
+                              ),
                       ),
-                      if (tender.invited) ...[
-                        const SizedBox(width: AppSizes.gapTiny),
-                        TenderBadge(l.tenderInvitedBadge),
-                      ],
-                      if (mega) ...[
-                        const SizedBox(width: AppSizes.gapTiny),
-                        TenderBadge(
-                          l.tenderMegaBadge,
-                          color: AppColors.warning,
-                        ),
-                      ],
+                      _Countdown(tender: tender),
                     ],
                   ),
                   Text(
-                    [
-                      l.regionName(tender.regionId),
-                      formatVolume(context, tender.volumeM3),
-                      formatDuration(context, tender.durationSec),
-                      l.tenderMinFleetValue(tender.minHaul, tender.minDig),
-                    ].join(' · '),
-                    style: muted,
+                    addressLine(l, city, tender),
+                    style: bodyStyle(TenderTokens.smallText),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
+                  ),
+                  Row(
+                    children: [
+                      _SiteTags(tender: tender),
+                      const SizedBox(width: AppSizes.gapTiny),
+                      Expanded(
+                        child: Text(
+                          [
+                            if (tender.invited) l.jobTierName(tender.tier),
+                            formatVolume(context, tender.volumeM3),
+                            formatDuration(context, tender.durationSec),
+                            l.tenderMinFleetValue(
+                              tender.minHaul,
+                              tender.minDig,
+                            ),
+                          ].join(' · '),
+                          style: muted,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
                   ),
                   // Piyasa dili: birim fiyat, filonla gider ve tahmini kâr marjı.
                   Text.rich(
@@ -268,6 +550,89 @@ class _TenderCard extends StatelessWidget {
       child: card,
     );
   }
+}
+
+/// Sağ panelin ortak parçaları: etiket–değer satırı ve kâr kutusu.
+Widget _row(String label, Widget value) => Padding(
+  padding: const EdgeInsets.only(bottom: TenderTokens.panelRowGap),
+  child: Row(
+    children: [
+      Expanded(
+        child: Text(
+          label,
+          overflow: TextOverflow.ellipsis,
+          style: bodyStyle(TenderTokens.bodyText, color: AppColors.steel),
+        ),
+      ),
+      const SizedBox(width: AppSizes.gapTiny),
+      Flexible(child: value),
+    ],
+  ),
+);
+
+Text _val(String s, {Color color = AppColors.text}) => Text(
+  s,
+  textAlign: TextAlign.end,
+  overflow: TextOverflow.ellipsis,
+  maxLines: 2, // num-ok
+  style: displayStyle(TenderTokens.valueText, color: color),
+);
+
+/// Tahmini kâr: renkli çerçeve + açık rakam ("Kâr: %14 · 26 Bin ₺").
+class _ProfitBox extends StatelessWidget {
+  const _ProfitBox({required this.quote});
+
+  final TenderQuote quote;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final profit = profitColor(quote.level);
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSizes.gap,
+        vertical: AppSizes.gapTiny,
+      ),
+      decoration: BoxDecoration(
+        border: Border.all(color: profit, width: TenderTokens.borderWidth),
+        borderRadius: BorderRadius.circular(AppSizes.buttonRadius),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              profitLine(context, quote),
+              overflow: TextOverflow.ellipsis,
+              style: displayStyle(TenderTokens.valueText, color: profit),
+            ),
+          ),
+          Text(
+            profitLabel(l, quote.level),
+            style: displayStyle(TenderTokens.smallText, color: profit),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Ortak ayrıntılar: adres, zemin, hacim, süre, asgari filo.
+List<Widget> _siteRows(BuildContext context, WidgetRef ref, Tender tender) {
+  final l = AppLocalizations.of(context);
+  final city = ref.watch(cityProvider);
+  return [
+    _row(l.tenderAddressLabel, _val(addressLine(l, city, tender))),
+    _row(l.tenderSoilLabel, _SiteTags(tender: tender)),
+    _row(l.tenderVolumeLabel, _val(formatVolume(context, tender.volumeM3))),
+    _row(
+      l.tenderDurationLabel,
+      _val(formatDuration(context, tender.durationSec)),
+    ),
+    _row(
+      l.tenderMinFleetLabel,
+      _val(l.tenderMinFleetValue(tender.minHaul, tender.minDig)),
+    ),
+  ];
 }
 
 /// İhale Uzmanı kartı varsa: otomatik teklif aç/kapa + asgari kâr marjı kaydırıcısı.
@@ -396,25 +761,6 @@ class _TenderPanel extends ConsumerWidget {
     final reason = blockedReason(l, economy, tender, state);
     final quote = TenderQuote.forTender(economy, tender, state);
     final hint = bodyStyle(TenderTokens.smallText, color: AppColors.steel);
-    final profit = profitColor(quote.level);
-
-    Widget row(String label, Widget value) => Padding(
-      padding: const EdgeInsets.only(bottom: TenderTokens.panelRowGap),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              label,
-              overflow: TextOverflow.ellipsis,
-              style: bodyStyle(TenderTokens.bodyText, color: AppColors.steel),
-            ),
-          ),
-          value,
-        ],
-      ),
-    );
-    Text val(String s, {Color color = AppColors.text}) =>
-        Text(s, style: displayStyle(TenderTokens.valueText, color: color));
 
     return Padding(
       padding: const EdgeInsets.all(AppSizes.gapMedium),
@@ -444,83 +790,26 @@ class _TenderPanel extends ConsumerWidget {
                       ],
                     ],
                   ),
+                  _Countdown(tender: tender, size: TenderTokens.bodyText),
                   if (mega) Text(l.tenderMegaHint, style: hint),
-                  if (tender.invited) Text(l.tenderInvitedHint, style: hint),
                   const SizedBox(height: AppSizes.gapTiny),
-                  row(l.tenderRegionLabel, val(l.regionName(tender.regionId))),
-                  row(
-                    l.tenderVolumeLabel,
-                    val(formatVolume(context, tender.volumeM3)),
-                  ),
-                  row(
-                    l.tenderDurationLabel,
-                    val(formatDuration(context, tender.durationSec)),
-                  ),
-                  row(
-                    l.tenderMinFleetLabel,
-                    val(l.tenderMinFleetValue(tender.minHaul, tender.minDig)),
-                  ),
-                  row(
+                  ..._siteRows(context, ref, tender),
+                  _row(
                     l.tenderEstimatedValueLabel,
                     MoneyText(
                       tender.estimatedValue,
                       size: TenderTokens.valueText,
                     ),
                   ),
-                  if (tender.invited)
-                    row(
-                      l.tenderInvitedPriceLabel,
-                      MoneyText(
-                        quote.price,
-                        size: TenderTokens.valueText,
-                        color: AppColors.profit,
-                      ),
-                    ),
-                  row(
+                  _row(
                     l.tenderUnitPriceLabel,
-                    val(formatUnitPrice(context, quote.unitPrice)),
+                    _val(formatUnitPrice(context, quote.unitPrice)),
                   ),
-                  row(
+                  _row(
                     l.tenderEstCostLabel,
                     MoneyText(quote.cost, size: TenderTokens.valueText),
                   ),
-                  // Tahmini kâr: renkli çerçeve + açık rakam ("Kâr: %14 · 26 Bin ₺").
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSizes.gap,
-                      vertical: AppSizes.gapTiny,
-                    ),
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: profit,
-                        width: TenderTokens.borderWidth,
-                      ),
-                      borderRadius: BorderRadius.circular(
-                        AppSizes.buttonRadius,
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            profitLine(context, quote),
-                            overflow: TextOverflow.ellipsis,
-                            style: displayStyle(
-                              TenderTokens.valueText,
-                              color: profit,
-                            ),
-                          ),
-                        ),
-                        Text(
-                          profitLabel(l, quote.level),
-                          style: displayStyle(
-                            TenderTokens.smallText,
-                            color: profit,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  _ProfitBox(quote: quote),
                   if (reason != null) ...[
                     const SizedBox(height: AppSizes.gapTiny),
                     Text(
@@ -538,12 +827,8 @@ class _TenderPanel extends ConsumerWidget {
           const SizedBox(height: AppSizes.gap),
           PrimaryButton(
             expand: true,
-            label: tender.invited ? l.tenderAcceptButton : l.tenderBidButton,
-            onPressed: reason != null
-                ? null
-                : () => tender.invited
-                      ? _accept(context, ref)
-                      : _openAuction(context, ref),
+            label: l.tenderBidButton,
+            onPressed: reason != null ? null : () => _openAuction(context, ref),
           ),
         ],
       ),
@@ -558,18 +843,213 @@ class _TenderPanel extends ConsumerWidget {
       ),
     );
   }
+}
 
-  void _accept(BuildContext context, WidgetRef ref) {
+/// Doğrudan iş teklifi: Kabul et / Reddet / Pazarlık et (tek tur karşı teklif).
+class _OfferPanel extends ConsumerStatefulWidget {
+  const _OfferPanel({super.key, required this.offer});
+
+  final Tender offer;
+
+  @override
+  ConsumerState<_OfferPanel> createState() => _OfferPanelState();
+}
+
+class _OfferPanelState extends ConsumerState<_OfferPanel> {
+  /// Karşı teklif kaydırıcısı açıkken istenen bedelin üstü (0..counterMaxOver).
+  double? _over;
+
+  Tender get offer => widget.offer;
+
+  int get _asked => offer.invitedPrice ?? offer.estimatedValue;
+
+  int _counterPrice(Negotiation n) =>
+      (_asked * (1 + (_over ?? 0))).round().clamp(_asked, n.maxCounter(_asked));
+
+  void _snack(String text) =>
+      ScaffoldMessenger.maybeOf(context)
+          ?.showSnackBar(SnackBar(content: Text(text)));
+
+  void _accept() {
     ref.read(feedbackProvider).buttonTap();
-    final id = ref
-        .read(gameActionsProvider)
-        .startJob(tender, tender.invitedPrice ?? tender.estimatedValue);
+    final id = ref.read(gameActionsProvider).startJob(offer, _asked);
     if (id == null) {
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).tenderNoVehicles)),
-      );
+      _snack(AppLocalizations.of(context).tenderNoVehicles);
       return;
     }
     ref.read(currentTabProvider.notifier).go(ShellTab.sites);
+  }
+
+  void _reject() {
+    ref.read(feedbackProvider).buttonTap();
+    final actions = ref.read(gameActionsProvider);
+    actions.setTenderBoard(
+      Negotiation.without(ref.read(gameStateProvider).tenderBoard, offer.id),
+    );
+  }
+
+  void _sendCounter() {
+    final n = ref.read(tenderRuntimeProvider).negotiation;
+    final state = ref.read(gameStateProvider);
+    final client = state.clientById(offer.clientId ?? '');
+    final name =
+        clientName(ref.read(clientNamesProvider), client) ??
+        AppLocalizations.of(context).tenderClientLabel;
+    final result = n.counter(
+      offer: offer,
+      counterPrice: _counterPrice(n),
+      client: client,
+    );
+    ref
+        .read(gameActionsProvider)
+        .setTenderBoard(Negotiation.apply(state.tenderBoard, offer.id, result));
+    final l = AppLocalizations.of(context);
+    if (result.accepted) {
+      ref.read(feedbackProvider).buttonTap();
+      setState(() => _over = null);
+      _snack(l.tenderCounterAccepted(name));
+    } else {
+      _snack(l.tenderCounterRejected(name));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final state = ref.watch(gameStateProvider);
+    final economy = ref.watch(economyProvider);
+    final n = ref.watch(tenderRuntimeProvider).negotiation;
+    final reason = blockedReason(l, economy, offer, state);
+    final quote = TenderQuote.forTender(economy, offer, state);
+    final hint = bodyStyle(TenderTokens.smallText, color: AppColors.steel);
+    final countering = _over != null;
+    final counterQuote = TenderQuote.of(
+      economy,
+      price: _counterPrice(n),
+      cost: quote.cost,
+      volumeM3: offer.volumeM3,
+    );
+
+    return Padding(
+      padding: const EdgeInsets.all(AppSizes.gapMedium),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _ClientLine(tender: offer, size: TenderTokens.titleText),
+                  _Countdown(tender: offer, size: TenderTokens.bodyText),
+                  Text(l.tenderOfferHint, style: hint),
+                  const SizedBox(height: AppSizes.gapTiny),
+                  _row(l.tenderJobTypeLabel, _val(l.jobTierName(offer.tier))),
+                  ..._siteRows(context, ref, offer),
+                  _row(
+                    l.tenderAskedPriceLabel,
+                    MoneyText(
+                      quote.price,
+                      size: TenderTokens.valueText,
+                      color: AppColors.profit,
+                    ),
+                  ),
+                  _row(
+                    l.tenderEstCostLabel,
+                    MoneyText(quote.cost, size: TenderTokens.valueText),
+                  ),
+                  _ProfitBox(quote: countering ? counterQuote : quote),
+                  if (countering) ...[
+                    const SizedBox(height: AppSizes.gapTiny),
+                    Text(
+                      l.tenderCounterTitle(
+                        formatMoney(context, counterQuote.price),
+                      ),
+                      style: displayStyle(TenderTokens.valueText),
+                    ),
+                    Text(
+                      l.tenderCounterOver(formatPercent(context, _over!)),
+                      style: hint,
+                    ),
+                    Slider(
+                      value: _over!,
+                      max: n.maxOver,
+                      activeColor: AppColors.yellow,
+                      onChanged: (v) => setState(() => _over = v),
+                    ),
+                  ],
+                  if (reason != null) ...[
+                    const SizedBox(height: AppSizes.gapTiny),
+                    Text(
+                      reason,
+                      style: bodyStyle(
+                        TenderTokens.smallText,
+                        color: AppColors.warning,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSizes.gap),
+          if (countering)
+            Row(
+              children: [
+                Expanded(
+                  child: PrimaryButton(
+                    expand: true,
+                    label: l.tenderWithdraw,
+                    color: AppColors.steel,
+                    onPressed: () => setState(() => _over = null),
+                  ),
+                ),
+                const SizedBox(width: AppSizes.gap),
+                Expanded(
+                  child: PrimaryButton(
+                    expand: true,
+                    label: l.tenderCounterSend,
+                    onPressed: _sendCounter,
+                  ),
+                ),
+              ],
+            )
+          else ...[
+            PrimaryButton(
+              expand: true,
+              label: l.tenderAcceptButton,
+              onPressed: reason != null ? null : _accept,
+            ),
+            const SizedBox(height: AppSizes.gapTiny),
+            Row(
+              children: [
+                Expanded(
+                  child: PrimaryButton(
+                    expand: true,
+                    label: l.tenderRejectButton,
+                    color: AppColors.steel,
+                    onPressed: _reject,
+                  ),
+                ),
+                const SizedBox(width: AppSizes.gap),
+                Expanded(
+                  child: PrimaryButton(
+                    expand: true,
+                    label: l.tenderNegotiateButton,
+                    color: AppColors.warning,
+                    onPressed: offer.negotiated
+                        ? null
+                        : () {
+                            ref.read(feedbackProvider).buttonTap();
+                            setState(() => _over = n.maxOver / 2);
+                          },
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
   }
 }

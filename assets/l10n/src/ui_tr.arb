@@ -149,16 +149,6 @@
       }
     }
   },
-  "uiRegionsTitle": "Bölgeler",
-  "uiRegionUnlockRank": "Sıra {rank}",
-  "@uiRegionUnlockRank": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
-  "uiRegionLocked": "Kilitli",
   "uiCompanySites": "Şantiye",
   "uiSitesOf": "{open}/{max}",
   "@uiSitesOf": {
@@ -233,7 +223,7 @@
   "uiHoldingTitle": "Holding",
   "uiHoldingOpen": "Holding",
   "uiHoldingReputation": "İtibar",
-  "uiHoldingRepHint": "İtibar biten işlerden kazanılır ve kalıcı holding yatırımlarına harcanır. Yatırımlar hiç sıfırlanmaz.",
+  "uiHoldingRepHint": "Biten her işten İtibar kazanırsın; erken bitirmek ve pahalı ilçeler daha çok kazandırır.",
   "uiHoldingInvestments": "Holding yatırımları",
   "uiPerkLevel": "Seviye {level}/{max}",
   "@uiPerkLevel": {
@@ -308,5 +298,78 @@
         "type": "int"
       }
     }
-  }
+  },
+  "uiDistrictPickTitle": "Hangi ilçelerde çalışacaksın?",
+  "uiDistrictPickBody": "İstanbul'da {count} ilçe seç. İhaleler ve teklifler yalnızca bu ilçelerden gelir; sonra şube açarak büyürsün.",
+  "@uiDistrictPickBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiDistrictSideEurope": "Avrupa Yakası",
+  "uiDistrictSideAnatolia": "Anadolu Yakası",
+  "uiDistrictBosphorus": "BOĞAZ",
+  "uiDistrictPriceTier1": "₺",
+  "uiDistrictPriceTier2": "₺₺",
+  "uiDistrictPriceTier3": "₺₺₺",
+  "uiDistrictPriceLegend": "Fiyat seviyesi",
+  "uiSoilSoft": "Yumuşak zemin",
+  "uiSoilClay": "Killi zemin",
+  "uiSoilRock": "Kayalı zemin",
+  "uiDistrictNarrow": "Dar sokak",
+  "uiDistrictNarrowLegend": "Dar sokak: tır giremez",
+  "uiDistrictSuggested": "Önerilen",
+  "uiDistrictSuggest": "Önerileni seç",
+  "uiDistrictConfirm": "Bu ilçelerde çalış",
+  "uiDistrictSlotEmpty": "İlçe seç",
+  "uiDistrictRemove": "Seçimi kaldır",
+  "uiBranchesTitle": "Şubeler",
+  "uiBranchesBody": "İşler yalnızca çalıştığın ilçelerden gelir.",
+  "uiBranchOpen": "Yeni ilçede şube aç",
+  "uiBranchCost": "{cash} + {reputation} İtibar",
+  "@uiBranchCost": {
+    "placeholders": {
+      "cash": {
+        "type": "String"
+      },
+      "reputation": {
+        "type": "int"
+      }
+    }
+  },
+  "uiBranchPickTitle": "Yeni şube",
+  "uiBranchPickBody": "Şube açacağın ilçeyi seç. Açınca o ilçeden de iş gelir.",
+  "uiBranchOwned": "Şube var",
+  "uiBranchConfirm": "Şube aç",
+  "uiBranchConfirmTitle": "{district} şubesi açılsın mı?",
+  "@uiBranchConfirmTitle": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "uiBranchConfirmBody": "Bedel: {cash} kasadan ve {reputation} İtibar.",
+  "@uiBranchConfirmBody": {
+    "placeholders": {
+      "cash": {
+        "type": "String"
+      },
+      "reputation": {
+        "type": "int"
+      }
+    }
+  },
+  "uiBranchShort": "Kasa ya da İtibar yetmiyor",
+  "uiGoalBranch": "Yeni şube için {reputation} İtibar",
+  "@uiGoalBranch": {
+    "placeholders": {
+      "reputation": {
+        "type": "int"
+      }
+    }
+  },
+  "uiGoalBranchReady": "Yeni şube açabilirsin"
 }

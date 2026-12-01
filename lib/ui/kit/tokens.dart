@@ -50,6 +50,15 @@ abstract final class AppColors {
 
   /// Sonraki hedef rozeti zemini (üst şerit).
   static const goalChip = Color(0xFF26282C);
+
+  /// İlçe haritası: Boğaz şeridi ve deniz.
+  static const sea = Color(0xFF1F4E79);
+  static const seaText = Color(0xFF9CC3E6);
+
+  /// İlçe zemin noktaları: kum, kil (kiremit), kaya.
+  static const soilSoft = Color(0xFFE2C48F);
+  static const soilClay = Color(0xFFC0582B);
+  static const soilRock = Color(0xFFB4BAC4);
 }
 
 abstract final class AppSizes {
@@ -189,6 +198,27 @@ abstract final class AppSizes {
   // Holding
   static const perkCardWidth = 168.0;
   static const perkPipSize = 7.0;
+
+  // İlçe haritası (ilçe seçimi, şube açma)
+  static const districtTileGap = 3.0;
+  static const districtTileMaxAspect = 1.15;
+  static const districtTileBaseHeight = 46.0;
+  static const districtTileMaxScale = 1.5;
+  static const districtTileRadius = 7.0;
+  static const districtName = 11.5;
+  static const districtMeta = 9.5;
+  static const districtIcon = 10.0;
+  static const districtSoilDot = 7.0;
+  static const districtFlag = 11.0;
+  static const districtBosphorus = 18.0;
+  static const districtBosphorusSpacing = 1.6;
+  static const districtSideLabel = 14.0;
+  static const districtBarHeight = 50.0;
+  static const districtSlotWidth = 132.0;
+  static const districtConfirmWidth = 190.0;
+  static const districtListTileWidth = 120.0;
+  static const districtListTileHeight = 46.0;
+  static const districtDisabledOpacity = 0.4;
 }
 
 abstract final class AppFonts {

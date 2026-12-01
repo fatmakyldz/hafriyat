@@ -12,6 +12,13 @@ Future<void> openHoldingPage(BuildContext context) =>
     Navigator.of(context)
         .push(MaterialPageRoute<void>(builder: (_) => const HoldingPage()));
 
+/// Ekranda gösterilen yatırımlar. "Başlangıç kasası" sıfırlama olmadığı için etkisizdir
+/// (Bölüm 14.4) ve gösterilmez.
+final shownPerks = [
+  for (final p in HoldingPerk.values)
+    if (p != HoldingPerk.startCash) p,
+];
+
 String perkName(AppLocalizations l, HoldingPerk p) => switch (p) {
   HoldingPerk.digSpeed => l.uiPerkDigSpeed,
   HoldingPerk.haulSpeed => l.uiPerkHaulSpeed,
@@ -102,14 +109,14 @@ class _HoldingMain extends ConsumerWidget {
                       ((c.maxWidth + AppSizes.gap) /
                               (AppSizes.perkCardWidth + AppSizes.gap))
                           .floor()
-                          .clamp(1, HoldingPerk.values.length);
+                          .clamp(1, shownPerks.length);
                   final width =
                       (c.maxWidth - AppSizes.gap * (columns - 1)) / columns;
                   return Wrap(
                     spacing: AppSizes.gap,
                     runSpacing: AppSizes.gap,
                     children: [
-                      for (final p in HoldingPerk.values)
+                      for (final p in shownPerks)
                         SizedBox(
                           width: width,
                           child: _PerkCard(perk: p),

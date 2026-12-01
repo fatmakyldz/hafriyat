@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/core.dart';
 import '../../l10n/app_localizations.dart';
+import '../district/district_map.dart';
+import '../district/district_picker_page.dart';
 import '../kit/kit.dart';
 import 'holding_page.dart';
 import 'identity_page.dart';
@@ -192,24 +194,8 @@ class _CompanyMainState extends ConsumerState<_CompanyMain> {
                   m3: m3,
                 ),
               ),
-              title(l.uiRegionsTitle),
-              Padding(
-                padding: hPad,
-                child: Wrap(
-                  spacing: AppSizes.gap,
-                  runSpacing: AppSizes.gap,
-                  children: [
-                    for (final r in balance.regions)
-                      _RegionChip(
-                        name: l.regionName(r.id),
-                        unlocked:
-                            s.company.unlockedRegionIds.contains(r.id) ||
-                            rank <= r.unlockRank,
-                        unlockRank: r.unlockRank,
-                      ),
-                  ],
-                ),
-              ),
+              title(l.uiBranchesTitle),
+              const Padding(padding: hPad, child: _Branches()),
               title(l.uiRankingTitle(rows.length)),
               Padding(
                 padding: hPad,
@@ -314,58 +300,161 @@ class _LevelProgress extends StatelessWidget {
   }
 }
 
-class _RegionChip extends StatelessWidget {
-  const _RegionChip({
-    required this.name,
-    required this.unlocked,
-    required this.unlockRank,
-  });
+/// Şubeler: çalışılan ilçeler + "Yeni ilçede şube aç" (Bölüm 15.1). Bölgeler artık
+/// sıralamayla açılmaz; yeni ilçe kasa + İtibar karşılığı şubeyle açılır.
+class _Branches extends ConsumerWidget {
+  const _Branches();
 
-  final String name;
-  final bool unlocked;
-  final int unlockRank;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final s = ref.watch(gameStateProvider);
+    final economy = ref.watch(economyProvider);
+    final city = ref.watch(cityProvider);
+    final ids = s.company.unlockedRegionIds;
+    final canGrow = city.districts.any((d) => !ids.contains(d.id));
+    final cashCost = economy.branchCashCost(s);
+    final repCost = economy.branchReputationCost(s);
+    final affordable =
+        s.company.cash >= cashCost && s.holding.reputation >= repCost;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l.uiBranchesBody,
+          style: bodyStyle(AppSizes.captionText, color: AppColors.steel),
+        ),
+        const SizedBox(height: AppSizes.gapTiny),
+        Wrap(
+          spacing: AppSizes.gap,
+          runSpacing: AppSizes.gap,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            for (final id in ids) _BranchChip(id: id, district: city.byId(id)),
+            if (canGrow)
+              Semantics(
+                button: true,
+                label: [
+                  l.uiBranchOpen,
+                  l.uiBranchCost(formatMoney(context, cashCost), repCost),
+                ].join(', '),
+                excludeSemantics: true,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    ref.read(feedbackProvider).buttonTap();
+                    openBranchPicker(context);
+                  },
+                  child: Container(
+                    constraints: const BoxConstraints(
+                      minHeight: AppSizes.minTouch,
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSizes.gapMedium,
+                      vertical: AppSizes.gapTiny,
+                    ),
+                    decoration: BoxDecoration(
+                      color: affordable
+                          ? Color.alphaBlend(
+                              AppColors.selectedTint,
+                              AppColors.card,
+                            )
+                          : AppColors.asphalt,
+                      borderRadius: BorderRadius.circular(AppSizes.gap),
+                      border: Border.all(
+                        color: affordable
+                            ? AppColors.yellow
+                            : AppColors.divider,
+                        width: AppSizes.cardBorder,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.add_business_rounded,
+                          size: AppSizes.buttonIcon,
+                          color: AppColors.yellow,
+                        ),
+                        const SizedBox(width: AppSizes.gap),
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l.uiBranchOpen,
+                              style: displayStyle(AppSizes.bodyText),
+                            ),
+                            Text(
+                              l.uiBranchCost(
+                                formatMoney(context, cashCost),
+                                repCost,
+                              ),
+                              style: bodyStyle(
+                                AppSizes.captionText,
+                                color: affordable
+                                    ? AppColors.yellow
+                                    : AppColors.steel,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _BranchChip extends StatelessWidget {
+  const _BranchChip({required this.id, required this.district});
+
+  final String id;
+  final District? district;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final color = unlocked ? AppColors.text : AppColors.steel;
+    final d = district;
     return Semantics(
-      label: unlocked ? name : '$name, ${l.uiRegionLocked}',
+      label: d == null ? id : districtSummary(l, d),
       excludeSemantics: true,
       child: Container(
         height: AppSizes.regionChipHeight,
         padding: const EdgeInsets.symmetric(horizontal: AppSizes.gapMedium),
         decoration: BoxDecoration(
-          color: unlocked ? AppColors.card : AppColors.asphalt,
+          color: AppColors.card,
           borderRadius: BorderRadius.circular(AppSizes.gap),
           border: Border.all(
-            color: unlocked ? AppColors.yellow : AppColors.divider,
+            color: AppColors.yellow,
             width: AppSizes.cardBorder,
           ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              unlocked ? Icons.location_on_rounded : Icons.lock_rounded,
+            const Icon(
+              Icons.location_on_rounded,
               size: AppSizes.topBarIcon,
-              color: unlocked ? AppColors.yellow : AppColors.steel,
+              color: AppColors.yellow,
             ),
             const SizedBox(width: AppSizes.gapTiny),
             Text(
-              name,
+              d?.name ?? id,
               style: bodyStyle(
                 AppSizes.smallText,
-                color: color,
+                color: AppColors.text,
                 weight: FontWeight.w600,
               ),
             ),
-            if (!unlocked) ...[
+            if (d != null) ...[
               const SizedBox(width: AppSizes.gap),
-              Text(
-                l.uiRegionUnlockRank(unlockRank),
-                style: displayStyle(AppSizes.smallText, color: color),
-              ),
+              DistrictMeta(district: d),
             ],
           ],
         ),

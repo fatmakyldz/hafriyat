@@ -12,14 +12,14 @@ void main() {
   final balance = loadBalance();
   final gen = TenderBoardGenerator(balance, random: Random(1));
   final tier = balance.tier(1);
-  final region = balance.regions.first;
+  final region = TenderPlace.region(balance.regions.first);
 
   Tender tender(String id, {bool invited = false}) => gen.build(
     tier: tier,
-    region: region,
+    place: region,
     volumeM3: tier.volumeM3,
     id: id,
-    invited: invited,
+    invitedPrice: invited ? tier.volumeM3.round() : null,
   );
 
   // Oyuncu daha önce ihaleye girmiş olsun: ilk ihale kolaylığı devre dışı.

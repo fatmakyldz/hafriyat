@@ -1,12 +1,13 @@
-// Ajan 5 — açılış ekranı → kabuk. MaterialApp'in home'u budur. Giriş noktası sabit.
-// Kabul: açılıştan ilk eksiltmeye 2 dokunuş — "Başla" (1) + İhaleler sekmesinde
-// baştan seçili ihalede "Teklif ver" (2, Ajan 2). Arada ekran/diyalog yok.
+// Ajan 5 — açılış ekranı → (yeni oyunda ilçe seçimi) → kabuk. MaterialApp'in home'u budur.
+// Giriş noktası sabit. Bölüm 15.0: 2 dokunuş kuralı artık bağlayıcı değil; yeni oyunda
+// (company.unlockedRegionIds boş) "Başla"dan sonra 3 ilçe seçilir (Bölüm 15.1).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/core.dart';
 import '../../l10n/app_localizations.dart';
 import '../kit/kit.dart';
+import '../district/district_picker_page.dart';
 import '../shell/app_shell.dart';
 
 /// Kabuk MaterialApp'in kök Navigator'ında yaşar: tam ekran sayfalar (eksiltme,
@@ -28,12 +29,20 @@ class _AppEntryState extends ConsumerState<AppEntry> {
   }
 
   @override
-  Widget build(BuildContext context) => AnimatedSwitcher(
-    duration: AppDurations.entryFade,
-    child: _started
-        ? const AppShell(key: ValueKey(true))
-        : _Splash(key: const ValueKey(false), onStart: _start),
-  );
+  Widget build(BuildContext context) {
+    // Seçim yapılınca (ya da oyun sıfırlanınca) kendiliğinden kabuğa / seçime geçer.
+    final choosing = ref.watch(
+      gameStateProvider.select((s) => s.company.unlockedRegionIds.isEmpty),
+    );
+    return AnimatedSwitcher(
+      duration: AppDurations.entryFade,
+      child: !_started
+          ? _Splash(key: const ValueKey('splash'), onStart: _start)
+          : choosing
+          ? const DistrictPickerPage(key: ValueKey('districts'))
+          : const AppShell(key: ValueKey('shell')),
+    );
+  }
 }
 
 class _Splash extends StatelessWidget {

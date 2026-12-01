@@ -1140,27 +1140,40 @@ class AppLocalizationsTr extends AppLocalizations {
   String get siteSignDefaultTitle => 'HAFRİYAT';
 
   @override
-  String siteSignWorking(String region) {
-    return 'KAZI ÇALIŞMASI · $region';
+  String get siteSignDone => 'KAZI TAMAMLANDI';
+
+  @override
+  String siteAddress(String neighborhood, String district) {
+    return '$neighborhood Mah. · $district';
   }
 
   @override
-  String get siteSignDone => 'KAZI TAMAMLANDI';
+  String get siteSoilSoft => 'Yumuşak zemin';
+
+  @override
+  String get siteSoilClay => 'Killi zemin';
+
+  @override
+  String get siteSoilRock => 'Kayalık zemin';
+
+  @override
+  String sitePaymentClient(String name) {
+    return 'İşveren: $name';
+  }
+
+  @override
+  String sitePaymentReputation(String amount) {
+    return '+$amount İtibar';
+  }
+
+  @override
+  String get sitePaymentReputationLabel => 'Kazanılan itibar';
 
   @override
   String get tenderBoardTitle => 'Açık ihaleler';
 
   @override
-  String get tenderBoardLoading => 'Yeni ihaleler geliyor…';
-
-  @override
-  String get tenderInvitedBadge => 'Davetli iş';
-
-  @override
-  String get tenderInvitedHint => 'Eksiltmesiz alınır, kârı düşüktür.';
-
-  @override
-  String get tenderRegionLabel => 'Bölge';
+  String get tenderRegionLabel => 'İlçe';
 
   @override
   String get tenderVolumeLabel => 'Hacim';
@@ -1170,9 +1183,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tenderEstimatedValueLabel => 'Tahmini bedel';
-
-  @override
-  String get tenderInvitedPriceLabel => 'Davetli bedel';
 
   @override
   String get tenderMinFleetLabel => 'Asgari filo';
@@ -1265,7 +1275,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tenderWon => 'İhaleyi kazandın!';
 
   @override
-  String get tenderLost => 'Kaybettin. Panoya yeni ihale geldi.';
+  String get tenderLost => 'Kaybettin.';
 
   @override
   String get tenderWonTitle => 'KAZANDIN!';
@@ -1338,6 +1348,133 @@ class AppLocalizationsTr extends AppLocalizations {
   String tenderLossLine(String percent, String amount) {
     return 'Zarar: %$percent · $amount';
   }
+
+  @override
+  String get tenderBoardEmpty => 'Sıradaki ihale duyurusu bekleniyor';
+
+  @override
+  String get tenderBoardEmptyHint =>
+      'İhaleler seyrek duyurulur. Bu arada işverenlerin doğrudan tekliflerine bak.';
+
+  @override
+  String get tenderNoDistricts => 'Önce çalışacağın ilçeleri seç.';
+
+  @override
+  String get tenderOffersTitle => 'Teklifler (ihalesiz)';
+
+  @override
+  String get tenderOffersEmpty =>
+      'Şu an işveren teklifi yok; telefon çalınca burada görünür.';
+
+  @override
+  String tenderAddressNeighborhood(String name) {
+    return '$name Mah.';
+  }
+
+  @override
+  String tenderAddressParcel(int ada, int parsel) {
+    return 'Ada $ada Parsel $parsel';
+  }
+
+  @override
+  String get tenderSoilSoft => 'Yumuşak';
+
+  @override
+  String get tenderSoilClay => 'Killi';
+
+  @override
+  String get tenderSoilRock => 'Kayalı';
+
+  @override
+  String get tenderSoilLabel => 'Zemin';
+
+  @override
+  String get tenderAddressLabel => 'Adres';
+
+  @override
+  String get tenderNarrowStreet => 'Dar sokak: tır giremez';
+
+  @override
+  String tenderDeadlineLeft(String time) {
+    return 'Son teklif $time';
+  }
+
+  @override
+  String tenderOfferLeft(String time) {
+    return 'Geçerli $time';
+  }
+
+  @override
+  String get tenderClientLabel => 'İşveren';
+
+  @override
+  String get tenderClientContractor => 'Müteahhit';
+
+  @override
+  String get tenderClientIndividual => 'Bireysel';
+
+  @override
+  String get tenderClientCooperative => 'Kooperatif';
+
+  @override
+  String tenderLoyalBadge(int count) {
+    return '$count. iş';
+  }
+
+  @override
+  String get tenderNegotiatedBadge => 'Pazarlıklı';
+
+  @override
+  String get tenderAskedPriceLabel => 'İstenen bedel';
+
+  @override
+  String get tenderOfferHint =>
+      'İşveren seni doğrudan aradı: eksiltme yok. Kabul et, reddet ya da bir kez pazarlık et.';
+
+  @override
+  String get tenderRejectButton => 'Reddet';
+
+  @override
+  String get tenderNegotiateButton => 'Pazarlık et';
+
+  @override
+  String tenderCounterTitle(String amount) {
+    return 'Karşı teklif: $amount';
+  }
+
+  @override
+  String tenderCounterOver(String percent) {
+    return 'İstenenin %$percent üstü';
+  }
+
+  @override
+  String get tenderCounterSend => 'Teklifi sun';
+
+  @override
+  String tenderCounterAccepted(String client) {
+    return '$client karşı teklifini kabul etti.';
+  }
+
+  @override
+  String tenderCounterRejected(String client) {
+    return '$client teklifini geri çekti.';
+  }
+
+  @override
+  String tenderNoticeOffer(String client, String place) {
+    return 'Yeni teklif: $client · $place';
+  }
+
+  @override
+  String tenderNoticeTender(String place) {
+    return 'Yeni ihale duyuruldu: $place';
+  }
+
+  @override
+  String get tenderNoticeShow => 'Göster';
+
+  @override
+  String get tenderJobTypeLabel => 'İş türü';
 
   @override
   String get uiStart => 'Başla';
@@ -1555,17 +1692,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get uiRegionsTitle => 'Bölgeler';
-
-  @override
-  String uiRegionUnlockRank(int rank) {
-    return 'Sıra $rank';
-  }
-
-  @override
-  String get uiRegionLocked => 'Kilitli';
-
-  @override
   String get uiCompanySites => 'Şantiye';
 
   @override
@@ -1649,7 +1775,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get uiHoldingRepHint =>
-      'İtibar biten işlerden kazanılır ve kalıcı holding yatırımlarına harcanır. Yatırımlar hiç sıfırlanmaz.';
+      'Biten her işten İtibar kazanırsın; erken bitirmek ve pahalı ilçeler daha çok kazandırır.';
 
   @override
   String get uiHoldingInvestments => 'Holding yatırımları';
@@ -1744,4 +1870,111 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get uiGoalLeader => 'Sıralamada liderisin';
+
+  @override
+  String get uiDistrictPickTitle => 'Hangi ilçelerde çalışacaksın?';
+
+  @override
+  String uiDistrictPickBody(int count) {
+    return 'İstanbul\'da $count ilçe seç. İhaleler ve teklifler yalnızca bu ilçelerden gelir; sonra şube açarak büyürsün.';
+  }
+
+  @override
+  String get uiDistrictSideEurope => 'Avrupa Yakası';
+
+  @override
+  String get uiDistrictSideAnatolia => 'Anadolu Yakası';
+
+  @override
+  String get uiDistrictBosphorus => 'BOĞAZ';
+
+  @override
+  String get uiDistrictPriceTier1 => '₺';
+
+  @override
+  String get uiDistrictPriceTier2 => '₺₺';
+
+  @override
+  String get uiDistrictPriceTier3 => '₺₺₺';
+
+  @override
+  String get uiDistrictPriceLegend => 'Fiyat seviyesi';
+
+  @override
+  String get uiSoilSoft => 'Yumuşak zemin';
+
+  @override
+  String get uiSoilClay => 'Killi zemin';
+
+  @override
+  String get uiSoilRock => 'Kayalı zemin';
+
+  @override
+  String get uiDistrictNarrow => 'Dar sokak';
+
+  @override
+  String get uiDistrictNarrowLegend => 'Dar sokak: tır giremez';
+
+  @override
+  String get uiDistrictSuggested => 'Önerilen';
+
+  @override
+  String get uiDistrictSuggest => 'Önerileni seç';
+
+  @override
+  String get uiDistrictConfirm => 'Bu ilçelerde çalış';
+
+  @override
+  String get uiDistrictSlotEmpty => 'İlçe seç';
+
+  @override
+  String get uiDistrictRemove => 'Seçimi kaldır';
+
+  @override
+  String get uiBranchesTitle => 'Şubeler';
+
+  @override
+  String get uiBranchesBody => 'İşler yalnızca çalıştığın ilçelerden gelir.';
+
+  @override
+  String get uiBranchOpen => 'Yeni ilçede şube aç';
+
+  @override
+  String uiBranchCost(String cash, int reputation) {
+    return '$cash + $reputation İtibar';
+  }
+
+  @override
+  String get uiBranchPickTitle => 'Yeni şube';
+
+  @override
+  String get uiBranchPickBody =>
+      'Şube açacağın ilçeyi seç. Açınca o ilçeden de iş gelir.';
+
+  @override
+  String get uiBranchOwned => 'Şube var';
+
+  @override
+  String get uiBranchConfirm => 'Şube aç';
+
+  @override
+  String uiBranchConfirmTitle(String district) {
+    return '$district şubesi açılsın mı?';
+  }
+
+  @override
+  String uiBranchConfirmBody(String cash, int reputation) {
+    return 'Bedel: $cash kasadan ve $reputation İtibar.';
+  }
+
+  @override
+  String get uiBranchShort => 'Kasa ya da İtibar yetmiyor';
+
+  @override
+  String uiGoalBranch(int reputation) {
+    return 'Yeni şube için $reputation İtibar';
+  }
+
+  @override
+  String get uiGoalBranchReady => 'Yeni şube açabilirsin';
 }

@@ -1,14 +1,10 @@
 {
   "@@locale": "tr",
   "tenderBoardTitle": "Açık ihaleler",
-  "tenderBoardLoading": "Yeni ihaleler geliyor…",
-  "tenderInvitedBadge": "Davetli iş",
-  "tenderInvitedHint": "Eksiltmesiz alınır, kârı düşüktür.",
-  "tenderRegionLabel": "Bölge",
+  "tenderRegionLabel": "İlçe",
   "tenderVolumeLabel": "Hacim",
   "tenderDurationLabel": "Süre",
   "tenderEstimatedValueLabel": "Tahmini bedel",
-  "tenderInvitedPriceLabel": "Davetli bedel",
   "tenderMinFleetLabel": "Asgari filo",
   "tenderMinFleetValue": "{haul} taşıyıcı · {dig} kazıcı",
   "@tenderMinFleetValue": {
@@ -86,7 +82,7 @@
     }
   },
   "tenderWon": "İhaleyi kazandın!",
-  "tenderLost": "Kaybettin. Panoya yeni ihale geldi.",
+  "tenderLost": "Kaybettin.",
   "tenderWonTitle": "KAZANDIN!",
   "tenderWonContract": "Sözleşme bedeli",
   "tenderMegaBadge": "MEGA İHALE",
@@ -182,5 +178,122 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tenderBoardEmpty": "Sıradaki ihale duyurusu bekleniyor",
+  "tenderBoardEmptyHint": "İhaleler seyrek duyurulur. Bu arada işverenlerin doğrudan tekliflerine bak.",
+  "tenderNoDistricts": "Önce çalışacağın ilçeleri seç.",
+  "tenderOffersTitle": "Teklifler (ihalesiz)",
+  "tenderOffersEmpty": "Şu an işveren teklifi yok; telefon çalınca burada görünür.",
+  "tenderAddressNeighborhood": "{name} Mah.",
+  "@tenderAddressNeighborhood": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderAddressParcel": "Ada {ada} Parsel {parsel}",
+  "@tenderAddressParcel": {
+    "placeholders": {
+      "ada": {
+        "type": "int"
+      },
+      "parsel": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderSoilSoft": "Yumuşak",
+  "tenderSoilClay": "Killi",
+  "tenderSoilRock": "Kayalı",
+  "tenderSoilLabel": "Zemin",
+  "tenderAddressLabel": "Adres",
+  "tenderNarrowStreet": "Dar sokak: tır giremez",
+  "tenderDeadlineLeft": "Son teklif {time}",
+  "@tenderDeadlineLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderOfferLeft": "Geçerli {time}",
+  "@tenderOfferLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderClientLabel": "İşveren",
+  "tenderClientContractor": "Müteahhit",
+  "tenderClientIndividual": "Bireysel",
+  "tenderClientCooperative": "Kooperatif",
+  "tenderLoyalBadge": "{count}. iş",
+  "@tenderLoyalBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderNegotiatedBadge": "Pazarlıklı",
+  "tenderAskedPriceLabel": "İstenen bedel",
+  "tenderOfferHint": "İşveren seni doğrudan aradı: eksiltme yok. Kabul et, reddet ya da bir kez pazarlık et.",
+  "tenderRejectButton": "Reddet",
+  "tenderNegotiateButton": "Pazarlık et",
+  "tenderCounterTitle": "Karşı teklif: {amount}",
+  "@tenderCounterTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderCounterOver": "İstenenin %{percent} üstü",
+  "@tenderCounterOver": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderCounterSend": "Teklifi sun",
+  "tenderCounterAccepted": "{client} karşı teklifini kabul etti.",
+  "@tenderCounterAccepted": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderCounterRejected": "{client} teklifini geri çekti.",
+  "@tenderCounterRejected": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderNoticeOffer": "Yeni teklif: {client} · {place}",
+  "@tenderNoticeOffer": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderNoticeTender": "Yeni ihale duyuruldu: {place}",
+  "@tenderNoticeTender": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "tenderNoticeShow": "Göster",
+  "tenderJobTypeLabel": "İş türü"
 }

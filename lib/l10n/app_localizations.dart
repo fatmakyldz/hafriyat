@@ -1946,17 +1946,53 @@ abstract class AppLocalizations {
   /// **'HAFRİYAT'**
   String get siteSignDefaultTitle;
 
-  /// Şantiye levhası alt satırı (sahnede).
-  ///
-  /// In tr, this message translates to:
-  /// **'KAZI ÇALIŞMASI · {region}'**
-  String siteSignWorking(String region);
-
   /// No description provided for @siteSignDone.
   ///
   /// In tr, this message translates to:
   /// **'KAZI TAMAMLANDI'**
   String get siteSignDone;
+
+  /// No description provided for @siteAddress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{neighborhood} Mah. · {district}'**
+  String siteAddress(String neighborhood, String district);
+
+  /// No description provided for @siteSoilSoft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yumuşak zemin'**
+  String get siteSoilSoft;
+
+  /// No description provided for @siteSoilClay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Killi zemin'**
+  String get siteSoilClay;
+
+  /// No description provided for @siteSoilRock.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayalık zemin'**
+  String get siteSoilRock;
+
+  /// No description provided for @sitePaymentClient.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşveren: {name}'**
+  String sitePaymentClient(String name);
+
+  /// No description provided for @sitePaymentReputation.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{amount} İtibar'**
+  String sitePaymentReputation(String amount);
+
+  /// No description provided for @sitePaymentReputationLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazanılan itibar'**
+  String get sitePaymentReputationLabel;
 
   /// No description provided for @tenderBoardTitle.
   ///
@@ -1964,28 +2000,10 @@ abstract class AppLocalizations {
   /// **'Açık ihaleler'**
   String get tenderBoardTitle;
 
-  /// No description provided for @tenderBoardLoading.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yeni ihaleler geliyor…'**
-  String get tenderBoardLoading;
-
-  /// No description provided for @tenderInvitedBadge.
-  ///
-  /// In tr, this message translates to:
-  /// **'Davetli iş'**
-  String get tenderInvitedBadge;
-
-  /// No description provided for @tenderInvitedHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Eksiltmesiz alınır, kârı düşüktür.'**
-  String get tenderInvitedHint;
-
   /// No description provided for @tenderRegionLabel.
   ///
   /// In tr, this message translates to:
-  /// **'Bölge'**
+  /// **'İlçe'**
   String get tenderRegionLabel;
 
   /// No description provided for @tenderVolumeLabel.
@@ -2005,12 +2023,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Tahmini bedel'**
   String get tenderEstimatedValueLabel;
-
-  /// No description provided for @tenderInvitedPriceLabel.
-  ///
-  /// In tr, this message translates to:
-  /// **'Davetli bedel'**
-  String get tenderInvitedPriceLabel;
 
   /// No description provided for @tenderMinFleetLabel.
   ///
@@ -2165,7 +2177,7 @@ abstract class AppLocalizations {
   /// No description provided for @tenderLost.
   ///
   /// In tr, this message translates to:
-  /// **'Kaybettin. Panoya yeni ihale geldi.'**
+  /// **'Kaybettin.'**
   String get tenderLost;
 
   /// No description provided for @tenderWonTitle.
@@ -2269,6 +2281,210 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Zarar: %{percent} · {amount}'**
   String tenderLossLine(String percent, String amount);
+
+  /// No description provided for @tenderBoardEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki ihale duyurusu bekleniyor'**
+  String get tenderBoardEmpty;
+
+  /// No description provided for @tenderBoardEmptyHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhaleler seyrek duyurulur. Bu arada işverenlerin doğrudan tekliflerine bak.'**
+  String get tenderBoardEmptyHint;
+
+  /// No description provided for @tenderNoDistricts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce çalışacağın ilçeleri seç.'**
+  String get tenderNoDistricts;
+
+  /// No description provided for @tenderOffersTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teklifler (ihalesiz)'**
+  String get tenderOffersTitle;
+
+  /// No description provided for @tenderOffersEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an işveren teklifi yok; telefon çalınca burada görünür.'**
+  String get tenderOffersEmpty;
+
+  /// No description provided for @tenderAddressNeighborhood.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} Mah.'**
+  String tenderAddressNeighborhood(String name);
+
+  /// No description provided for @tenderAddressParcel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ada {ada} Parsel {parsel}'**
+  String tenderAddressParcel(int ada, int parsel);
+
+  /// No description provided for @tenderSoilSoft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yumuşak'**
+  String get tenderSoilSoft;
+
+  /// No description provided for @tenderSoilClay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Killi'**
+  String get tenderSoilClay;
+
+  /// No description provided for @tenderSoilRock.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayalı'**
+  String get tenderSoilRock;
+
+  /// No description provided for @tenderSoilLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zemin'**
+  String get tenderSoilLabel;
+
+  /// No description provided for @tenderAddressLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adres'**
+  String get tenderAddressLabel;
+
+  /// No description provided for @tenderNarrowStreet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dar sokak: tır giremez'**
+  String get tenderNarrowStreet;
+
+  /// No description provided for @tenderDeadlineLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son teklif {time}'**
+  String tenderDeadlineLeft(String time);
+
+  /// No description provided for @tenderOfferLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli {time}'**
+  String tenderOfferLeft(String time);
+
+  /// No description provided for @tenderClientLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşveren'**
+  String get tenderClientLabel;
+
+  /// No description provided for @tenderClientContractor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Müteahhit'**
+  String get tenderClientContractor;
+
+  /// No description provided for @tenderClientIndividual.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bireysel'**
+  String get tenderClientIndividual;
+
+  /// No description provided for @tenderClientCooperative.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kooperatif'**
+  String get tenderClientCooperative;
+
+  /// No description provided for @tenderLoyalBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count}. iş'**
+  String tenderLoyalBadge(int count);
+
+  /// No description provided for @tenderNegotiatedBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pazarlıklı'**
+  String get tenderNegotiatedBadge;
+
+  /// No description provided for @tenderAskedPriceLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstenen bedel'**
+  String get tenderAskedPriceLabel;
+
+  /// No description provided for @tenderOfferHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşveren seni doğrudan aradı: eksiltme yok. Kabul et, reddet ya da bir kez pazarlık et.'**
+  String get tenderOfferHint;
+
+  /// No description provided for @tenderRejectButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reddet'**
+  String get tenderRejectButton;
+
+  /// No description provided for @tenderNegotiateButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pazarlık et'**
+  String get tenderNegotiateButton;
+
+  /// No description provided for @tenderCounterTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karşı teklif: {amount}'**
+  String tenderCounterTitle(String amount);
+
+  /// No description provided for @tenderCounterOver.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstenenin %{percent} üstü'**
+  String tenderCounterOver(String percent);
+
+  /// No description provided for @tenderCounterSend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teklifi sun'**
+  String get tenderCounterSend;
+
+  /// No description provided for @tenderCounterAccepted.
+  ///
+  /// In tr, this message translates to:
+  /// **'{client} karşı teklifini kabul etti.'**
+  String tenderCounterAccepted(String client);
+
+  /// No description provided for @tenderCounterRejected.
+  ///
+  /// In tr, this message translates to:
+  /// **'{client} teklifini geri çekti.'**
+  String tenderCounterRejected(String client);
+
+  /// No description provided for @tenderNoticeOffer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni teklif: {client} · {place}'**
+  String tenderNoticeOffer(String client, String place);
+
+  /// No description provided for @tenderNoticeTender.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni ihale duyuruldu: {place}'**
+  String tenderNoticeTender(String place);
+
+  /// No description provided for @tenderNoticeShow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Göster'**
+  String get tenderNoticeShow;
+
+  /// No description provided for @tenderJobTypeLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'İş türü'**
+  String get tenderJobTypeLabel;
 
   /// No description provided for @uiStart.
   ///
@@ -2612,24 +2828,6 @@ abstract class AppLocalizations {
   /// **'{current} / {target}'**
   String uiProgressValue(String current, String target);
 
-  /// No description provided for @uiRegionsTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bölgeler'**
-  String get uiRegionsTitle;
-
-  /// No description provided for @uiRegionUnlockRank.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sıra {rank}'**
-  String uiRegionUnlockRank(int rank);
-
-  /// No description provided for @uiRegionLocked.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kilitli'**
-  String get uiRegionLocked;
-
   /// No description provided for @uiCompanySites.
   ///
   /// In tr, this message translates to:
@@ -2771,7 +2969,7 @@ abstract class AppLocalizations {
   /// No description provided for @uiHoldingRepHint.
   ///
   /// In tr, this message translates to:
-  /// **'İtibar biten işlerden kazanılır ve kalıcı holding yatırımlarına harcanır. Yatırımlar hiç sıfırlanmaz.'**
+  /// **'Biten her işten İtibar kazanırsın; erken bitirmek ve pahalı ilçeler daha çok kazandırır.'**
   String get uiHoldingRepHint;
 
   /// No description provided for @uiHoldingInvestments.
@@ -2935,6 +3133,198 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sıralamada liderisin'**
   String get uiGoalLeader;
+
+  /// No description provided for @uiDistrictPickTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi ilçelerde çalışacaksın?'**
+  String get uiDistrictPickTitle;
+
+  /// No description provided for @uiDistrictPickBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstanbul\'da {count} ilçe seç. İhaleler ve teklifler yalnızca bu ilçelerden gelir; sonra şube açarak büyürsün.'**
+  String uiDistrictPickBody(int count);
+
+  /// No description provided for @uiDistrictSideEurope.
+  ///
+  /// In tr, this message translates to:
+  /// **'Avrupa Yakası'**
+  String get uiDistrictSideEurope;
+
+  /// No description provided for @uiDistrictSideAnatolia.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anadolu Yakası'**
+  String get uiDistrictSideAnatolia;
+
+  /// No description provided for @uiDistrictBosphorus.
+  ///
+  /// In tr, this message translates to:
+  /// **'BOĞAZ'**
+  String get uiDistrictBosphorus;
+
+  /// No description provided for @uiDistrictPriceTier1.
+  ///
+  /// In tr, this message translates to:
+  /// **'₺'**
+  String get uiDistrictPriceTier1;
+
+  /// No description provided for @uiDistrictPriceTier2.
+  ///
+  /// In tr, this message translates to:
+  /// **'₺₺'**
+  String get uiDistrictPriceTier2;
+
+  /// No description provided for @uiDistrictPriceTier3.
+  ///
+  /// In tr, this message translates to:
+  /// **'₺₺₺'**
+  String get uiDistrictPriceTier3;
+
+  /// No description provided for @uiDistrictPriceLegend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fiyat seviyesi'**
+  String get uiDistrictPriceLegend;
+
+  /// No description provided for @uiSoilSoft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yumuşak zemin'**
+  String get uiSoilSoft;
+
+  /// No description provided for @uiSoilClay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Killi zemin'**
+  String get uiSoilClay;
+
+  /// No description provided for @uiSoilRock.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayalı zemin'**
+  String get uiSoilRock;
+
+  /// No description provided for @uiDistrictNarrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dar sokak'**
+  String get uiDistrictNarrow;
+
+  /// No description provided for @uiDistrictNarrowLegend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dar sokak: tır giremez'**
+  String get uiDistrictNarrowLegend;
+
+  /// No description provided for @uiDistrictSuggested.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önerilen'**
+  String get uiDistrictSuggested;
+
+  /// No description provided for @uiDistrictSuggest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önerileni seç'**
+  String get uiDistrictSuggest;
+
+  /// No description provided for @uiDistrictConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ilçelerde çalış'**
+  String get uiDistrictConfirm;
+
+  /// No description provided for @uiDistrictSlotEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlçe seç'**
+  String get uiDistrictSlotEmpty;
+
+  /// No description provided for @uiDistrictRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçimi kaldır'**
+  String get uiDistrictRemove;
+
+  /// No description provided for @uiBranchesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şubeler'**
+  String get uiBranchesTitle;
+
+  /// No description provided for @uiBranchesBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşler yalnızca çalıştığın ilçelerden gelir.'**
+  String get uiBranchesBody;
+
+  /// No description provided for @uiBranchOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni ilçede şube aç'**
+  String get uiBranchOpen;
+
+  /// No description provided for @uiBranchCost.
+  ///
+  /// In tr, this message translates to:
+  /// **'{cash} + {reputation} İtibar'**
+  String uiBranchCost(String cash, int reputation);
+
+  /// No description provided for @uiBranchPickTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni şube'**
+  String get uiBranchPickTitle;
+
+  /// No description provided for @uiBranchPickBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şube açacağın ilçeyi seç. Açınca o ilçeden de iş gelir.'**
+  String get uiBranchPickBody;
+
+  /// No description provided for @uiBranchOwned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şube var'**
+  String get uiBranchOwned;
+
+  /// No description provided for @uiBranchConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şube aç'**
+  String get uiBranchConfirm;
+
+  /// No description provided for @uiBranchConfirmTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{district} şubesi açılsın mı?'**
+  String uiBranchConfirmTitle(String district);
+
+  /// No description provided for @uiBranchConfirmBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bedel: {cash} kasadan ve {reputation} İtibar.'**
+  String uiBranchConfirmBody(String cash, int reputation);
+
+  /// No description provided for @uiBranchShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kasa ya da İtibar yetmiyor'**
+  String get uiBranchShort;
+
+  /// No description provided for @uiGoalBranch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni şube için {reputation} İtibar'**
+  String uiGoalBranch(int reputation);
+
+  /// No description provided for @uiGoalBranchReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni şube açabilirsin'**
+  String get uiGoalBranchReady;
 }
 
 class _AppLocalizationsDelegate

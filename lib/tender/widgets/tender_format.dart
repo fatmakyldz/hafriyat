@@ -71,6 +71,52 @@ Color profitColor(ProfitLevel level) => switch (level) {
   ProfitLevel.loss => AppColors.loss,
 };
 
+/// İlçe adı: istanbul.json'dan (özel ad), yoksa eski bölge adı (ARB).
+String districtName(AppLocalizations l, CityConfig city, String id) =>
+    city.byId(id)?.name ?? l.regionName(id);
+
+/// Tapu biçimli adres: "Kadıköy · Caddebostan Mah. · Ada 482 Parsel 7".
+String addressLine(AppLocalizations l, CityConfig city, Tender t) => [
+  districtName(l, city, t.regionId),
+  if (t.neighborhood case final n?) l.tenderAddressNeighborhood(n),
+  if (t.ada > 0) l.tenderAddressParcel(t.ada, t.parsel),
+].join(' · ');
+
+/// İlçe dar sokaklı mı (tır giremez).
+bool narrowStreets(CityConfig city, Tender t) =>
+    city.byId(t.regionId)?.narrowStreets ?? false;
+
+String soilName(AppLocalizations l, SoilType soil) => switch (soil) {
+  SoilType.soft => l.tenderSoilSoft,
+  SoilType.clay => l.tenderSoilClay,
+  SoilType.rock => l.tenderSoilRock,
+};
+
+Color soilColor(SoilType soil) => switch (soil) {
+  SoilType.soft => AppColors.soilLight,
+  SoilType.clay => AppColors.soilDark,
+  SoilType.rock => AppColors.steel,
+};
+
+String clientTypeName(AppLocalizations l, ClientType type) => switch (type) {
+  ClientType.contractor => l.tenderClientContractor,
+  ClientType.individual => l.tenderClientIndividual,
+  ClientType.cooperative => l.tenderClientCooperative,
+};
+
+/// İşveren adı (clients.json; özel ad). Bilinmiyorsa null.
+String? clientName(List<ClientName> names, Client? client) {
+  if (client == null) return null;
+  final i = client.nameIndex;
+  return i >= 0 && i < names.length ? names[i].name : null;
+}
+
+/// Geri sayım "m:ss".
+String formatClock(double sec) {
+  final s = sec.ceil();
+  return '${s ~/ _secPerMin}:${(s % _secPerMin).toString().padLeft(2, '0')}';
+}
+
 /// Neden alınamıyor: şantiye sınırı mı, filo mu. Alınabiliyorsa null.
 String? blockedReason(
   AppLocalizations l,
@@ -87,10 +133,16 @@ String? blockedReason(
 }
 
 class TenderBadge extends StatelessWidget {
-  const TenderBadge(this.text, {super.key, this.color = AppColors.yellow});
+  const TenderBadge(
+    this.text, {
+    super.key,
+    this.color = AppColors.yellow,
+    this.textColor = AppColors.asphalt,
+  });
 
   final String text;
   final Color color;
+  final Color textColor;
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
@@ -105,7 +157,7 @@ class TenderBadge extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: displayStyle(TenderTokens.badgeText, color: AppColors.asphalt),
+        style: displayStyle(TenderTokens.badgeText, color: textColor),
       ),
     ),
   );

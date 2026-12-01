@@ -7,6 +7,12 @@ BalanceConfig loadBalance() => BalanceConfig.fromJsonString(
   File('assets/config/balance.json').readAsStringSync(),
 );
 
+CityConfig loadCity() =>
+    CityConfig.fromJsonString(File(CityConfig.assetPath).readAsStringSync());
+
+List<ClientName> loadClientNames() =>
+    ClientNames.fromJsonString(File(ClientNames.assetPath).readAsStringSync());
+
 /// profitMargin / profitLevel sözleşmedeki tanımla (economy.dart) aynı;
 /// eşikler balance.tender.profitGreenMinMargin / profitYellowMinMargin.
 class FakeEconomy implements Economy {
@@ -39,12 +45,16 @@ class FakeEconomy implements Economy {
       throw UnimplementedError();
   @override
   int candidateCount(GameState state) => throw UnimplementedError();
+
+  /// İlçe / zemin fiyat çarpanları (verilmeyen 1).
+  Map<String, double> districtMults = {};
+  Map<SoilType, double> soilMults = {};
   @override
-  double districtPriceMult(String districtId) => 1;
+  double districtPriceMult(String districtId) => districtMults[districtId] ?? 1;
   @override
   double soilSpeedMult(SoilType soil) => 1;
   @override
-  double soilPriceMult(SoilType soil) => 1;
+  double soilPriceMult(SoilType soil) => soilMults[soil] ?? 1;
   @override
   int reputationForJob(Job job, GameState state) => throw UnimplementedError();
   @override
@@ -103,6 +113,8 @@ GameState stateWith({
   List<String> regions = const ['kartal'],
   List<Tender> board = const [],
   CompanyStats stats = const CompanyStats(),
+  List<Client> clients = const [],
+  List<Vehicle> vehicles = const [],
 }) => GameState(
   company: Company(
     cash: 0,
@@ -110,7 +122,8 @@ GameState stateWith({
     unlockedRegionIds: regions,
     stats: stats,
   ),
-  vehicles: const [],
+  vehicles: vehicles,
+  clients: clients,
   staff: const [],
   managers: const [],
   tenderBoard: board,

@@ -1141,27 +1141,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get siteSignDefaultTitle => 'EXCAVATION';
 
   @override
-  String siteSignWorking(String region) {
-    return 'EARTHWORKS · $region';
+  String get siteSignDone => 'EXCAVATION COMPLETE';
+
+  @override
+  String siteAddress(String neighborhood, String district) {
+    return '$neighborhood · $district';
   }
 
   @override
-  String get siteSignDone => 'EXCAVATION COMPLETE';
+  String get siteSoilSoft => 'Soft ground';
+
+  @override
+  String get siteSoilClay => 'Clay ground';
+
+  @override
+  String get siteSoilRock => 'Rocky ground';
+
+  @override
+  String sitePaymentClient(String name) {
+    return 'Client: $name';
+  }
+
+  @override
+  String sitePaymentReputation(String amount) {
+    return '+$amount Reputation';
+  }
+
+  @override
+  String get sitePaymentReputationLabel => 'Reputation earned';
 
   @override
   String get tenderBoardTitle => 'Open tenders';
 
   @override
-  String get tenderBoardLoading => 'New tenders on the way…';
-
-  @override
-  String get tenderInvitedBadge => 'Invited job';
-
-  @override
-  String get tenderInvitedHint => 'Taken without bidding, lower profit.';
-
-  @override
-  String get tenderRegionLabel => 'Region';
+  String get tenderRegionLabel => 'District';
 
   @override
   String get tenderVolumeLabel => 'Volume';
@@ -1171,9 +1184,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tenderEstimatedValueLabel => 'Estimated value';
-
-  @override
-  String get tenderInvitedPriceLabel => 'Invited price';
 
   @override
   String get tenderMinFleetLabel => 'Minimum fleet';
@@ -1266,7 +1276,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tenderWon => 'You won the tender!';
 
   @override
-  String get tenderLost => 'You lost. A new tender is on the board.';
+  String get tenderLost => 'You lost.';
 
   @override
   String get tenderWonTitle => 'YOU WON!';
@@ -1339,6 +1349,133 @@ class AppLocalizationsEn extends AppLocalizations {
   String tenderLossLine(String percent, String amount) {
     return 'Loss: $percent% · $amount';
   }
+
+  @override
+  String get tenderBoardEmpty => 'Waiting for the next tender announcement';
+
+  @override
+  String get tenderBoardEmptyHint =>
+      'Tenders are announced now and then. Meanwhile, check direct offers from clients.';
+
+  @override
+  String get tenderNoDistricts => 'Pick the districts you work in first.';
+
+  @override
+  String get tenderOffersTitle => 'Offers (no bidding)';
+
+  @override
+  String get tenderOffersEmpty =>
+      'No client offers right now; they show up here when the phone rings.';
+
+  @override
+  String tenderAddressNeighborhood(String name) {
+    return '$name Nbhd.';
+  }
+
+  @override
+  String tenderAddressParcel(int ada, int parsel) {
+    return 'Block $ada Parcel $parsel';
+  }
+
+  @override
+  String get tenderSoilSoft => 'Soft';
+
+  @override
+  String get tenderSoilClay => 'Clay';
+
+  @override
+  String get tenderSoilRock => 'Rocky';
+
+  @override
+  String get tenderSoilLabel => 'Soil';
+
+  @override
+  String get tenderAddressLabel => 'Address';
+
+  @override
+  String get tenderNarrowStreet => 'Narrow street: no trailer trucks';
+
+  @override
+  String tenderDeadlineLeft(String time) {
+    return 'Closes in $time';
+  }
+
+  @override
+  String tenderOfferLeft(String time) {
+    return 'Valid $time';
+  }
+
+  @override
+  String get tenderClientLabel => 'Client';
+
+  @override
+  String get tenderClientContractor => 'Contractor';
+
+  @override
+  String get tenderClientIndividual => 'Individual';
+
+  @override
+  String get tenderClientCooperative => 'Cooperative';
+
+  @override
+  String tenderLoyalBadge(int count) {
+    return 'Job #$count';
+  }
+
+  @override
+  String get tenderNegotiatedBadge => 'Negotiated';
+
+  @override
+  String get tenderAskedPriceLabel => 'Asking price';
+
+  @override
+  String get tenderOfferHint =>
+      'The client called you directly: no bidding. Accept, decline or negotiate once.';
+
+  @override
+  String get tenderRejectButton => 'Decline';
+
+  @override
+  String get tenderNegotiateButton => 'Negotiate';
+
+  @override
+  String tenderCounterTitle(String amount) {
+    return 'Counter-offer: $amount';
+  }
+
+  @override
+  String tenderCounterOver(String percent) {
+    return '$percent% above asking';
+  }
+
+  @override
+  String get tenderCounterSend => 'Make offer';
+
+  @override
+  String tenderCounterAccepted(String client) {
+    return '$client accepted your counter-offer.';
+  }
+
+  @override
+  String tenderCounterRejected(String client) {
+    return '$client withdrew the offer.';
+  }
+
+  @override
+  String tenderNoticeOffer(String client, String place) {
+    return 'New offer: $client · $place';
+  }
+
+  @override
+  String tenderNoticeTender(String place) {
+    return 'New tender announced: $place';
+  }
+
+  @override
+  String get tenderNoticeShow => 'Show';
+
+  @override
+  String get tenderJobTypeLabel => 'Job type';
 
   @override
   String get uiStart => 'Start';
@@ -1564,17 +1701,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get uiRegionsTitle => 'Districts';
-
-  @override
-  String uiRegionUnlockRank(int rank) {
-    return 'Rank $rank';
-  }
-
-  @override
-  String get uiRegionLocked => 'Locked';
-
-  @override
   String get uiCompanySites => 'Sites';
 
   @override
@@ -1658,7 +1784,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiHoldingRepHint =>
-      'Reputation is earned from finished jobs and spent on permanent holding investments. Investments never reset.';
+      'Every finished job earns Reputation; finishing early and pricey districts earn more.';
 
   @override
   String get uiHoldingInvestments => 'Holding investments';
@@ -1752,4 +1878,111 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiGoalLeader => 'You lead the ranking';
+
+  @override
+  String get uiDistrictPickTitle => 'Which districts will you work in?';
+
+  @override
+  String uiDistrictPickBody(int count) {
+    return 'Pick $count districts in Istanbul. Tenders and offers come only from these; later you grow by opening branches.';
+  }
+
+  @override
+  String get uiDistrictSideEurope => 'European side';
+
+  @override
+  String get uiDistrictSideAnatolia => 'Asian side';
+
+  @override
+  String get uiDistrictBosphorus => 'BOSPHORUS';
+
+  @override
+  String get uiDistrictPriceTier1 => '₺';
+
+  @override
+  String get uiDistrictPriceTier2 => '₺₺';
+
+  @override
+  String get uiDistrictPriceTier3 => '₺₺₺';
+
+  @override
+  String get uiDistrictPriceLegend => 'Price level';
+
+  @override
+  String get uiSoilSoft => 'Soft soil';
+
+  @override
+  String get uiSoilClay => 'Clay soil';
+
+  @override
+  String get uiSoilRock => 'Rocky soil';
+
+  @override
+  String get uiDistrictNarrow => 'Narrow streets';
+
+  @override
+  String get uiDistrictNarrowLegend => 'Narrow streets: no trucks';
+
+  @override
+  String get uiDistrictSuggested => 'Suggested';
+
+  @override
+  String get uiDistrictSuggest => 'Pick suggested';
+
+  @override
+  String get uiDistrictConfirm => 'Work in these districts';
+
+  @override
+  String get uiDistrictSlotEmpty => 'Pick a district';
+
+  @override
+  String get uiDistrictRemove => 'Remove';
+
+  @override
+  String get uiBranchesTitle => 'Branches';
+
+  @override
+  String get uiBranchesBody => 'Jobs come only from the districts you work in.';
+
+  @override
+  String get uiBranchOpen => 'Open a branch in a new district';
+
+  @override
+  String uiBranchCost(String cash, int reputation) {
+    return '$cash + $reputation Reputation';
+  }
+
+  @override
+  String get uiBranchPickTitle => 'New branch';
+
+  @override
+  String get uiBranchPickBody =>
+      'Pick a district for the branch. Jobs will come from there too.';
+
+  @override
+  String get uiBranchOwned => 'Branch open';
+
+  @override
+  String get uiBranchConfirm => 'Open branch';
+
+  @override
+  String uiBranchConfirmTitle(String district) {
+    return 'Open a branch in $district?';
+  }
+
+  @override
+  String uiBranchConfirmBody(String cash, int reputation) {
+    return 'Cost: $cash cash and $reputation Reputation.';
+  }
+
+  @override
+  String get uiBranchShort => 'Not enough cash or Reputation';
+
+  @override
+  String uiGoalBranch(int reputation) {
+    return '$reputation Reputation to a new branch';
+  }
+
+  @override
+  String get uiGoalBranchReady => 'You can open a new branch';
 }

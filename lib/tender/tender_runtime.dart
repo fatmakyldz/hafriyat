@@ -1,5 +1,5 @@
-// Ajan 2 — ihale modülünün arka plan işleyicisi: pano yenilenmesi ve İhale Uzmanı
-// otomatik teklifi. Sekme açık olmasa da çalışır: sağlayıcı canlı tutulur (keepAlive),
+// Ajan 2 — ihale modülünün arka plan işleyicisi: ihale duyurusu / süresi dolanın kapanması,
+// işverenlerden doğrudan teklifler (tender_flow.dart) ve İhale Uzmanı otomatik teklifi. Sekme açık olmasa da çalışır: sağlayıcı canlı tutulur (keepAlive),
 // İhaleler sekmesi ilk açılışta start() çağırır. Durum tick başına ref.read ile okunur.
 import 'dart:async';
 import 'dart:math';
@@ -8,8 +8,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/core.dart';
 import 'logic/auto_bid.dart';
-import 'logic/board_refresh.dart';
+import 'logic/negotiation.dart';
 import 'logic/tender_board.dart';
+import 'logic/tender_flow.dart';
 
 final tenderRuntimeProvider = Provider<TenderRuntime>((ref) {
   ref.keepAlive();
@@ -31,6 +32,18 @@ class AutoBidLastNotifier extends Notifier<AutoBidOutcome?> {
   void set(AutoBidOutcome outcome) => state = outcome;
 }
 
+/// Son duyurulan ihale ya da gelen teklif (İhaleler sekmesi kısa bildirim gösterir).
+final tenderNoticeProvider = NotifierProvider<TenderNoticeNotifier, Tender?>(
+  TenderNoticeNotifier.new,
+);
+
+class TenderNoticeNotifier extends Notifier<Tender?> {
+  @override
+  Tender? build() => null;
+
+  void set(Tender tender) => state = tender;
+}
+
 class TenderRuntime {
   TenderRuntime(this._ref);
 
@@ -41,16 +54,26 @@ class TenderRuntime {
   bool _disposed = false;
 
   /// Oyuncunun açık eksiltmesindeki ihale (eksiltme ekranı yazar). Doluyken otomatik
-  /// teklif bekler ve bu ihale panodan yenilenmez.
+  /// teklif bekler ve bu ihalenin süresi dolsa da panodan düşmez.
   String? auctionOpenId;
 
   late final TenderBoardGenerator generator = TenderBoardGenerator(
     _ref.read(balanceProvider),
     random: _random,
     rankOf: (s) => _ref.read(economyProvider).playerRank(s),
+    city: _ref.read(cityProvider),
+    economy: _ref.read(economyProvider),
   );
 
-  late final BoardRefresher refresher = BoardRefresher(generator);
+  late final TenderFlow flow = TenderFlow(
+    generator,
+    clientNames: _ref.read(clientNamesProvider),
+  );
+
+  late final Negotiation negotiation = Negotiation(
+    _ref.read(balanceProvider),
+    random: _random,
+  );
 
   late final AutoBidder _bidder = AutoBidder(
     balance: _ref.read(balanceProvider),
@@ -80,19 +103,22 @@ class TenderRuntime {
   void tick() {
     if (_disposed) return;
     final now = _ref.read(clockProvider).nowMs();
-    _refreshBoard(now);
+    _stepFlow(now);
     _autoBid(now);
   }
 
-  void _refreshBoard(int now) {
+  void _stepFlow(int now) {
     final actions = _ref.read(gameActionsProvider);
     final state = _ref.read(gameStateProvider);
-    final next =
-        refresher.check(state, now, actions.newId, keepId: auctionOpenId) ??
-        (generator.needsFill(state.tenderBoard)
-            ? generator.fill(state, actions.newId)
-            : null);
-    if (next != null) actions.setTenderBoard(next);
+    final step = flow.step(state, now, actions.newId, keepId: auctionOpenId);
+    for (final c in step.newClients) {
+      actions.addClient(c);
+    }
+    final board = step.board;
+    if (board != null) actions.setTenderBoard(board);
+    if (step.announced.isNotEmpty) {
+      _ref.read(tenderNoticeProvider.notifier).set(step.announced.last);
+    }
   }
 
   void _autoBid(int now) {

@@ -214,10 +214,18 @@ class _GoalChip extends ConsumerWidget {
     final economy = ref.watch(economyProvider);
     final goal = ref.watch(
       gameStateProvider.select(
-        (s) => nextGoalFor(s, balance, economy.playerRank(s)),
+        (s) => nextGoalFor(
+          s,
+          balance,
+          economy.playerRank(s),
+          branchCash: economy.branchCashCost(s),
+          branchReputation: economy.branchReputationCost(s),
+        ),
       ),
     );
-    final ready = goal.kind == NextGoalKind.perkReady;
+    final ready =
+        goal.kind == NextGoalKind.perkReady ||
+        goal.kind == NextGoalKind.branchReady;
     final text = switch (goal.kind) {
       NextGoalKind.level => l.uiGoalLevel(
         goal.target,
@@ -229,6 +237,8 @@ class _GoalChip extends ConsumerWidget {
       ),
       NextGoalKind.perk => l.uiGoalPerk(goal.target),
       NextGoalKind.perkReady => l.uiGoalPerkReady,
+      NextGoalKind.branch => l.uiGoalBranch(goal.target),
+      NextGoalKind.branchReady => l.uiGoalBranchReady,
       NextGoalKind.leader => l.uiGoalLeader,
     };
     final color = ready ? AppColors.yellow : AppColors.text;
@@ -272,6 +282,9 @@ class _GoalChip extends ConsumerWidget {
                     Icon(
                       goal.opensHolding
                           ? Icons.apartment_rounded
+                          : goal.kind == NextGoalKind.branch ||
+                                goal.kind == NextGoalKind.branchReady
+                          ? Icons.add_business_rounded
                           : Icons.flag_rounded,
                       size: AppSizes.topBarIcon - AppSizes.cardBorder * 2,
                       color: AppColors.yellow,
