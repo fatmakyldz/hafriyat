@@ -56,7 +56,7 @@ for e in d['elements']:
         pr = [(lon*k, lat) for lon, lat in r]
         # Kapalı halka: başlangıca en uzak noktadan ikiye bölüp sadeleştir.
         far = max(range(len(pr)), key=lambda i: (pr[i][0]-pr[0][0])**2 + (pr[i][1]-pr[0][1])**2)
-        s = dp(pr[:far+1], 0.0012)[:-1] + dp(pr[far:], 0.0012)
+        s = dp(pr[:far+1], 0.00025)[:-1] + dp(pr[far:], 0.00025)
         if len(s) >= 4: rs.append(s)
     geo[NAME2ID[name]] = rs
 xs = [p[0] for rs in geo.values() for r in rs for p in r]; ys = [p[1] for rs in geo.values() for r in rs for p in r]
