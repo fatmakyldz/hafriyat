@@ -2310,7 +2310,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiKpiTotalEarned => 'Total revenue';
 
   @override
-  String get uiKpiJobsDone => 'Jobs completed';
+  String get uiKpiJobsDone => 'Total jobs';
 
   @override
   String get uiKpiSites => 'Active sites';

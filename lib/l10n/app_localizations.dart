@@ -3755,7 +3755,7 @@ abstract class AppLocalizations {
   /// No description provided for @uiKpiMonthJobs.
   ///
   /// In tr, this message translates to:
-  /// **'Bu ay biten iş'**
+  /// **'Bu ay iş'**
   String get uiKpiMonthJobs;
 
   /// No description provided for @uiKpiTotalEarned.
@@ -3767,7 +3767,7 @@ abstract class AppLocalizations {
   /// No description provided for @uiKpiJobsDone.
   ///
   /// In tr, this message translates to:
-  /// **'Tamamlanan iş'**
+  /// **'Toplam iş'**
   String get uiKpiJobsDone;
 
   /// No description provided for @uiKpiSites.

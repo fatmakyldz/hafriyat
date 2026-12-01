@@ -2292,13 +2292,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get uiKpiMonthNet => 'Bu ay net kâr';
 
   @override
-  String get uiKpiMonthJobs => 'Bu ay biten iş';
+  String get uiKpiMonthJobs => 'Bu ay iş';
 
   @override
   String get uiKpiTotalEarned => 'Toplam ciro';
 
   @override
-  String get uiKpiJobsDone => 'Tamamlanan iş';
+  String get uiKpiJobsDone => 'Toplam iş';
 
   @override
   String get uiKpiSites => 'Aktif şantiye';
