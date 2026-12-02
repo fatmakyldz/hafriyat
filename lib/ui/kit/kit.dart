@@ -3,6 +3,7 @@
 export 'buttons.dart';
 export 'company_logo.dart';
 export 'game_card.dart';
+export 'game_keyboard.dart';
 export 'hazard_stripe.dart';
 export 'layouts.dart';
 export 'money.dart';

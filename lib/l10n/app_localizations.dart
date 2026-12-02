@@ -4219,6 +4219,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{district} · mahalle seç'**
   String uiMapPickNeighborhood(String district);
+
+  /// No description provided for @uiKeyboardDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamam'**
+  String get uiKeyboardDone;
+
+  /// No description provided for @uiKeyboardSpace.
+  ///
+  /// In tr, this message translates to:
+  /// **'boşluk'**
+  String get uiKeyboardSpace;
 }
 
 class _AppLocalizationsDelegate

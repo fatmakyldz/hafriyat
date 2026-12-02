@@ -2598,4 +2598,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String uiMapPickNeighborhood(String district) {
     return '$district · pick a neighbourhood';
   }
+
+  @override
+  String get uiKeyboardDone => 'Done';
+
+  @override
+  String get uiKeyboardSpace => 'space';
 }

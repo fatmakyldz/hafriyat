@@ -2257,5 +2257,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "uiKeyboardDone": "Tamam",
+  "uiKeyboardSpace": "boşluk"
 }

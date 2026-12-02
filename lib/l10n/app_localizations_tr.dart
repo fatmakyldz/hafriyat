@@ -2583,4 +2583,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String uiMapPickNeighborhood(String district) {
     return '$district · mahalle seç';
   }
+
+  @override
+  String get uiKeyboardDone => 'Tamam';
+
+  @override
+  String get uiKeyboardSpace => 'boşluk';
 }

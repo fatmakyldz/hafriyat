@@ -1795,5 +1795,7 @@
   "uiMapSurveyNoCash": "Not enough cash",
   "uiMapSurveyOutside": "Not your district: survey costs more",
   "uiMapSurveyHint": "A survey reveals the soil and brings a bonus offer.",
-  "uiMapPickNeighborhood": "{district} · pick a neighbourhood"
+  "uiMapPickNeighborhood": "{district} · pick a neighbourhood",
+  "uiKeyboardDone": "Done",
+  "uiKeyboardSpace": "space"
 }

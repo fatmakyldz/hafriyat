@@ -45,7 +45,9 @@ class _RotateGate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context);
-    if (mq.size.width >= mq.size.height) return child;
+    if (mq.size.width >= mq.size.height) {
+      return RotatedViewScope(rotated: false, child: child);
+    }
     return ColoredBox(
       color: AppColors.asphalt,
       child: RotatedBox(
@@ -55,8 +57,9 @@ class _RotateGate extends StatelessWidget {
             size: mq.size.flipped,
             padding: EdgeInsets.zero,
             viewPadding: EdgeInsets.zero,
+            viewInsets: EdgeInsets.zero,
           ),
-          child: child,
+          child: RotatedViewScope(rotated: true, child: child),
         ),
       ),
     );

@@ -93,6 +93,17 @@ class _IdentityPageState extends ConsumerState<IdentityPage> {
                 SectionLabel(l.uiIdentityName),
                 TextField(
                   controller: _name,
+                  // Döndürülmüş web önizlemede sistem klavyesi dik açılır; oyun içi klavye.
+                  readOnly: RotatedViewScope.of(context),
+                  showCursor: true,
+                  onTap: RotatedViewScope.of(context)
+                      ? () => showGameKeyboard(
+                          context,
+                          controller: _name,
+                          maxLength: AppSizes.companyNameMaxLength,
+                          hint: l.uiIdentityNameHint(l.corePlayerCompany),
+                        )
+                      : null,
                   maxLength: AppSizes.companyNameMaxLength,
                   maxLengthEnforcement: MaxLengthEnforcement.enforced,
                   inputFormatters: [
